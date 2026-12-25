@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob:"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="从松江南路走进记忆中的吉林一中。推开教室的门，在最后一排坐一会儿，或去操场打个球。校友制作的交互式三维校园。">
+<meta name="theme-color" content="#f8f6ee">
+<link rel="icon" href="mark.svg">
+<title>回到吉林一中 · 松江南路 1 号</title>
+<link rel="stylesheet" href="home.css">
+<script defer src="home.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="lane" viewBox="0 0 24 24"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3zm6-3v15m8 3V6"/></symbol>
+ <symbol id="shirt" viewBox="0 0 24 24"><path d="M8 3 2 6l2 5 3-1-1 11h12l-1-11 3 1 2-5-6-3a4 4 0 0 1-8 0Z"/><path d="M12 7v14m-5-5 10-3"/></symbol>
+ <symbol id="ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><g transform="rotate(-30 12 12)"><path d="M12 2.3v19.4M2.3 12h19.4M5.6 4.8a10 10 0 0 1 0 14.4M18.4 4.8a10 10 0 0 0 0 14.4"/></g></symbol>
+ <symbol id="shoe" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><path d="M7 18h10a3 3 0 1 0 0-6H7a3 3 0 0 1 0-6h7M19 10c1-1 3-3 3-5a3 3 0 1 0-6 0c0 2 2 4 3 5Z"/></symbol>
+ <symbol id="light" viewBox="0 0 24 24"><path d="M2 17h20M5 21h14M6 14a6 6 0 1 1 12 0M12 2v3M3 6l2 2m14 0 2-2M1 12h2m18 0h2"/></symbol>
+ <symbol id="again" viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9.3 9.3 0 1 1 2 8m7-12v6l3.5 2.4"/></symbol>
+</svg>
+<header>
+ <a href="./" aria-label="校园首页" class="brand"><img alt="" src="mark.svg" width="39" height="39"><div><b>吉林一中</b><small>校友记忆计划</small></div></a>
+ <nav><a href="campus/?start=map"><svg><use href="#lane"/></svg>校园地图</a><a href="campus/?start=wardrobe"><svg><use href="#shirt"/></svg>换校服</a><a href="#people" class="thanksNav">贡献名单</a><a href="#how" class="more">怎么玩</a></nav>
+</header>
+<main>
+ <section class="hero">
+  <picture><source media="(max-width:680px)" srcset="images/morning-small.webp"><img class="cover" src="images/morning.webp" alt="吉林一中东门、校名石和远处的钟楼。" fetchpriority="high" width="1600" height="900"></picture>
+  <div class="heroInk">
+   <div class="eyebrow"><svg><use href="#light"/></svg>松江南路 1 号<span></span>夏天</div>
+   <h1>回到吉林一中</h1>
+   <p>推开教室后门。<br>看看最后一排靠窗的座位，还晒不晒。</p>
+   <div class="primary">
+    <a href="campus/?start=go">走进校园<svg><use href="#arrow"/></svg></a>
+    <a href="court/"><svg><use href="#ball"/></svg>去打球</a>
+   </div>
+   <a class="again" href="campus/?recover=1" id="continue" hidden><svg><use href="#again"/></svg>回到上次的位置</a>
+  </div>
+  <span class="signature"><i></i>东门 · 游戏画面</span>
+ </section>
+ <aside class="road">
+  <a href="campus/?start=guide">
+   <span class="round"><svg><use href="#shoe"/></svg></span>
+   <span><b>当年上学的路</b><small>从校门慢慢走到教室，再去操场</small></span>
+   <span class="itinerary"><i></i>东门<span></span><i></i>教学楼<span></span><i></i>最后一排<span></span><i></i>操场</span>
+   <span class="auto">跟着走<span>，随时接管</span><svg><use href="#arrow"/></svg></span>
+  </a>
+ </aside>
+ <section class="memories" id="places">
+  <div class="heading"><h2>今天想去哪儿？</h2><a href="campus/?start=trips">更多散步路线<svg><use href="#arrow"/></svg></a></div>
+  <div class="photos">
+   <a href="campus/?start=seat"><div><img src="images/seat.webp" alt="窗前的一排课桌" width="600" height="375"></div><h3>最后一排</h3><p>坐下来，往左看看窗外</p></a>
+   <a href="campus/?trip=terrace"><div><img src="images/atrium.webp" alt="挑空的中庭和人梯" width="600" height="375"></div><h3>综合楼人梯</h3><p>沿着中庭走到五楼</p></a>
+   <a href="campus/?start=lake"><div><img src="images/lake.webp" alt="湖边步道上的鸽子" width="600" height="375"></div><h3>学子湖畔</h3><p>向着鸽群撒一把谷子</p></a>
+   <a href="campus/?start=dining"><div><img src="images/yard.webp" alt="在食堂外觅食的鸽子" width="600" height="375"></div><h3>食堂外</h3><p>听一听翅膀扑棱的声音</p></a>
+  </div>
+ </section>
+ <section class="qa" id="how"><h2>怎么玩</h2>
+ <details><summary>在手机上逛校园</summary><p>用左下角的摇杆走路，右手拖动画面转头。靠近门、座位或鸽群时，点画面下方的动作键。右上角可切换第一人称和第三人称，点左上角的地名可选楼层。</p><p>微信里打不开时，请用系统浏览器打开。首次进校园会加载模型和光照，手机建议先用流畅画质。浏览器需支持 WebGL 2。</p></details>
+ <details><summary>用键盘鼠标走进教室</summary><p><kbd>WASD</kbd> 走路，按住鼠标拖动转头。<kbd>E</kbd> 推门、坐下或起身，<kbd>Tab</kbd> 换交互对象。<kbd>V</kbd> 切换视角，<kbd>U</kbd> 换装，<kbd>G</kbd> 选楼层。按 <kbd>C</kbd> 拍照，<kbd>T</kbd> 看黄昏，<kbd>F</kbd> 自由飞行。更多操作在右上角。</p></details>
+ <details><summary>去球场投一会儿</summary><p>从“去打球”单独打开球场，横过手机更方便。左手摇杆，右手点按或滑动运球，按住投篮再松手出手。可选体育馆、东门场和西球场。</p><p>电脑上也能从校园按 <kbd>K</kbd> 进入单人半场，用鼠标左键投篮、右键运球。动作包按需加载。</p></details>
+ <details><summary>关于这次复原</summary><p>以 2023 年夏季前后的吉林市第一中学为主，结合不同时期的公开影像和校友回忆。模型包含 22 个分区。走得进去的房间中有些按同校相邻空间推算，位置和编号不能当作真实导览。可以在漫游菜单里打开资料标注。</p><p>奶蛙和虚构面孔的校友都可以穿 21 级校服。其他届别还在核对，选中后可先借穿。游戏进度、黑板字迹和相册保存在当前浏览器，清理网站数据后会丢失。</p></details>
+ </section>
+ <section class="bylines" id="people" aria-labelledby="creditTitle">
+  <h2 id="creditTitle">一起把一中建回来</h2>
+  <div class="credits">
+   <div class="authors"><h3>共同作者</h3><p><b>卢勃旭</b><b>马翌博</b></p></div>
+   <div class="classmates"><h3>问卷贡献者</h3><p>谢谢你们翻出相册，带我们回到当年。</p></div>
+  </div>
+ </section>
+</main>
+<footer><span>校友制作 · 非学校官方网站</span><span>轮廓参考 <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">© OpenStreetMap 贡献者</a>　材质 <a href="https://polyhaven.com/" rel="noreferrer">Poly Haven</a></span></footer>
+</body></html>

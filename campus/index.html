@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob:"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>回到吉林一中 · 校园漫游</title><meta name="color-scheme" content="light">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="run/interface-120c4c40c869.css">
+<link rel="preload" href="assets/manifest-3355901f82af.bin" as="fetch" crossorigin="anonymous">
+<script src="../health.js" defer></script></head>
+<body>
+<noscript>请用支持 JavaScript 和 WebGL 2 的浏览器打开。</noscript><canvas id="view" tabindex="0" aria-label="吉林一中三维校园。按问号查看漫游方法。"></canvas>
+<div id="soloPrep" role="status" aria-live="polite" hidden><span>半场独练</span><b>正在准备球场…</b><i></i></div>
+<div id="cover"><a href="../" class="toHome">↖　首页</a>
+ <div class="coverTop"><span class="school">吉林市第一中学</span><span class="rule"></span>松江南路 1 号</div>
+ <div id="coverMain"><p class="eyebrow" id="edition">校园记忆　/　可步行三维复原</p><h1>回到吉林一中</h1><p class="lead">沿着人梯上楼，穿过弧廊。<br>从教室最后一排，看看那扇窗。</p>
+ <section id="loading" role="status" aria-live="polite"><div id="loader"><div></div></div><p id="loadingText">正在展开校园总图</p></section>
+ <section id="pick" hidden>
+  <div class="pair"><button class="primary" data-cmd="go">从东门出发<span>↗</span></button><button data-cmd="guide">当年上学的路</button></div>
+  <div class="shortcuts"><button data-cmd="seat">坐到最后一排</button><button data-cmd="wardrobe">更衣室</button><button data-cmd="lake">湖边喂鸽子</button><button data-cmd="map">选楼栋和楼层</button><button data-cmd="trips">散步与收藏</button><button data-cmd="folio">校园取景册</button><button data-cmd="courts">半场独练</button><button data-cmd="resume" id="resume" hidden>回到上次位置</button></div>
+ </section></div>
+ <p class="foot" id="coverNote">2023 年夏季为主　·　楼内含推算与示意，漫游时可开启资料标注</p>
+</div>
+<div id="hud" hidden>
+ <div id="loc" class="glass"><button data-cmd="map" id="locButton" title="打开总图和楼层选择"><span id="compass">↑</span><span><span id="where">东门</span><small id="here">松江南路</small></span></button><button data-cmd="back" title="返回上一处 R">↶</button></div>
+ <div id="buttons" class="glass">
+  <button data-cmd="map">总图</button><button data-cmd="perspective" class="peerbtn" id="switchEye" title="切换第一、第三人称　V">第三人称</button><button data-cmd="wardrobe" id="fitBtn" title="换装　U">换装</button><button data-cmd="fly" id="fly">飞行</button><button data-cmd="dusk" id="dusk">黄昏</button><button data-cmd="audio" id="audio">声音</button><button data-cmd="camera" id="photoToggle" title="相机　C" aria-label="打开相机"><svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M2 7Q2 5 4 5L8 5 10 2H16L18 5H22Q24 5 24 7V17Q24 20 21 20H5Q2 20 2 17Z"/><circle cx="13" cy="12" r="4.6"/><path d="M20 8H22"/></svg></button><button data-cmd="more" title="更多操作与帮助">•••</button>
+ </div>
+ <button class="glass" data-cmd="wave" id="hello" hidden>招手</button>
+ <button class="glass" data-cmd="laugh" id="giggle" title="捧腹大笑　L" hidden>大笑</button>
+ <section id="facts" class="glass" hidden></section>
+ <div id="cross"><i></i></div>
+ <div id="rail" hidden><div><span id="routeLabel">当年上学的路</span><span id="routeStage"></span></div><button data-cmd="halt" id="halt" title="暂停或继续走">暂停</button><button data-cmd="take">接管</button><i id="routeProgress"></i></div>
+ <div id="actionRow"><button class="glass" data-cmd="stand" id="stand" hidden>起身　Esc</button><button data-cmd="use" class="glass" id="act" hidden><kbd>E</kbd><span id="actionName"></span></button><button class="glass" data-cmd="cycle" id="cycle" hidden title="切换附近的交互对象">⇥</button></div>
+ <div class="glass" id="hint" hidden></div>
+ <div id="touch"><div id="stickArea"><i></i></div><div id="touchCtrl"><button data-cmd="run" class="glass" id="run">跑</button><button class="glass" id="up">↑</button><button class="glass" id="down">↓</button></div></div>
+ <div id="movieBar" hidden><button class="glass" data-cmd="film">↶　回到短片</button></div>
+ <div id="perf" hidden></div>
+</div>
+<button id="photoGoal" hidden data-fl="goal" aria-label="取景任务"></button>
+<section id="finder" hidden aria-label="相机">
+ <div id="finderArea"><div class="thirds"></div><i></i><i></i><i></i><i></i><b id="focusBox"></b></div>
+ <div class="finderTop camStrip">
+  <button data-fl="camera" aria-label="收起相机">×</button>
+  <button data-fl="shape" title="切换画幅">16:9</button>
+  <button data-fl="lines" class="selected" title="九宫格" aria-label="网格">井</button>
+  <button data-cmd="dusk" id="finderDay">黄昏</button>
+  <button data-fl="more" aria-label="调亮或调暗">±</button>
+ </div>
+ <div class="effBar camStrip" hidden><span>曝光</span><input type="range" id="photoLight" aria-label="曝光" min="-8" max="8" step="1" value="0"><button data-fl="zero">0</button></div>
+ <div id="clueBox" hidden><button data-fl="goal" id="goalThumb"><img alt="三维取景示例"><span></span></button><button data-fl="stop" aria-label="停止追踪">×</button><p id="aim" role="status"></p></div>
+ <div id="filmBottom">
+  <div id="zoomStrip" class="camStrip"><button data-fl="wide" aria-label="放宽视角">−</button><button data-fl="normal" title="回到 1 倍">1.0×</button><button data-fl="zoom" aria-label="放大">＋</button></div>
+  <div class="shutterLine"><button data-fl="pictures" class="frameIcon" title="看照片"><span></span><small>相册</small></button>
+   <button data-fl="shutter" id="shutter" title="拍照　Enter" aria-label="拍照"><span></span></button>
+  <button data-fl="targets" class="frameIcon" title="找机位"><svg viewBox="0 0 32 32"><path d="M4 6H13L16 8L19 6H28V26H19L16 28L13 26H4ZM16 8V28M8 12H12M8 16H12M20 12H24M20 16H24" /></svg><small>取景册</small></button></div>
+ </div>
+ <button id="gotFrame" hidden data-fl="pictures"></button>
+</section>
+<div id="shutterBlink" hidden></div>
+<aside id="folio" hidden aria-label="校园取景册" role="dialog" aria-modal="true">
+ <header><div><span class="postmark">吉</span><h2>校园取景册</h2></div>
+  <nav><button data-fl="targets">重拍风景</button><button data-fl="guess">看图认路</button><button data-fl="pictures">我的照片 <span></span></button></nav>
+  <button class="xmark" data-cmd="close" aria-label="合上相册">×</button>
+ </header>
+ <main id="folioPage"></main>
+</aside>
+<aside id="courts" class="panel" hidden role="dialog" aria-label="半场独练" aria-modal="true">
+ <div class="lockerArt" aria-hidden="true">
+   <div class="badge13"><svg viewBox="0 0 32 32" width="32" height="32" fill="none"><g stroke="currentColor" stroke-width="1.6" transform="rotate(-27 16 16)"><circle cx="16" cy="16" r="14"/><path d="M2 16H30M16 2V30M8 4.4Q21 16 8 27.6M24 4.4Q11 16 24 27.6"/></g></svg>吉林一中</div>
+   <svg class="lockerLines" viewBox="0 0 430 590" preserveAspectRatio="xMidYMid slice" fill="none">
+    <g stroke="currentColor" stroke-width="1.8" transform="rotate(-23 230 414)">
+     <path d="M-116 458H586M17 458V-62M450 458V-62M111 458V273H355V458M111 274a122 107 0 1 1 244 0M111 440V388a122 96 0 1 1 244 0V440M166 413H298M233 413V398"/>
+     <path d="M111 274a122 107 0 1 0 244 0" stroke-dasharray="13 10"/>
+     <ellipse cx="233" cy="390" rx="14" ry="11"/><ellipse cx="233" cy="412" rx="309" ry="284"/>
+    </g>
+   </svg>
+   <div class="numberWall">01</div>
+   <div class="spotlight"></div>
+   <img id="kitFront" alt="" draggable="false" hidden>
+   <div class="lockerName"><b id="wardrobeName">奶蛙</b><span id="wardrobeKit">春秋校服</span></div>
+ </div>
+ <main class="locker">
+  <header><div><small>放学后　/　自选活动</small><h2>半场独练</h2></div><button data-cmd="close" aria-label="关闭">×</button></header>
+  <h3>上场角色</h3>
+  <div class="teamPick"><button data-hero="milk">奶蛙</button><button data-hero="alum">校友</button></div>
+  <h3>换套衣服</h3>
+  <div class="strips" id="fits">
+   <button data-outfit="fall"><i></i>春秋校服</button><button data-outfit="summer"><i></i>夏季短袖</button><button data-outfit="other"><i></i><span>原貌</span></button>
+  </div>
+  <div class="soloKit" id="soloJersey" hidden><div id="soloColors" role="group" aria-label="球衣颜色"></div>
+   <label for="jerseyID">号码<input id="jerseyID" type="text" value="07" inputmode="numeric" maxlength="2" pattern="[0-9]{1,2}" autocomplete="off"></label>
+  </div>
+  <h3>选个场地</h3>
+  <div id="soloSites" class="playChoices"></div>
+  <p class="soloMemo soloTap">左手摇杆带球，右手点招式。轻点投篮自动出手，按住再松开可以控制时机。加速靠近篮下再投可以扣篮。</p>
+  <p class="soloMemo soloKeys"><kbd>WASD</kbd> 带球　<kbd>Q</kbd> 变向　<kbd>E</kbd> 胯下<br>点左键跳投，按 <kbd>3</kbd> 到篮下，按 <kbd>Y</kbd> 风车扣篮。</p>
+  <button id="soloLoad"><span>加载单人动作包</span><b>↗</b></button>
+  <p id="loadNotice" role="status">单独加载，逛校园时无需下载。</p>
+  <button data-cmd="close" id="skipCourt">继续逛校园</button>
+ </main>
+</aside>
+<div id="toast" hidden role="status"></div>
+<div id="veil" hidden></div>
+<aside id="trips" class="panel" hidden>
+ <header><div><small>校园漫游　/　按 J 打开</small><h2>散步与收藏</h2></div><button data-cmd="close" aria-label="关闭">×</button></header>
+ <section id="journeyList" aria-label="连续步行路线"></section>
+ <div class="journeyAside">沿途可以转头看。走动、按 Esc 或点接管，即可自己走。</div>
+ <section class="myPlaces">
+  <div><h3>想再来这里</h3><button class="keep" data-cmd="keep">＋ 收藏眼前一幕</button></div>
+  <small id="savedNote">在本机的这个浏览器里保留视角和座位。门窗和板书沿用最新状态。</small>
+  <div id="memories"></div>
+ </section>
+</aside>
+<aside id="map" class="panel" hidden>
+ <header><h2>去哪里</h2><button data-cmd="close" aria-label="关闭">×</button></header>
+ <button class="offerTrips" data-cmd="trips">选择散步路线或收藏位置　↗</button><section class="grid2"><button data-cmd="overview">俯瞰全校</button><button data-cmd="reset">回到东门</button><button data-cmd="seat">教室最后一排</button><button data-cmd="guide">当年上学的路</button><button data-cmd="lake">湖边喂鸽子</button><button data-cmd="dining">食堂外喂鸽子</button></section>
+ <div id="mapWrap"><svg id="plan" viewBox="-380 -322 760 650" aria-label="北向总图 · 点选楼栋"></svg><small>北 ↑　© OpenStreetMap contributors</small></div>
+ <div id="outside" aria-label="室外地点"></div>
+ <div id="selector"><div id="types"></div><div id="buildings"></div><section id="buildingInfo"></section><div id="floors"></div><div id="spots"></div><div id="rooms"></div></div>
+</aside>
+<aside id="more" class="panel" hidden>
+ <header><h2>漫游手册</h2><button data-cmd="close" aria-label="关闭">×</button></header>
+ <div id="qualityRow"><small>显示质量</small><div id="quality" class="lineBtns"><button data-quality="0">流畅</button><button data-quality="1">均衡</button><button data-quality="2">精细</button></div></div>
+ <section class="grid2">
+ <button data-cmd="wardrobe">更衣室　U</button><button data-cmd="perspective">切换视角　V</button><button data-cmd="lake">湖边喂鸽子</button><button data-cmd="dining">食堂外喂鸽子</button>
+ <button data-cmd="guide">当年上学的路</button><button data-cmd="trips">散步与收藏　J</button><button data-cmd="folio">校园取景册　N</button><button data-cmd="camera">拍照　C</button><button data-cmd="courts">半场独练　K</button><button data-cmd="bell">听课间铃</button><button data-cmd="evidence" id="evidence">打开资料标注</button><button data-cmd="hide">隐藏界面　H</button>
+ <button data-cmd="reset">迷路复位</button><button data-cmd="overview">全校俯瞰</button><button data-cmd="touch">触摸摇杆</button><button data-cmd="metrics">帧率显示　P</button><button data-cmd="landing">离开漫游 · 返回首页</button>
+ </section>
+ <section class="help">
+ <h3>在校园里</h3>
+ <p>点画面锁定鼠标并转头，也可按住拖动。按 <kbd>Esc</kbd> 放开鼠标、起身或退出面板。</p>
+ <dl>
+ <dt>W A S D</dt><dd>步行。Shift 加速，方向键转头。</dd>
+ <dt>E　/　Tab</dt><dd>使用当前物品，或切换附近物品。</dd>
+ <dt>V　/　U</dt><dd>切换第一与第三人称，或试穿校服。第三人称按 X 招手，Z 回望，奶蛙按 L 捧腹大笑，滚轮调整跟随距离。</dd>
+ <dt>F　/　O</dt><dd>切换飞行，或俯瞰全校。飞行中空格上升，Q 下降。落地会优先选择同层。</dd>
+ <dt>R　/　G</dt><dd>回到上一个位置，或打开楼层地图。</dd>
+ <dt>C　/　N</dt><dd>相机与取景册。转动滚轮调焦，按回车拍照。可在相册写一句话或保存成明信片。</dd>
+ <dt>K</dt><dd>打开球场。面对篮架按 E 也可以选用单人动作包。</dd>
+ <dt>B　/　T</dt><dd>课间铃，或切换黄昏。</dd>
+ <dt>M　/　H</dt><dd>静音，或隐藏界面。再按一次恢复。</dd>
+ <dt>触屏</dt><dd>左侧摇杆行走，拖动画面转头。点中下方的动作键推门、落座或写字。</dd>
+ </dl>
+ <h3>最后一排</h3><p>坐下后可以自由转头、翻书。起身后沿后墙走到左侧窗边。靠近灯开关、窗帘和黑板时，画面下方会出现动作。字迹、门、灯和帘会保留在本机。</p>
+ <p class="muted">楼栋和楼层来自公开资料与空间推算。资料标注里可查看定位依据。模型中的用途、开间、走道和编号请勿当作实测导览。</p>
+ </section>
+ <section class="grid2"><button data-cmd="home">回到开始画面</button><button data-cmd="close">继续逛校园</button></section>
+</aside>
+<section id="writer" hidden>
+ <header><div><small>黑板　/　留一行字</small><h2>写在今天</h2></div><button data-cmd="save">完成　✓</button></header>
+ <canvas id="chalk"></canvas>
+ <div id="inkControls"><button data-ink="#fff9da" class="chosen" title="白色" style="--c:#fff9da"></button><button data-ink="#ffd978" title="黄色" style="--c:#ffd978"></button><button data-ink="#ffa9a2" title="粉色" style="--c:#ffa9a2"></button><button data-cmd="eraser" id="eraser">板擦</button><button data-cmd="undo">撤回</button><button data-cmd="clean">擦净</button></div>
+ <form id="writeForm"><input id="typeIn" type="text" maxlength="33" placeholder="直接用鼠标写，或在这里输入一句话" autocomplete="off"><button type="submit">写上去</button></form>
+</section>
+<dialog id="roomGuard" aria-labelledby="guardTitle">
+  <p class="cap">吉林一中　/　运行保护</p>
+  <h2 id="guardTitle">先停在这里</h2>
+  <p>电脑可用内存很少，三维画面已暂停。内存恢复后会从这里继续，也可以回首页释放场景。</p>
+  <a id="leaveGuard" href="../index.html?ram=light">回到首页</a>
+</dialog>
+<section id="wardrobe" hidden aria-label="更衣室" role="dialog" aria-modal="true">
+ <div class="fitWrap">
+  <div class="mirrorSide">
+   <div class="fitHead"><span>松江南路 1 号</span><strong id="fitLabel">奶蛙 · 春秋装</strong></div>
+   <div id="fitStage" role="group" aria-label="拖动或用左右键转身" tabindex="0"><div aria-live="polite" id="fitNote">正在取校服…</div></div>
+   <div class="fitSpin"><button data-try="left" aria-label="向左转">↶</button><button data-try="wave">招手</button><button data-try="laugh" title="奶蛙捧腹大笑">捧腹大笑</button><button data-try="right" aria-label="向右转">↷</button></div>
+  </div>
+  <div class="choices">
+   <header><h2>更衣室</h2><button data-cmd="close" aria-label="取消换装">×</button></header>
+   <div id="fitList">
+   <h3>今天谁回校</h3>
+   <div class="fits"><button data-try="frog">奶蛙</button><button data-try="human">校友<small>虚构面孔</small></button></div>
+   <h3>入学年份</h3>
+   <div class="fits years"><button data-year="2020">20 级</button><button data-year="2021">21 级</button><button data-year="2022">22 级</button><button data-year="2023">23 级</button><button data-year="2024">24 级</button><button data-year="2025">25 级</button><button data-year="2026">26 级</button></div>
+   <h3>校服 <small id="fitSource">21 级 · 校友确认</small></h3>
+   <div class="fits"><button data-try="autumn"><i></i>春秋装<small>灰蓝斜拼</small></button><button data-try="summer"><i></i>夏装<small>蓝袖白衫</small></button><button data-try="raw" hidden><i></i>原貌</button></div>
+   </div>
+   <footer><button data-cmd="dress" id="applySuit" disabled>穿上回校　↗</button></footer>
+  </div>
+ </div>
+</section>
+<script src="run/play-f325c9bc386c.js"></script>
+</body></html>

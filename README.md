@@ -1,0 +1,32 @@
+# 回到吉林一中
+
+[走进校园](https://cs-yb633.github.io/JiLin-No.1-High-School/)　·　[换上校服](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=wardrobe)　·　[坐到最后一排](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=seat)　·　[直接打球](https://cs-yb633.github.io/JiLin-No.1-High-School/court/)
+
+校友制作，非学校官方网站。以 2023 年夏季前后的松江南路 1 号校园为主。楼体、窗户、走廊和教室用同一套三维坐标。部分房间和通行路线根据影像与相邻空间推算，实际位置、用途和尺寸可能不同。漫游菜单内可以打开资料标注。本作仅作校园记忆体验。
+
+## 共同作者
+
+卢勃旭　·　马翌博
+
+## 问卷贡献者
+
+谢谢参与「云游一中」征集的同学和校友。你们的照片和回忆帮我们认出了走廊、教室和窗外的风景。
+
+
+
+## 游览
+
+从东门自己走，或选“当年上学的路”跟走。选楼层可以直接抵达。学子湖边、食堂外可以投喂鸽子。校友与奶蛙都能试穿 21 级春秋装和夏装。其余届别按入学年份标记，款式待核，试穿前会说明。
+
+- 手机左手摇杆、右手转头。走近门、座位或黑板后，点画面下方出现的按钮。
+- 电脑用 WASD 移动、Shift 加速、鼠标转头。E 互动、Tab 切换物件、V 切视角、U 换装、X 招手、L 奶蛙捧腹大笑、G 选楼层、F 飞行、C 拍照、K 单人练球、Esc 退出当前操作。
+- 触屏球场支持滑动运球、组合动作和投篮时机控制，建议横屏。单独点“去打球”无需下载校园，换场后重新计数。
+- 需要支持 WebGL 2 和流式解压的现代浏览器。遇到白屏，请用系统浏览器打开，关闭其他大型页面后选择流畅画质。游戏设置、照片和黑板字迹仅保存在当前浏览器里。
+
+## 运行
+
+本仓库是静态网页版。GitHub Pages 使用 main 分支的根目录。也可以在目录内运行 `python3 -m http.server 8000 --bind localhost`，用浏览器打开本机 8000 端口。校园资源按需请求，直接双击线上版的 HTML 无法载入所有内容。
+
+## 素材
+
+校园轮廓参考 [© OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)（ODbL）。部分材质与天空来自 [Poly Haven](https://polyhaven.com/license)（CC0）。校服、人物和场景依据参考资料三维重建，校友角色采用虚构面孔，使用了 [MakeHuman 系统素材](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html)和 [MPFB](https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.ASSETS.md) 的 CC0 美术资产。游戏不含原始投稿、真实学生照片、真实课表或个人联系方式。
