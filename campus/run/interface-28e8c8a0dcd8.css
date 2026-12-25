@@ -584,6 +584,156 @@ body.tailoring{background:#dce8de}
 @media(max-width:740px){#giggle{top:calc(60px + env(safe-area-inset-top))}}
 
 
+/* 用同一逻辑视口布置摇杆、地图和更衣镜。锁竖屏时安全边也跟着转。 */
+#wideButton,body:not(.withTouch) .touchHelp{display:none}
+body.withTouch{
+ --gT:env(safe-area-inset-top,0px);--gR:env(safe-area-inset-right,0px);
+ --gB:env(safe-area-inset-bottom,0px);--gL:env(safe-area-inset-left,0px);
+ --left-edge:max(10px,var(--gL));--right-edge:max(10px,var(--gR));--head:max(10px,var(--gT));
+ --toe:max(22px,var(--gB));--diameter:118px;--pad:12px;
+ -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent
+}
+body.turned{
+ position:fixed;inset:0 auto auto 0;width:var(--play-w);height:var(--play-h);
+ transform-origin:top left;transform:translateX(var(--play-x)) rotate(90deg);
+ --gT:env(safe-area-inset-right,0px);--gR:env(safe-area-inset-bottom,0px);
+ --gB:env(safe-area-inset-left,0px);--gL:env(safe-area-inset-top,0px)
+}
+.withTouch #loc,.withTouch #buttons{top:var(--head);border-radius:14px;gap:0;padding:3px}
+.withTouch #loc{left:var(--left-edge);max-width:calc(100% - 189px);overflow:hidden}
+.withTouch #locButton{min-width:0;gap:7px;padding:3px 6px;min-height:38px}
+.withTouch #locButton>span:nth-child(2){min-width:0}
+.withTouch #here{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px}
+.withTouch #where{font-size:12px}
+.withTouch #compass{height:25px;width:25px;font-size:16px;flex:none}
+.withTouch #buttons{right:var(--right-edge)}
+.withTouch #buttons button{min-height:38px;font-size:13px;padding:6px 10px}
+.withTouch #buttons [data-cmd=more]{min-width:40px;letter-spacing:1px}
+.withTouch:not(.wideTouch) #buttons [data-cmd=map],.withTouch:not(.wideTouch) #loc [data-cmd=back],.withTouch #hint{display:none}
+.withTouch.slimTouch #buttons button{padding:5px 7px}
+.withTouch.slimTouch #loc{max-width:calc(100% - 178px)}
+.withTouch #wideButton,.withTouch #hello,.withTouch #giggle{position:absolute;top:calc(var(--head) + 51px);padding:7px 12px;min-height:39px;font-size:13px;border-radius:13px}
+.withTouch #wideButton{display:flex;align-items:center;gap:6px;left:var(--left-edge)}
+.withTouch #hello{right:var(--right-edge)}
+.withTouch #giggle{right:calc(var(--right-edge) + 57px)}
+.withTouch #wideButton[aria-pressed=true],.withTouch #run[aria-pressed=true]{color:#fff;background:#185447f5;box-shadow:0 3px 17px #152f2940,inset 0 0 0 1px #e1fcdd77}
+.withTouch #toast{top:calc(var(--head) + 98px);max-width:82%;padding:8px 18px;font-size:13px}
+.withTouch #stickArea{height:var(--diameter);width:var(--diameter);left:calc(var(--left-edge) + 13px);bottom:calc(var(--toe) + 12px);touch-action:none;border-color:#ffffffaf;background:radial-gradient(circle,#2344440d 0 44%,#193e4126 45% 46%,#284b494a 48%);box-shadow:0 2px 15px #0719111c,inset 0 0 0 1px #12313229}
+.withTouch #stickArea i{width:36%;height:36%;left:32%;top:32%;pointer-events:none;box-shadow:0 2px 11px #13413e45,inset 0 0 0 1px #ffffff85}
+.withTouch #stickArea.pushed{background-color:#102e3333}
+.withTouch #stickArea.quick{border-color:#f7ffec;box-shadow:0 0 0 4px #e3ffcc5c,inset 0 0 0 1px #12313240}
+.withTouch #stickArea.quick i{background:#e6ffd4}
+.withTouch #touchCtrl{bottom:calc(var(--toe) + 32px);right:calc(var(--right-edge) + 18px);align-items:center;gap:8px}
+.withTouch #touchCtrl button{width:57px;height:57px;padding:0;font-size:14px;font-weight:600;touch-action:none}
+.withTouch.flying #touchCtrl{bottom:var(--toe);right:calc(var(--right-edge) + 9px);grid-template-columns:auto auto}
+.withTouch.flying #touchCtrl #run{grid-row:span 2}
+.withTouch.flying #touchCtrl button:not(#run){width:46px;height:46px;font-size:19px}
+.withTouch #actionRow{bottom:calc(var(--toe) + var(--diameter) + 25px);gap:5px;max-width:calc(100% - 25px)}
+.withTouch #act kbd{display:none}
+.withTouch #act,.withTouch #stand,.withTouch #cycle{font-size:14px;padding:9px 12px;min-width:44px;min-height:44px;border-radius:14px}
+.withTouch #act{min-width:0}.withTouch #actionName{overflow:hidden;text-overflow:ellipsis}
+.withTouch #cycle{font-size:18px;padding:5px}
+.withTouch #rail{bottom:var(--toe);max-width:calc(100% - 25px);gap:7px;padding:5px 6px 6px 12px;z-index:1}
+.withTouch #rail button{height:38px;padding:5px 12px}
+.withTouch #rail div{overflow:hidden;text-overflow:ellipsis}
+.withTouch #routeLabel{display:none}
+.withTouch #facts{top:calc(var(--head) + 93px);left:var(--left-edge);max-width:60%;max-height:32%;overflow-y:auto;pointer-events:auto;font-size:12px;touch-action:pan-y}
+.withTouch #photoGoal{top:calc(var(--head) + 97px);left:var(--left-edge)}
+.withTouch #perf{right:var(--right-edge);bottom:calc(var(--toe) + 120px);font-size:10px}
+.withTouch .panel:not(#courts){width:min(462px,calc(100% - var(--left-edge) - var(--right-edge)));top:var(--head);bottom:max(9px,var(--gB));right:var(--right-edge);padding:16px 16px 22px}
+.withTouch .panel>header{margin:0 0 10px}.withTouch .panel>header button{min-width:40px;min-height:40px}
+.withTouch .panel .grid2 button{padding:10px 4px;min-height:42px}
+.withTouch .panel #qualityRow{flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.withTouch .panel #quality button{padding:8px 11px}
+.withTouch #writer{width:min(900px,calc(100% - var(--left-edge) - var(--right-edge)));max-height:calc(100% - var(--head) - var(--gB));touch-action:pan-y}
+.withTouch #typeIn{font-size:16px}
+.withTouch #chalk{max-height:calc(.46 * var(--play-h))}
+.withTouch #folio{max-width:calc(100% - var(--gL) - var(--gR));max-height:calc(100% - var(--gT) - var(--gB))}
+.withTouch.wideTouch{--diameter:clamp(96px,calc(.30 * var(--play-h)),131px);--toe:max(13px,var(--gB));--head:max(8px,var(--gT))}
+.withTouch.wideTouch #stickArea{left:calc(var(--left-edge) + 18px)}
+.withTouch.wideTouch #touchCtrl{right:calc(var(--right-edge) + 22px)}
+.withTouch.wideTouch #actionRow{bottom:calc(var(--toe) + 10px);max-width:calc(100% - 2 * (var(--diameter) + max(var(--left-edge),var(--right-edge)) + 27px))}
+.withTouch.wideTouch #rail{bottom:var(--toe);max-width:calc(100% - 221px)}
+.withTouch.wideTouch #rail:not([hidden])~#actionRow{bottom:calc(var(--toe) + 55px)}
+.withTouch.wideTouch #toast{top:calc(var(--head) + 51px);width:max-content;max-width:53%;font-size:12px}
+.withTouch.wideTouch #facts{max-width:42%;top:calc(var(--head) + 94px);padding:6px 9px}
+.withTouch.wideTouch #buttons #dusk,.withTouch.wideTouch #buttons #audio,.withTouch.wideTouch #buttons #photoToggle,.withTouch.smallWide #buttons [data-cmd=map]{display:none}
+.withTouch.wideTouch #buttons #fly{display:block}
+.withTouch.wideTouch #loc{max-width:min(235px,calc(100% - 282px))}
+.withTouch.wideTouch #loc [data-cmd=back]{display:none}
+.withTouch.wideTouch #locButton #where{max-width:13em}
+.withTouch.wideTouch #cover{padding:max(10px,var(--gT)) max(28px,var(--gR)) max(12px,var(--gB)) max(28px,var(--gL));overflow:auto;touch-action:pan-y}
+.withTouch.wideTouch #coverMain{padding:0}
+.withTouch.wideTouch #cover .foot{display:none}
+.withTouch.wideTouch #pick,.withTouch.wideTouch #loading{margin-top:14px;min-height:39px}
+.withTouch.wideTouch #cover h1{font-size:clamp(28px,calc(.1 * var(--play-h)),52px);margin:6px 0}
+.withTouch.wideTouch #cover .lead{font-size:13px;line-height:1.62}
+.withTouch.wideTouch #cover .pair button{padding:9px 14px}
+.withTouch.wideTouch #cover .shortcuts{margin-top:6px;gap:5px 14px}
+.withTouch.wideTouch #cover .shortcuts button{font-size:12px}
+.withTouch.wideTouch #wardrobe{padding:var(--head) var(--right-edge) max(var(--gB),9px) var(--left-edge)}
+.withTouch.wideTouch .fitWrap{height:min(100%,700px);grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);grid-template-rows:100%;gap:13px}
+.withTouch.wideTouch .mirrorSide{grid-template-rows:1fr auto;padding:0}
+.withTouch.wideTouch .fitHead,.withTouch.wideTouch #fitNote:not(.waiting){display:none}
+.withTouch.wideTouch .fitSpin{margin-top:1px;gap:5px}
+.withTouch.wideTouch .fitSpin button{min-height:37px}
+.withTouch.wideTouch .choices{padding:10px 15px;border-radius:16px}
+.withTouch.wideTouch .choices header{padding-bottom:5px}
+.withTouch.wideTouch .choices h2{font-size:22px}
+.withTouch.wideTouch .choices header button{width:36px;height:36px;font-size:20px}
+.withTouch.wideTouch .choices h3{margin:7px 0 5px;font-size:13px}
+.withTouch.wideTouch .choices h3 small{font-size:11px}
+.withTouch.wideTouch .fits{gap:5px}
+.withTouch.wideTouch .fits button{min-height:35px;padding:6px 2px;font-size:14px;border-radius:8px}
+.withTouch.wideTouch .fits button small{display:none}
+.withTouch.wideTouch .years button{font-size:12px}
+.withTouch.wideTouch .choices footer{margin-top:3px}
+.withTouch.wideTouch #applySuit{padding:9px 0;font-size:15px}
+.withTouch.wideTouch #writer{padding:10px 13px}
+.withTouch.wideTouch #writer header{margin-bottom:6px}
+.withTouch.wideTouch #writer h2{display:none}
+.withTouch.wideTouch #courts{width:min(850px,calc(100% - var(--left-edge) - var(--right-edge)));max-height:calc(100% - var(--head) - max(10px,var(--gB)));grid-template-columns:40% 60%;display:grid}
+.withTouch.wideTouch #courts .lockerArt{height:auto;min-height:100%}
+.withTouch.wideTouch #courts .locker{padding:13px 16px 8px}
+.withTouch.wideTouch #folio{width:96%;height:96%}
+.withTouch.shortTouch #stickArea{bottom:calc(var(--toe) + 3px)}
+.withTouch.shortTouch #touchCtrl{bottom:calc(var(--toe) + 18px)}
+.withTouch.shortTouch .choices{padding:8px 10px}
+.withTouch.shortTouch #wardrobe .fits button{min-height:34px;padding:4px 2px}
+.withTouch.shortTouch #wardrobe .choices h3{margin:4px 0}
+.withTouch.shortTouch #wardrobe .choices h3 small{display:none}
+.withTouch.takingPhoto #wideButton{display:none}
+.withTouch.takingPhoto:not(.wideTouch) #touchCtrl{bottom:123px}
+.withTouch.takingPhoto:not(.wideTouch) #stickArea{bottom:116px;left:7px;transform:scale(.81)}
+
+
+.turned :is(.panel,#fitList,#folioPage,.photoGrid,#facts,#cover,#writer){touch-action:none;scroll-behavior:auto}
+.withTouch .panel:not(#courts)>header{position:sticky;top:-16px;z-index:2;margin:-16px -16px 10px;padding:10px 15px 6px 17px;background:#fcfaf3f7;border-bottom:1px solid #1b4a4019}
+.withTouch .panel:not(#courts)>header h2{font-size:22px}
+.withTouch .panel:not(#courts)>header button{border-radius:50%;background:#e7eee9;color:#193d39}
+
+
+.withTouch:not(.wideTouch) .fitSpin{margin-top:1px}
+.withTouch:not(.wideTouch) .fitSpin button{min-height:40px}
+.withTouch.slimTouch .fitSpin button:is([data-try=left],[data-try=right]){width:40px}
+.withTouch.slimTouch #wardrobe .choices{padding-left:12px;padding-right:12px}
+.withTouch.slimTouch .choices h3{margin:5px 0}
+.withTouch.slimTouch .choices h2{font-size:20px}
+.withTouch.slimTouch .fits:not(.years) button{min-height:39px}
+.withTouch .choices footer{position:relative}
+.withTouch .choices footer::before{content:'';position:absolute;left:0;right:0;height:10px;bottom:100%;background:linear-gradient(transparent,#fcfaf3);pointer-events:none}
+@media(max-height:628px) and (max-aspect-ratio:5/6){
+ .withTouch:not(.wideTouch) .fitWrap{grid-template-rows:minmax(0,1fr) min(326px,57%)}
+ .withTouch:not(.wideTouch) .choices{padding-top:8px}
+ .withTouch:not(.wideTouch) #applySuit{padding:10px 0}
+}
+
+/* 分享页直达路线时，系统可能仍等待一次手势。 */
+#rail #listenAlong{color:#183d34;background:#ffe2a1;white-space:nowrap}
+.withTouch #rail #listenAlong{font-weight:600;padding-inline:10px}
+@media(max-width:355px){.withTouch #rail{padding-left:8px;gap:4px}.withTouch #rail button{padding-inline:8px}}
+
+
 .toHome{position:absolute;color:#f8faf7;background:rgba(16,51,54,.76);text-decoration:none;font-size:13px;right:max(19px,env(safe-area-inset-right));top:max(17px,env(safe-area-inset-top));padding:8px 16px;border-radius:30px;font-weight:560;z-index:2}
 #loading a{display:inline-block;cursor:pointer;color:#824326;border-bottom:1px solid #a04a31;font-size:14px;margin-top:12px}
 #loadingText{max-width:min(28em,83vw)}

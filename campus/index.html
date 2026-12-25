@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob:"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>回到吉林一中 · 校园漫游</title><meta name="color-scheme" content="light">
-<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="run/interface-9a6fe37063cb.css">
-<link rel="preload" href="assets/manifest-3355901f82af.bin" as="fetch" crossorigin="anonymous">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="run/interface-28e8c8a0dcd8.css">
+<link rel="preload" href="assets/manifest-7181a42c9ded.bin" as="fetch" crossorigin="anonymous">
 <script src="../health.js" defer></script></head>
 <body>
 <noscript>请用支持 JavaScript 和 WebGL 2 的浏览器打开。</noscript><canvas id="view" tabindex="0" aria-label="吉林一中三维校园。按问号查看漫游方法。"></canvas>
@@ -27,7 +27,7 @@
  <button class="glass" data-cmd="laugh" id="giggle" title="捧腹大笑　L" hidden>大笑</button>
  <section id="facts" class="glass" hidden></section>
  <div id="cross"><i></i></div>
- <div id="rail" hidden><div><span id="routeLabel">当年上学的路</span><span id="routeStage"></span></div><button data-cmd="halt" id="halt" title="暂停或继续走">暂停</button><button data-cmd="take">接管</button><i id="routeProgress"></i></div>
+ <div id="rail" hidden><div><span id="routeLabel">当年上学的路</span><span id="routeStage"></span></div><button data-cmd="listenAlong" id="listenAlong" hidden title="允许浏览器播放脚步声和上课铃">开声音</button><button data-cmd="halt" id="halt" title="暂停或继续走">暂停</button><button data-cmd="take">接管</button><i id="routeProgress"></i></div>
  <div id="actionRow"><button class="glass" data-cmd="stand" id="stand" hidden>起身　Esc</button><button data-cmd="use" class="glass" id="act" hidden><kbd>E</kbd><span id="actionName"></span></button><button class="glass" data-cmd="cycle" id="cycle" hidden title="切换附近的交互对象">⇥</button></div>
  <div class="glass" id="hint" hidden></div>
  <div id="touch"><div id="stickArea" role="group" aria-label="移动摇杆，轻推慢走，推满快走"><i></i></div><div id="touchCtrl"><button data-cmd="run" class="glass" id="run" aria-pressed="false">快跑</button><button class="glass" id="up">↑</button><button class="glass" id="down">↓</button></div></div>
@@ -111,7 +111,7 @@
 </aside>
 <aside id="map" class="panel" hidden>
  <header><h2>去哪里</h2><button data-cmd="close" aria-label="关闭">×</button></header>
- <button class="offerTrips" data-cmd="trips">选择散步路线或收藏位置　↗</button><section class="grid2"><button data-cmd="overview">俯瞰全校</button><button data-cmd="reset">回到东门</button><button data-cmd="seat">教室最后一排</button><button data-cmd="guide">当年上学的路</button><button data-cmd="lake">湖边喂鸽子</button><button data-cmd="dining">食堂外喂鸽子</button></section>
+ <button class="offerTrips" data-cmd="trips">选择散步路线或收藏位置　↗</button><section class="grid2"><button data-cmd="overview">俯瞰全校</button><button data-cmd="reset">回到东门</button><button data-cmd="seat">教室最后一排</button><button data-cmd="stairs" hidden>教学楼主梯</button><button data-trip="stairs" hidden>从主梯上三楼</button><button data-cmd="guide">当年上学的路</button><button data-cmd="lake">湖边喂鸽子</button><button data-cmd="dining">食堂外喂鸽子</button></section>
  <div id="mapWrap"><svg id="plan" viewBox="-380 -322 760 650" aria-label="北向总图 · 点选楼栋"></svg><small>北 ↑　© OpenStreetMap contributors</small></div>
  <div id="outside" aria-label="室外地点"></div>
  <div id="selector"><div id="types"></div><div id="buildings"></div><section id="buildingInfo"></section><div id="floors"></div><div id="spots"></div><div id="rooms"></div></div>
@@ -178,5 +178,5 @@
   </div>
  </div>
 </section>
-<script src="run/play-e2a541ac67a1.js"></script>
+<script src="run/play-a832f38cf031.js"></script>
 </body></html>

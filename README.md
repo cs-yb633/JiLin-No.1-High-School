@@ -14,6 +14,14 @@
 
 「云游一中」共收到了 148 张照片和 2 段视频。谢谢每一位同学和校友，带我们认出了走廊、教室和窗外的风景。
 
+## 和同学一起走过的路
+
+[从①号楼主梯到最后一排](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?trip=stairs)　·　[沿藤廊过木桥](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?trip=lotus)　·　[试试奶蛙的笑声](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=milk)
+
+同学拍的视频里，教学楼的主梯从大厅正中上到窗前，再从两侧折返。三栋楼共用这一做法，具体方向和尺寸仍在核对。可以直接从 [①号楼](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=stairs&building=T1&level=3)、[②号楼](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=stairs&building=T2&level=3) 或 [③号楼](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=stairs&building=T3&level=3) 的三楼出发。
+
+学子湖边有 [藤廊](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=trellis)、[木桥](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=bridge) 和 [荷叶](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=lotus)。两条新路线都能随时接管，推摇杆或按移动键就能自己走。走到长凳边可以坐下休息。
+
 ## 游览
 
 从东门自己走，或选“当年上学的路”跟走。选楼层可以直接抵达。学子湖边、食堂外可以投喂鸽子。校友与奶蛙都能试穿 21 级春秋装和夏装。其余届别按入学年份标记，款式待核，试穿前会说明。
