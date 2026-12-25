@@ -3590,7 +3590,7 @@ function tailor(d){
    let oc=.865+.103*sin(frac*PI)+.078*x+.024*y*s+.075*wave/.009
    return {p,c:shade(c,oc),w}
   },2)
-  band(j+1,.012,summer?.022:.055,summer?.08:.068,summer?.082:.068,summer?ink:deep,2,0,0,28)
+  band(j+1,-shin+.015,summer?.022:.055,summer?.08:.068,summer?.082:.068,summer?ink:deep,2,0,0,28)
   foot(j+2,s)
  }
 
@@ -3624,6 +3624,70 @@ function tailor(d){
    }
   }
  }
+ // 在外套和短袖上挖真实袖窿。衣身与袖山复制同一圈顶点和权重，
+ // UV 与材质仍可分开，抬臂时也不会露出第二层肩膀。
+ const seams={1:[],[-1]:[]},cols=level?96:60,rows=milk?(level?58:42):(level?60:43)
+ function armhole(col,row){
+  const s=col>cols/2?1:-1,j=armIndex(s)
+  const x0=(s+2)*cols/4,y0=level?47:34,nx=level?10:6,ny=level?10:7
+  const x=(col-x0)/nx,y=(row-y0)/ny
+  const rad=max(abs(x),abs(y))
+  if(rad>=1.51)return null
+  const dx=x/max(rad,1),dy=y/max(rad,1)
+  const m=ramp(rad,1.49,1.)*ramp(row,rows,y0+ny)
+  if(y>1&&row>=rows)return null
+  let ax=x*lerp(1,sqrt(1.-.5*dy*dy),m)
+  let ay=y*lerp(1,sqrt(1.-.5*dx*dx),m)
+  let turn=atan2(s*ay,-s*ax)
+  if(turn>PI-.000001)turn-=TAU
+  const U=(x0+nx*ax)/cols,V=(y0+ny*ay)/rows
+  const w=[1,j,m*(.122+.167*ramp(ay,.92,-.84))]
+  return {side:s,a:turn,u:U,v:V,w,edge:rad===1,
+          inside:col>=x0-nx&&col<x0+nx&&row>=y0-ny&&row<y0+ny}
+ }
+ function fittedSleeve(s,hem){
+  const j=armIndex(s),ring=seams[s].sort((a,b)=>a.a-b.a)
+  const m=ring.length
+  if(m!==(level?80:52))throw Error('袖窿点数 '+m)
+  const half=arm+fore
+  const trim=summer?'#112654':'#0f1a38',cloth=summer?'#132c69':mist
+  const folds=summer?(level?8:6):(level?32:23),cap=level?11:8
+  grid(j,m,folds+cap,(u,v,row,k)=>{
+   const E=ring[k%m]
+   const a=E.a,x=cos(a),y=sin(a),q=y*s
+   const low=ramp(q,-.106,-1),high=ramp(q,-.07,1.)
+   const armpit=-.178-.025*low
+   let z=lerp(hem,armpit,min(1,row/folds))
+   let l=clamp((z+half)/half)
+   const cuff=summer?row===0:z<hem+.056
+   let width=summer?.082-.0033*l:.063+.014*smooth(l)
+   if(!summer&&cuff)width=.048
+   const K=(z-hem)/(-hem)
+   let fold=.0031*cos(6*a+2*K)+.0024*sin(9*a-K*5.1)-.003*cos(3*a+K*36)
+   if(summer)fold=.0024*cos(4*a+.7*K)+.0018*sin(6*a-1.9*K)+.0022*sin(K*11.6+a*2)
+   if(!summer)fold+=.0086*exp(-((K-.16)**2)/.0101)*sin(4*x+K*92)+.0049*cos(2.91*y+K*66.2)*ramp(-x,-.62,.779)*exp(-((K-.444)**2)/.031)
+   const r=width+fold*(cuff?.17:1)
+   const init=[r*x,r*y+.007*s*ramp(z,-.254,-.19),z]
+   let p=init,w=[j,j+1,ramp(-z,arm-.105,arm+.103)],t=0.
+   if(row>=folds){
+    t=(row-folds)/cap
+    const V=1.-t,R=V*V*V,T=t*t*t
+    const end=E.p
+    const out=-.021+.023*high-.157*low
+    const first=[.078*x+fold*.55,(.081+.4*fold)*y+.011*s,-.095-.105*low+.034*high]
+    const second=[.1*x+fold*.48,(.075*y+.008*s)-.019*s*high,out+.007*sin(2*a)]
+    p=init.map((f,i)=>R*f+3*t*V*V*first[i]+3*V*t*t*second[i]+T*end[i])
+    w=[1,j,lerp(1.,E.w[2],ramp(t,.08-.122*low,1.-.064*high))]
+    if(row===folds+cap)w=E.w
+   }
+   const oc=1.+.043*x-.026*cos(2*a)-.132*low+.044*cos(4*a+z*15)+.026*cos(8*a-z*10)+.049*fold/.009
+   const stitch=1.-.118*exp(-((t-.986)**2)/.00097)-.078*low*ramp(t,.22,.71)
+   const c=cuff?shade(trim,.93+.054*cos(a*25)):shade(cloth,oc*stitch)
+   return {p,c,w}
+  },2)
+  if(summer)band(j,hem-.002,.008,.083,.083,trim,2,0,0,30)
+  else band(j+1,-fore+.009,.059,.05,.05,trim,2,0,0,28)
+ }
  function sleeve(s){
   const j=armIndex(s),L=arm+fore
   let skin0=milk?yellow:skin
@@ -3655,7 +3719,8 @@ function tailor(d){
   }
   if(school){
    const hem=summer?-(milk?.236:.226):-L+.021
-   const W=upper+(milk?.02:.014)
+   if(!milk)return fittedSleeve(s,hem)
+   const W=upper+.02
    const end=summer?sea:rib
    grid(j,level?32:22,level?43:25,(u,v)=>{
     const a=(u-.5)*TAU,x=cos(a),y=sin(a)
@@ -3672,11 +3737,6 @@ function tailor(d){
     let e={p:[w*x,w*y-.021*s*softcap,z+.004*sin(a*4)*sin(v*PI)],c:grey}
     if(milk)e.p[1]-=s*.018*softcap
     section(e,a,x,y,z,cuff?end:summer?'#12295c':grey)
-    if(!milk){
-     const cap=ramp(z,-.083,.081)
-     e.p[2]-=.073*cap+.009*cap*y*s*(1.-softcap)
-     e.p[1]-=s*(.012*ramp(z,-.256,-.011)+.014*softcap)
-    }
     const fold=ramp(v,.82,.99),crease=ramp(abs(y),.897,.998)
     e.c=shade(e.c,.997+.066*wave/.0136-.046*crease-.039*fold)
     if(cuff&&!summer)e.c=shade(end,.935+.058*cos(a*25))
@@ -3692,7 +3752,7 @@ function tailor(d){
  }
  // 裤腰在下摆之后。裁片按同一条侧缝对齐，俯身时不把衣襟分成两片。
  const bottom=milk?-.082:-.098,top=milk?.796:.584
- const humanCut=[[-.112,.181,.239],[-.067,.182,.241],[.005,.181,.231],[.091,.169,.212],[.181,.158,.212],[.271,.143,.189],[.397,.139,.199],[.47,.137,.217],[.513,.124,.213],[.539,.113,.194],[.555,.093,.165],[.57,.084,.115],[.584,.074,.071]]
+ const humanCut=[[-.112,.181,.239],[-.067,.182,.241],[.005,.181,.231],[.091,.169,.212],[.181,.158,.212],[.271,.143,.189],[.397,.139,.199],[.461,.139,.211],[.502,.131,.214],[.534,.113,.210],[.553,.102,.185],[.567,.092,.143],[.584,.074,.071]]
  function cut(a,v,pad=0){
   let x=cos(a),y=sin(a)
   let z=lerp(bottom,top,v)
@@ -3721,7 +3781,9 @@ function tailor(d){
    else{e.p[0]*=.823;e.p[1]*=.892}
    e.c=shade(ink,.881+.071*cos(a*4+5*z))
   })
-  grid(1,level?96:60,level?58:42,(u,v)=>{
+  grid(1,cols,rows,(u,v,row,col)=>{
+   const armPort=milk?null:armhole(col,row)
+   if(armPort){u=armPort.u;v=armPort.v}
    let a=(u-.5)*TAU
    const {p,wrinkle,cuff,seam}=cut(a,v)
    let c=summer?snow:mist
@@ -3734,8 +3796,16 @@ function tailor(d){
    let stripe=summer?0:ramp(v,.351+.126*sin(a),.321+.126*sin(a))
    if(!summer)c=blend(c,ink,stripe)
    let w=weights(p[2],milk)
-   if(!milk&&p[2]>.455)w=[1,2,ramp(p[2],.522,.619)*.797]
-   return {p,w,c:shade(c,tone),uv:[u,v]}
+   if(!milk&&p[2]>.455)w=[1,2,ramp(p[2],.552,.607)*.713]
+   if(armPort){
+    w=armPort.w
+    if(armPort.edge){
+     const side=armPort.side
+     seams[side].push({p:[p[0],p[1]-side*shoulder,p[2]-chestZ],w,a:armPort.a})
+     tone*=.893
+    }
+   }
+   return {p,w,c:shade(c,tone),uv:[u,v],cutout:armPort?.inside}
   },wrapMat)
   if(!summer){
    for(let a of milk?[-.01,.01]:[-.019,.019]){
@@ -3778,9 +3848,9 @@ function tailor(d){
      const lapel=pow(max(0,1.-abs(u-.139)/.149),1.732)
      const seam=side*(.013+.016*face)
      const inset=.010*(1.-v)
-     p=[q.p[0]+(width+.011*front+.003)*cos(a)+.039*face*fall+.003*lapel,
-        q.p[1]+(width+.002)*sin(a)+side*(face*(inset+lapel*.018)+.00016),
-        q.p[2]+.031*v+.004*sin(v*PI)-(.024+.052*lapel+.009*front)*fall]
+     p=[q.p[0]+(width+.011*front+.003)*cos(a)+.03*face*fall+.003*lapel,
+        q.p[1]+(width+.002)*sin(a)+side*(face*(inset+lapel*.026)+.00016),
+        q.p[2]+.031*v+.004*sin(v*PI)-(.018+.045*lapel+.009*front)*fall]
     }
     let w=weights(q.p[2],milk)
     const stitch=.134*exp(-((v-.083)**2)/.0007)-.147*ramp(v,.128,0.)
@@ -4197,7 +4267,7 @@ function buildMesh(style=0,level=1){
     if(a.normal)no=a.normal
    }
    vertex(a.p,no,a.c,a.mat??mat,a.w||j,j,0,a.uv)
-   if(y<nv&&x<nu){
+   if(y<nv&&x<nu&&!a.cutout){
     let i=off+y*(nu+1)+x,k=i+nu+1
     if(flip)idx.push(i,k,i+1,k,i+1+k-i,i+1)
     else idx.push(i,i+1,k,k,i+1,k+1)
