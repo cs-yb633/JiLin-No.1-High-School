@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob:"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>回到吉林一中 · 校园漫游</title><meta name="color-scheme" content="light">
-<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="run/interface-120c4c40c869.css">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="run/interface-9a6fe37063cb.css">
 <link rel="preload" href="assets/manifest-3355901f82af.bin" as="fetch" crossorigin="anonymous">
 <script src="../health.js" defer></script></head>
 <body>
@@ -22,6 +22,7 @@
  <div id="buttons" class="glass">
   <button data-cmd="map">总图</button><button data-cmd="perspective" class="peerbtn" id="switchEye" title="切换第一、第三人称　V">第三人称</button><button data-cmd="wardrobe" id="fitBtn" title="换装　U">换装</button><button data-cmd="fly" id="fly">飞行</button><button data-cmd="dusk" id="dusk">黄昏</button><button data-cmd="audio" id="audio">声音</button><button data-cmd="camera" id="photoToggle" title="相机　C" aria-label="打开相机"><svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M2 7Q2 5 4 5L8 5 10 2H16L18 5H22Q24 5 24 7V17Q24 20 21 20H5Q2 20 2 17Z"/><circle cx="13" cy="12" r="4.6"/><path d="M20 8H22"/></svg></button><button data-cmd="more" title="更多操作与帮助">•••</button>
  </div>
+ <button id="wideButton" data-cmd="wide" class="glass" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="20" height="12" rx="3"/><path d="M17.5 13v4M5 6a5.8 5.8 0 019.9-2L17 6m0-4v4h-4"/></svg><span>横屏</span></button>
  <button class="glass" data-cmd="wave" id="hello" hidden>招手</button>
  <button class="glass" data-cmd="laugh" id="giggle" title="捧腹大笑　L" hidden>大笑</button>
  <section id="facts" class="glass" hidden></section>
@@ -29,7 +30,7 @@
  <div id="rail" hidden><div><span id="routeLabel">当年上学的路</span><span id="routeStage"></span></div><button data-cmd="halt" id="halt" title="暂停或继续走">暂停</button><button data-cmd="take">接管</button><i id="routeProgress"></i></div>
  <div id="actionRow"><button class="glass" data-cmd="stand" id="stand" hidden>起身　Esc</button><button data-cmd="use" class="glass" id="act" hidden><kbd>E</kbd><span id="actionName"></span></button><button class="glass" data-cmd="cycle" id="cycle" hidden title="切换附近的交互对象">⇥</button></div>
  <div class="glass" id="hint" hidden></div>
- <div id="touch"><div id="stickArea"><i></i></div><div id="touchCtrl"><button data-cmd="run" class="glass" id="run">跑</button><button class="glass" id="up">↑</button><button class="glass" id="down">↓</button></div></div>
+ <div id="touch"><div id="stickArea" role="group" aria-label="移动摇杆，轻推慢走，推满快走"><i></i></div><div id="touchCtrl"><button data-cmd="run" class="glass" id="run" aria-pressed="false">快跑</button><button class="glass" id="up">↑</button><button class="glass" id="down">↓</button></div></div>
  <div id="movieBar" hidden><button class="glass" data-cmd="film">↶　回到短片</button></div>
  <div id="perf" hidden></div>
 </div>
@@ -120,11 +121,12 @@
  <div id="qualityRow"><small>显示质量</small><div id="quality" class="lineBtns"><button data-quality="0">流畅</button><button data-quality="1">均衡</button><button data-quality="2">精细</button></div></div>
  <section class="grid2">
  <button data-cmd="wardrobe">更衣室　U</button><button data-cmd="perspective">切换视角　V</button><button data-cmd="lake">湖边喂鸽子</button><button data-cmd="dining">食堂外喂鸽子</button>
- <button data-cmd="guide">当年上学的路</button><button data-cmd="trips">散步与收藏　J</button><button data-cmd="folio">校园取景册　N</button><button data-cmd="camera">拍照　C</button><button data-cmd="courts">半场独练　K</button><button data-cmd="bell">听课间铃</button><button data-cmd="evidence" id="evidence">打开资料标注</button><button data-cmd="hide">隐藏界面　H</button>
+ <button data-cmd="guide">当年上学的路</button><button data-cmd="trips">散步与收藏　J</button><button data-cmd="folio">校园取景册　N</button><button data-cmd="camera">拍照　C</button><button data-cmd="courts">半场独练　K</button><button data-cmd="bell">听上课铃</button><button data-cmd="evidence" id="evidence">打开资料标注</button><button data-cmd="hide">隐藏界面　H</button>
  <button data-cmd="reset">迷路复位</button><button data-cmd="overview">全校俯瞰</button><button data-cmd="touch">触摸摇杆</button><button data-cmd="metrics">帧率显示　P</button><button data-cmd="landing">离开漫游 · 返回首页</button>
  </section>
  <section class="help">
  <h3>在校园里</h3>
+ <p class="touchHelp">左手轻推摇杆慢走，推满快走。点右下角「快跑」可加速，再点恢复。右手拖动画面转头。把手机转横就能横屏逛，锁定竖屏时可在校园内点「横屏」。</p>
  <p>点画面锁定鼠标并转头，也可按住拖动。按 <kbd>Esc</kbd> 放开鼠标、起身或退出面板。</p>
  <dl>
  <dt>W A S D</dt><dd>步行。Shift 加速，方向键转头。</dd>
@@ -134,7 +136,7 @@
  <dt>R　/　G</dt><dd>回到上一个位置，或打开楼层地图。</dd>
  <dt>C　/　N</dt><dd>相机与取景册。转动滚轮调焦，按回车拍照。可在相册写一句话或保存成明信片。</dd>
  <dt>K</dt><dd>打开球场。面对篮架按 E 也可以选用单人动作包。</dd>
- <dt>B　/　T</dt><dd>课间铃，或切换黄昏。</dd>
+ <dt>B　/　T</dt><dd>上课铃，或切换黄昏。</dd>
  <dt>M　/　H</dt><dd>静音，或隐藏界面。再按一次恢复。</dd>
  <dt>触屏</dt><dd>左侧摇杆行走，拖动画面转头。点中下方的动作键推门、落座或写字。</dd>
  </dl>
@@ -176,5 +178,5 @@
   </div>
  </div>
 </section>
-<script src="run/play-6a7ad78fd73a.js"></script>
+<script src="run/play-e2a541ac67a1.js"></script>
 </body></html>
