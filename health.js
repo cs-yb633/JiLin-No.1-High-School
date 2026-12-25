@@ -3,12 +3,17 @@
  var box=document.getElementById('loading'),note=document.getElementById('loadingText')
  if(!box||!note)return
  var timer=0,obs,retry=document.createElement('a')
- retry.href='./?quality=0&recover=1'
+ try{
+  var route=new URL(location.href)
+  route.searchParams.set('quality','0')
+  retry.href=route.href
+ }catch(e){retry.href='./?quality=0&recover=1'}
  retry.textContent='用流畅画质重试'
  function stop(){clearTimeout(timer);if(obs)obs.disconnect()}
  function fail(text){
   if(box.hidden||document.getElementById('restHelp'))return stop()
   if(text){stop();note.textContent=text}
+  if(window.JLHttp&&window.JLHttp.retry)retry.href=window.JLHttp.retry()
   if(!box.contains(retry))box.appendChild(retry)
  }
  function reset(){

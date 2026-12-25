@@ -728,9 +728,16 @@ body.turned{
  .withTouch:not(.wideTouch) #applySuit{padding:10px 0}
 }
 
+/* 分享页直达路线时，系统可能仍等待一次手势。 */
+#rail #listenAlong{color:#183d34;background:#ffe2a1;white-space:nowrap}
+.withTouch #rail #listenAlong{font-weight:600;padding-inline:10px}
+@media(max-width:355px){.withTouch #rail{padding-left:8px;gap:4px}.withTouch #rail button{padding-inline:8px}}
+
 
 .toHome{position:absolute;color:#f8faf7;background:rgba(16,51,54,.76);text-decoration:none;font-size:13px;right:max(19px,env(safe-area-inset-right));top:max(17px,env(safe-area-inset-top));padding:8px 16px;border-radius:30px;font-weight:560;z-index:2}
 #loading a{display:inline-block;cursor:pointer;color:#824326;border-bottom:1px solid #a04a31;font-size:14px;margin-top:12px}
 #loadingText{max-width:min(28em,83vw)}
 @media (max-width:520px){.toHome{right:14px;top:max(12px,env(safe-area-inset-top));font-size:11px;padding:6px 9px}.coverTop{max-width:72vw;gap:6px;font-size:11px}}
 @media (pointer:coarse){#act kbd{display:none}.panel .help dl{row-gap:8px}#stand{font-size:13px}}
+#netProgress{display:block;margin:7px 0 0;font-size:12px;line-height:1.45;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#4a615c}
+@media(max-height:445px){#netProgress{margin-top:4px;font-size:11px}#loading a{margin-top:4px}}
