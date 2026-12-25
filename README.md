@@ -16,6 +16,10 @@
 
 ## 和同学一起走过的路
 
+[穿过三孔门](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?trip=history)　·　[进校史馆看门楼模型](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?point=190)　·　[到演出厅舞台前](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?point=148)
+
+魁星楼前的三对矮栅都能推开。沿路登楼后，穿过西翼侧门，绕过展柜看门楼模型。照片中灰砖门楼的位置还没有确认，暂时把它做成能绕着看的缩尺展品。演出厅的位置和座次也有推算。
+
 [从①号楼主梯到最后一排](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?trip=stairs)　·　[沿藤廊过木桥](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?trip=lotus)　·　[试试奶蛙的笑声](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=milk)
 
 同学拍的视频里，教学楼的主梯从大厅正中上到窗前，再从两侧折返。三栋楼共用这一做法，具体方向和尺寸仍在核对。可以直接从 [①号楼](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=stairs&building=T1&level=3)、[②号楼](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=stairs&building=T2&level=3) 或 [③号楼](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=stairs&building=T3&level=3) 的三楼出发。
