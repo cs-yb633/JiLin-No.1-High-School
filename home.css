@@ -128,3 +128,82 @@ footer a{border-bottom:1px solid var(--line)}
  .photos .laugh:last-child h3{align-self:end;margin-top:0}
  .photos .laugh:last-child p{align-self:start}
 }
+.lilacTrail{display:flex;align-items:center;gap:clamp(15px,2.1vw,32px);padding:0 clamp(18px,3.2vw,53px) 0 clamp(13px,2.1vw,42px);border-radius:16px;background:linear-gradient(110deg,#e6e5d5,#f2ecec 52%,#eee4ec);margin:0 0 clamp(20px,2.2vw,34px);color:#234538}
+.lilacTrail svg.spray{width:116px;height:87px;align-self:flex-end;fill:none;stroke:none;overflow:hidden;margin-top:6px}
+.lilacTrail h3{font:700 clamp(18px,1.55vw,24px)/1.48 var(--serif);color:#244536;letter-spacing:.05em;margin:0}
+.lilacTrail p{color:#53675c;font-size:13px;line-height:1.58;margin:3px 0 0}
+.petalLinks{display:flex;gap:clamp(7px,1.1vw,18px);margin-left:auto;flex:none}
+.petalLinks a{display:flex;align-items:center;justify-content:center;gap:.92em;background:#fffdf9d6;border-radius:28px;color:#603a5e;min-height:45px;padding:5px clamp(14px,1.9vw,27px);font:600 15px/1.25 system-ui,sans-serif;text-decoration:none;transition:background .16s,color .16s}
+.petalLinks svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.65;fill:none}
+.petalLinks a:hover,.petalLinks a:focus-visible{color:#fff;background:#71476c}
+@media(max-width:835px){
+ .lilacTrail{padding:14px 15px 16px;display:grid;grid-template-columns:auto 1fr;gap:10px 13px}
+ .lilacTrail svg.spray{width:78px;height:58px;margin:0;justify-self:center;border-bottom-left-radius:26px}
+ .petalLinks{grid-column:1/-1;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ .petalLinks a{padding:4px 6px;gap:7px;font-size:14px;min-height:44px}
+ .lilacTrail p{font-size:12px}
+}
+@media(max-width:400px){
+ .lilacTrail{padding:11px;gap:10px}
+ .lilacTrail svg.spray{width:62px;height:54px}
+ .lilacTrail h3{font-size:17px;letter-spacing:0}
+ .petalLinks a{font-size:13px;gap:4px;padding:5px}
+ .petalLinks svg{width:14px}
+ .petalLinks{gap:6px}
+}
+@media(max-width:349px){
+ .lilacTrail svg.spray{width:49px}
+ .lilacTrail h3{font-size:16px}
+ .lilacTrail p{font-size:11px}
+}
+
+/* 桌面入口沿用首页留白，收起时只占一行。 */
+.desk{border:0;min-width:0;color:var(--sea)}
+.desk:first-of-type{border:0}
+.desk summary{justify-content:flex-start;gap:9px;font-size:14px;min-height:46px;padding:10px 3px;flex-wrap:wrap;touch-action:manipulation}
+.desk summary small{font-size:12px;color:var(--sub);font-weight:400}
+.desk summary:after,.desk[open] summary:after{content:"";margin-left:auto;flex:none;width:7px;height:7px;border-right:1.6px solid;border-bottom:1.6px solid;transform:rotate(45deg) translate(-1px,-1px)}
+.desk[open] summary:after{transform:rotate(225deg)}
+.deskGuide{padding:15px clamp(15px,2.8vw,35px);background:#fffdf7;border:1px solid var(--line);border-radius:16px;font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+.deskGuide ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,3vw,42px);padding:0;margin:13px 0}
+.deskGuide b{display:block;font-size:15px}
+.deskGuide p,.deskGuide p:last-child{max-width:none;margin:0;color:var(--sub);font-size:14px}
+.deskGuide p:last-child{font-size:13px}
+.deskGuide button{font:inherit;font-weight:600;background:var(--sea);color:var(--paper);border:none;border-radius:24px;min-height:44px;padding:8px 20px;margin-top:11px;cursor:pointer;touch-action:manipulation}
+.deskGuide button:focus-visible{outline:3px solid #d17a35;outline-offset:3px}
+.deskGuide #deskResult{font-weight:600;color:var(--sea);margin-top:8px}
+.desk:not([hidden])+.memories{margin-top:clamp(15px,2.4vw,37px)}
+@media(max-width:760px){.deskGuide ol{grid-template-columns:1fr;gap:11px}.deskGuide b{display:inline;margin-right:.65em}}
+@media(max-width:348px){.desk summary small{display:none}}
+@media(display-mode:standalone){.desk{display:none}}
+
+/* 自愿领取的本机纪念卡。即使独立启动隐藏安装说明，仍可查看。 */
+#schoolCard{display:block;border-block:1px solid var(--line)}
+.passGrid{display:grid;grid-template-columns:minmax(278px,380px) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,68px);padding:10px 0 23px}
+#passTicket{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.9;display:flex;flex-direction:column;justify-content:space-between;padding:6% 7%;border-radius:17px;background:radial-gradient(ellipse at right bottom,#517963,transparent 76%),linear-gradient(135deg,#163d38,#235949);color:#fff7df;box-shadow:0 5px 12px #203a3213}
+#passTicket.koiCard{background:radial-gradient(ellipse at right bottom,#bb7a42,transparent 76%),linear-gradient(130deg,#643225,#a24f29)}
+#passTicket>svg{width:43%;height:83%;position:absolute;right:1%;bottom:-2%;color:#ffefc8;opacity:.19;stroke-width:1.05;z-index:-1}
+.ticketTop,.ticketFoot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ticketTop b{font:700 21px var(--serif);letter-spacing:.16em}
+.ticketTop span{font-size:13px;letter-spacing:.16em}
+.ticketFoot small{color:#eeeada;font-size:12px}
+#ticketNumber{font:500 clamp(17px,1.7vw,23px)/1.42 ui-monospace,monospace;letter-spacing:.067em}
+.passInfo{max-width:47em}
+.passInfo h3{font-size:17px;margin:0 0 5px}
+.passInfo p{font-size:14px;line-height:1.68;margin:3px 0}
+.passInfo button{margin:10px 7px 0 0;min-height:43px;padding:9px 13px;border-radius:12px;border:0;background-color:var(--sea);color:#fff;font:inherit;font-size:14px;cursor:pointer}
+.passInfo button:hover{background-color:#206256}
+#dropPass,#keepPass{background:#e3e9df;color:#365b4b}
+#passMessage{font-size:13px;color:#894128}
+.recess{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0 27px}
+.recess>a{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;font-weight:570;color:var(--sea);background:#f2f1e8;border-radius:14px;padding:9px}
+.recess>a:hover{background:#e5ece2}
+.recess svg{width:26px;height:26px;stroke-width:1.55;flex:none}
+.recess a:nth-child(2n) svg{color:#a45933}
+@media(max-width:738px){
+ .passGrid{grid-template-columns:1fr;gap:14px}
+ #passTicket{max-width:374px;width:100%;margin:auto;padding:clamp(14px,4.9vw,23px)}
+ .recess{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:11px 0 19px}
+ .recess>a{min-height:51px;font-size:14px;gap:7px;padding-inline:4px}
+ .recess svg{width:22px;height:22px}
+}

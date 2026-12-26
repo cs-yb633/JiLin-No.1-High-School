@@ -6,6 +6,12 @@
 
 [共同作者与致谢](https://cs-yb633.github.io/JiLin-No.1-High-School/#people)
 
+## 教学楼下的花
+
+[1 号楼](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=flowers&building=T1)　·　[2 号楼](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=flowers&building=T2)　·　[3 号楼](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=flowers&building=T3)
+
+沿着窗下草地的浅色石边走，可以看到白色和紫色的花丛。花色、花穗和枝叶参考了校友照片，具体楼号、株数、尺寸和种植位置为推算。逛校园时也能在地图里选「楼下看花」。
+
 ## 共同作者
 
 卢勃旭　·　马翌博
@@ -36,8 +42,20 @@
 
 从东门自己走，或选“当年上学的路”跟走。选楼层可以直接抵达。学子湖边、食堂外可以投喂鸽子。校园更衣室可试穿 21 级春秋装、夏装和参考[2025 级社会实践](https://www.sohu.com/a/965434243_121106822)及[两季同框影像](https://www.sohu.com/a/1046549425_121106822)重绘的 25 级两季校服。25 级长袖放在春秋档。[东北电力大学研学报道](https://dqsy.neepu.edu.cn/info/1004/1954.htm)可见两班的 22 级连帽外套，与 25 级实践照片所见的蓝色连帽外套均可单列试穿。色值和细节近似。26 级款式待核，可借穿 21 级。另可试穿按[高三晚自习第一站](https://m.sohu.com/a/673138424_121106822/)篮球场图中两件衣服的 2020 字样重绘的 20 级深身灰袖外套与白衫、按[端午送祝福](https://www.jlcity.gov.cn/bmwz/edu/jyzx/szdt/202506/t20250603_1269513.html)与[高考壮行](https://www.jlcity.gov.cn/bmwz/edu/jyzx/szdt/202506/t20250605_1270180.html)交叉核对的 22 级两季、按[实验成果展示（一）](https://www.jlcity.gov.cn/bmwz/edu/jyzx/szdt/202505/t20250527_1268625.html)的背字和展台重绘的 23 级浅蓝深袖、灰格与粉格白衫，以及按[2024 级开学典礼](https://www.jlcity.gov.cn/bmwz/edu/jyzx/szdt/202609/t20260902_1334425.html)重绘的 24 级浅蓝翻领长袖、红袖与蓝袖格领短袖。长袖按春秋档展示。独练球场也可选这些款式。
 
-- [横屏逛校园](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=go&wide=1)。一般入口随手机转向，锁定竖屏时也可以点地名下的「横屏」或「转回」。左手摇杆轻推慢走，推满快走，点右下「快跑」加速。右手拖动画面转头。走近门、座位或黑板后，点画面下方出现的按钮。
-- 电脑用 WASD 移动、Shift 加速、鼠标转头。E 互动、Tab 切换物件、V 切视角、U 换装、X 招手、L 奶蛙捧腹大笑、B 上课铃、M 声音开关、G 选楼层、F 飞行、C 拍照、K 单人练球、Esc 退出当前操作。
+## 和同学一起入镜
+
+- 打开[更衣室的照片入口](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=diy)，从本机选经本人同意的单人全身正面照。对齐眼睛、肩线、衣摆、脚踝，选择发型和穿搭。正脸和衣服颜色取自照片，侧面、背面和身形依靠模型补全。可以换回校服，再去跑、跳或飞行。
+- [相机里点「同行」](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=group)，在同一台设备上放最多四个形象。飞行中也能打开合影。拖动转向，捏合或滚轮调距离。选姿势后按圆钮或空格，保存干净画面。需要留底请先保存，关闭预览后网页不再保留合影。
+- 照片和生成的形象都在设备上处理，不会上传。下载自动定位组件约 16 MB，仅选照片并使用自动定位时加载。也能手动对齐。只在明确勾选后才保存生成的形象，保存在浏览器里，移除请到更衣室。请勿在公用电脑上保存。
+- [鲤跃广场下水抓鱼](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=fish)，收集三种图鉴后在首页查看摸鱼证。[到学子湖边](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=waterfowl)试着追鸭子、大鹅。动物会躲开或回头追你。
+- 首页有「添加到桌面」和可选的「我的校友卡」。纪念卡号、进度和收藏只存在当前浏览器。无需登录，暂不支持跨设备同步和联机。手机桌面版仍需联网载入资源。
+- 操场北边白楼的用途经校友确认为卫生间。外侧标志和公共入口为示意。食堂内饰仍在等照片核对。
+
+## 操作
+
+- [横屏逛校园](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=go&wide=1)。一般入口随手机转向，锁定竖屏时也可以点地名下的「横屏」或「转回」。左手摇杆轻推慢走，推满快走，右下角显示当前速度，点按切换。右上角「•••」可把摇杆换成方向键，地面点「跳」起跳。右手拖动画面转头。走近门、座位或黑板后，点画面下方出现的按钮。
+- 电脑用 WASD 移动、Shift 加速、鼠标转头。E 互动、Tab 切换物件、V 切视角、U 换装、X 招手、L 奶蛙捧腹大笑、B 上课铃、M 声音开关、G 选楼层、空格跳跃、F 飞行、C 拍风景、I 合影、K 单人练球、Esc 退出当前操作。
+- 飞行中 WASD 或方向键水平移动，空格上升，Q 或 Shift 下降，Y 加速。低头不会改变飞行高度，建筑会挡路，需要绕开。
 - 更衣室可以试听奶蛙的笑声。选好奶蛙后，第三人称点「大笑」，迈步时会收声。想听铃声就打开右上角的「•••」，点「听上课铃」。
 - 触屏球场支持滑动运球、组合动作和投篮时机控制，建议横屏。单独点“去打球”无需下载校园，换场后重新计数。
 - 初次进校需要读取校园模型。加载较久会显示读取量，遇到连接中断时会自动重试，点「用流畅画质重试」也能保留原来选择的路线。
@@ -48,5 +66,8 @@
 本仓库是静态网页版。GitHub Pages 从 `gh-pages` 分支的根目录发布，`main` 同步保存同一版内容。也可以在目录内运行 `python3 -m http.server 8000 --bind localhost`，用浏览器打开本机 8000 端口。校园资源按需请求，直接双击线上版的 HTML 无法载入所有内容。
 
 ## 素材
+
+自动定位组件与上游发布信息见 [MediaPipe 组件说明](campus/studio-33/NOTICE.md) 和 [许可证](campus/studio-33/LICENSE)。
+
 
 校园轮廓参考 [© OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)（ODbL）。部分材质与天空来自 [Poly Haven](https://polyhaven.com/license)（CC0）。校服、人物和场景依据参考资料三维重建，校友角色采用虚构面孔，使用了 [MakeHuman 系统素材](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html)和 [MPFB](https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.ASSETS.md) 的 CC0 美术资产。游戏不含原始投稿、真实学生照片、真实课表或个人联系方式。

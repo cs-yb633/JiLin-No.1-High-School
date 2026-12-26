@@ -1,0 +1,33 @@
+{
+  "name": "回到吉林一中",
+  "short_name": "吉林一中",
+  "lang": "zh-CN",
+  "id": "/JiLin-No.1-High-School/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#faf8f1",
+  "theme_color": "#f8f6ee",
+  "description": "从东门走进校园，推开教室的门，或去球场投篮。首次打开和加载校园资源需要联网。",
+  "icons": [
+    {
+      "src": "./images/desk-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./images/desk-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./images/desk-mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
