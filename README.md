@@ -28,6 +28,8 @@
 
 ## 游览
 
+[楼层导览](https://cs-yb633.github.io/JiLin-No.1-High-School/floors.html)可按名称、楼号和楼层查找 724 处模型空间和 191 个取景位置。楼内图沿用游戏中的门、楼梯和座位坐标。模型编号、格局和走法含推测，请勿用于实地导航。
+
 [校园步行图](https://cs-yb633.github.io/JiLin-No.1-High-School/map.html)可以先看东门、教学区、学子湖和食堂的位置，再进入三维。地图本身无需启动三维或加载篮球。
 
 在[楼栋与楼层](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=map)里，选「直接进入」或「从东门步行」，勾选「普通教室坐靠窗后排」，再点一间教室。也可直接去[①号楼三楼后排](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?room=T1-3-10&windowSeat=4782)。三栋教学楼合计 130 间模型普通教室可选。楼内房号、座次和窗外视线按模型推算，实际班级分布仍需校友校对。
