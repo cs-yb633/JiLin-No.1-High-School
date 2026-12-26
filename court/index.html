@@ -402,6 +402,7 @@ body.duelOn #single,body.duelOn #manual,body.duelOn #pausePhone,body.duelOn #deb
      <dt>防守</dt><dd>按住贴防横移。等球离手、靠近运球侧再抢断。防投篮要提前起跳，扑空会有落地时间。</dd>
      <dt>争球</dt><dd>贴近落点捡球，提前跳起抢篮板。防守方拿到球先退到弧线外，进攻篮板可直接补投。</dd>
      <dt>线路</dt><dd>开房前点「线路」可切换。自动先试直连，连不上改用中转。校园网可直接选中转，备用可换另一种配对方式。球友输码即可跟随。服务只需临时房间和比赛数据。</dd>
+     <dt>掉线</dt><dd>两端均更新后，短时掉线会停表重连。请留在球场，保留比分和球权。主动离开或关闭页面会结束比赛。</dd>
      <dt>键鼠</dt><dd>WASD 或方向键移动，Shift 加速。空格或左键投篮、盖帽和争板。Q 或右键变向、抢断，E 假投或按住贴防，F 终结，Esc 暂停。</dd>
     </dl>
     <button class="dvPrimary dvFull" id="dvGot">知道了</button>
@@ -10224,6 +10225,7 @@ function read(msg){
  if(!Array.isArray(a))return null
  const [kind,j,k,x,y,flags,key,dur,role,epoch]=a
  switch(kind){
+  case 'ret':return a.length===3&&int(j)&&typeof k==='string'&&/^[0-9a-f]{32}$/.test(k)?a:null
   case 'hi':return a.length===3&&int(j,999)&&validKit(k)?a:null
   case 'ready':case 'again':case 'go':case 'quit':return a.length===2&&int(j)?a:null
   case 'hold':return a.length===3&&int(j)&&int(k,1)?a:null
@@ -10283,7 +10285,7 @@ class Relay{
  async start(seed){
   const l=this.L,h=this.h
   const [channel,join,send]=await Promise.all(['lane','join','send'].map(p=>h.secrets('jl1 ws '+p+' '+seed)))
-  if(l.dead)return
+  if(l.dead||this.ended)return
   this.openKey=channel
   this.url=home+'jl1-'+channel.id+'?'+new URLSearchParams({announce:'true',joinKey:join.id,sendKey:send.id})
   this.open()
@@ -10293,7 +10295,7 @@ class Relay{
   if(l.dead||this.ended)return
   let sock
   try{sock=this.sock=new WebSocket(this.url)}catch{l.error('route');return}
-  this.guard=l.later(9100,()=>{if(this.sock===sock&&!this.uid)l.error('route')})
+  this.guard=l.later(9100,()=>{if(!this.ended&&this.sock===sock&&!this.uid)l.error('route')})
   sock.onmessage=ev=>{
    if(l.dead||this.ended||this.sock!==sock||this.pending>30||typeof ev.data!=='string'||ev.data.length>8704)return
    this.pending++
@@ -10301,7 +10303,7 @@ class Relay{
   }
   sock.onclose=sock.onerror=()=>{
    if(this.sock!==sock||l.dead||this.ended)return
-   l.error(this.ready?'closed':'route')
+   this.ready?l.lost('closed'):l.error('route')
   }
  }
  async inbox(line){
@@ -10318,11 +10320,16 @@ class Relay{
    }else this.knock()
    return
   }
-  if(v.type==='leave'&&uid===this.peer){l.error(this.ready?'lost':'closed');return}
+  if(v.type==='leave'&&uid===this.peer){this.ready?l.lost('lost'):l.error('closed');return}
   if(!this.uid||uid===this.uid)return
   const s=v.message
   if(typeof s!=='string'||s.length>6450||s.length<50)return
   const k=s[0]
+  if(k==='X'&&this.ready&&uid===this.peer&&this.session){
+   const bye=await this.session.unseal('bye'+uid,s.slice(1))
+   if(!this.ended&&bye===this.b)l.error('gone')
+   return
+  }
   if(k==='H'){
    if(this.ready&&this.peer===uid)return
    const m=await this.openKey.unseal('ask'+uid,s.slice(1))
@@ -10334,7 +10341,7 @@ class Relay{
      this.peer=uid;this.b=n
      this.session=await this.h.secrets('jl1 play '+this.n+n+l.info.code)
      l.msg('球友来了，正在中转…')
-     l.later(11743,()=>{if(!this.ready)l.error('route')})
+     l.later(11743,()=>{if(!this.ended&&!this.ready)l.error('route')})
     }
     if(!this.ready&&this.b===n)await this.hello([2,n,this.n],uid)
    }else if(!this.host&&kind===9&&n===this.n&&!this.peer)l.error(409)
@@ -10355,10 +10362,10 @@ class Relay{
   const d=await this.session.unseal('game'+uid,s.slice(1),bytes)
   if(!this.ended&&l.up)this.accept(bytes?splitPacket(d):d)
  }
- sendLine(payload,to){
+ sendLine(payload,to,closing=false){
   const t=stamp()
   while(this.times.length&&t-this.times[0]>10100)this.times.shift()
-  if(this.ended||this.L.dead||this.sock?.readyState!==1||this.times.length>=307||this.sock.bufferedAmount>65536)return false
+  if(this.ended||(!closing&&this.L.dead)||this.sock?.readyState!==1||this.times.length>=307||this.sock.bufferedAmount>65536)return false
   const body=(to?'\x1f'+to+'\x1f':'')+JSON.stringify(payload)
   try{this.sock.send(body)}catch{return false}
   this.times.push(t);this.peak=Math.max(this.peak,this.times.length);this.total+=body.length
@@ -10378,6 +10385,8 @@ class Relay{
  begin(){
   if(this.ready||this.ended||this.L.dead)return
   this.ready=true
+  // 在离开之前准备好有本场标记的关闭信号，退出时不等待异步加密。
+  this.session.seal('bye'+this.uid,this.n).then(x=>{if(!this.ended)this.bye='X'+x}).catch(()=>{})
   this.L.connected(true)
  }
  // 可靠队列只装按键边沿和比赛事件。方向、音效、姿势只发最新一份。
@@ -10401,7 +10410,7 @@ class Relay{
  }
  plan(delay=0,priority=false){
   if(this.ended||this.sending)return
-  const due=Math.max(stamp()+delay,this.sentAt+(priority?17:52))
+  const due=Math.max(stamp()+delay,this.sentAt+(priority?17:(this.period||52)))
   if(this.tf){
    if(this.due<=due)return
    clearTimeout(this.tf);this.L.waiting.delete(this.tf)
@@ -10409,7 +10418,7 @@ class Relay{
   this.due=due
   this.tf=this.L.later(Math.max(0,due-stamp()),()=>{
    this.tf=0
-   this.flush().catch(()=>this.L.error('route'))
+   this.flush().catch(()=>{if(!this.ended)this.L.error('route')})
   })
  }
  async flush(){
@@ -10462,8 +10471,9 @@ class Relay{
   for(const s of sounds)this.L.fn.packet?.(s)
   if(cmd.length){this.ackDue=true;this.plan()}
  }
- close(){
+ close(notify=false){
   if(this.ended)return
+  if(notify&&this.ready&&this.bye)this.sendLine(this.bye,this.peer,true)
   this.ended=true;clearTimeout(this.tf);this.queue.length=0
   if(this.sock){
    this.sock.onerror=this.sock.onclose=this.sock.onmessage=null
@@ -10533,7 +10543,7 @@ const lang={
  offline:'当前没有网络。可以先离线练防守。',unsupported:'浏览器不支持直连。请房主选「线路　中转」重新开房，或用系统浏览器。',
  route:'中转服务暂时连不上，请换网络或请房主换线路重开。',slow:'网络拥堵，已结束比赛。请换更稳定的网络。',
  rtc:'已找到对方，但网络无法直连。请选中转线路重新开房，或换个网络。',web:'房间服务连不上。请房主选「线路　中转」重新开房，或换网络。',
- lost:'对方离开了球场。',closed:'连接已中断。',busy:'朋友已连接，正在准备上场…',wrong:'请从对方发来的链接进入同一块场地。'
+ gone:'球友已经离开。',lost:'对方离开了球场。',offlineGame:'暂时没能接回球友，请重新开房。',closed:'连接已中断。',busy:'朋友已连接，正在准备上场…',wrong:'请从对方发来的链接进入同一块场地。'
 }
 const now=()=>performance.now()
 const validSDP=s=>typeof s==='string'&&s.length<4800&&/^v=0\r?\n/.test(s)&&s.split(/\r?\n/).filter(l=>l.startsWith('m=')).length===1&&/^m=application .*\bSCTP\b.*webrtc-datachannel/m.test(s)
@@ -10551,6 +10561,14 @@ class Link{
  }
  error(reason){
   if(this.dead)return
+  if(this.repairing&&['route','closed','lost'].includes(reason)){
+   if(now()<this.endsAt-3200&&this.tries<3){
+    this.abandon()
+    this.later(735+this.tries*447,()=>this.returnRoom())
+    return
+   }
+   reason='offlineGame'
+  }
   this.dispose()
   this.fn.fail?.(lang[reason]||lang.web,reason)
  }
@@ -10568,7 +10586,7 @@ class Link{
   if(!data)return this.error('bad')
   if(opts.venue!==data.venue)return this.error('wrong')
   if(!data.relay&&!root.RTCPeerConnection)return this.error('unsupported')
-  this.info=data;this.key=hex(rand(16));this.q=await secrets(data.code)
+  this.info=data;this.key=hex(rand(16));this.ticket=hex(rand(16));this.q=await secrets(data.code)
   if(this.dead)return
   this.my=this.host?'jl1a'+this.q.id:'jl1b'+hex(rand(12))
   this.cutoff=this.later(this.host?360000:28500,()=>this.error(this.host?'expired':'web'))
@@ -10750,7 +10768,7 @@ class Link{
   if(this.dead)throw Error('closed')
   const pc=this.pc=new RTCPeerConnection(RTC)
   pc.onconnectionstatechange=()=>{
-   if(!this.dead&&this.up&&pc.connectionState==='failed')this.error('closed')
+   if(!this.dead&&this.up&&pc.connectionState==='failed')this.lost('closed')
   }
   const bind=ch=>{
    if(this.dead||!['court','live'].includes(ch.label)||this[ch.label]){ch.close();return}
@@ -10759,7 +10777,7 @@ class Link{
    ch.onmessage=e=>{if(!this.dead&&this.up)this.fn.packet?.(e.data)}
    if(ch.label==='court'){
     ch.onopen=()=>this.connected()
-    ch.onclose=()=>{if(this.up&&!this.dead)this.error('closed')}
+    ch.onclose=()=>{if(this.up&&!this.dead)this.lost('closed')}
    }
   }
   if(type==='offer'){
@@ -10786,11 +10804,46 @@ class Link{
   if(!validSDP(s))throw Error('rtc')
   return s
  }
+ // 仅已进入同场、双方都确认支持的设备可以换线。双方的临时票据不写入房间码或存档。
+ arm(remote){
+  if(!this.up||this.partnerTicket||!this.ticket)return
+  this.partnerTicket=remote
+  this.returnSeed='jl1 resume v1 '+(this.host?this.ticket+remote:remote+this.ticket)
+ }
+ abandon(){
+  this.up=false
+  for(const key of this.waiting)clearTimeout(key)
+  this.waiting.clear()
+  this.closeSockets();this.closeRoom();this.dropDirect()
+  this.relay?.close();this.relay=null
+ }
+ lost(reason){
+  if(this.dead)return
+  if(!this.up||!this.returnSeed||!this.fn.repair?.(true))return this.error(reason)
+  this.repairing=true;this.endsAt=now()+19300;this.tries=0
+  this.abandon()
+  this.later(240,()=>this.returnRoom())
+ }
+ returnRoom(){
+  if(this.dead||!this.repairing)return
+  const left=this.endsAt-now()
+  if(left<=0)return this.error('offlineGame')
+  if(navigator.onLine===false){this.later(612,()=>this.returnRoom());return}
+  this.tries++
+  const r=this.relay=new D.Relay(this,{secrets,hex,rand,raw,b64})
+  this.later(left,()=>this.error('offlineGame'))
+  r.start(this.returnSeed+' '+(this.restored||0)).catch(()=>{if(this.relay===r)this.error('route')})
+ }
  connected(relay=false){
   if(this.dead||this.up||!relay&&!this.court)return
   this.up=true
   for(const k of this.waiting)clearTimeout(k)
   this.waiting.clear()
+  if(this.repairing){
+   this.repairing=false;this.restored=(this.restored||0)+1
+   this.fn.repair(false)
+   return
+  }
   this.fn.open?.()
   this.later(1500,()=>{this.closeSockets();this.closeRoom()})
  }
@@ -10803,12 +10856,12 @@ class Link{
  closeRoom(){
   if(this.activePost){this.activePost=false;this.post('close',{},true).catch(()=>{})}
  }
- dispose(){
+ dispose(notify=false){
   if(this.dead)return
   this.dead=true;this.up=false
   for(const k of this.waiting)clearTimeout(k)
   this.waiting.clear();this.abort.abort();this.closeSockets();this.closeRoom()
-  this.dropDirect();this.relay?.close();D.android?.close()
+  this.dropDirect();this.relay?.close(notify);this.ticket=this.partnerTicket=this.returnSeed=null;D.android?.close()
  }
 }
 Object.assign(D,{Link,parse,printable,venues})
@@ -11069,13 +11122,32 @@ class Round{
   this.local=hooks.practice?0:hooks.link.host?0:1
   this.net=hooks.link;this.practice=hooks.practice||0
   this.game=0;this.started=false;this.mine=false;this.remote=false;this.buffer=new D.Buffering()
+  this.repairing=false;this.expectHold=false
   this.localHold=false;this.remoteHold=false;this.stale=false;this.ended=false;this.rematch=[false,false]
   this.seq=0;this.latest=0;this.ack=0;this.lastSent=0;this.lastFrame=-1;this.lastTick=-99
   this.axis=zero();this.lastAxis='';this.linkAt=now();this.since=this.linkAt
   this.lastValid=this.linkAt;this.nextPing=this.linkAt+203;this.rate=0;this.n=0;this.maxIn=0;this.nbytes=0
   this.moves=[];this.clockIn=0;this.noKey=0;this.ping=0;this.lastAction=null;this.pendingNew=0;this.resumed=0
  }
- get paused(){return this.localHold||this.remoteHold||this.stale}
+ get paused(){return !!(this.localHold||this.remoteHold||this.stale||this.repairing)}
+ repair(waiting){
+  if(this.ended||this.practice||!this.started||this.over)return false
+  if(waiting){
+   this.repairing=true;this.expectHold=false
+   this.resetInput();this.stale=true;this.f.status()
+   return true
+  }
+  // 新通道必须带回另一端的暂停状态。收到之前双方停表，抛弃断线前的触控和动作预演。
+  this.lastValid=this.restoredAt=now();this.expectHold=true;this.rate=0;this.noKey=now()
+  this.lastAxis='';this.buffer.clear();this.preview?.reset()
+  this.nextPing=now()+200
+  this.say(['hold',this.game,+this.localHold])
+  if(!this.local){
+   this.change(this.match.snapshot())
+   this.emit(true)
+  }
+  return true
+ }
  get over(){return this.state?.phase==='over'}
  get role(){
   const s=this.state
@@ -11113,7 +11185,7 @@ class Round{
  say(a,fast=false){return this.send(JSON.stringify(a),fast)}
  checkPeer(){
   this.lastValid=now()
-  if(this.stale&&!this.ended){
+  if(this.stale&&!this.ended&&!this.repairing){
    this.stale=false;this.resumed=now()
    this.f.status()
   }
@@ -11121,6 +11193,10 @@ class Round{
  watch(){
   if(this.ended||!this.net)return
   const t=now()
+  if(this.repairing){
+   if(this.expectHold&&t-this.restoredAt>8500)this.fail('重新连接超时，请再约一局。')
+   return
+  }
   if(!this.started&&t-this.linkAt>28500){this.fail('两人没能同时上场，请重新开房。');return}
   if(!this.started&&(!this.remote||!this.mine)&&t-this.since>874){
    this.say(['hi',version,this.kit])
@@ -11135,6 +11211,10 @@ class Round{
   if(!this.stale&&t-this.lastValid>(this.net.relay?4300:1870)){
    this.stale=true;this.resetInput()
    this.f.status()
+  }
+  if(this.net.returnSeed&&t-this.lastValid>(this.remoteHold?31200:this.net.relay?7400:4660)){
+   this.net.lost('closed')
+   return
   }
   if(t-this.lastValid>33500&&!this.localHold&&!this.remoteHold)this.fail('连接中断，比分已停住。请与朋友重新开房。')
   if(!this.local&&t-this.noKey>605){this.match.set(1,zero())}
@@ -11160,6 +11240,7 @@ class Round{
    this.state=this.match.snapshot()
    this.say(['go',n]);this.emit(true)
   }
+  if(this.net?.ticket)this.say(['ret',n,this.net.ticket])
   this.f.status()
  }
  sound(e,g){
@@ -11190,7 +11271,11 @@ class Round{
   if(cmd==='ping'){this.say(['pong',n]);return}
   if(cmd==='pong'){
    const dt=stamp(t)-n
-   if(dt>=0&&dt<5800)this.ping=this.ping?.77*this.ping+.23*dt:dt
+   if(dt>=0&&dt<5800){
+    this.ping=this.ping?.77*this.ping+.23*dt:dt
+    // 线路拥挤时降低连续姿态的频率。盖帽、出手等按键的优先级不变。
+    if(this.net?.relay)this.net.relay.period=this.ping>1960?119:this.ping>1190?86:this.ping>850?66:52
+   }
    return
   }
   if(cmd==='quit')return this.fail('朋友离开了球场。')
@@ -11207,9 +11292,14 @@ class Round{
    return
   }
   if(!this.started||n!==this.game)return
+  if(cmd==='ret'){this.net.arm?.(v);return}
   if(cmd==='hold'){
+   if(this.expectHold){
+    this.repairing=this.expectHold=this.stale=false
+    this.resumed=now()
+   }
    this.remoteHold=!!v
-   if(this.remoteHold)this.resetInput()
+   if(this.remoteHold){this.resetInput();this.pauseFrame()}
    else this.resumed=now()
    this.f.status()
   }else if(cmd==='again'&&this.over){
@@ -11256,11 +11346,18 @@ class Round{
   this.lastAxis=''
   this.f.clear()
  }
+ // 常规姿态可以丢帧，停表这一拍走可靠通道，保证客队看到相同的计时和球权。
+ pauseFrame(){
+  if(this.local||!this.match||!this.net||this.over||this.ended||this.repairing)return
+  this.change(this.match.snapshot())
+  this.emit(true)
+ }
  pause(v){
   if(this.ended||!this.started||this.over||v===this.localHold)return
   this.localHold=v;this.resumed=now()
   this.resetInput()
   this.say(['hold',this.game,+v])
+  if(v)this.pauseFrame()
   this.f.status()
  }
  input(t,act=null,ms=0){
@@ -11330,7 +11427,7 @@ class Round{
   if(this.ended)return
   if(notify)this.say(['quit',this.game])
   this.ended=true;clearInterval(this.heart)
-  this.net?.dispose();this.buffer.clear()
+  this.net?.dispose(notify);this.buffer.clear()
  }
 }
 Object.assign(D,{Round})
@@ -11574,6 +11671,7 @@ class Board{
   const link=this.link=new D.Link({
    code:c=>{if(valid())this.showCode(c)},
    open:()=>{if(valid())this.setup(0)},
+   repair:waiting=>valid()&&this.live&&this.round?.repair(waiting),
    status:m=>{if(valid())text('WaitText',m)},
    fail:(m,reason)=>{if(valid())this.failure(m,reason)},
    packet:b=>{if(valid())this.round?.receive(b)}
@@ -11665,7 +11763,7 @@ class Board{
  }
  proceed(){
   const m=this.round
-  if(!m)return
+  if(!m||m.repairing)return
   if(m.over)m.again()
   else{
    this.sound.unlock()
@@ -11684,18 +11782,18 @@ class Board{
   hide('Final',!r.over)
   text('Half',(r.practice?'离线陪练':'双人单挑')+'　·　'+names[this.place])
   const local=r.localHold
-  const title=r.over?(s.winner===i?'你赢了！':'对方获胜'):local?'比赛暂停':r.stale?'正在恢复连接':'球友暂停了比赛'
+  const title=r.over?(s.winner===i?'你赢了！':'对方获胜'):r.repairing?'正在重连':local?'比赛暂停':r.stale?'正在恢复连接':'球友暂停了比赛'
   text('Big',title)
   if(r.over){
    const t=$('Final').children
    line(t[0],s.score[i]);line(t[2],s.score[k])
   }
   const series=s?.stats[i]
-  text('Stats',r.over?'命中 '+series.made+' / '+series.shots+'　·　抢断 '+series.steals+'　·　封盖 '+series.blocks+'　·　篮板 '+series.boards:
+  text('Stats',r.repairing?'比分和球权已保留，正在换线。':r.over?'命中 '+series.made+' / '+series.shots+'　·　抢断 '+series.steals+'　·　封盖 '+series.blocks+'　·　篮板 '+series.boards:
    $('Run').dataset.touch==='true'?'摇杆推到底加速。按住贴防，看准出手再盖帽。':'空格投篮或封盖，Q 变向或抢断，E 假投或贴防。')
   const note=r.over?(r.rematch[i]?'等球友同意…':r.rematch[k]?'球友想再来一局。':'下一局交换先攻。'):local?(r.remoteHold?'对方也暂停了，双方继续后开球。':'继续后从原来的比分和时间开始。'):r.stale?'已停表，请保持两端打开。':'等对方回到球场，比分不会变。'
-  text('Reply',note)
-  hide('Cont',!r.over&&!local)
+  text('Reply',r.repairing?'请双方留在球场，暂时不要退到后台。':note)
+  hide('Cont',!!(!r.over&&(!local||r.repairing)))
   text('Cont',r.over?'再来一局':'继续比赛')
   $('Cont').disabled=r.over&&r.rematch[i]
   text('Leave',r.over?'回球场':'离开比赛')
