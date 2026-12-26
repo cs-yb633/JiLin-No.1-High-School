@@ -209,7 +209,16 @@ async function read(url,limit){
 async function catalog(){
  const u=new URL('pocket-index.json',base)
  u.searchParams.set('check',stamp())
- const bytes=await read(u,25000)
+ let bytes
+ for(let retry=0;retry<3;retry++){
+  try{bytes=await read(u,25000);break}
+  catch(e){
+   stop()
+   if(retry===2||navigator.onLine===false)throw e
+   await new Promise(r=>setTimeout(r,450*(retry+1)))
+   u.searchParams.set('check',stamp())
+  }
+ }
  if(bytes.byteLength>185000)throw Error('format')
  const data=JSON.parse(new TextDecoder().decode(bytes))
  if(data.schema!==1||!Array.isArray(data.entries)||data.entries.length>1100)throw Error('format')
@@ -221,10 +230,50 @@ async function catalog(){
   total+=size;seen.add(f)
  }
  if(total!==data.bytes||total>240000000||!['index.html','campus/index.html','court/index.html','map.html','floors.html'].every(p=>seen.has(p)))throw Error('format')
+ const claimed=new Set()
+ data.pieces??=[]
+ if(!Array.isArray(data.pieces)||data.pieces.length>80)throw Error('format')
+ for(const [path,n,h,ids]of data.pieces){
+  if(typeof path!=='string'||typeof h!=='string'||!/^[a-f0-9]{64}$/.test(h)||path!=='offline/piece-'+h.slice(0,16)+'.bin'||seen.has(path)||
+   !Number.isSafeInteger(n)||n<3||n>1048576||!Array.isArray(ids)||ids.length<3||ids.length>52)throw Error('format')
+  seen.add(path)
+  let length=0
+  for(const id of ids){
+   if(!Number.isSafeInteger(id)||id<0||id>=data.entries.length||claimed.has(id))throw Error('format')
+   const [key,size]=data.entries[id]
+   if(!/\.(png|jpg|webp|bin)$/.test(key)||size>196608||key.startsWith('offline/'))throw Error('format')
+   claimed.add(id)
+   length+=size
+  }
+  if(length!==n)throw Error('format')
+ }
  return {...data,name:start+'b'+(await digest(bytes)).slice(0,20)}
 }
 const types={js:'text/javascript',mjs:'text/javascript',css:'text/css',webmanifest:'application/manifest+json',html:'text/html',wasm:'application/wasm',webp:'image/webp',png:'image/png',jpg:'image/jpeg',svg:'image/svg+xml',mp3:'audio/mpeg',ogg:'audio/ogg',json:'application/json',woff2:'font/woff2',txt:'text/plain',md:'text/plain'}
-async function storeOne(target,prev,[f,size,hash]){
+async function tasks(pack,target,prev){
+ const jobs=[],grouped=new Set()
+ // 更新或续传时只拉未命中的文件。旧副本和本次已有的副本仍需逐个比对摘要。
+ if(pack.pieces.length){
+  const known=new Set()
+  for(const c of [target,prev])if(c)for(const q of await c.keys())known.add(q.url)
+  for(const piece of pack.pieces){
+   const indices=piece[3]
+   if(indices.some(i=>known.has(new URL(pack.entries[i][0],base).href)))continue
+   jobs.push({piece})
+   for(const i of indices)grouped.add(i)
+  }
+ }
+ for(const [i,entry]of pack.entries.entries())if(!grouped.has(i))jobs.push({entry})
+ return jobs
+}
+async function fetchPiece([path,n,h]){
+ const url=new URL(path,base).href
+ const b=await read(url+'?v='+h.slice(0,12),45000)
+ stop()
+ if(b.byteLength!==n||await digest(b)!==h)throw Error('digest')
+ return b
+}
+async function storeOne(target,prev,[f,size,hash],slice){
  const key=new URL(f,base).href
  let data
  for(const [i,c]of [target,prev].entries()){
@@ -239,6 +288,10 @@ async function storeOne(target,prev,[f,size,hash]){
   }
  }
  const local=!!data
+ if(!local&&slice){
+  if(slice.byteLength!==size||await digest(slice)!==hash)throw Error('digest')
+  data=slice
+ }
  for(let retry=0;!data&&retry<3;retry++){
   stop()
   try{
@@ -285,18 +338,38 @@ async function install(){
    stop()
    const target=await caches.open(pack.name)
    const old=prev&&prev.name!==pack.name?await caches.open(prev.name):null
+   const jobs=await tasks(pack,target,old)
    let index=0,bytes=0,load=0,count=0,failure
    line.hidden=false;$('packBar').value=0;$('packAmount').textContent='0 / '+mb(pack.bytes)+' MB'
    report('正在核验校园和球场，切到后台可能会暂停。')
+   async function one(entry,slice){
+    stop()
+    const got=await storeOne(target,old,entry,slice)
+    load+=got;bytes+=entry[1];count++
+    $('packBar').value=bytes*100/pack.bytes
+    $('packAmount').textContent=mb(bytes)+' / '+mb(pack.bytes)+' MB'
+   }
    async function lane(){
     try{
-     while(index<pack.entries.length&&!failure){
+     while(index<jobs.length&&!failure){
       stop()
-      const entry=pack.entries[index++]
-      const got=await storeOne(target,old,entry)
-      load+=got;bytes+=entry[1];count++
-      $('packBar').value=bytes*100/pack.bytes
-      $('packAmount').textContent=mb(bytes)+' / '+mb(pack.bytes)+' MB'
+      const {entry,piece}=jobs[index++]
+      if(entry){await one(entry);continue}
+      const entries=piece[3].map(i=>pack.entries[i])
+      let group
+      try{group=await fetchPiece(piece)}
+      catch(e){
+       stop()
+       if(navigator.onLine===false)throw e
+       // CDN 上的分组还没更新或校验失败时，恢复按原文件逐项下载。
+       for(const item of entries)jobs.push({entry:item})
+       continue
+      }
+      let offset=0
+      for(const item of entries){
+       await one(item,group.slice(offset,offset+item[1]))
+       offset+=item[1]
+      }
      }
     }catch(e){
      if(!failure)failure=e
