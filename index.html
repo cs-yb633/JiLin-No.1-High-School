@@ -14,8 +14,8 @@
 <meta name="apple-mobile-web-app-title" content="吉林一中">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>回到吉林一中 · 松江南路 1 号</title>
-<link rel="stylesheet" href="home.css?v=ac3b908e628b">
-<script defer src="home.js?v=fcce172978ad"></script>
+<link rel="stylesheet" href="home.css?v=2b7429469500">
+<script defer src="home.js?v=d51ffe20e197"></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -55,9 +55,19 @@
   </a>
  </aside>
  <details class="desk" id="desk">
-  <summary><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 7.5v9M7.5 12h9"/></svg>添加到桌面<small>下次点图标回到这里</small></summary>
+  <summary><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 7.5v9M7.5 12h9"/></svg>添加到桌面<small>iPhone 和安卓</small></summary>
   <div class="deskGuide">
-   <p id="deskNote">首次打开和加载校园资源都需要联网。添加后可以横屏或竖屏逛校园。</p>
+   <div class="appleSteps" id="appleSteps" hidden>
+    <div class="appStamp"><img src="images/desk-180.png" width="58" height="58" loading="lazy" alt=""><div><h2>回到吉林一中</h2><p>校园漫游 · 单人篮球</p></div></div>
+    <ol aria-label="iPhone 安装步骤">
+     <li id="appleSafari"><b>先用 Safari 打开</b><span>在微信里点右上角「···」，选「在浏览器打开」。也可以复制下方链接，粘贴到 Safari。</span></li>
+     <li><b>点 Safari 的分享按钮 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M8 9H5a1 1 0 0 0-1 1v11h16V10a1 1 0 0 0-1-1h-3M12 15V2m-4 4 4-4 4 4"/></svg></b><span>在菜单里选「添加到主屏幕」。</span></li>
+     <li><b>确认添加</b><span>如果看到「作为网页 App 打开」，保持开启。点右上角「添加」。</span></li>
+     <li><b>从主屏幕回校</b><span>点新图标就能玩。想断网玩，展开首页的「离线校园」，点「下载离线包」。</span></li>
+    </ol>
+   </div>
+   <p id="deskNote">先添加到桌面。再点桌面上的「吉林一中」，展开首页的「离线校园」就能下载。</p>
+   <button type="button" id="copyInstall" hidden>复制安装链接</button>
    <button type="button" id="deskInstall" aria-describedby="deskNote" hidden>安装到本机</button>
    <p role="status" id="deskResult" hidden></p>
    <ol>
@@ -68,6 +78,28 @@
    <p>有些浏览器只会创建快捷方式，点开后仍会显示浏览器工具栏。</p>
   </div>
  </details>
+ <details class="desk" id="pocket">
+  <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13M7 10l5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg><span>离线校园</span><small id="packBrief">校园和球场 · 约 98 MB</small></summary>
+  <div class="deskGuide packSheet">
+   <div class="packArt" aria-hidden="true"><img alt="" src="images/morning-small.webp" width="780" height="440" loading="lazy"></div>
+   <div class="packInfo">
+    <h2 id="packTitle">把校园装进口袋</h2>
+    <p id="packIntro">下载后，没网也能逛校园、做人物、合影和投篮。只下载游戏资源，照片始终留在本机。</p>
+    <p id="packPhone">iPhone 请先用 Safari 添加到主屏幕，再从桌面图标进入这里下载。浏览器和桌面版可能分开保存。</p>
+    <div class="packLine" hidden><progress id="packBar" max="100" value="0" aria-label="下载进度"></progress><output id="packAmount"></output></div>
+    <div class="packButtons">
+     <button type="button" id="packSave" disabled>下载离线包</button>
+     <button type="button" class="plain" id="packCancel" hidden>暂停</button>
+     <button type="button" class="plain" id="packRemove" hidden>移除离线包</button>
+     <button type="button" class="plain" id="packStay" hidden>保留</button>
+     <a href="campus/?start=go" id="packWalk" hidden>走进校园 <span aria-hidden="true">↗</span></a>
+    </div>
+    <p id="packStatus" role="status" aria-live="polite">建议使用 Wi-Fi，下载时请保持本页打开。</p>
+    <p class="packFine">离线包只在当前浏览器或主屏幕 App 内生效。清除网站数据或手机存储紧张时，可能需要重新下载。</p>
+   </div>
+  </div>
+ </details>
+
  <details class="desk" id="schoolCard">
   <summary><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><circle cx="8.5" cy="10" r="2.1"/><path d="M5 15.7a3.6 3.6 0 0 1 7 0M15 10h3.8M15 14h2.8"/></svg>我的校友卡<small id="cardBrief">本机进度</small></summary>
   <div class="passGrid">

@@ -207,3 +207,56 @@ footer a{border-bottom:1px solid var(--line)}
  .recess>a{min-height:51px;font-size:14px;gap:7px;padding-inline:4px}
  .recess svg{width:22px;height:22px}
 }
+
+#pocket{display:block;border-top:1px solid var(--line);scroll-margin-top:14px}
+#desk{scroll-margin-top:14px}
+#pocket .packSheet{display:grid;grid-template-columns:minmax(186px,31%) 1fr;gap:clamp(20px,3.6vw,52px);padding:12px;background:linear-gradient(115deg,#e4f0e9,#fffef8 66%);align-items:stretch}
+.packArt{position:relative;overflow:hidden;border-radius:10px;min-height:125px}
+.packArt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.packInfo{min-width:0;align-self:center;padding:8px clamp(6px,1.5vw,22px) 8px 0}
+#pocket h2{font-size:clamp(19px,1.9vw,25px);font-weight:670;letter-spacing:.035em;margin:0 0 .35em;line-height:1.45;color:var(--sea)}
+#pocket .packInfo p{margin:6px 0;line-height:1.65}
+#pocket .packFine{font-size:12px}
+#pocket .packButtons{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;margin:14px 0 8px}
+#pocket .packButtons>*{margin:0;line-height:1.4;font-size:14px}
+#pocket button:disabled{opacity:.54;cursor:default}
+#pocket button.plain{background:transparent;border:1px solid #bfd1c9;color:var(--sea);padding:7px 16px}
+#pocket #packWalk{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:24px;background:#ffdf9c;padding:7px 17px;font-weight:640}
+#pocket #packStatus{font-weight:610;color:#145448}
+#pocket .packLine{display:flex;align-items:center;gap:14px;color:#195853;margin:12px 0}
+#pocket progress{width:auto;min-width:46px;flex:1;height:10px;accent-color:#176553;border:none;border-radius:20px;background:#dae7dd;overflow:hidden}
+#pocket progress::-webkit-progress-bar{background:#dae7dd}
+#pocket progress::-webkit-progress-value{background:#176553;border-radius:20px}
+#pocket output{font-size:13px;font-variant-numeric:tabular-nums}
+#desk .deskGuide ol li[data-this]{border-left:3px solid #d49954;padding-left:12px;color:var(--sea)}
+#copyInstall{background:transparent;color:var(--sea);border:1px solid var(--line);margin-right:7px}
+@media(max-width:650px){
+ #pocket .packSheet{display:block}
+ #pocket .packInfo{padding:13px 4px 0}
+ #pocket .packArt{min-height:0;height:clamp(78px,23vw,124px)}
+ #pocket .packInfo p{font-size:13px}
+ #pocket .packInfo p.packFine{font-size:12px}
+ #pocket .packButtons>*{padding:7px 16px}
+}
+@media(max-height:415px) and (min-width:651px){
+ #pocket .packSheet{gap:18px;grid-template-columns:23% 1fr}
+ #pocket .packInfo p{font-size:13px}
+}
+
+#desk.iosSteps .deskGuide>ol,#desk.iosSteps .deskGuide>p:not(#deskResult){display:none}
+#desk.iosSteps .deskGuide{padding:18px clamp(16px,4vw,34px);background:linear-gradient(135deg,#fcf8ed,#fffef9 45%)}
+#desk .appleSteps .appStamp{display:flex;gap:14px;align-items:center}
+#desk .appStamp img{flex:none;border-radius:14px;box-shadow:0 3px 8px #27422f1a;display:block}
+#desk .appStamp h2{font-size:21px;line-height:1.45;letter-spacing:.05em;color:var(--sea);margin:0}
+#desk .appStamp p{margin:0;font-size:13px;line-height:1.55}
+#desk .appleSteps ol{display:grid;grid-template-columns:1fr;gap:18px;counter-reset:stepN;margin:19px 0 4px;border-top:1px solid var(--line);padding-top:18px}
+#desk .appleSteps li{position:relative;counter-increment:stepN;padding-left:38px;line-height:1.6;font-size:14px}
+#desk .appleSteps li::before{content:counter(stepN);position:absolute;left:0;top:0;color:var(--sea);background:#e4efe8;border-radius:50%;width:26px;height:26px;text-align:center;font-size:14px;font-weight:660;line-height:26px}
+#desk .appleSteps li:last-child:before{background:#ffe2a8}
+#desk .appleSteps svg{width:1.35em;height:1.35em;display:inline-block;vertical-align:-.27em}
+#desk .appleSteps li b{display:block;line-height:26px;margin-bottom:3px}
+#desk .appleSteps li span{color:var(--sub)}
+#desk.iosSteps #copyInstall{margin-left:0}
+#pocket .packButtons>[hidden],#desk.iosSteps [hidden]{display:none!important}
+#pocket[data-saved] #packWalk{order:-1}
+#pocket[data-saved] #packSave{color:var(--sea);background:#e4efe8}
