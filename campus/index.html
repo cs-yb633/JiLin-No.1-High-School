@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob:"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>回到吉林一中 · 校园漫游</title><meta name="color-scheme" content="light">
-<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="run/interface-10095c8f0caf.css">
-<link rel="preload" href="assets/manifest-b01e183bd654.bin" as="fetch" crossorigin="anonymous">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="run/interface-26c6b053a2ad.css">
+<link rel="preload" href="assets/manifest-69b8da55a738.bin" as="fetch" crossorigin="anonymous">
 <script src="../health.js" defer></script></head>
 <body>
 <noscript>请用支持 JavaScript 和 WebGL 2 的浏览器打开。</noscript><canvas id="view" tabindex="0" aria-label="吉林一中三维校园。按问号查看漫游方法。"></canvas>
@@ -81,7 +81,7 @@
   <header><div><small>放学后　/　自选活动</small><h2>半场独练</h2></div><button data-cmd="close" aria-label="关闭">×</button></header>
   <h3>上场角色</h3>
   <div class="teamPick"><button data-hero="milk">奶蛙</button><button data-hero="alum">校友</button></div>
-  <h3>换套衣服</h3>
+  <h3 id="cutTitle"><label for="cutYear">换套衣服</label><select id="cutYear" data-style="21" aria-label="球场校服，22 级与 25 级参考活动影像" title="21 级由校友确认，22、25 级参考活动影像"><option value="21">21 级</option><option value="22">22 研学</option><option value="25">25 级</option><option value="250">25 研学</option></select></h3>
   <div class="strips" id="fits">
    <button data-outfit="fall"><i></i>春秋校服</button><button data-outfit="summer"><i></i>夏季短袖</button><button data-outfit="other"><i></i><span>原貌</span></button>
   </div>
@@ -171,12 +171,12 @@
    <div class="fits"><button data-try="frog">奶蛙</button><button data-try="human">校友<small>虚构面孔</small></button></div>
    <h3>入学年份</h3>
    <div class="fits years"><button data-year="2020">20 级</button><button data-year="2021">21 级</button><button data-year="2022">22 级</button><button data-year="2023">23 级</button><button data-year="2024">24 级</button><button data-year="2025">25 级</button><button data-year="2026">26 级</button></div>
-   <h3>校服 <small id="fitSource">21 级 · 校友确认</small></h3>
-   <div class="fits"><button data-try="autumn"><i></i>春秋装<small>灰蓝斜拼</small></button><button data-try="summer"><i></i>夏装<small>蓝袖白衫</small></button><button data-try="raw" hidden><i></i>原貌</button></div>
+   <h3>校服 <small id="fitSource" role="status" aria-live="polite" aria-atomic="true">21 级 · 校友确认</small></h3>
+   <div class="fits"><button data-try="autumn"><i></i>春秋装<small>灰蓝斜拼</small></button><button data-try="summer"><i></i>夏装<small>蓝袖白衫</small></button><button data-try="coat" hidden><i></i>外套<small>研学连帽</small></button><button data-try="raw" hidden><i></i>原貌</button></div>
    </div>
    <footer><button data-cmd="dress" id="applySuit" disabled>穿上回校　↗</button></footer>
   </div>
  </div>
 </section>
-<script src="run/play-40193597c06a.js"></script>
+<script src="run/play-c9f7d471f500.js"></script>
 </body></html>
