@@ -223,6 +223,18 @@ footer a{border-bottom:1px solid var(--line)}
 #pocket button:disabled{opacity:.54;cursor:default}
 #pocket button.plain{background:transparent;border:1px solid #bfd1c9;color:var(--sea);padding:7px 16px}
 #pocket #packWalk{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:24px;background:#ffdf9c;padding:7px 17px;font-weight:640}
+#pocket #packLite,#pocket button#packSave:not(.plain){background:#145448;color:#fff;border:1px solid #145448}
+#pocket #packSave.plain,#pocket #packLite.plain{color:#145448;background:#fffef9;border:1px solid #a6c6b8}
+#pocket #packLite,#pocket #packSave{min-height:44px;padding:9px 14px;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+#pocket #packWalk{min-height:44px}
+#pocket .packButtons [hidden]{display:none!important}
+@media(max-width:440px){
+ #pocket .packButtons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #pocket .packButtons>*{justify-content:center;min-height:44px;min-width:0}
+ #pocket #packLite,#pocket #packSave{grid-column:1/-1}
+ #pocket .packButtons #packWalk,#pocket .packButtons #packRemove:not([hidden]):has(+ [hidden]),#pocket .packButtons #packCancel{grid-column:1/-1}
+ #pocket .packButtons #packWalk{gap:7px}
+}
 #pocket #packStatus{font-weight:610;color:#145448}
 #pocket .packLine{display:flex;align-items:center;gap:14px;color:#195853;margin:12px 0}
 #pocket progress{width:auto;min-width:46px;flex:1;height:10px;accent-color:#176553;border:none;border-radius:20px;background:#dae7dd;overflow:hidden}
@@ -257,6 +269,15 @@ footer a{border-bottom:1px solid var(--line)}
 #desk .appleSteps svg{width:1.35em;height:1.35em;display:inline-block;vertical-align:-.27em}
 #desk .appleSteps li b{display:block;line-height:26px;margin-bottom:3px}
 #desk .appleSteps li span{color:var(--sub)}
+#desk .appleSteps .phoneBars{display:grid;gap:7px;background:#edf2ed;border-radius:14px;margin:11px 0 0;padding:12px 13px 15px;max-width:380px;color:#163e3a;pointer-events:none}
+#desk .phoneBars figcaption{font-size:13px;font-weight:600;color:#224e45;line-height:1.5}
+#desk .phoneBars figcaption:not(:first-child){margin-top:6px}
+#desk .sampleBar{border-radius:30px;padding:0 12px;height:42px;display:flex;align-items:center;justify-content:space-between;color:#1b3337;background:#fff;box-shadow:0 1px 5px #11261f13}
+#desk .sampleBar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+#desk .sampleBar i{box-sizing:border-box;flex:none;display:grid;place-items:center;width:36px;height:36px;border:2.5px solid #cd512c;border-radius:50%;background:#fff5e7;color:#9d310d}
+#desk .sampleBar.compact{padding-right:4px}
+#desk .sampleBar em{font:500 13px/1.3 system-ui,sans-serif;letter-spacing:0;color:#293c3e}
+@media(max-width:355px){#desk .appleSteps .phoneBars{margin-left:-35px;padding-inline:10px}#desk .sampleBar em{font-size:12px}}
 #desk.iosSteps #copyInstall{margin-left:0}
 #pocket .packButtons>[hidden],#desk.iosSteps [hidden]{display:none!important}
 #pocket[data-saved] #packWalk{order:-1}

@@ -78,7 +78,7 @@
 - [学子湖游泳](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=swim&view=third) 可以从岸边走到水里，也能从[自由选点](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=pin)直接选中水面。浅水涉水，深水游泳。点「划水」或按空格加速，靠近岸边即可走上去。也能点「上岸」回到附近的岸边。在石柱间对准链条，按空格翻越。水深、下水和翻越均为游戏设定。
 - [第三人称捧鱼](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=fish&view=third) 到池边按 E 或点「下水抓鱼」，站稳等鱼游近，再点鱼名或按 E。合手捧起时计数，之后自动放归。按 V 或点人称按钮，可以换成第一视角看手里的锦鲤。
 - [鲤跃广场下水抓鱼](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=fish)，收集三种图鉴后在首页查看摸鱼证。[到学子湖边](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=waterfowl)试着追鸭子、大鹅。动物会躲开或回头追你。
-- 首页有「添加到桌面」和可选的「我的校友卡」。纪念卡号、进度和收藏只存在当前浏览器。无需登录，校园漫游进度只保存在本机。篮球支持跨设备单挑。[手机安装入口](https://cs-yb633.github.io/JiLin-No.1-High-School/?install=1)。iPhone 在 Safari 添加到主屏幕后，从桌面图标打开「离线校园」，再下载约 98 MB 的离线包。中途关闭可以续传，更新和移除都在同一位置。清除网站数据或系统回收空间后可能需要重新下载。
+- 首页有「添加到桌面」和可选的「我的校友卡」。纪念卡号、进度和收藏只存在当前浏览器。无需登录，校园漫游进度只保存在本机。篮球支持跨设备单挑。[手机安装入口](https://cs-yb633.github.io/JiLin-No.1-High-School/?install=1)。iPhone 在 Safari 添加到主屏幕后，从桌面图标打开「离线校园」，可选漫游包或完整包。漫游包含校园、室内、校服和合影，完整包再包含篮球和照片自动定位工具。中途关闭可以续传，补全时只下载缺少的资源。清除网站数据或系统回收空间后可能需要重新下载。
 - 操场北边白楼的用途经校友确认为卫生间。外侧标志和公共入口为示意。食堂内饰仍在等照片核对。
 
 ## 操作

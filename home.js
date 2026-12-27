@@ -1,4 +1,14 @@
 'use strict'
+// 第一屏只请求封面。页面较短或直接打开锚点时，也会补齐可见的卡片。
+;(function(){
+ const cards=document.querySelectorAll('img[data-preview]')
+ const show=img=>{img.decoding='async';img.fetchPriority='low';img.src=img.dataset.preview;img.removeAttribute('data-preview')}
+ if(!('IntersectionObserver'in window)){for(const img of cards)show(img);return}
+ const observer=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting}of entries)if(isIntersecting){observer.unobserve(target);show(target)}
+ },{rootMargin:'144px 0px'})
+ for(const img of cards)observer.observe(img)
+})()
 ;(function(){
  function resume(){
   try{
@@ -99,7 +109,7 @@
 const $=id=>document.getElementById(id)
 const panel=$('pocket'),desk=$('desk')
 if(!panel)return
-const btn=$('packSave'),cancel=$('packCancel'),drop=$('packRemove'),keep=$('packStay'),play=$('packWalk')
+const lite=$('packLite'),btn=$('packSave'),cancel=$('packCancel'),drop=$('packRemove'),keep=$('packStay'),play=$('packWalk')
 const intro=$('packIntro'),line=$('packBar').parentElement
 const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
 const wechat=/MicroMessenger|wxwork/i.test(ua)
@@ -128,12 +138,12 @@ if(initial){
  const to=standalone||location.hash==='#pocket'?panel:desk
  to.open=true
  if(!standalone&&to===desk)panel.open=!ios&&!wechat
- const target=()=>requestAnimationFrame(()=>to.scrollIntoView({block:'start'}))
- if(document.readyState==='complete')target()
- else window.addEventListener('load',target,{once:true})
+ // 图片已有固定宽高。无需等待封面、地图或其他图片下载完。
+ requestAnimationFrame(()=>to.scrollIntoView({block:'start'}))
 }
 if(wechat||!window.isSecureContext||!('serviceWorker' in navigator)||!('caches' in window)||!self.crypto?.subtle){
  btn.hidden=true
+ if(lite)lite.hidden=true
  report(wechat?'请先从右上角菜单用系统浏览器打开。':'当前浏览器暂不支持离线保存。请用新版 Safari 或 Chrome 打开。')
  return
 }
@@ -142,16 +152,40 @@ const ours=name=>/^jl1-pocket-v1-b[0-9a-f]{20}$/.test(name)
 const stamp=()=>Date.now().toString(36)
 let state=null,busy=false,confirm=false,manual=false,partial=false,active=null,refreshing=0
 const mb=n=>(n/1000000).toFixed(1)
+const intent=new URL('_pocket_target_',base).href
+let courtHint=new URLSearchParams(location.search).get('need')==='court'
+// 在只有校园的离线状态下留在可用的主页，避免点球场进入浏览器断网页。
+document.addEventListener('click',e=>{
+ const link=e.target.closest?.('a[href]')
+ if(!link||state?.kind!=='walk'||navigator.onLine!==false)return
+ const u=new URL(link.href,base)
+ if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname+'court/'))return
+ e.preventDefault()
+ courtHint=true
+ panel.open=true
+ if(!busy&&!confirm)showState()
+ panel.scrollIntoView({block:'start'})
+})
+window.addEventListener('online',()=>{if(courtHint){courtHint=false;showState()}})
+let choice='full',inflight=new Map(),painted=0,doneBytes=0,goal=1
 function buttons(){
+ const mini=state?.kind==='walk',complete=!!state&&!mini
  btn.hidden=busy||confirm
  btn.disabled=busy
- btn.textContent=partial?'继续下载':state?'检查并更新':'下载离线包'
+ btn.classList.toggle('plain',!complete&&!!lite)
+ btn.textContent=partial&&choice==='full'?'继续下载':complete?'检查并更新':mini?'补齐完整包 · 再存约 39 MB':'完整包 · 占用约 71 MB'
+ if(lite){
+  lite.hidden=busy||confirm||complete
+  lite.disabled=busy
+  lite.textContent=partial&&choice==='walk'?'继续下载漫游包':mini?'检查漫游包更新':'漫游包 · 占用约 32 MB'
+ }
  cancel.hidden=!busy;drop.hidden=busy||!(partial||state);keep.hidden=!confirm
  drop.textContent=confirm?'确认移除':'移除离线包'
- play.hidden=busy||confirm||!state
+ play.hidden=busy||confirm
+ play.firstChild.nodeValue=state?'走进校园 ':'直接玩 '
  panel.toggleAttribute('data-saved',!!state)
- $('packBrief').textContent=busy?'保存中':partial?'尚未下完':state?'已保存 · '+mb(state.bytes)+' MB':'校园和球场 · 约 98 MB'
- $('packTitle').textContent=busy?'正在保存校园':partial?'上次还没下完':state?'没网也能回学校':'把校园装进口袋'
+ $('packBrief').textContent=busy?'保存中':partial?'尚未下完':state?'已保存 · '+mb(state.bytes)+' MB':'漫游包 · 占用约 32 MB'
+ $('packTitle').textContent=busy?(choice==='walk'?'正在保存漫游包':'正在保存完整包'):partial?'上次还没下完':state?(mini?'漫游包已就绪':'完整包已就绪'):'想没网也能逛校园？'
 }
 const current=async()=>{
  const saved=await caches.match(slot,{cacheName:meta})
@@ -166,7 +200,13 @@ async function showState(){
  try{
   const saved=await current(),all=(await caches.keys()).filter(ours)
   const intact=saved&&all.includes(saved.name)&&(await (await caches.open(saved.name)).keys()).length===saved.count
+  let chosen='full'
+  if(!intact||all.length>1){
+   const pending=await caches.match(intent,{cacheName:meta})
+   if(pending&&(await pending.text())==='walk')chosen='walk'
+  }
   if(seq!==refreshing||busy||confirm)return
+  choice=chosen
   state=intact?saved:null
   partial=all.some(v=>!state||v!==state.name)
   buttons()
@@ -175,14 +215,14 @@ async function showState(){
    panel.open=true
   }
   if(state){
-   report(partial?'原来的版本仍能玩。继续下载即可完成更新。':'保存于 '+new Date(state.time).toLocaleDateString('zh-CN')+'。更新时只重新下载有变动的资源。')
-   intro.textContent='校园、球场、地图和人物工具都在本机。离线包与校友卡分开保存。'
+   report(courtHint&&state.kind==='walk'?'篮球需要网络。联网后可直接玩，也可补齐完整包，离线练球。':partial?'原来的版本仍能玩。继续下载即可完成更新。':'保存于 '+new Date(state.time).toLocaleDateString('zh-CN')+'。更新时只重新下载有变动的资源。')
+   intro.textContent=state.kind==='walk'?'断网也能逛校园、换装、合影。篮球和照片自动定位需联网，补齐完整包后也能离线用。':'校园、球场、地图和人物工具都在本机。更新只补有变化的文件。'
   }else{
-   intro.textContent='下载后，没网也能逛校园、做人物、合影和投篮。只下载游戏资源，照片始终留在本机。'
+   intro.textContent='直接玩，无需下载。离线逛校园、换装、合影选漫游包。完整包另含篮球和照片自动定位。'
    report(partial?'保留了已经下好的文件，联网后继续即可。':'建议使用 Wi-Fi，下载时请保持本页打开。')
   }
  }catch{
-  btn.disabled=true;report('浏览器未开放本机存储，请退出无痕模式或使用系统浏览器。')
+  btn.disabled=true;if(lite)lite.disabled=true;report('浏览器未开放本机存储，请退出无痕模式或使用系统浏览器。')
  }
 }
 async function digest(bytes){
@@ -194,19 +234,47 @@ function timeout(p,t){
  let id
  return Promise.race([p,new Promise((_,bad)=>{id=setTimeout(()=>bad(Error('timeout')),t)})]).finally(()=>clearTimeout(id))
 }
-async function read(url,limit){
+function progress(force=false){
+ const now=performance.now()
+ if(!force&&now-painted<110)return
+ painted=now
+ let n=doneBytes
+ for(const size of inflight.values())n+=size
+ // 网络读数也包括尚未写入的分组。显示的总进度只前进，提交后才能到 100%。
+ const ratio=doneBytes===goal?100:Math.min(99.9,n*100/goal)
+ const bar=$('packBar')
+ bar.value=Math.max(bar.value,ratio)
+ $('packAmount').textContent=mb(goal*bar.value/100)+' / '+mb(goal)+' MB'
+}
+async function read(url,limit,size=0,reuse=false){
  stop()
  const ctrl=new AbortController(),parent=active.signal
- const abort=()=>ctrl.abort(),timer=setTimeout(abort,limit)
+ let timer
+ const abort=()=>ctrl.abort(),arm=()=>{clearTimeout(timer);timer=setTimeout(abort,limit)}
  parent.addEventListener('abort',abort,{once:true})
+ arm()
  try{
-  const r=await fetch(url,{signal:ctrl.signal,cache:'no-store',redirect:'error',credentials:'omit',mode:'same-origin',headers:{'X-JL-Load':'verify'}})
+  // 已带内容指纹的文件，与在线游戏共用 URL 和 HTTP 缓存。所有文件仍逐一验摘要。
+  const r=await fetch(url,{signal:ctrl.signal,cache:reuse?'force-cache':'no-store',redirect:'error',credentials:reuse?'same-origin':'omit',mode:reuse?'cors':'same-origin',headers:{'X-JL-Load':'verify'}})
   if(r.status!==200)throw Error('connection')
-  const b=await r.arrayBuffer()
-  return b
- }finally{parent.removeEventListener('abort',abort);clearTimeout(timer)}
+  if(!size||size<65536||!r.body?.getReader)return await r.arrayBuffer()
+  const out=new Uint8Array(size),reader=r.body.getReader()
+  let at=0
+  try{
+   for(;;){
+    const {done,value}=await reader.read()
+    if(done)break
+    if(at+value.byteLength>size)throw Error('digest')
+    out.set(value,at);at+=value.byteLength
+    arm();inflight.set(url,at);progress()
+   }
+  }catch(e){ctrl.abort();throw e}
+  finally{reader.releaseLock()}
+  if(at!==size)throw Error('digest')
+  return out.buffer
+ }finally{inflight.delete(url);parent.removeEventListener('abort',abort);clearTimeout(timer)}
 }
-async function catalog(){
+async function catalog(kind){
  const u=new URL('pocket-index.json',base)
  u.searchParams.set('check',stamp())
  let bytes
@@ -247,42 +315,89 @@ async function catalog(){
   }
   if(length!==n)throw Error('format')
  }
- return {...data,name:start+'b'+(await digest(bytes)).slice(0,20)}
+ // 分区合集和备用原件内容相同。只传合集，在本机按每项长度和摘要还原原件。
+ const copies=new Map(),derived=new Set()
+ data.copies??=[]
+ if(!Array.isArray(data.copies)||data.copies.length>12)throw Error('format')
+ for(const [parent,children]of data.copies){
+  if(!Array.isArray(children)||children.length<2||children.length>70)throw Error('format')
+  for(const id of [parent,...children]){
+   if(!Number.isSafeInteger(id)||id<0||id>=data.entries.length||claimed.has(id)||!data.entries[id][0].startsWith('campus/assets/'))throw Error('format')
+   claimed.add(id)
+  }
+  const entries=children.map(i=>data.entries[i])
+  if(entries.reduce((n,e)=>n+e[1],0)!==data.entries[parent][1])throw Error('format')
+  copies.set(data.entries[parent][0],entries)
+  for(const row of entries)derived.add(row[0])
+ }
+ if(kind==='walk'){
+  // 保持总清单兼容旧桌面版，离线漫游单独采用自己的版本标识和完整项集合。
+  const entries=[],remap=new Map()
+  data.entries.forEach((entry,i)=>{
+   if(derived.has(entry[0])||/^(?:court\/|campus\/(?:addons|studio-33)\/)/.test(entry[0]))return
+   remap.set(i,entries.length);entries.push(entry)
+  })
+  if(!entries.some(([p])=>p.startsWith('campus/run/play-'))||entries.length>=data.entries.length)throw Error('format')
+  const pieces=[]
+  for(const [p,n,h,ids]of data.pieces)if(ids.every(id=>remap.has(id)))pieces.push([p,n,h,ids.map(id=>remap.get(id))])
+  const hash=await digest(new TextEncoder().encode('walk-1'+JSON.stringify(entries)))
+  // 漫游包只存一份合并资源。备用单文件通过 SW 的本机切片读取，仍逐一验证。
+  const slices={}
+  for(const [file,group]of copies){
+   let offset=0
+   for(const [path,n,h]of group){
+    slices[path]=[file,offset,n,h]
+    offset+=n
+   }
+  }
+  return {entries,pieces,copies,derived,slices,bytes:entries.reduce((n,row)=>n+row[1],0),name:start+'b'+hash.slice(0,20),kind}
+ }
+ return {...data,copies,derived,name:start+'b'+(await digest(bytes)).slice(0,20),kind}
 }
 const types={js:'text/javascript',mjs:'text/javascript',css:'text/css',webmanifest:'application/manifest+json',html:'text/html',wasm:'application/wasm',webp:'image/webp',png:'image/png',jpg:'image/jpeg',svg:'image/svg+xml',mp3:'audio/mpeg',ogg:'audio/ogg',json:'application/json',woff2:'font/woff2',txt:'text/plain',md:'text/plain'}
-async function tasks(pack,target,prev){
- const jobs=[],grouped=new Set()
- // 更新或续传时只拉未命中的文件。旧副本和本次已有的副本仍需逐个比对摘要。
- if(pack.pieces.length){
-  const known=new Set()
-  for(const c of [target,prev])if(c)for(const q of await c.keys())known.add(q.url)
-  for(const piece of pack.pieces){
-   const indices=piece[3]
-   if(indices.some(i=>known.has(new URL(pack.entries[i][0],base).href)))continue
-   jobs.push({piece})
-   for(const i of indices)grouped.add(i)
+async function tasks(pack,target,previous){
+ const jobs=[],cached=[],grouped=new Set(),sources=new Map()
+ // 包括上次中断、尚未激活的下载。例如安装新版前只下载过一半的旧版。
+ const names=(await caches.keys()).filter(n=>ours(n)&&n!==pack.name)
+ const order=[previous?.name,...names.reverse()].filter(n=>names.includes(n))
+ for(const c of [target,...await Promise.all([...new Set(order)].map(n=>caches.open(n)))]){
+  for(const q of await c.keys()){
+   if(!sources.has(q.url))sources.set(q.url,[])
+   sources.get(q.url).push(c)
   }
  }
- for(const [i,entry]of pack.entries.entries())if(!grouped.has(i))jobs.push({entry})
- return jobs
+ for(const piece of pack.pieces){
+  const indices=piece[3]
+  if(indices.some(i=>sources.has(new URL(pack.entries[i][0],base).href)))continue
+  jobs.push({piece})
+  for(const i of indices)grouped.add(i)
+ }
+ for(const [i,entry]of pack.entries.entries()){
+  if(grouped.has(i)||pack.derived.has(entry[0]))continue
+  const held=sources.has(new URL(entry[0],base).href)
+  ;(held?cached:jobs).push({entry})
+ }
+ // 先处理有本地副本的文件。对大模型提前开请求，减轻尾部长时间等待。
+ const size=j=>(j.entry||j.piece)[1]
+ jobs.sort((a,b)=>size(b)-size(a))
+ return {jobs:[...cached,...jobs],sources}
 }
 async function fetchPiece([path,n,h]){
- const url=new URL(path,base).href
- const b=await read(url+'?v='+h.slice(0,12),45000)
+ const b=await read(new URL(path,base).href,36000,n,true)
  stop()
  if(b.byteLength!==n||await digest(b)!==h)throw Error('digest')
  return b
 }
-async function storeOne(target,prev,[f,size,hash],slice){
+async function storeOne(target,sources,[f,size,hash],slice){
  const key=new URL(f,base).href
  let data
- for(const [i,c]of [target,prev].entries()){
-  if(!c)continue
+ for(const c of sources.get(key)||[]){
+  stop()
   const held=await c.match(key)
   if(held&&held.headers.get('x-jl-checked')===hash){
    const b=await held.arrayBuffer()
    if(b.byteLength===size&&await digest(b)===hash){
-    if(!i)return 0
+    if(c===target)return 0
     data=b;break
    }
   }
@@ -295,7 +410,9 @@ async function storeOne(target,prev,[f,size,hash],slice){
  for(let retry=0;!data&&retry<3;retry++){
   stop()
   try{
-   const b=await read(key+'?v='+hash.slice(0,12)+(retry?'&try='+stamp():''),75000)
+   const reusable=!retry&&f.includes('-'+hash.slice(0,12)+'.')
+   const url=reusable?key:key+'?v='+hash.slice(0,12)+(retry?'&try='+stamp():'')
+   const b=await read(url,38000,size,reusable)
    if(b.byteLength!==size||await digest(b)!==hash)throw Error('digest')
    data=b
   }catch(e){
@@ -319,42 +436,67 @@ async function exclusive(fn){
 async function prune(except){
  for(const n of await caches.keys())if(ours(n)&&n!==except)await caches.delete(n)
 }
-async function install(){
- if(busy)return
+async function install(kind){
+ if(busy||confirm)return
+ choice=kind
+ courtHint=false
+ doneBytes=painted=0;inflight.clear()
  busy=true;confirm=manual=false;active=new AbortController()
  let message=''
  buttons();report('正在检查这台设备上的资源…')
  try{
   await exclusive(async()=>{
    const prev=await current()
-   const pack=await catalog()
-   stop()
+   // 另一标签页若已完成全包，点击漫游按钮仍保留完整离线能力。
+   if(kind==='walk'&&prev&&prev.kind!=='walk'&&(await caches.keys()).includes(prev.name)&&(await(await caches.open(prev.name)).keys()).length===prev.count)choice=kind='full'
    const worker=new URL('pocket-sw.js',base).href
    const existing=await navigator.serviceWorker.getRegistration(base.href)
    if(existing&&existing.scope===base.href&&[existing.active,existing.installing,existing.waiting].some(w=>w&&w.scriptURL!==worker))throw Error('other')
-   await timeout(navigator.serviceWorker.register(worker,{scope:base.href,updateViaCache:'none'}),27000)
+   const [pack]=await Promise.all([
+    catalog(kind),timeout(navigator.serviceWorker.register(worker,{scope:base.href,updateViaCache:'none'}),27000)
+   ])
+   stop()
    const reg=await timeout(navigator.serviceWorker.ready,26000)
    if(reg.scope!==base.href||reg.active?.scriptURL!==worker)throw Error('other')
    stop()
    const target=await caches.open(pack.name)
-   const old=prev&&prev.name!==pack.name?await caches.open(prev.name):null
-   const jobs=await tasks(pack,target,old)
-   let index=0,bytes=0,load=0,count=0,failure
-   line.hidden=false;$('packBar').value=0;$('packAmount').textContent='0 / '+mb(pack.bytes)+' MB'
-   report('正在核验校园和球场，切到后台可能会暂停。')
+   const cards=await caches.open(meta)
+   await cards.put(intent,new Response(kind))
+   const {jobs,sources}=await tasks(pack,target,prev)
+   let index=0,load=0,count=0,failure
+   goal=pack.bytes
+   line.hidden=false;$('packBar').value=0;progress(true)
+   report('可暂停后继续。留在本页，切到后台可能会暂停。')
    async function one(entry,slice){
     stop()
-    const got=await storeOne(target,old,entry,slice)
-    load+=got;bytes+=entry[1];count++
-    $('packBar').value=bytes*100/pack.bytes
-    $('packAmount').textContent=mb(bytes)+' / '+mb(pack.bytes)+' MB'
+    const got=await storeOne(target,sources,entry,slice)
+    load+=got;doneBytes+=entry[1];count++
+    progress()
    }
    async function lane(){
     try{
      while(index<jobs.length&&!failure){
       stop()
       const {entry,piece}=jobs[index++]
-      if(entry){await one(entry);continue}
+      if(entry){
+       await one(entry)
+       const children=pack.copies.get(entry[0])
+       if(children){
+        const held=await target.match(new URL(entry[0],base))
+        if(!held)throw Error('evicted')
+        const raw=await held.arrayBuffer()
+        let offset=0
+        for(const child of children){
+         const slice=raw.slice(offset,offset+child[1])
+         if(pack.slices){
+          stop()
+          if(await digest(slice)!==child[2])throw Error('digest')
+         }else await one(child,slice)
+         offset+=child[1]
+        }
+       }
+       continue
+      }
       const entries=piece[3].map(i=>pack.entries[i])
       let group
       try{group=await fetchPiece(piece)}
@@ -376,30 +518,36 @@ async function install(){
      active.abort()
     }
    }
-   await Promise.all([lane(),lane(),lane()])
+   const net=navigator.connection
+   const lanes=net?.saveData||/2g|3g/.test(net?.effectiveType||'')?3:5
+   await Promise.all(Array.from({length:lanes},lane))
    if(failure)throw failure
    stop()
    // 切换前逐个检查实际回读，避免空间不足清掉最前面一批文件仍被报作成功。
    const actual=new Set((await target.keys()).map(q=>q.url))
-   if(count!==pack.entries.length||bytes!==pack.bytes||actual.size!==count||pack.entries.some(([f])=>!actual.has(new URL(f,base).href)))throw Error('evicted')
-   const next={name:pack.name,bytes,count,time:Date.now()}
-   const cards=await caches.open(meta)
+   if(count!==pack.entries.length||doneBytes!==pack.bytes||actual.size!==count||pack.entries.some(([f])=>!actual.has(new URL(f,base).href)))throw Error('evicted')
+   progress(true)
+   stop()
+   cancel.hidden=true
+   const next={name:pack.name,bytes:doneBytes,count,time:Date.now(),kind,slices:pack.slices}
    await cards.put(slot,new Response(JSON.stringify(next),{headers:{'Content-Type':'application/json'}}))
    if((await current())?.name!==pack.name)throw Error('evicted')
+   await cards.delete(intent)
    await prune(pack.name)
    message=!load?'已核对，当前是最新版。':prev?'已更新。重新进入校园就能用新版。':'已保存，可以关掉网络试试。下次从同一图标进入。'
   })
  }catch(e){
   message=manual?'已暂停，下次会接着保存。':e.message==='occupied'?'另一个页面正在下载，请在那里查看进度。':
    e.message==='other'?'请回到吉林一中首页重新打开。':
-   e.name==='QuotaExceededError'||e.message==='evicted'?'本机存储空间不足，请腾出空间后继续下载。':
+   e.name==='QuotaExceededError'||e.message==='evicted'?'保存空间受限。请用普通窗口或主屏幕图标打开，检查剩余空间后再继续。':
    e.message==='digest'||e.message==='format'?'网站版本正在切换，请过一会儿继续下载。':'网络暂时接不上。连上 Wi-Fi 后再试，已经下好的资源可以复用。'
  }finally{
   busy=false;active=null;line.hidden=true
   buttons();await showState();report(message)
  }
 }
-btn.onclick=install
+btn.onclick=()=>install('full')
+if(lite)lite.onclick=()=>install('walk')
 cancel.onclick=()=>{if(active){manual=true;active.abort();report('正在暂停…')}}
 keep.onclick=()=>{confirm=false;buttons();showState()}
 drop.onclick=async()=>{
