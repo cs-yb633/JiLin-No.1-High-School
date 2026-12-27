@@ -10874,13 +10874,24 @@ class Link{
    else this.switchToRelay()
   })
  }
- dropDirect(){
-  for(const part of [this.live,this.court,this.pc]){
-   if(!part)continue
-   part.onclose=part.onopen=part.onmessage=part.ondatachannel=part.onconnectionstatechange=null
-   try{part.close()}catch{}
-  }
+ dropDirect(leaving=false){
+  const {live,court,pc}=this
   this.live=this.pc=this.court=null
+  if(pc)pc.onconnectionstatechange=pc.ondatachannel=null
+  for(const ch of [live,court])if(ch)ch.onclose=ch.onopen=ch.onmessage=null
+  let timer,done=false
+  const finish=()=>{
+   if(done)return
+   done=true;clearTimeout(timer)
+   if(court)court.onclose=null
+   for(const part of [live,court,pc])try{part?.close()}catch{}
+  }
+  // quit 已放入可靠通道。立刻关闭 PC 会丢掉在途的最后一条消息。
+  // 先停止游戏和输入，等对端收到后关通道。对端断网时也有明确的回收期限。
+  if(leaving&&pc&&court?.readyState==='open'){
+   court.onclose=finish
+   timer=after(1200,finish)
+  }else finish()
  }
  switchToRelay(fromStart=false){
   if(this.up||this.dead||this.relay)return
@@ -11066,7 +11077,7 @@ class Link{
   for(const k of this.waiting)clearTimeout(k)
   this.waiting.clear();this.abort.abort();this.closeSockets();this.closeRoom()
   this.bridge=null;this.signaler?.close();this.signaler=null
-  this.dropDirect();this.relay?.close(notify);this.relay=null;this.ticket=this.partnerTicket=this.returnSeed=null;D.android?.close()
+  this.dropDirect(notify);this.relay?.close(notify);this.relay=null;this.ticket=this.partnerTicket=this.returnSeed=null;D.android?.close()
  }
 }
 Object.assign(D,{Link,parse,printable,venues})
