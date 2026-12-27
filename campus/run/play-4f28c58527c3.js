@@ -1,3 +1,323 @@
+/* 纸条格式 1。编号始终对应楼、层、开间，不随数据库排序或座位索引改变。
+ * 六位数是公开的游戏选项和一个检错位。没有身份、照片、时间、自由文本或网络请求。
+ * 所有约定值固定，升级只能扩充，不能改变顺序。 */
+;(function(scope){
+'use strict'
+const rooms={"T1-1-02":[3252,243,-19.14],"T1-1-03":[3315,237,-9.49],"T1-1-04":[3367,230,0.14],"T1-1-06":[3424,218,19.2],"T1-1-07":[3485,212,28.75],"T1-1-08":[3536,206,38.28],"T1-1-09":[3591,200,47.79],"T1-1-10":[3640,194,57.33],"T1-1-11":[3697,188,66.85],"T1-2-02":[3820,242,-19.14],"T1-2-03":[3870,236,-9.48],"T1-2-04":[3927,230,0.16],"T1-2-06":[3990,218,19.2],"T1-2-07":[4047,212,28.75],"T1-2-08":[4102,206,38.25],"T1-2-09":[4153,200,47.79],"T1-2-10":[4210,194,57.31],"T1-2-11":[4266,188,66.84],"T1-3-02":[4381,248,-19.13],"T1-3-03":[4437,241,-9.5],"T1-3-04":[4494,236,0.14],"T1-3-06":[4558,225,19.22],"T1-3-07":[4613,219,28.72],"T1-3-08":[4670,213,38.24],"T1-3-09":[4727,207,47.79],"T1-3-10":[4782,201,57.3],"T1-3-11":[4840,195,66.85],"T1-4-02":[4956,255,-19.13],"T1-4-03":[5008,249,-9.51],"T1-4-04":[5059,243,0.12],"T1-4-06":[5127,233,19.19],"T1-4-07":[5178,227,28.75],"T1-4-08":[5233,221,38.25],"T1-4-09":[5285,215,47.8],"T1-4-10":[5349,209,57.3],"T1-4-11":[5401,202,66.85],"T1-5-02":[5509,263,-19.13],"T1-5-03":[5565,256,-9.52],"T1-5-04":[5621,251,0.17],"T1-5-06":[5685,241,19.2],"T1-5-07":[5735,235,28.71],"T1-5-08":[5792,229,38.26],"T1-5-09":[5849,223,47.81],"T1-5-10":[5905,216,57.3],"T1-5-11":[5960,210,66.81],"T2-1-02":[6315,246,-42.15],"T2-1-03":[6372,240,-32.5],"T2-1-04":[6423,234,-22.85],"T2-1-06":[6486,221,-3.92],"T2-1-07":[6541,215,5.52],"T2-1-08":[6599,209,14.95],"T2-1-09":[6648,203,24.33],"T2-1-10":[6706,197,33.79],"T2-2-02":[6815,253,-42.16],"T2-2-03":[6873,247,-32.48],"T2-2-04":[6930,240,-22.86],"T2-2-06":[6994,228,-3.92],"T2-2-07":[7045,222,5.52],"T2-2-08":[7104,216,14.91],"T2-2-09":[7161,210,24.34],"T2-2-10":[7217,204,33.78],"T2-3-02":[7337,258,-42.14],"T2-3-03":[7389,252,-32.5],"T2-3-04":[7447,246,-22.84],"T2-3-06":[7510,249,-3.9],"T2-3-07":[7561,245,5.54],"T2-3-08":[7618,239,14.92],"T2-3-09":[7674,233,24.35],"T2-3-10":[7732,227,33.79],"T2-4-02":[7856,266,-42.15],"T2-4-03":[7907,260,-32.51],"T2-4-04":[7963,254,-22.84],"T2-4-06":[8030,258,-3.89],"T2-4-07":[8087,253,5.53],"T2-4-08":[8137,247,14.95],"T2-4-09":[8193,241,24.34],"T2-4-10":[8248,235,33.79],"T2-5-02":[8356,274,-42.15],"T2-5-03":[8411,268,-32.48],"T2-5-04":[8472,263,-22.83],"T2-5-06":[8532,266,-3.9],"T2-5-07":[8590,261,5.5],"T2-5-08":[8647,255,14.92],"T2-5-09":[8702,249,24.35],"T2-5-10":[8759,242,33.77],"T3-1-02":[9092,247,-53.13],"T3-1-03":[9143,241,-43.48],"T3-1-04":[9199,235,-33.87],"T3-1-06":[9262,222,-14.38],"T3-1-07":[9319,216,-4.38],"T3-1-08":[9370,210,5.56],"T3-1-09":[9425,203,15.51],"T3-1-10":[9482,197,25.48],"T3-1-11":[9539,190,35.44],"T3-2-02":[9651,252,-53.14],"T3-2-03":[9702,246,-43.5],"T3-2-04":[9760,240,-33.86],"T3-2-06":[9829,230,-14.39],"T3-2-07":[9880,224,-4.4],"T3-2-08":[9937,218,5.56],"T3-2-09":[9993,211,15.5],"T3-2-10":[10049,205,25.47],"T3-2-11":[10099,199,35.44],"T3-3-02":[10214,260,-53.16],"T3-3-03":[10271,254,-43.51],"T3-3-04":[10320,249,-33.85],"T3-3-06":[10383,240,-14.39],"T3-3-07":[10439,234,-4.38],"T3-3-08":[10497,228,5.55],"T3-3-09":[10546,221,15.54],"T3-3-10":[10602,215,25.46],"T3-3-11":[10664,208,35.42],"T3-4-02":[10772,269,-53.14],"T3-4-03":[10828,262,-43.51],"T3-4-04":[10888,257,-33.86],"T3-4-06":[10948,249,-14.39],"T3-4-07":[10998,242,-4.43],"T3-4-08":[11054,236,5.55],"T3-4-09":[11110,230,15.54],"T3-4-10":[11166,223,25.46],"T3-4-11":[11223,216,35.45],"T3-5-02":[11334,277,-53.12],"T3-5-03":[11391,270,-43.5],"T3-5-04":[11446,265,-33.84],"T3-5-06":[11507,257,-14.38],"T3-5-07":[11565,250,-4.38],"T3-5-08":[11623,244,5.56],"T3-5-09":[11679,238,15.5],"T3-5-10":[11728,231,25.5],"T3-5-11":[11787,225,35.42]}
+const slots=Object.keys(rooms).map(id=>{
+ const [b,f,j]=id.slice(1).split('-').map(Number)
+ return {id,b,f,j,slot:(b-1)*50+(f-1)*10+j-2,seat:rooms[id][0],sec:rooms[id][1],x:rooms[id][2]}
+})
+const index=new Map(slots.map(s=>[s.slot,s]))
+const ids=new Map(slots.map(s=>[s.id,s]))
+const row=(b,f)=>slots.filter(s=>s.b===b&&s.f===f).sort((a,b)=>a.x-b.x)
+const title=s=>s.b+' 号楼 · '+s.f+' 层 · 西起第 '+(row(s.b,s.f).indexOf(s)+1)+' 间'
+const lines=[
+ '书包我拿开了，坐吧。',
+ '你看着点老师，我看会儿窗外。',
+ '桌上那条三八线，今天擦了吧。',
+ '借你的那支笔，毕业了也没还。',
+ '要是那天知道那是最后一节课就好了。',
+ '咱俩好像还缺一张合影。'
+]
+const places=[
+ {name:'鲤跃广场',verb:'下水抓鱼',clue:'鞋先放岸上。',icon:'fish',key:'fish'},
+ {name:'学子湖边',verb:'去喂鸽子',clue:'这回记得带点谷子。',icon:'wing',key:'lake'},
+ {name:'教学楼下',verb:'去看花',clue:'就在咱们那排窗户底下。',icon:'flower',key:'flowers'},
+ {name:'体育馆',verb:'去投篮',clue:'输了的人捡球。',icon:'ball',key:'court'}
+]
+// 标准 Luhn 校验可发现所有单个数字的误输。先校验格式，再查本地座位与选项。
+function digit(stem){
+ let sum=0
+ for(let i=0;i<5;i++){let n=+stem[i]*(i%2?1:2);sum+=n>9?n-9:n}
+ return String((10-sum%10)%10)
+}
+function code(o){
+ const r=ids.get(o?.id)
+ if(!r||![o.note,o.to,o.sun,o.guess].every((x,i)=>Number.isInteger(x)&&x>=0&&x<[6,4,2,5][i]))return ''
+ const s=String(12000+((((r.slot*6+o.note)*4+o.to)*2+o.sun)*5+o.guess))
+ return s+digit(s)
+}
+function parse(k){
+ if(typeof k!=='string'||!/^[0-9]{6}$/.test(k)||digit(k)!==k[5])return null
+ let n=Number(k.slice(0,5))-12000
+ if(n<0||n>=36000)return null
+ const pop=v=>{let value=n%v;n=Math.floor(n/v);return value}
+ const guess=pop(5),sun=pop(2),to=pop(4),note=pop(6),r=index.get(n)
+ return r?{id:r.id,note,to,sun,guess}:null
+}
+function route(o,walk=false){
+ const r=ids.get(o.id),k=code(o)
+ if(!k)return ''
+ return 'campus/?'+(walk?'walkto':'room')+'='+r.id+'&windowSeat='+r.seat+'#seat='+k
+}
+const match=k=>/^#seat=([0-9]{6})$/.exec(k||'')?.[1]||''
+const api={publicHome:'https://cs-yb633.github.io/JiLin-No.1-High-School/',places,lines,slots,row,title,byId:x=>ids.get(x),code,parse,route,match}
+if(typeof module==='object'&&module.exports)module.exports=api
+else scope.JLSeatMail=api
+})(typeof window==='object'?window:globalThis)
+
+
+;
+/* 两端共用。只读写这部设备上的近期纸条，只在明确点击「复制」时写剪贴板。 */
+;(function(M){
+'use strict'
+const {slots,byId,row,title,places,lines,code,parse,route}=M
+const storage='JL1-SchoolDesk-v1'
+function recent(){
+ try{
+  const a=JSON.parse(localStorage.getItem(storage)||'[]')
+  return Array.isArray(a)?[...new Set(a.filter(k=>parse(k)))].slice(0,6):[]
+ }catch{return []}
+}
+function save(o){
+ const k=code(o)
+ if(!k)return
+ try{localStorage.setItem(storage,JSON.stringify([k,...recent().filter(v=>v!==k)].slice(0,6)))}catch{}
+}
+function fromText(v){
+ const s=v.trim().replace(/[０-９]/g,ch=>String(ch.charCodeAt(0)-65296))
+ if(/^\d{3}[ -]?\d{3}$/.test(s))return s.replace(/[ -]/g,'')
+ const candidates=[...s.matchAll(/(?:^|[^0-9])([0-9]{6})(?![0-9])/g)].map(a=>a[1])
+ return new Set(candidates).size===1?candidates[0]:''
+}
+const copyLabel='复制短码'
+function copyText(s){
+ // WebView 不一定提供 Clipboard API。先尝试同步复制选区，拒绝时保留可手选的号码。
+ const copy=document.createElement('textarea')
+ copy.readOnly=true;copy.value=s;copy.tabIndex=-1
+ copy.style.cssText='position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;font-size:16px'
+ const active=document.activeElement
+ const parent=document.getElementById('mailDesk')
+ parent.append(copy)
+ let ok=false
+ try{copy.focus({preventScroll:true});copy.select();copy.setSelectionRange(0,s.length);ok=!!document.execCommand('copy')}catch{}
+ copy.remove()
+ active?.focus?.({preventScroll:true})
+ if(ok)return Promise.resolve(true)
+ try{if(navigator.clipboard?.writeText)return navigator.clipboard.writeText(s).then(()=>true,()=>false)}catch{}
+ return Promise.resolve(false)
+}
+const glyph={
+ fish:'<path d="M4 7l6 5-6 5zM10 12q6-9 13 0-7 9-13 0Zm4-4-2-3m2 11-2 3"/><circle cx="18" cy="11" r=".7"/>',
+ wing:'<path d="M3 18c4-4 3-7 7-7L5 4c5 1 8 4 10 7 2-4 5-5 6-1l2 1-3 1q-2 8-14 6zM10 11q1 3 5 3"/>',
+ flower:'<path d="M11 22q1-8 5-13m-4 9q3-7 10-5-2 6-10 5Zm-1 1q-7-1-8-7 6-1 8 7Z"/><circle cx="13" cy="6" r="3"/><circle cx="17" cy="5" r="3"/><circle cx="18" cy="9" r="2.6"/>',
+ ball:'<circle cx="12" cy="12" r="9.5"/><path d="m5 5 14 14M5 19 19 5M3 12q9-1 9-9m0 18q1-9 9-9"/>',
+ envelope:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 7 9-7M3 18l6-6m12 6-6-6"/>',
+ close:'<path d="m6 6 12 12M6 18 18 6"/>',
+ prev:'<path d="M20 12H4m7 7-7-7 7-7"/>',
+ arrow:'<path d="M4 12h16m-7 7 7-7-7-7"/>',
+ ticket:'<path d="M5 4h14v16H5zm3 5h8m-8 4h5m-5 4h4"/>',
+ check:'<path d="M4 13l5 5L20 6"/>'
+}
+function icon(key){return '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+glyph[key]+'</svg>'}
+function btn(k,label,cls='',attrs=''){return '<button type="button" data-ml="'+k+'" class="'+cls+'" '+attrs+'>'+label+'</button>'}
+function panel(ops){
+ const area=ops.root
+ let o=null,step='',back=null,buffer='',clearStep=false,access='write',last=[]
+ const el=q=>area.querySelector(q)
+ function metrics(){
+  const width=area.clientWidth,height=area.clientHeight
+  if(!width||!height)return
+  area.classList.toggle('ml-slim',width<534)
+  area.classList.toggle('ml-shortpage',height<=462&&width>=534)
+  area.classList.toggle('ml-tiny',height<=359||width<654)
+ }
+ new ResizeObserver(metrics).observe(area)
+ const line=s=>'<div class="ml-actions">'+s+'</div>'
+ const tag=s=>'<span class="ml-tag">'+s+'</span>'
+ const info=s=>'<p class="ml-info">'+s+'</p>'
+ const active=(a,b)=>'aria-pressed="'+(a===b)+'"'
+ const choose=(n,x,suffix,field)=>Array.from({length:n},(_,i)=>btn(field+(i+1),i+1+suffix,'',active(i+1,x))).join('')
+ const seat=o=>byId(o.id)
+ const shade=o=>o.sun?'黄昏':'白天'
+ const msg=(s='')=>{const box=el('.ml-status');if(box)box.textContent=s}
+ function sheet(id,head,side,main,prev='',sub=''){
+  area.classList.toggle('ml-same',step===id)
+  step=id;back=prev;buffer='';clearStep=false
+  metrics()
+  area.dataset.step=id
+  area.innerHTML='<div class="ml-paper">'+
+   '<div class="ml-bar">'+(prev?btn('prev',icon('prev'),'ml-flat','aria-label="上一步"'):icon('envelope'))+
+   '<div><b id="mlTitle" tabindex="-1">'+head+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>'+
+   btn('close',icon('close'),'ml-flat','aria-label="关闭纸条"')+'</div>'+
+   '<div class="ml-split"><div class="ml-side">'+side+'</div><div class="ml-main">'+main+'</div></div></div>'
+  area.scrollTop=0
+  el('#mlTitle').focus({preventScroll:true})
+ }
+ function badge(v){
+  const r=seat(v)
+  return '<div class="ml-ticket">'+tag('松江南路 1 号')+'<b>'+r.b+' 号教学楼</b><span>'+r.f+' 层　·　西起第 '+(row(r.b,r.f).indexOf(r)+1)+' 间</span><em>靠窗后排　/　'+shade(v)+'</em></div>'
+ }
+ function init(id){
+  const selected=byId(id)||byId('T3-3-10')||slots[0]
+  o={id:selected.id,note:0,to:0,sun:0,guess:0}
+  access='write'
+ }
+ function compose(id){
+  init(id)
+  classroom()
+ }
+ function classroom(focus){
+  const r=seat(o),seq=row(r.b,r.f)
+  const side='<div class="ml-group"><label>教学楼</label><div>'+choose(3,r.b,' 号','b')+'</div></div>'+
+   '<div class="ml-group"><label>楼层</label><div>'+choose(5,r.f,'','f')+'</div></div>'+
+   '<div class="ml-group"><label>想让同桌看到</label><div>'+btn('s0','白天','',active(0,o.sun))+btn('s1','黄昏','',active(1,o.sun))+'</div></div>'
+  const dots=seq.map((v,i)=>btn('r'+i,String(i+1),'ml-room',active(v.id,r.id)+' aria-label="西起第 '+(i+1)+' 间"')).join('')
+  const main='<div class="ml-room-box"><div class="ml-room-title"><span>选一间教室</span>西 → 东</div><div class="ml-row">'+dots+'</div></div>'+
+   '<div class="ml-picked"><b>'+title(r)+'</b><span>座位在靠窗后排。数字按模型里的教室排序，和班号无关。</span></div>'+
+   line(btn('next','挑一张纸条 '+icon('arrow'),'ml-go'))
+  sheet('classroom','给同桌留座',side,main,'','1 / 3')
+  if(focus)el('[data-ml="'+focus+'"]')?.focus({preventScroll:true})
+ }
+ function letter(){
+  sheet('letter','写给同桌',badge(o)+info('选一句，等对方坐下再看。'),'<div class="ml-line-list">'+lines.map((s,i)=>btn('n'+i,s+icon('arrow'),'')).join('')+'</div>',classroom,'2 / 3')
+ }
+ function meetOptions(){
+  return '<div class="ml-meet">'+places.map((p,i)=>btn('t'+i,icon(p.icon)+'<span><b>'+p.name+'</b><small>'+p.verb+'</small></span>')).join('')+'</div>'
+ }
+ function destination(){
+  sheet('destination','放学去哪儿？',tag('你的纸条')+'<p class="ml-hand">'+lines[o.note]+'</p>'+info('选一个地方，让同桌猜。短码里会藏着你的答案。'),meetOptions(),letter,'3 / 3')
+ }
+ function result(){
+  const k=code(o),reply=o.guess!==0
+  save(o)
+  const linkOK=ops.web
+  sheet('ready',reply?'把回信递过去':'座位留好了',badge(o)+info(reply?'对方输入回信码，坐下就能看见你猜的地方。':'把短码发给同桌。在新版首页点「收纸条」，输入这六位数。'),
+    '<div class="ml-codebox">'+tag(reply?'回信码':'留座码')+'<output class="ml-code" aria-label="'+(reply?'回信码':'留座码')+'" tabindex="0">'+k+'</output></div>'+
+    line(btn('copy',copyLabel,'ml-go')+(linkOK?btn('link',reply?'复制回信':'复制邀请'):'')+(reply?btn('visit',places[o.to].verb):btn('preview','递手机玩')))+
+    '<p class="ml-status" aria-live="polite">'+(linkOK?'复制的文字里有网页链接和短码，需自己发送。':'只含游戏选项，不含照片或身份信息。')+'</p>',
+    reply?answered:destination)
+ }
+ function read(){
+  access='read';o=null
+  const a=recent()
+  sheet('read','收纸条',tag('留座码或回信码')+'<div class="ml-number"><input id="mlDigits" aria-label="输入六位数字" inputmode="none" maxlength="7" autocomplete="off" spellcheck="false" placeholder="· · · · · ·"></div>'+
+    '<p class="ml-status" role="status">输入同桌给你的六位数。</p>'+
+    '<div class="ml-short">'+btn('sample','试玩一张')+(a.length?btn('recent','最近的纸条'):'')+'</div>',
+    '<div class="ml-pad">'+[1,2,3,4,5,6,7,8,9].map(n=>btn('p'+n,n)).join('')+btn('del','退格','ml-soft')+btn('p0','0')+btn('accept','找座','ml-go')+'</div>')
+ }
+ function refresh(v){
+  buffer=v.slice(0,6)
+  const input=el('#mlDigits')
+  if(input&&input.value!==buffer)input.value=buffer
+  msg(buffer.length<6?'输入同桌给你的六位数。':parse(buffer)?'短码有效，点「找座」打开。':'这张纸条找不到，核对一下数字。')
+ }
+ function history(){
+  last=recent()
+  if(!last.length){read();return}
+  const items=last.map((s,i)=>{const v=parse(s);return btn('h'+i,'<span>'+s+'</span><span>'+title(seat(v))+'</span><small>'+(v.guess?'回信':'留座')+'</small>')}).join('')
+  sheet('history','最近的纸条',info('这台设备只记最近 6 张。清空会移除本机列表，已分享的短码仍可用。')+btn('clear','清空记录','ml-soft')+'<div class="ml-status" role="status"></div>','<div class="ml-history">'+items+'</div>',read)
+ }
+ function receipt(v,before=read){
+  o={...v};access='receive'
+  const mins=Math.floor(seat(o).sec/60),sec=String(seat(o).sec%60).padStart(2,'0')
+  sheet('receipt',o.guess?'收到同桌的回信':'同桌给你留了个座',badge(o),
+    '<div class="ml-delivery"><b>纸条就在课桌上。</b><span>坐下后，点「拆纸条」。</span></div>'+
+    '<div class="ml-stack">'+btn('enter','直接坐到窗边 '+icon('arrow'),'ml-go')+btn('walk','从东门走过去 <small>约 '+mins+' 分 '+sec+' 秒</small>')+'</div><p class="ml-status" role="status"></p>',
+    before)
+ }
+ function invalid(){
+  read();msg('找不到这个座位。请重新输入六位数。')
+ }
+ function arrived(v){
+  access='receive';o={...v}
+  if(o.guess)answered()
+  else sheet('guess','猜猜放学去哪儿？',tag('同桌的纸条')+'<p class="ml-hand">'+lines[o.note]+'</p>'+info('猜对猜错，都可以去赴约。'),meetOptions())
+ }
+ function answered(){
+  const p=places[o.to],g=places[o.guess-1],same=g===p
+  const reply=access==='reply'
+  const message=reply?(same?'你猜中了，还是老地方！':'你选了'+g.name+'，同桌约在'+p.name+'。'):(same?'同桌也选了'+p.name+'。':'同桌猜的是'+g.name+'。')
+  sheet('answer',same?'想到一块儿了':'换个地方等你',
+   tag('放学后 · '+p.name)+'<p class="ml-hand">'+p.clue+'</p><div class="ml-hint">'+message+'</div>',
+   '<div class="ml-stack">'+(reply?btn('reply','生成回信码','ml-go'):'')+btn('visit',icon(p.icon)+' '+p.verb,reply?'':'ml-go')+
+    btn('write','我也留个座','ml-soft')+'</div><p class="ml-status" role="status"></p>')
+ }
+ function click(k){
+  if(k==='close')return ops.close()
+  if(k==='prev'&&back)return back()
+  if(k==='next')return letter()
+  if(step==='classroom'&&/^[bfrs]\d$/.test(k)){
+   let r=seat(o),i=+k[1]
+   if(k[0]==='s')o.sun=i
+   else if(k[0]==='r')o.id=row(r.b,r.f)[i].id
+   else {
+    const levels=row(k[0]==='b'?i:r.b,k[0]==='f'?i:r.f)
+    o.id=(levels.find(v=>v.j===r.j)||levels.at(-1)).id
+   }
+   return classroom(k)
+  }
+  if(/^n\d$/.test(k)&&step==='letter'){o.note=+k[1];return destination()}
+  if(/^t\d$/.test(k)){
+   if(step==='destination'){o.to=+k[1];return result()}
+   if(step==='guess'){o.guess=+k[1]+1;access='reply';return answered()}
+   return
+  }
+  if(k==='copy'||k==='link'){
+   const s=code(o),output=el('.ml-code')
+   const intro=o.guess?'给你的回信在老地方，回教室看看吧。':'给你留了最后一排靠窗的位置。猜猜放学去哪儿？'
+   const data=k==='link'?'回到吉林一中 · '+intro+'\n'+(o.guess?'回信码 ':'留座码 ')+s+'\n'+ops.web+'#seat='+s:s
+   return copyText(data).then(ok=>{if(output!==el('.ml-code'))return
+    if(!ok){const rr=document.createRange();rr.selectNodeContents(output);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(rr)}
+    msg(ok?(k==='link'?'文字和链接已复制，发给同桌吧。':'短码已复制。让同桌点「收纸条」。'):'长按上面的六位数复制，也可以直接截图。')
+   })
+  }
+  if(k==='preview')return receipt(o,result)
+  if(k==='sample')return receipt({id:'T3-3-10',note:1,to:0,sun:1,guess:0})
+  if(/^p\d$/.test(k))return refresh((buffer.length===6?'':buffer)+k[1])
+  if(k==='del')return refresh(buffer.slice(0,-1))
+  if(k==='accept'){
+   const v=parse(buffer)
+   if(v)return receipt(v)
+   msg(buffer.length===6?'请核对六位数，再试一次。':'还差 '+(6-buffer.length)+' 位。');return
+  }
+  if(k==='recent')return history()
+  if(/^h\d$/.test(k))return receipt(parse(last[+k[1]]),history)
+  if(k==='clear'){
+   if(!clearStep){clearStep=true;el('[data-ml=clear]').textContent='确认清空';return}
+   try{localStorage.removeItem(storage);read();msg('本机的纸条列表已清空。')}catch{msg('请检查是否允许本机存储。')}
+   return
+  }
+  if(k==='enter'||k==='walk'){
+   save(o)
+   return ops.enter({...o},k==='walk')
+  }
+  if(k==='visit')return ops.visit({...o})
+  if(k==='reply')return result()
+  if(k==='write')return compose(o?.id)
+ }
+ function key(e){
+  if(step!=='read'||e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return
+  const val=e.key
+  if(val==='Enter'&&e.target?.closest('button'))return
+  if(!/^\d$/.test(val)&&!['Backspace','Delete','Enter'].includes(val))return
+  e.preventDefault();e.stopPropagation()
+  click(val==='Enter'?'accept':val==='Delete'||val==='Backspace'?'del':'p'+val)
+ }
+ area.addEventListener('input',e=>{if(e.target.id==='mlDigits')refresh(e.target.value.replace(/[^0-9]/g,''))})
+ area.addEventListener('paste',e=>{
+  if(step!=='read')return
+  e.preventDefault()
+  const v=fromText(e.clipboardData?.getData('text/plain')||'')
+  if(v)refresh(v)
+  else msg('请只粘贴一张纸条的六位码。')
+ })
+ area.addEventListener('keydown',key)
+ area.addEventListener('click',e=>{
+  const b=e.target.closest('[data-ml]')
+  if(!b)return
+  e.preventDefault()
+  const done=click(b.dataset.ml)
+  done?.catch?.(()=>msg('暂时没能打开，请重试。'))
+ })
+ return {read,receipt,invalid,compose,arrived,reset(){buffer='';o=null;step='';back=null;last=[]}}
+}
+Object.assign(M,{panel,icon,save})
+})(window.JLSeatMail)
+
+
+;
 window.JLFrames={"gate":"roll/gate-3b85cd9f3228.jpg","badge":"roll/badge-52d019e047c5.jpg","sky":"roll/sky-cb04d76aca13.jpg","arc":"roll/arc-bc6f14f2ef20.jpg","hall":"roll/hall-defb3fea09e4.jpg","desk":"roll/desk-a82af58680be.jpg","note":"roll/note-d36bece36cff.jpg","between":"roll/between-e7fbc0085ae6.jpg","canopy":"roll/canopy-0ee0f0802995.jpg","bridge":"roll/bridge-3587fe1968ee.jpg","physics":"roll/physics-306efb4b62f0.jpg","west":"roll/west-3bdde3b930fe.jpg","shelves":"roll/shelves-71e88b537360.jpg","lunch":"roll/lunch-b0fa911fe3c2.jpg","prints":"roll/prints-58b986e74259.jpg","dome":"roll/dome-bb7c46ef6972.jpg","water":"roll/water-e84afdf86c4d.jpg","red":"roll/red-d58eba662aa8.jpg","shuttle":"roll/shuttle-0a69e6e1de30.jpg","spin":"roll/spin-23df7f824c0b.jpg","hoops":"roll/hoops-9226d91a5672.jpg","field":"roll/field-9452ab19be59.jpg","stage":"roll/stage-c24b0ea92014.jpg","sunset":"roll/sunset-7d933db9cec8.jpg"}
 ;
 window.JLCatalog={"bins":{"manifest":["assets/manifest-eccbb18a6500.bin",12202328,1],"E_shell":["assets/E_shell-a1998370ec2f.bin",677560,1],"E_f1":["assets/E_f1-ee2d9497e4ab.bin",42944,1],"furniture":["assets/furniture-2d483b63a7e6.bin",5874788,1],"G_shell":["assets/G_shell-fbc7b08792bd.bin",4642392,1],"windows":["assets/windows-e6988a4165c8.bin",2134672,1],"land":["assets/land-59e4dece077c.bin",22772568,1],"kit":["assets/kit-018019748efa.bin",6252592,1],"G_f1":["assets/G_f1-a3a157037f68.bin",1081760,1],"books":["assets/books-c4593c4475ae.bin",11409312,1],"G_f2":["assets/G_f2-4ac9a874aad1.bin",1074304,1],"G_f3":["assets/G_f3-7df1b0bbe8bd.bin",1063792,1],"G_f4":["assets/G_f4-0f1212aae71e.bin",1127216,1],"G_f5":["assets/G_f5-d94da9ad8145.bin",816240,1],"L_shell":["assets/L_shell-f39cab66b91c.bin",1810864,1],"L_f1":["assets/L_f1-53c56c35c13f.bin",463728,1],"L_f2":["assets/L_f2-4db6ecc22a98.bin",328744,1],"L_f3":["assets/L_f3-20e39efbc2eb.bin",327064,1],"L_f4":["assets/L_f4-e86d15eb01e8.bin",465320,1],"L_f5":["assets/L_f5-893f3b1e95f1.bin",174792,1],"T1_shell":["assets/T1_shell-cab49695e0f0.bin",2229920,1],"T1_f1":["assets/T1_f1-7a9307dc3347.bin",890624,1],"T1_f2":["assets/T1_f2-5b8898b1ee65.bin",926544,1],"T1_f3":["assets/T1_f3-920d0c08a342.bin",793424,1],"T1_f4":["assets/T1_f4-380306815ec9.bin",798296,1],"T1_f5":["assets/T1_f5-884b81b36806.bin",762792,1],"T2_shell":["assets/T2_shell-1f50ae01b69e.bin",2276432,1],"T2_f1":["assets/T2_f1-b796a186674c.bin",1070960,1],"T2_f2":["assets/T2_f2-ec192e0df828.bin",1337264,1],"T2_f3":["assets/T2_f3-e1c23ffa7599.bin",719712,1],"T2_f4":["assets/T2_f4-ffbd3e810665.bin",1166856,1],"T2_f5":["assets/T2_f5-bbff9bd279c3.bin",672080,1],"T3_shell":["assets/T3_shell-9b3c51dae3f5.bin",2257664,1],"T3_f1":["assets/T3_f1-f07b5c9d95dc.bin",927720,1],"T3_f2":["assets/T3_f2-78a2c4c73690.bin",966496,1],"T3_f3":["assets/T3_f3-ac92bce8235a.bin",843168,1],"T3_f4":["assets/T3_f4-02e2f60a9110.bin",848696,1],"T3_f5":["assets/T3_f5-6b05872696f6.bin",758984,1],"X_shell":["assets/X_shell-482d0a6ea54f.bin",2328376,1],"X_f1":["assets/X_f1-5926b83e2489.bin",783000,1],"X_f2":["assets/X_f2-7a94e5bad0cb.bin",985384,1],"X_f3":["assets/X_f3-180a23e3aa66.bin",805744,1],"X_f4":["assets/X_f4-fd9ca8d6f3a9.bin",857184,1],"D_shell":["assets/D_shell-078dc4766f8b.bin",866360,1],"D_f1":["assets/D_f1-cb7d2d519422.bin",523712,1],"D_f2":["assets/D_f2-a688d83cef8c.bin",492328,1],"D_f3":["assets/D_f3-46dc8b3e0055.bin",463016,1],"N_shell":["assets/N_shell-8c8f39b21583.bin",1749120,1],"N_f1":["assets/N_f1-55dd14aadd89.bin",337280,1],"N_f2":["assets/N_f2-87f2fab56f6d.bin",355752,1],"N_f3":["assets/N_f3-3eaf342ae2c4.bin",369736,1],"N_f4":["assets/N_f4-7810006da1ee.bin",393624,1],"N_f5":["assets/N_f5-67eb3ce8579c.bin",387256,1],"S_shell":["assets/S_shell-b459b9c5529f.bin",1553280,1],"S_f1":["assets/S_f1-1ae388db2ddb.bin",312800,1],"S_f2":["assets/S_f2-f47f7e6160ee.bin",331272,1],"S_f3":["assets/S_f3-58df4b7376dd.bin",345256,1],"S_f4":["assets/S_f4-a30b830c4e28.bin",369144,1],"S_f5":["assets/S_f5-92883ba290c0.bin",362776,1],"A_shell":["assets/A_shell-cd4f8cbaf9a6.bin",954664,1],"A_f1":["assets/A_f1-b8c45faf37f4.bin",247768,1],"A_f2":["assets/A_f2-6683af5ad50a.bin",292968,1],"A_f3":["assets/A_f3-441dd5c7bfe7.bin",376824,1],"A_f4":["assets/A_f4-cff6e30afd1f.bin",270960,1],"C_shell":["assets/C_shell-1097c336e4d9.bin",206344,1],"C_f1":["assets/C_f1-a3bc94e6967b.bin",38048,1],"P_f1":["assets/P_f1-9d3dd74d90a0.bin",42160,1],"P_shell":["assets/P_shell-ad4f3e85f3b7.bin",1535736,1],"P_f2":["assets/P_f2-a25d44b1616e.bin",29552,1],"P_f3":["assets/P_f3-b3cfb54e3bb6.bin",95504,1],"K_shell":["assets/K_shell-3eba4a17abd3.bin",1846032,1],"K_f1":["assets/K_f1-514521189ddb.bin",1449056,1],"K_f2":["assets/K_f2-9c4f82a4e2ce.bin",511648,1],"KW_shell":["assets/KW_shell-0f124bece262.bin",283776,1],"KW_f1":["assets/KW_f1-988a0ec2a57a.bin",1605864,1],"KE_shell":["assets/KE_shell-09f71dcb4b58.bin",219992,1],"KE_f1":["assets/KE_f1-a3dd53538caa.bin",539296,1],"Y_shell":["assets/Y_shell-3402ee99ad56.bin",692544,1],"Y_f1":["assets/Y_f1-6ac1425589a1.bin",412528,1],"Y_f2":["assets/Y_f2-4b57994e8976.bin",159776,1],"H_shell":["assets/H_shell-ecba110da525.bin",1038144,1],"H_f1":["assets/H_f1-756bc1bc134b.bin",187352,1],"H_f2":["assets/H_f2-9d834ae0c00e.bin",15504,1],"F_shell":["assets/F_shell-881650d1ed97.bin",366192,1],"F_f1":["assets/F_f1-13f3e8013810.bin",240080,1],"U_shell":["assets/U_shell-574e2fcb3273.bin",194480,1],"U_f1":["assets/U_f1-12731f10c409.bin",54368,1],"B_f1":["assets/B_f1-57ad784b26e9.bin",475320,1],"B_shell":["assets/B_shell-96b8f7480661.bin",1149792,1],"B_f2":["assets/B_f2-7f79cd38419c.bin",10608,1],"R_shell":["assets/R_shell-9192fb4828af.bin",3927648,1],"R_f2":["assets/R_f2-fcec5e55273c.bin",148056,1],"R_f1":["assets/R_f1-4c6df5a1934e.bin",1304488,1],"R_f5":["assets/R_f5-da2207d3248d.bin",4080,1],"R_f3":["assets/R_f3-2c28b7f9c949.bin",89104,1],"R_f4":["assets/R_f4-c2f9df501680.bin",39440,1],"trees":["assets/trees-f6c12f102355.bin",1446796,1],"distance":["assets/distance-f609a7418c0c.bin",2493980,1],"bake":["assets/bake-357f30d7e2b7.bin",16777216,1],"paint8":["assets/paint8-f4f82def4992.bin",4194304,1],"mate-flight":["assets/mate-flight-a391981426c6.bin",41916,1],"mate-frog":["assets/mate-frog-779146b7d60e.bin",518488,1],"mate-student":["assets/mate-student-5c200f7fdba8.bin",188108,1],"mate-pigeon":["assets/mate-pigeon-b74269105286.bin",498272,1],"mate-host4":["assets/mate-host4-d0bed139e3b2.bin",2560824,1],"mate-easy4":["assets/mate-easy4-e1dafc47606a.bin",1443064,1],"mate-host5":["assets/mate-host5-d338a0d3b5a3.bin",1828912,1],"mate-easy5":["assets/mate-easy5-d338a0d3b5a3.bin",1828912,1],"mate-host6":["assets/mate-host6-712d1c00cbca.bin",4508104,1],"mate-easy6":["assets/mate-easy6-8b4438763567.bin",2542464,1],"mate-host7":["assets/mate-host7-981d4d181f9e.bin",2707296,1],"mate-easy7":["assets/mate-easy7-4dbd6aa4049d.bin",1532704,1],"mate-host8":["assets/mate-host8-ecf8d4f10f56.bin",4152304,1],"mate-easy8":["assets/mate-easy8-195fdeb4c2a3.bin",2403272,1],"mate-host224":["assets/mate-host224-6d9048969ec8.bin",2709864,1],"mate-easy224":["assets/mate-easy224-7ac777f5108d.bin",1508856,1],"mate-host226":["assets/mate-host226-485b5a47f469.bin",4657144,1],"mate-easy226":["assets/mate-easy226-903005266a7f.bin",2608256,1],"mate-host254":["assets/mate-host254-4f70e959fd83.bin",2560824,1],"mate-easy254":["assets/mate-easy254-bdf84d799994.bin",1443064,1],"mate-host256":["assets/mate-host256-adf9bc5d3671.bin",4508104,1],"mate-easy256":["assets/mate-easy256-7da908e1b889.bin",2542464,1],"mate-host257":["assets/mate-host257-c1031391cc00.bin",2707296,1],"mate-easy257":["assets/mate-easy257-3a90f8be584f.bin",1532704,1],"mate-host258":["assets/mate-host258-a01e33e7360d.bin",4152304,1],"mate-easy258":["assets/mate-easy258-59c36b2e22c3.bin",2403272,1],"mate-host2504":["assets/mate-host2504-88f9137401cb.bin",2709864,1],"mate-easy2504":["assets/mate-easy2504-30eb02705945.bin",1508856,1],"mate-host2506":["assets/mate-host2506-b3cc23144c73.bin",4657144,1],"mate-easy2506":["assets/mate-easy2506-9b91b1a73ca0.bin",2608256,1],"mate-host204":["assets/mate-host204-d0528c36c98b.bin",2560824,1],"mate-easy204":["assets/mate-easy204-fc0f2bbacce8.bin",1443064,1],"mate-host206":["assets/mate-host206-0994d9400feb.bin",4508104,1],"mate-easy206":["assets/mate-easy206-9ae8c57c6553.bin",2542464,1],"mate-host207":["assets/mate-host207-e545af097d0e.bin",2707296,1],"mate-easy207":["assets/mate-easy207-3b717580f3f4.bin",1532704,1],"mate-host208":["assets/mate-host208-86b4c3a88297.bin",4152304,1],"mate-easy208":["assets/mate-easy208-ae8af6c8497c.bin",2403272,1],"mate-host2204":["assets/mate-host2204-e9d173895f95.bin",2560824,1],"mate-easy2204":["assets/mate-easy2204-e36c643c5888.bin",1443064,1],"mate-host2206":["assets/mate-host2206-58aa419d2040.bin",4508104,1],"mate-easy2206":["assets/mate-easy2206-bf2942134cb6.bin",2542464,1],"mate-host2207":["assets/mate-host2207-64b6970a1a62.bin",2707296,1],"mate-easy2207":["assets/mate-easy2207-9f759522e7b2.bin",1532704,1],"mate-host2208":["assets/mate-host2208-7c054de9b1e3.bin",4152304,1],"mate-easy2208":["assets/mate-easy2208-1f281c6c31b5.bin",2403272,1],"mate-host234":["assets/mate-host234-1038de0b2e27.bin",2560824,1],"mate-easy234":["assets/mate-easy234-0498a58ad49e.bin",1443064,1],"mate-host236":["assets/mate-host236-223971b1cda2.bin",4508104,1],"mate-easy236":["assets/mate-easy236-ca8b835acf24.bin",2542464,1],"mate-host237":["assets/mate-host237-e545af097d0e.bin",2707296,1],"mate-easy237":["assets/mate-easy237-3b717580f3f4.bin",1532704,1],"mate-host238":["assets/mate-host238-86b4c3a88297.bin",4152304,1],"mate-easy238":["assets/mate-easy238-ae8af6c8497c.bin",2403272,1],"mate-host2307":["assets/mate-host2307-e545af097d0e.bin",2707296,1],"mate-easy2307":["assets/mate-easy2307-3b717580f3f4.bin",1532704,1],"mate-host2308":["assets/mate-host2308-86b4c3a88297.bin",4152304,1],"mate-easy2308":["assets/mate-easy2308-ae8af6c8497c.bin",2403272,1],"mate-host244":["assets/mate-host244-e015e61fa319.bin",2560824,1],"mate-easy244":["assets/mate-easy244-f3c19e5bad27.bin",1443064,1],"mate-host246":["assets/mate-host246-9a4d1c85b94c.bin",4508104,1],"mate-easy246":["assets/mate-easy246-1c5acd978f55.bin",2542464,1],"mate-host247":["assets/mate-host247-97fc71f5330e.bin",2707296,1],"mate-easy247":["assets/mate-easy247-84c9f97dc0e1.bin",1532704,1],"mate-host248":["assets/mate-host248-b0bc741e90c9.bin",4152304,1],"mate-easy248":["assets/mate-easy248-a10faaf07821.bin",2403272,1],"mate-host2407":["assets/mate-host2407-97fc71f5330e.bin",2707296,1],"mate-easy2407":["assets/mate-easy2407-84c9f97dc0e1.bin",1532704,1],"mate-host2408":["assets/mate-host2408-b0bc741e90c9.bin",4152304,1],"mate-easy2408":["assets/mate-easy2408-a10faaf07821.bin",2403272,1],"audio":["assets/audio-e1fdcd156e66.bin",1206621,0],"mate-calls":["assets/mate-calls-c110c4364752.bin",36612,0]},"images":{"tiles":["assets/tiles0-f39d446943da.webp","assets/tiles1-0a68824cad1b.webp","assets/tiles2-626f4f97352c.webp","assets/tiles3-fee3fc2c91ac.webp","assets/tiles4-0f49244e9408.webp","assets/tiles5-4516bf59996f.webp","assets/tiles6-3e2d0f7477a8.webp","assets/tiles7-af873588dfea.webp","assets/tiles8-24888dad15fd.webp","assets/tiles9-776cb3c60907.webp","assets/tiles10-8cab569e8169.webp"],"graphic":["assets/graphic0-4f9cbe5e63b2.webp","assets/graphic1-986f2bfea743.webp","assets/graphic2-f5b16536b1b9.webp"],"foliage":["assets/foliage0-5bcb77c04965.webp","assets/foliage1-ee9070dabd3e.webp"],"paint":["assets/paint0-5b1de559e8df.png"],"mate-crest4":"assets/mate-crest4-a940c5d20500.png","mate-crest6":"assets/mate-crest6-c3223ce799e0.png","mate-crest7":"assets/mate-crest7-91b0eec4b2ad.png","mate-crest8":"assets/mate-crest8-33592f27f1ba.png","mate-crest224":"assets/mate-crest224-208eb83ae72b.png","mate-crest226":"assets/mate-crest226-2b6c3c8a323e.png","mate-crest254":"assets/mate-crest254-41f87c4b47eb.png","mate-crest256":"assets/mate-crest256-6d3e5e058d3a.png","mate-crest257":"assets/mate-crest257-46f34de5a457.png","mate-crest258":"assets/mate-crest258-041288bd61a1.png","mate-crest2504":"assets/mate-crest2504-67fc50148579.png","mate-crest2506":"assets/mate-crest2506-da47c8896f88.png","mate-crest204":"assets/mate-crest204-dd4b2f871aff.png","mate-crest206":"assets/mate-crest206-61b27309578e.png","mate-crest207":"assets/mate-crest207-568c79499eda.png","mate-crest208":"assets/mate-crest208-923734def2d2.png","mate-crest2204":"assets/mate-crest2204-97dca7ea9c38.png","mate-crest2206":"assets/mate-crest2206-0ebee6fae793.png","mate-crest2207":"assets/mate-crest2207-101a6cec4bda.png","mate-crest2208":"assets/mate-crest2208-848cc98de07e.png","mate-crest234":"assets/mate-crest234-5f1d2ab7402a.png","mate-crest236":"assets/mate-crest236-2fc30f26da61.png","mate-crest237":"assets/mate-crest237-81ee2cb8cc46.png","mate-crest238":"assets/mate-crest238-09bd9a31ba31.png","mate-crest2307":"assets/mate-crest2307-1c3bbc04cebd.png","mate-crest2308":"assets/mate-crest2308-c6b0a39fe3a5.png","mate-crest244":"assets/mate-crest244-c35e73d5ca4a.png","mate-crest246":"assets/mate-crest246-0c45b811b57d.png","mate-crest247":"assets/mate-crest247-9db746e02f88.png","mate-crest248":"assets/mate-crest248-e29f9441b6d6.png","mate-crest2407":"assets/mate-crest2407-4ee4dc91c2a9.png","mate-crest2408":"assets/mate-crest2408-c3de08dbc6a8.png"},"sounds":{"audio":[["yard",0,600547],["room",600547,348569],["sole0",949116,4014],["sole1",953130,4014],["sole2",957144,4014],["sole3",961158,4014],["sole4",965172,4014],["sole5",969186,4014],["sole6",973200,4014],["sole7",977214,4014],["door",981228,8821],["close",990049,7567],["light",997616,4432],["off",1002048,5477],["curtain",1007525,13000],["book",1020525,11119],["page",1031644,11537],["seat",1043181,12582],["stand",1055763,10075],["chalk",1065838,2551],["wipe",1068389,5268],["bell",1073657,75233],["laugh",1148890,57731]],"mate-calls":[["coo",0,19628],["wings",19628,10604],["seeds",30232,6380]]},"groups":{"assets/frontA-731d2b4c2ef5.bin":[978114,[["assets/G_shell-fbc7b08792bd.bin",0,270437],["assets/R_shell-9192fb4828af.bin",270437,152628],["assets/L_shell-f39cab66b91c.bin",423065,111106],["assets/T1_shell-cab49695e0f0.bin",534171,102192],["assets/P_shell-ad4f3e85f3b7.bin",636363,93492],["assets/H_shell-ecba110da525.bin",729855,75436],["assets/E_shell-a1998370ec2f.bin",805291,54081],["assets/A_shell-cd4f8cbaf9a6.bin",859372,50599],["assets/D_shell-078dc4766f8b.bin",909971,36410],["assets/KW_shell-0f124bece262.bin",946381,17554],["assets/KE_shell-09f71dcb4b58.bin",963935,14179]]],"assets/frontB-017628caef51.bin":[812649,[["assets/K_shell-3eba4a17abd3.bin",0,194912],["assets/X_shell-482d0a6ea54f.bin",194912,124696],["assets/T2_shell-1f50ae01b69e.bin",319608,109192],["assets/T3_shell-9b3c51dae3f5.bin",428800,101044],["assets/N_shell-8c8f39b21583.bin",529844,76456],["assets/S_shell-b459b9c5529f.bin",606300,72892],["assets/B_shell-96b8f7480661.bin",679192,50729],["assets/Y_shell-3402ee99ad56.bin",729921,37582],["assets/F_shell-881650d1ed97.bin",767503,18785],["assets/C_shell-1097c336e4d9.bin",786288,15505],["assets/U_shell-574e2fcb3273.bin",801793,10856]]],"assets/cloth-e8b8c464d0ee.bin":[1157990,[["assets/tiles0-f39d446943da.webp",0,526],["assets/tiles1-0a68824cad1b.webp",526,4112],["assets/tiles2-626f4f97352c.webp",4638,78894],["assets/tiles3-fee3fc2c91ac.webp",83532,83254],["assets/tiles4-0f49244e9408.webp",166786,74562],["assets/tiles5-4516bf59996f.webp",241348,23818],["assets/tiles6-3e2d0f7477a8.webp",265166,52020],["assets/tiles7-af873588dfea.webp",317186,63320],["assets/tiles8-24888dad15fd.webp",380506,81756],["assets/tiles9-776cb3c60907.webp",462262,50442],["assets/tiles10-8cab569e8169.webp",512704,10368],["assets/graphic1-986f2bfea743.webp",523072,30930],["assets/graphic2-f5b16536b1b9.webp",554002,5300],["assets/foliage0-5bcb77c04965.webp",559302,527944],["assets/foliage1-ee9070dabd3e.webp",1087246,70744]]]}}
@@ -2956,16 +3276,19 @@ function classGates(room,c,axes){
  const [X,Y,Z,W,D,ang]=room.rect
  if(ang!==0||W<7||D<7||!room.h)return null
  const [x,y,z]=c.p,A=X-W*.5,B=X+W*.5,C=Y-D*.5,F=Y+D*.5
- if(Math.min(x-A,B-x,y-C,F-y,z-Z,Z+room.h-z)<.44)return null
+ const clear=min(x-A,B-x,y-C,F-y,z-Z,Z+room.h-z)
+ // 后排环看时，第三人称相机经常停在离墙约 0.27 米的位置。
+ // 靠近内墙时缩小允许的复用位移，始终留在墙内且保证开口的斜率分母为正。
+ if(clear<.224)return null
  const planes=[]
- // 角度、视点和门框的预留量覆盖主批次允许复用的 .13 m 位移和 1.64° 转头。
+ // 角度、视点和门框的预留量覆盖主批次允许复用的 .13 m 位移和 2.3° 转头。
  const gate=(face,lo,hi,z0,z1)=>{
   const d=face<0?y-C:F-y
   const x0=lo-x-.115,x1=hi-x+.115,h0=Z+z0-z-.115,h1=Z+z1-z+.115
   const reach=Math.hypot(Math.max(-x0,x1),d,Math.max(-h0,h1))
   for(let i=0;i<35;i+=7){
    const a=axes[i],b=axes[i+1],g=axes[i+2]
-   if(a*(a<0?x0:x1)+b*face*d+g*(g<0?h0:h1)+(.225+.053*reach)*axes[i+6]<0)return
+   if(a*(a<0?x0:x1)+b*face*d+g*(g<0?h0:h1)+(.225+.063*reach)*axes[i+6]<0)return
   }
   const low=t=>(t-.15)/(t<.15?d-.15:d+.15)
   const high=t=>(t+.15)/(t>-.15?d-.15:d+.15)
@@ -2975,7 +3298,7 @@ function classGates(room,c,axes){
  gate(1,A+.479,A+1.717,0,2.808)
  gate(1,B-1.714,B-.476,0,2.808)
  gate(1,A+1.716,B-1.713,2.269,2.807)
- return {x:X,y:Y,z:Z+room.h*.5,w:W*.5+.24,d:D*.5+.24,h:room.h*.5+.24,planes}
+ return {x:X,y:Y,z:Z+room.h*.5,w:W*.5+.24,d:D*.5+.24,h:room.h*.5+.24,planes,travel:min(.13,clear-.178)}
 }
 function passGate(h,b,x,y,z){
  if(abs(b[0]-h.x)<=h.w+b[3]&&abs(b[1]-h.y)<=h.d+b[4]&&abs(b[2]-h.z)<=h.h+b[5])return true
@@ -2990,12 +3313,47 @@ function passGate(h,b,x,y,z){
  }
  return false
 }
-// 先对紧凑数组做保守预选。离开平移、视角或变焦余量前可复用。
+// 先对紧凑数组做保守预选。
+// 采用刷新周期的整数倍来出帧。用较短的一组间隔估计设备刷新，
+// 避免偶发的长帧把 60 Hz 设备判断成 30 Hz。GPU 忙时仍由围栏让出主线程。
+class Cadence{
+ constructor(){
+  this.times=new Float32Array(24);this.i=0;this.previous=0
+  this.set(1000/60)
+ }
+ set(ms){
+  this.period=ms
+  const full=Math.max(1,Math.ceil(1000/(ms*63)))
+  const low=Math.max(1,Math.ceil(1000/(ms*31.5)))
+  this.active=1000/(ms*full);this.eco=1000/(ms*low)
+  // 留出小幅时间戳抖动，但前一个回调不能误触发。
+  this.fast=Math.max(13.86,ms*full-Math.min(ms*.36,3.3))
+  this.slow=Math.max(29.73,ms*low-Math.min(ms*.36,3.3))
+ }
+ sample(t){
+  const dt=t-this.previous;this.previous=t
+  if(dt<3.4||dt>45)return
+  const a=this.times
+  a[this.i++]=dt
+  if(this.i===a.length){
+   this.i=0;a.sort()
+   const unit=(a[4]+a[5]+a[6]+a[7])*.25
+   // 丢了一半回调时也继续尝试下一次刷新，不能自己永久锁到半速。
+   if(Math.abs(unit-this.period)>Math.max(.28,unit*.028))this.set(unit)
+  }
+ }
+ gap(eco){
+  // 低刷设备上即使估计值临时偏低，快速档也允许下一轮刷新。
+  return eco?Math.min(39.9,this.slow):Math.min(19.3,this.fast)
+ }
+}
+// 离开平移、视角或变焦余量前可复用。
 // 预选只排除必定看不到的对象，保留原精确筛选顺序，供主视角、镜面、阴影各自使用。
 class Candidates {
  constructor(data,delay=false){
   this.records=new Float64Array(data.length*13)
   this.bins=[];this.all=new Uint32Array(data.length)
+  this.loaded=new Uint8Array(data.length);this.changes=0
   this.far=[]
   if(!delay)this.append(data,0,data.length)
  }
@@ -3016,6 +3374,31 @@ class Candidates {
   }
   if(until===this.all.length)this.far=Uint32Array.from(far)
  }
+ change(nodes,active){
+  for(let i=0;i<nodes.length;i++)this.loaded[nodes[i].id]=active
+  this.changes++
+ }
+ // 转头与框景时不必反复检查全校约七万件物体。以视点为中心多留 12 米，
+ // 再加一次视锥复用的余量。原来的精确距离与视锥判定仍逐项执行。
+ local(x,y,z,q,scale){
+  const p=this.pool
+  if(p&&p.rev===this.changes&&p.q===q&&max(abs(x-p.x),abs(y-p.y),abs(z-p.z))<=12)return p
+  const ids=p?.ids||new Uint32Array(this.all.length),a=this.records
+  const live=this.loaded
+  let n=0
+  for(let j=0;j<live.length;j++){
+   if(this.changes&&!live[j])continue
+   const i=j*13,k=a[i+10],upper=(k<0?-k:k*scale)+17
+   const dx=abs(a[i+4]-x)-a[i+7]
+   if(dx>upper)continue
+   const dy=abs(a[i+5]-y)-a[i+8]
+   if(dy>upper)continue
+   const dz=abs(a[i+6]-z)-a[i+9]
+   if(dz>upper||max(dx,dy,dz,0)+17<a[i+11]*scale)continue
+   ids[n++]=j
+  }
+  return this.pool={ids,n,x,y,z,q,rev:this.changes}
+ }
  list(c,pass,q,scale,span){
   if(this.off)return this.all
   if(pass===2)return this.far
@@ -3023,13 +3406,17 @@ class Candidates {
   const F=c.fw,U=c.up,R=c.right,fx=c.tx,fy=c.ty
   const B=this.bins[pass]??(this.bins[pass]={result:new Uint32Array(this.all.length)})
   const prior=B.cam,limit=pass===1?4.9:3.97
-  if(prior&&q===B.q&&hypot(prior.p[0]-x,prior.p[1]-y,prior.p[2]-z)<=limit){
+  if(prior&&this.changes===B.rev&&q===B.q&&hypot(prior.p[0]-x,prior.p[1]-y,prior.p[2]-z)<=limit){
    if(pass===1||c.f<=prior.f&&abs(prior.tx-fx)<=.027&&abs(prior.ty-fy)<=.027&&dot(prior.fw,F)>.9968&&dot(prior.up,U)>.9968&&dot(prior.right,R)>.9968)return B.selected
   }
-  B.cam={...c,p:c.p.slice()};B.q=q
+  B.cam={...c,p:c.p.slice()};B.q=q;B.rev=this.changes
   let n=0
   const result=B.result
-  for(let i=0,j=0;i<a.length;i+=13,j++){
+  const small=this.all.length<5000
+  const p=small?null:this.local(x,y,z,q,scale)
+  const total=small?this.all.length:p.n
+  for(let z0=0;z0<total;z0++){
+   const j=small?z0:p.ids[z0],i=j*13
    const d=max(abs(a[i+4]-x)-a[i+7],abs(a[i+5]-y)-a[i+8],abs(a[i+6]-z)-a[i+9],0)
    const maxD=a[i+10]
    if(d>(maxD<0?-maxD:maxD*scale)+limit||d+limit<a[i+11]*scale)continue
@@ -3431,6 +3818,7 @@ class Engine{
    g.vertexAttribPointer(3,4,g.UNSIGNED_BYTE,true,28,m.vaoOffset+24)
    g.bindBuffer(g.ARRAY_BUFFER,this.inst)
    for(let j=4;j<7;j++)g.vertexAttribDivisor(j,1)
+   this.visible.change(this.db.nodeGroups[i],1)
    m.vao=vao;m.groupRef=r;m.prevOff=-1;m.step=stride;m.indexType=short?g.UNSIGNED_SHORT:g.UNSIGNED_INT
   }
   g.bindVertexArray(null)
@@ -3442,6 +3830,7 @@ class Engine{
   for(let i of r.keys){
    let m=this.db.meshes[i]
    if(m.vao)g.deleteVertexArray(m.vao)
+   this.visible.change(this.db.nodeGroups[i],0)
    m.vao=null;m.groupRef=null
   }
   g.deleteBuffer(r.vbo);g.deleteBuffer(r.ibo)
@@ -3563,8 +3952,8 @@ class Engine{
   const staticScene=main&&!w.motion?.size
   if(staticScene&&last&&last.rev===w.revision&&last.q===q&&last.room===this.room?.id){
    const t=last.c
-   if(c.tx===t.tx&&c.ty===t.ty&&c.f===t.f&&hypot(px-t.p[0],py-t.p[1],pz-t.p[2])<(last.gated?.13:.62)&&
-      dot(t.fw,c.fw)>.99959&&dot(t.up,c.up)>.99959&&dot(t.right,c.right)>.99959){
+   if(c.tx===t.tx&&c.ty===t.ty&&c.f===t.f&&hypot(px-t.p[0],py-t.p[1],pz-t.p[2])<last.travel&&
+      dot(t.fw,c.fw)>.99921&&dot(t.up,c.up)>.99921&&dot(t.right,c.right)>.99921){
     if(this.shoal?.active)this.shoal.reuse(this)
     this.reuse=last;this.stats.reused=1;this.stats.candidates=last.count;this.stats.gateCut=last.skipped
     return
@@ -3599,7 +3988,7 @@ class Engine{
    }else{
     if(clip&&md!=='door'){
      const x=b[0]-px,y=b[1]-py,z=b[2]-pz
-     const margin=staticScene?1.125+.044*(sqrt(x*x+y*y+z*z)+r):.4
+     const margin=staticScene?1.125+.056*(sqrt(x*x+y*y+z*z)+r):.4
      if(!within(clip,b,x,y,z,margin))continue
     }else if((shadow===0||shadow===3)&&!inView(c,b,r+.255))continue
     let d=(md==='tree'||md==='leafFar'||md==='car'||md==='carFar')?Math.max(0,abs(o.x-px),abs(o.y-py),abs(o.z-pz)-6):Math.max(0,abs(b[0]-px)-b[3],abs(b[1]-py)-b[4],abs(b[2]-pz)-b[5])
@@ -3680,7 +4069,7 @@ class Engine{
    this.solid.sort((i,j)=>d[i]-d[j]);this.cut.sort((i,j)=>d[i]-d[j])
   }
   if(!shadow)this.stats.gateCut=skipped
-  if(staticScene)this.reuse={c:{...c,p:c.p.slice()},q,room:roomId,rev:w.revision,count:selected.length,gated:!!gates,skipped}
+  if(staticScene)this.reuse={c:{...c,p:c.p.slice()},q,room:roomId,rev:w.revision,count:selected.length,gated:!!gates,travel:gates?.travel??.83,skipped}
  }
  batchDraw(i,alpha=false){
   const g=this.gl,m=this.db.meshes[i],cnt=this.counters[i]
@@ -3946,8 +4335,8 @@ class Engine{
 
  }
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={Candidates,prepare,Engine,camera,unfoldMesh}
-scope.JLRender={Engine,camera,shader,warm,initial,context,yieldWork,readDB,loadFile,decompress,nextFrame,unit,distTo}
+if(typeof module!=='undefined'&&module.exports)module.exports={Cadence,Candidates,prepare,Engine,camera,unfoldMesh}
+scope.JLRender={Cadence,Engine,camera,shader,warm,initial,context,yieldWork,readDB,loadFile,decompress,nextFrame,unit,distTo}
 })(globalThis)
 
 ;
@@ -5003,7 +5392,7 @@ class Hub{
    await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))
    if(!this.loaded){
     await new Promise((ok,no)=>{
-     const s=document.createElement('script');s.src="addons/practice-c7bff279d93b.js"
+     const s=document.createElement('script');s.src="addons/practice-243048b5010d.js"
      s.onload=()=>{s.remove();this.loaded?ok():no(new Error('单人包未就绪'))}
      s.onerror=()=>{s.remove();no(new Error('网络连接出现问题'))}
      document.head.appendChild(s)
@@ -6927,7 +7316,7 @@ class Cast{
   this.draftCoat=this.coat;this.draftRed=this.red
   this.card=JLPortrait.style(state.style)
   this.third=!!state.third
-  this.face=w.a;this.zoom=3.18;this.arm=this.zoom
+  this.face=w.a;this.zoom=Number.isFinite(state.zoom)?clamp(state.zoom,1.48,6.65):3.18;this.arm=this.viewZoom=this.zoom
   this.clock=0;this.pose=new Pose();this.preview=new Pose();this.serial=0
   this.hero=null;this.birds=null;this.rigs={};this.act='';this.age=0
   this.ready=false;this.shown=false;this.withBirds=false;this.drawer=false
@@ -6941,7 +7330,7 @@ class Cast{
  }
  cut(){return this.year===2020?20:this.year===2022?(this.coat?22:220):this.year===2023?(this.red&&this.id>=7?230:23):this.year===2024?(this.red&&this.id>=7?240:24):this.year===2025?(this.coat?250:25):21}
  wornLabel(){if(!frog(this.id)&&this.card.surface&&!this.card.school)return '我的形象　·　照片穿搭';return wearInfo(this.year,this.id,this.coat,this.red).toast}
- saved(){return {suit:this.id,year:this.year,third:this.third,...(this.mark(6,this.card)||this.card.height!==177?{style:JLPortrait.safe(this.card)}:{}),...(this.coat?{coat:true}:{}),...(this.red?{red:true}:{})}}
+ saved(){return {suit:this.id,year:this.year,third:this.third,zoom:this.zoom,...(this.mark(6,this.card)||this.card.height!==177?{style:JLPortrait.safe(this.card)}:{}),...(this.coat?{coat:true}:{}),...(this.red?{red:true}:{})}}
  init(){
   if(this.ready)return
   const g=this.g
@@ -7043,7 +7432,7 @@ class Cast{
   const w=this.w
   this.last=w.p.slice();this.face=w.pose>=0?w.db.actions[w.pose].a:w.a;this.sat=w.pose<0?0:1
   this.sound.giggle?.stop()
-  this.stage=this.speed=this.slope=0;this.pose.clip='';this.arm=this.zoom;this.act=''
+  this.stage=this.speed=this.slope=0;this.pose.clip='';this.arm=this.viewZoom=this.zoom;this.act=''
   this.flock.pick(w)
   if(this.flock.site)this.prepareBirds()
  }
@@ -7090,7 +7479,8 @@ class Cast{
   this.ensure(hero,this.r.q===0)
   const sitting=w.pose>=0
   const a=w.a,angle=clamp(w.pitch-(sitting?.241:.204),-1.148,1.023)
-  const reach=sitting?min(this.zoom,2.24):w.fly?this.zoom+.762:this.zoom
+  this.viewZoom=fade(this.viewZoom,this.zoom,1-exp(-dt*19))
+  const reach=sitting?min(this.viewZoom,2.24):w.fly?this.viewZoom+.762:this.viewZoom
   const off=sitting?.533:w.fly?.162:.31
   const target=[w.p[0],w.p[1],w.eyeZ-(sitting?-.16:w.fly?.562:.24)]
   const boom=[-cos(a)*cos(angle)*reach+off*sin(a),-sin(a)*cos(angle)*reach-off*cos(a),-sin(angle)*reach]
@@ -8182,11 +8572,13 @@ const {cos,sin,hypot,PI,min,max,abs}=Math,view=$('view')
 const args=new URLSearchParams(location.search)
 let panoBack=null
 const defaultTouch=matchMedia('(pointer:coarse)').matches
-const flags={touch:defaultTouch,pad:false,info:false,perf:false,hidden:false,run:false,paused:false,active:false}
+const flags={touch:defaultTouch,eco:false,pad:false,info:false,perf:false,hidden:false,run:false,paused:false,active:false}
 let db,w,renderer,sound,folio,court,cast,shoal,atelier,souvenir,profile,keyName,cached={},ready=false,panel='',timer,playing=null,recent=[],keys=new Set(),dx=0,dy=0,rise=0
 let frames=0,stats=[],prev=0,quality=Number(args.get('quality')||1),scale=1,duskGoal=0,labels=[],current=[],pickIndex=0,anchor=0,activeK='T1',activeF=3,group='全部',hasInk={},placing=false,fromGate=false
 const native={w:0,h:0},allowLoop=!args.has('pause')
-const minRefresh=[24,30,48].includes(+args.get('hz'))?1000/(+args.get('hz'))-1.1:14.4
+const cadence=new JLRender.Cadence()
+const lockRate=[24,30,48,60].includes(+args.get('hz'))?+args.get('hz'):0
+const frameGoal=()=>lockRate||Math.min(flags.eco?30:60,flags.eco?cadence.eco:cadence.active)
 function loopSafe(fn){return (...args)=>{try{return fn(...args)}catch(e){console.warn(e.message)}}}
 const read=loopSafe((key)=>JSON.parse(localStorage.getItem(key)))
 const write=loopSafe((key,v)=>localStorage.setItem(key,JSON.stringify(v)))
@@ -8243,7 +8635,7 @@ function remember(){
 function storePos(){
  if(!ready)return
  const value={states:w.toJSON(),quality:budget.level===1&&!budget.defer?renderer.q:quality,dusk:duskGoal,silent:sound.silent,ink:hasInk,actor:cast?.saved()}
- value.walkInput={pad:flags.pad,touch:flags.touch,coarse:defaultTouch,run:flags.run}
+ value.walkInput={turn:stride.turn,walk:stride.walk,fly:stride.fly,goal:atlas.mark,eco:flags.eco,pad:flags.pad,touch:flags.touch,coarse:defaultTouch,run:flags.run}
  if(flags.active&&!atCover)value.position=remember()
  else if(cached?.position)value.position=cached.position
  cached=profile.stamp(value);write(keyName,cached)
@@ -8271,7 +8663,9 @@ function goActive(){
 function close(){
  if(atelier?.visible)atelier.close()
  wake()
+ if(panel==='mailDesk')atDesk?.closed()
  if(panel==='writer')saveInk()
+ if(panel==='atlas')atlas.release()
  if(panel==='wardrobe')cast.close()
  if(panel)$(panel).hidden=true
  $('veil').hidden=true;panel='';keys.clear();dx=dy=rise=0
@@ -8286,6 +8680,7 @@ function open(id){
  unlock()
  panel=id;$(id).hidden=false;$('veil').hidden=false;keys.clear();dx=dy=rise=0
  if(id==='map')map()
+ if(id==='atlas')atlas.show()
  if(id==='more')settings()
  if(id==='wardrobe')cast.open()
  if(id==='trips')fillTrips()
@@ -8382,6 +8777,11 @@ function updateUI(){
  folio?.sync()
 }
 function settings(){
+ for(const id of ['walk','fly','turn']){
+  $(id+'Gain').value=String(Math.round(100*stride[id]))
+  $(id+'Label').textContent=$(id+'Gain').value+'%'
+ }
+ for(const b of document.querySelectorAll('[data-cadence]'))b.setAttribute('aria-pressed',String((b.dataset.cadence==='save')===flags.eco))
  document.querySelectorAll('[data-quality]').forEach(t=>t.classList.toggle('on',Number(t.dataset.quality)===quality))
  $('qualityRow').querySelector('small').textContent=budget.level>1?'已暂用流畅 · 恢复后用':'显示质量'
  $('evidence').textContent=flags.info?'关闭资料标注':'打开资料标注'
@@ -8426,6 +8826,7 @@ function stand(){
  if(w.stand()){sound.play('stand');tell('已起身',1160);storeLater();updateUI()}
 }
 function use(){
+ haltStride()
  if(w.hop)return
  if(playing)take()
  if(w.fly){tell('先落地，再靠近门、座位或物品。');return}
@@ -8462,6 +8863,7 @@ function cycle(){
 }
 function toggleFly(){
  if(w.hop)return
+ resetThumbs()
  if(playing)take(false)
  if(w.pose>=0)w.stand()
  if(w.fly){
@@ -8513,6 +8915,7 @@ function status(){
  if(w.pose>=0)desc='已落座　·　'+desc
  if(w.fly&&!desc.includes('飞行'))desc='飞行　·　'+desc
  $('where').textContent=title;$('here').textContent=desc
+ atlas.follow()
  if(flags.info){
   const q=$('facts')
   q.innerHTML=''
@@ -8530,6 +8933,278 @@ async function toStairs(k='T1',level=3){
  if(entry)await placeIn(entry)
  else{open('map');tell('请从楼层地图中选教学楼')}
 }
+// 自由选点沿用总图和碰撞数据。地图北向朝上，只有转为 SVG 时才反转 Y。
+const atlas=(()=>{
+ const svg=$('atlasSvg'),touch=new Map(),axis=x=>Math.round(x*1000)/1000
+ let zoom=1,cx=0,cy=-3,scale=1,loc=null,feet=null,sky=null,mark=null,previous=null,last=null,moved=false
+ const within=(x,y,p)=>{
+  let hit=false
+  for(let i=0,j=p.length-1;i<p.length;j=i++){
+   const [a,b]=p[i],[c,d]=p[j]
+   if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)hit=!hit
+  }
+  return hit
+ }
+ const contains=(x,y,polys)=>polys.reduce((inside,p)=>within(x,-y,p)?!inside:inside,false)
+ const campus=(x,y)=>contains(x,y,db.meta.siteMap.edge)
+ const water=(x,y)=>contains(x,y,db.meta.siteMap.lakes)||w.terrain(x,y)<-.01
+ const building=(x,y)=>Object.values(db.buildings).find(b=>within(x,y,b.p)||b.parts?.some(p=>within(x,y,p)))
+ const pointOK=(x,y)=>{
+  if(!campus(x,y)||water(x,y)||building(x,y))return null
+  const z=w.ground(x,y,.026,.37),q=[x,y,z]
+  if(z<0||!w.clear(q,.334))return null
+  // 垂直路径也必须无遮挡，防止点中庭院边缘时从天台穿进封闭空间。
+  const end=w.flyZ(x,y,91,z)
+  return end!==null&&abs(end-z)<.001&&w.flyZ(x,y,z,z)!==null?q:null
+ }
+ function survey(x,y){
+  const {deck,hit,flyNX,flyNY}=w
+  try{
+   const h=w.fly?clamp(w.p[2],54,128):59
+   sky=w.flyZ(x,y,h,h)!==null&&w.clear([x,y,h])?[x,y,h]:null
+   if(!sky&&w.flyZ(x,y,115,115)!==null&&w.clear([x,y,115]))sky=[x,y,115]
+   let q=pointOK(x,y);if(q)return q
+   // 只找很近的落脚点，清楚标出偏移，点楼顶不替用户选楼层。
+   for(const d of [.55,1.25,2.18,3.56,5.4,7.35]){
+    const count=Math.ceil(7+d*3.6)
+    for(let i=0;i<count;i++){
+     const angle=2*PI*i/count
+     q=pointOK(x+d*cos(angle),y+d*sin(angle))
+     if(q)return q
+    }
+   }
+   return null
+  }finally{Object.assign(w,{deck,hit,flyNX,flyNY})}
+ }
+ const area=(x,y,b)=>{
+  if(b)return b.name
+  if(water(x,y))return x>138&&x<170&&y>104&&y<134?'鲤跃广场 · 水池':'学子湖 · 水面'
+  if(x<-163&&x>-266&&y>-68&&y<113)return '操场'
+  if(x<-72&&x>-166&&y>-60&&y<119)return '西侧球场'
+  if(x>207&&x<289&&y>102&&y<158)return '东门球场'
+  let best=39,name=''
+  for(const s of db.spots)if(s.outdoor&&!s.fly){
+   const d=hypot(x-s.p[0],y-s.p[1])
+   if(d<best){best=d;name=s.name}
+  }
+  return name?name+'附近':'校园空地'
+ }
+ function icon(id,point,dir=0){
+  const el=$(id)
+  el.style.display=point?'':'none'
+  if(point)el.setAttribute('transform','translate('+axis(point[0])+' '+axis(-point[1])+') scale('+(1/scale)+') rotate('+dir+')')
+ }
+ function marks(){
+  const direct=feet||loc
+  $('navLine').setAttribute('d',direct?'M'+w.p[0]+','+(-w.p[1])+' L'+direct[0]+','+(-direct[1]):'')
+  // 按屏幕空间避让地标，缩小时只留主要建筑。保持手指放大前后的文字可读。
+  const boxes=[]
+  const box=(p,dx,dy)=>[p[0]*scale,p[1]*scale,dx,dy]
+  boxes.push(box(w.p,11,13))
+  if(loc)boxes.push(box([loc[0],loc[1]+15/scale],15,21))
+  const font=zoom>2.5?14:scale<.6?11:12.5
+  for(const el of $('atlasNames').children){
+   const pos=el.mapXY
+   const [x,y,v,h]=box(pos,el.textContent.length*font*.5+2,font*.54+1)
+   const clash=boxes.some(([a,b,w,h1])=>abs(x-a)<v+w&&abs(y-b)<h+h1)
+   el.style.display=clash?'none':''
+   if(!clash){
+    el.style.fontSize=font/scale+'px';el.style.strokeWidth=3.3/scale+'px'
+    boxes.push([x,y,v,h])
+   }
+  }
+  icon('navFoot',w.p,90-w.a*180/PI)
+  icon('navPin',loc)
+  icon('navSafe',loc&&feet&&hypot(loc[0]-feet[0],loc[1]-feet[1])*scale>5?feet:null)
+ }
+ function refresh(){
+  if(panel!=='atlas')return
+  const r=JLPhone.rect(svg)
+  if(!r.width||!r.height)return
+  scale=min(r.width/760,r.height/650)*zoom
+  const dx=r.width/(2*scale),dy=r.height/(2*scale)
+  const u=max(0,390-dx),v=max(0,342-dy)
+  cx=clamp(cx,-u,u);cy=clamp(cy,-3-v,-3+v)
+  svg.setAttribute('viewBox',[cx-dx,-cy-dy,dx*2,dy*2].join(' '))
+  const m=[1,2,5,10,20,50,100,200].filter(m=>m*scale<76).pop()||1
+  $('navScale').style.width=m*scale+'px';$('navScale').textContent=m+' 米'
+  marks()
+ }
+ const set=(x,y)=>{
+  const valid=Number.isFinite(x)&&Number.isFinite(y)&&campus(x,y)
+  loc=valid?[axis(x),axis(y)]:null
+  sky=null;feet=null
+  let title='点一下想去的地方',info='拖动地图，用双指或滚轮缩放。蓝绿色箭头是你。'
+  if(valid){
+   const b=building(x,y)
+   feet=survey(...loc)
+   title=area(x,y,b)
+   const offset=feet?hypot(feet[0]-loc[0],feet[1]-loc[1]):0
+   if(offset>.05)info='附近 '+offset.toFixed(1)+' 米有空地，落地和路标会选这里。'
+   else if(feet)info='可以直接落地。设路标后自己走，箭头会指向目标。'
+   else if(b)info='这里是楼房。可从空中看，进楼请回总图选楼层。'
+   else info='下方有水或遮挡，可从空中看，落地请点附近空地。'
+  }else if(x!=null){title='校园边界外';info='请点校园范围内的路面、草地或建筑。'}
+  $('navPlace').textContent=title
+  const target=feet||loc
+  $('navFar').textContent=valid?'直线 '+Math.round(hypot(target[0]-w.p[0],target[1]-w.p[1]))+' 米':''
+  $('navWalk').disabled=!feet
+  $('navDrop').disabled=!feet
+  $('navLift').disabled=!sky
+  $('navHint').textContent=info
+  $('navClear').hidden=!mark
+  marks()
+ }
+ function show(){
+  if(!db.meta.siteMap?.edge?.length){open('map');return}
+  if(!$('plan').childElementCount)map()
+  const scene=$('atlasScene')
+  scene.innerHTML=$('plan').innerHTML
+  for(const el of scene.querySelectorAll('[data-building]')){
+   el.setAttribute('fill','#4d786d');el.removeAttribute('data-building')
+  }
+  scene.lastElementChild?.remove()
+  for(const el of scene.querySelectorAll('text'))el.remove()
+  const names=$('atlasNames');names.replaceChildren()
+  const note=(x,y,word)=>{
+   const el=document.createElementNS(svg.namespaceURI,'text')
+   el.setAttribute('x',x);el.setAttribute('y',-y);el.textContent=word;el.mapXY=[x,y];names.appendChild(el)
+  }
+  for(const [x,y,name] of [
+   [-215,22,'操场'],[223,4,'学子湖'],[64,139,'综合楼'],[-71,-78,'食堂'],
+   [180,271,'魁星楼'],[-310,-10,'体艺中心'],[-222,-159,'学生公寓'],
+   [13,35,'1 号楼'],[-18,89,'2 号楼'],[-42,141,'3 号楼'],[108,28,'图书馆'],
+   [14,195,'实验楼'],[237,140,'东门球场'],[-184,172,'球馆'],[297,107,'东门'],
+   [202,97,'钟塔'],[-254,164,'卫生间'],[-126,52,'西球场'],[151,111,'鲤跃广场']
+  ])note(x,y,name)
+  touch.clear();full()
+  set(...(mark||[null,null]))
+  svg.focus({preventScroll:true})
+ }
+ function full(){zoom=1;cx=0;cy=-3;refresh()}
+ function mine(){cx=w.p[0];cy=w.p[1];zoom=max(zoom,2.5);refresh();set(...w.p)}
+ function home(){
+  if(!db.meta.siteMap?.edge?.length){open('map');return}
+  if(panel!=='map')map()
+  open('atlas')
+ }
+ const local=e=>{
+  const r=JLPhone.rect(svg),p=JLPhone.point(e)
+  return {x:p.x-r.left-r.width/2,y:p.y-r.top-r.height/2}
+ }
+ function pan(prior,next,by=1){
+  const before=zoom
+  zoom=clamp(zoom*by,1,12)
+  const after=scale*zoom/before
+  cx+=prior.x/scale-next.x/after;cy-=prior.y/scale-next.y/after
+  refresh()
+ }
+ function enlarge(by){
+  if(loc){cx=loc[0];cy=loc[1]}
+  zoom=clamp(zoom*by,1,12);refresh()
+ }
+ function sample(){
+  const [a,b]=touch.values()
+  return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,gap:max(12,hypot(a.x-b.x,a.y-b.y))}:a
+ }
+ svg.addEventListener('pointerdown',e=>{
+  if(panel!=='atlas'||e.button!==0||touch.size>=2)return
+  e.preventDefault();svg.setPointerCapture(e.pointerId)
+  const pt=local(e)
+  if(!touch.size){last=pt;moved=false}else moved=true
+  touch.set(e.pointerId,pt);previous=sample()
+ })
+ svg.addEventListener('pointermove',e=>{
+  if(!touch.has(e.pointerId))return
+  const pt=local(e);touch.set(e.pointerId,pt)
+  if(!moved&&hypot(pt.x-last.x,pt.y-last.y)<6)return
+  moved=true
+  const next=sample()
+  pan(previous,next,next.gap&&previous.gap?next.gap/previous.gap:1)
+  previous=next
+ })
+ function finish(e){
+  if(!touch.delete(e.pointerId))return
+  if(e.type==='pointerup'&&!moved&&panel==='atlas'){
+   const pt=local(e)
+   set(cx+pt.x/scale,cy-pt.y/scale)
+  }
+  previous=sample()
+ }
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(event,finish)
+ svg.addEventListener('wheel',e=>{
+  if(panel!=='atlas')return
+  e.preventDefault()
+  const q=local(e)
+  pan(q,q,Math.exp(-.0021*clamp(e.deltaY*(e.deltaMode?34:1),-360,360)))
+ },{passive:false})
+ function key(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return false
+  const c=e.code
+  if(c==='Tab'){
+   const list=Array.from($('atlas').querySelectorAll('button:not([hidden]):not(:disabled),svg[tabindex]'))
+   list[(list.indexOf(document.activeElement)+(e.shiftKey?-1:1)+list.length)%list.length]?.focus()
+  }else if(c==='KeyG'){open('map')}
+  else if(c==='Digit0'||c==='Numpad0'||c==='Escape')close()
+  else if(c==='Equal'||c==='NumpadAdd')enlarge(1.63)
+  else if(c==='Minus'||c==='NumpadSubtract')enlarge(1/1.63)
+  else if(c==='Home')mine()
+  else if(c.startsWith('Arrow')){
+   const n=(e.shiftKey?21:5)/scale
+   const [x,y]=loc||[cx,cy]
+   const tx=x+n*((c==='ArrowRight')-(c==='ArrowLeft')),ty=y+n*((c==='ArrowUp')-(c==='ArrowDown'))
+   if(campus(tx,ty)){set(tx,ty);if(abs(tx-cx)*scale>svg.clientWidth*.42||abs(ty-cy)*scale>svg.clientHeight*.42){cx=tx;cy=ty;refresh()}}
+  }else if(c==='Enter'&&e.target===svg)walk()
+  else return false
+  e.preventDefault();return true
+ }
+ const face=()=>Math.atan2(mark[1]-w.p[1],mark[0]-w.p[0])
+ function reset(){
+  mark=null;$('locButton').classList.remove('hasGoal')
+  $('locButton').title='打开总图和楼层选择'
+  $('pinOpen').querySelector('span').textContent='自由选点'
+  if(ready)storeLater()
+ }
+ function label(){
+  $('locButton').classList.add('hasGoal')
+  $('locButton').title='点箭头朝向路标，点地名打开总图'
+  $('pinOpen').querySelector('span').textContent='查看路标'
+ }
+ function walk(){
+  if(!feet||placing)return
+  take(false);close();goActive()
+  mark=feet.slice();label();orient();storeLater()
+  tell('路标已设好，点左上角箭头重新对准。',2400)
+ }
+ function orient(){
+  if(!mark||playing||panel)return
+  endGlance(true);w.a=face();w.pitch=w.fly?-.26:-.085
+  cast?.reset();wake()
+ }
+ function clear(){reset();close();tell('已清除路标',1300)}
+ function follow(){
+  if(!mark||playing||folio?.on)return
+  const d=hypot(mark[0]-w.p[0],mark[1]-w.p[1]),dz=abs(w.p[2]-mark[2])
+  if(d<2.45&&dz<1.73&&!w.fly){reset();tell('到达路标附近',1720);return}
+  $('here').textContent=d<2.45&&dz>=1.73?'路标在下方':'路标 '+Math.round(d)+' 米'
+ }
+ function heading(){return mark&&!playing&&!folio?.on?face():PI*.5}
+ function load(p){
+  if(Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)&&campus(p[0],p[1])&&abs(p[2])<1){
+   mark=p.slice();label()
+  }
+ }
+ async function jump(air){
+  if(!loc||placing||!(air?sky:feet))return
+  const p=(air?sky:feet).slice(),a=w.a
+  reset()
+  await goto(p,a,air?-1.24:-.07,air)
+  tell(air?'方向键平飞，单独升降。可从空地落地。':'已到达空地',1660)
+ }
+ function release(){touch.clear();previous=null}
+ return {show,home,refresh,release,key,full,mine,enlarge,clear,jump,walk,heading,follow,orient,load,
+  get mark(){return mark},get feet(){return feet},get sky(){return sky},get zoom(){return zoom},get position(){return [cx,cy,scale]}}
+})()
 function map(){
  const has=k=>db.spots.some(s=>s.k===k)
  const atStairs=$('map').querySelector('[data-cmd=stairs]')
@@ -9080,8 +9755,125 @@ async function takeGroup(){
  $('toast').hidden=true
  souvenir.open()
 }
+let atDesk
+function initDesk(){
+ const M=window.JLSeatMail
+ const area=document.createElement('aside')
+ area.hidden=true;area.id='mailDesk';area.setAttribute('role','dialog');area.setAttribute('aria-modal','true')
+ area.setAttribute('aria-labelledby','mlTitle')
+ document.body.append(area)
+ const peek=document.createElement('button')
+ peek.id='mailDot';peek.hidden=true;peek.type='button'
+ const tag=$('postMenu')
+ $('hud').append(peek)
+ const web=location.hostname==='appassets.androidplatform.net'?M.publicHome:new URL('../',location.href).href
+ let paper=null,shown=false,act='',ui,previous
+ const current=()=>paper&&w.pose===M.byId(paper.id).seat&&w.room()?.id===paper.id&&!playing&&!placing
+ function display(){
+  if(panel==='mailDesk')return
+  previous=document.activeElement
+  peek.hidden=true;open('mailDesk')
+  ui??=M.panel({root:area,web,close,enter,visit})
+ }
+ function closed(){
+  ui?.reset()
+  area.replaceChildren()
+  if(previous?.isConnected)previous.focus?.({preventScroll:true})
+  previous=null
+ }
+ function readNote(){
+  if(!current())return
+  display();shown=true
+  soundOn()
+  if(!sound.silent)sound.play('page',.49)
+  ui.arrived(paper)
+ }
+ async function visit(o){
+  const target=M.places[o.to].key
+  close()
+  if(target==='court'){
+   storePos()
+   location.assign('../court/')
+   return
+  }
+  if(target==='flowers')await seeFlowers('T'+M.byId(o.id).b)
+  else await commands[target]()
+ }
+ function bind(o){
+  if(!o)return false
+  const r=db.rooms.find(a=>a.id===o.id),c=M.byId(o.id)
+  if(!c||!r||windowSeats[o.id]?.[0]!==c.seat)return false
+  const s=db.actions[c.seat]
+  if(!s||s.type!=='seat'||s.r!==o.id||s.k!==r.k||s.f!==r.f)return false
+  paper={...o};shown=false
+  renderer.dusk=duskGoal=o.sun;updateUI()
+  M.save(o)
+  return true
+ }
+ function incoming(key){
+  if(!location.hash.startsWith('#seat='))return
+  const k=M.match(location.hash),o=M.parse(k)
+  if(!o||args.get(key)!==o.id||!queryWindow(db.rooms.find(v=>v.id===o.id)||{},key))return
+  bind(o)
+ }
+ async function enter(o,walk){
+  const r=db.rooms.find(v=>v.id===o.id),c=M.byId(o.id)
+  if(!r||!c||placing)return
+  const s=windowTarget(r,String(c.seat))
+  if(!s||!bind(o)){close();tell('这间教室已调整，请重新留座。');return}
+  close()
+  await (walk?walkTo(r,s):enterRoom(r,s))
+ }
+ function menu(){
+  if(current()){readNote();return}
+  if(playing)take(false)
+  const r=w.room()
+  display()
+  // 即使中途接管步行，也能从更多里一次回到约定的座位。
+  if(paper&&!shown)ui.receipt(paper)
+  else ui.compose(r?.id)
+ }
+ function update(){
+  if(!paper&&w.pose<0&&act==='')return
+  const arrived=current(),seated=!playing&&!placing&&w.pose>=0&&M.byId(db.actions[w.pose]?.r)
+  const mode=arrived?(shown?'再读纸条':'拆纸条'):seated?'给同桌留座':''
+  if(act!==mode){
+   act=mode
+   peek.classList.toggle('ml-waiting',!!arrived&&!shown)
+   if(tag)tag.textContent=arrived?'读纸条':paper&&!shown?'找同桌的座位':'给同桌留座'
+  }
+  const hide=!mode||!!panel||flags.hidden||folio?.on||souvenir?.active||!!court?.active||
+   !$('toast').hidden||!$('rail').hidden
+  if(mode){
+   const label=mode+(document.pointerLockElement?'　Y':'')
+   if(peek.dataset.label!==label){peek.dataset.label=label;peek.innerHTML=M.icon('envelope')+label}
+  }
+  if(peek.hidden!==hide)peek.hidden=hide
+ }
+ // 停步后引擎会暂停绘制。提示消失等 DOM 事件单独刷新入口，不为了等纸条持续渲染。
+ const change=new MutationObserver(update)
+ for(const id of ['toast','rail','stand','veil'])change.observe($(id),{attributes:true,attributeFilter:['hidden']})
+ document.addEventListener('pointerlockchange',update)
+ peek.addEventListener('click',()=>{
+  if(!flags.active||panel||placing||playing||w.pose<0)return
+  if(current())readNote()
+  else menu()
+ })
+ // 鼠标锁定时也可从座位直接拆纸条。监听仅在游戏活动且没有输入框时生效。
+ document.addEventListener('keydown',e=>{
+  if(e.code!=='KeyY'||e.altKey||e.ctrlKey||e.metaKey||e.repeat||!ready||!flags.active||panel||placing||playing||court?.active||souvenir?.active||folio?.on||w.pose<0)return
+  if(!current()&&!M.byId(db.actions[w.pose]?.r))return
+  e.preventDefault();menu()
+ })
+ return {menu,update,closed,incoming}
+}
+
 const commands={
- group:takeGroup,
+ seatPost:()=>atDesk.menu(),
+ group:takeGroup,cruise,
+ pin:atlas.home,pinMore:()=>atlas.enlarge(1.75),pinLess:()=>atlas.enlarge(1/1.75),pinCenter:atlas.full,pinMe:atlas.mine,
+ pinDrop:()=>atlas.jump(false),pinLift:()=>atlas.jump(true),pinWalk:atlas.walk,pinClear:atlas.clear,
+ normalView:()=>{stride.turn=stride.fly=stride.walk=1;if(cast){cast.zoom=3.18;wake()}settings();storeLater()},
  diy:()=>{if(panel!=='wardrobe')open('wardrobe');atelier.open()},
  fish:()=>poolSide(),ashore:()=>poolSide(true),
  stairs:()=>toStairs(activeK,activeF),
@@ -9095,7 +9887,7 @@ const commands={
   updateUI();storeLater()
   tell(cast.wornLabel())
  },
- perspective:()=>{close();cast.toggle()},
+ perspective:()=>{endGlance(true);close();cast.toggle()},
  go:async()=>{await reset();hint(flags.touch?'左手移动，右手转头、跳跃　·　更多里可切换方向键':'点画面转头　·　WASD 走路　·　空格跳跃　·　Shift 加速　·　E 互动　·　G 总图　·　? 帮助',8200)},
  reset:async()=>{await reset();tell('东门前　·　西行进入校园')},
  seat:jumpSeat,guide:walkAgain,take,stand,cycle,use,fly:toggleFly,overview,
@@ -9129,10 +9921,16 @@ const commands={
  landing:()=>{storePos();unlock();location.replace(inWindow('../index.html'+(args.get('ram')==='light'?'?ram=light':'')))},
  film:()=>{storePos();if(panoBack){unlock();location.replace(inWindow(panoBack));return}if(window.parent!==window)commands.landing();else if(args.get('film')){unlock();location.replace(inWindow('../index.html'+(args.get('ram')==='light'?'?ram=light':'')+'#film='+Number(args.get('film'))))}}
 }
+for(const id of ['turn','walk','fly'])$(id+'Gain').addEventListener('input',e=>{
+ const el=e.target
+ stride[id]=clamp(+el.value,+el.min,+el.max)/100
+ $(id+'Label').textContent=el.value+'%';storeLater()
+})
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,[data-building]')
  if(!t||!ready)return
  const d=t.dataset
+ if(atlas.mark&&t.id==='locButton'&&e.target.id==='compass'&&!playing){atlas.orient();return}
  if(d.cmd&&commands[d.cmd]){
   const run=commands[d.cmd]()
   if(run?.catch)run.catch(error)
@@ -9157,6 +9955,10 @@ document.addEventListener('click',e=>{
    return
   }
  }
+ if(d.cadence){
+  flags.eco=d.cadence==='save';settings();resetBudgetWindow()
+  pace.lock=0;storeLater();wake()
+ }
  if(d.quality!==undefined){
   quality=+d.quality
   if(budget.level>1){settings();storeLater();return}
@@ -9171,13 +9973,16 @@ function keydown(e){
  if(atelier?.key(e)||souvenir?.key(e))return
  if(court?.key(e))return
  if(folio?.key(e))return
+ if(panel==='atlas'&&atlas.key(e))return
  if(code==='Escape'){
+  haltStride();endGlance(true)
   if(panel)close()
   else if(playing)take()
   else if(w.pose>=0)stand()
   else if(flags.hidden){flags.hidden=false;updateUI()}
   unlock();keys.clear();return
  }
+ if(panel==='mailDesk')return
  if(panel==='writer'&&document.activeElement===$('typeIn'))return
  if(panel==='wardrobe'){
   if(!e.repeat&&code==='KeyU')close()
@@ -9186,7 +9991,7 @@ function keydown(e){
  if(panel){if((code==='KeyG'&&panel==='map')||(code==='KeyJ'&&panel==='trips')||code==='Slash')close();return}
  if(!flags.active){if(code==='KeyU')commands.wardrobe();if(code==='Enter')commands.go();if(code==='KeyK'&&!e.altKey&&!e.ctrlKey&&!e.metaKey)commands.courts();return}
  if(e.ctrlKey||e.altKey||e.metaKey)return
- const one={KeyI:'group',KeyE:'use',KeyK:'courts',KeyF:'fly',KeyG:'map',KeyJ:'trips',KeyV:'perspective',KeyU:'wardrobe',KeyO:'overview',KeyX:'wave',KeyL:'laugh',KeyZ:'look',KeyR:'back',KeyT:'dusk',KeyB:'bell',KeyM:'audio',KeyH:'hide',Tab:'cycle',Slash:'more',KeyP:'metrics',Home:'reset'}
+ const one={Digit0:'pin',Numpad0:'pin',Equal:'cruise',NumpadAdd:'cruise',KeyI:'group',KeyE:'use',KeyK:'courts',KeyF:'fly',KeyG:'map',KeyJ:'trips',KeyV:'perspective',KeyU:'wardrobe',KeyO:'overview',KeyX:'wave',KeyL:'laugh',KeyZ:'look',KeyR:'back',KeyT:'dusk',KeyB:'bell',KeyM:'audio',KeyH:'hide',Tab:'cycle',Slash:'more',KeyP:'metrics',Home:'reset'}
  if(one[code]){
   e.preventDefault()
   if(!e.repeat)commands[one[code]]()
@@ -9199,6 +10004,10 @@ function keydown(e){
  }
  if(/^Key[WASDQ]$|^Arrow|^Shift|^Space/.test(code)||(w.fly&&code==='KeyY')){
   if(playing)take()
+  if(stride.on&&(/^Key[WASD]$/.test(code)||w.fly&&code.startsWith('Arrow'))){
+   if(e.repeat)return
+   haltStride()
+  }
   if(w.pose>=0&&/^Key[WASD]$/.test(code))stand()
   e.preventDefault();keys.add(code)
  }
@@ -9210,38 +10019,124 @@ window.addEventListener('focus',focusPage)
 document.addEventListener('visibilitychange',()=>{prev=0;if(document.hidden){sound?.giggle?.stop();sound?.stopBell();keys.clear();dx=dy=rise=0;stopQueue();storePos()}else focusPage()})
 for(const event of ['pointerdown','keydown','wheel','click'])window.addEventListener(event,wake,{capture:true,passive:true})
 window.addEventListener('pagehide',()=>{resetThumbs();sound?.giggle?.stop();sound?.stopBell();storePos()})
+// 自动前进只提供一个向前的输入。抬升、楼梯、落地与碰撞都仍交给 Walk。
+const stride={on:false,blocked:0,armed:false,turn:1,walk:1,fly:1}
+let glance=null,pair=null
+function showStride(armed=false,suggest=false){
+ const b=$('moving')
+ stride.armed=armed
+ const live=stride.on
+ const text=live?(w.fly?'平飞中 · 停止':'前进中 · 停止'):armed?'松开保持':'↑ 上滑自动走'
+ const hidden=!live&&!armed&&!suggest
+ if(b.hidden!==hidden)b.hidden=hidden
+ if(!hidden&&b.textContent!==text)b.textContent=text
+ if(b.disabled===live)b.disabled=!live
+ b.classList.toggle('hold',armed)
+}
+function haltStride(){
+ stride.on=false;stride.blocked=0;showStride()
+}
+function cruise(){
+ if(stride.on){haltStride();return}
+ if(!ready||!flags.active||placing||document.hidden||budget.level===3||court?.active||court?.pending||folio?.on||souvenir?.active)return
+ if(panel==='more')close()
+ if(panel)return
+ if(w.pose>=0)stand()
+ if(w.pose>=0||shoal?.wade){tell('先起身或上岸，再自动前进。',1450);return}
+ if(playing)take(false)
+ resetThumbs();activateSound()
+ flags.hidden=false;$('hud').hidden=false
+ stride.on=true;showStride();wake()
+}
+function beginGlance(){
+ if(!playing&&!folio?.on&&!panel&&!placing&&!souvenir?.active&&!glance)
+  glance={a:w.a,pitch:w.pitch,back:false}
+ if(glance)glance.back=false
+}
+function endGlance(instant=false){
+ if(!glance)return
+ const g=glance
+ if(instant){w.a=g.a;w.pitch=g.pitch;glance=null;return}
+ g.back=true;g.x=wrap(w.a-g.a);g.y=w.pitch-g.pitch;g.t=0
+ g.span=.145+min(1,hypot(g.x,g.y)/PI)*.27;wake()
+}
+function follow(dt){
+ if(!glance?.back)return
+ const g=glance,u=min(1,(g.t+=dt)/g.span),v=1-u*u*(3-2*u)
+ w.a=wrap(g.a+g.x*v);w.pitch=g.pitch+g.y*v
+ if(u>=1)glance=null
+}
 function turn(x,y){
  if(panel||!flags.active||!w||court?.active)return
  wake();anchor=performance.now()
+ if(glance?.back)glance=null
  if(folio?.on){x/=Math.max(1,folio.zoom);y/=Math.max(1,folio.zoom)}
  if(playing?.g)playing.g.spectate=true
- w.a=wrap(w.a-x);w.pitch=clamp(w.pitch-y,-1.491,1.491)
+ w.a=wrap(w.a-x*stride.turn);w.pitch=clamp(w.pitch-y*stride.turn,-1.491,1.491)
 }
-let drag=null,touchIds=new Set()
+let drag=null,touchIds=new Map(),lookMouse=null
+function distance(value){
+ if(!cast?.third||!Number.isFinite(value))return
+ cast.zoom=clamp(value,1.48,6.65);storeLater();wake()
+}
 view.addEventListener('wheel',e=>{
  if(!cast?.third||court?.active||panel||folio?.on||!flags.active||e.ctrlKey)return
- e.preventDefault();cast.zoom=clamp(cast.zoom+e.deltaY*.003,1.31,5.75);wake()
+ e.preventDefault();distance(cast.zoom*Math.exp(clamp(e.deltaY*(e.deltaMode===1?.041:.00106),-.53,.53)))
 },{passive:false})
+view.addEventListener('contextmenu',e=>{if(flags.active&&!panel&&!court?.active)e.preventDefault()})
 view.addEventListener('pointerdown',e=>{
- if(!flags.active||panel||court?.active)return
+ if(!flags.active||panel||court?.active||placing)return
  soundOn()
+ const p=JLPhone.point(e)
  if(e.pointerType==='touch'||e.pointerType==='pen'){
-  touchIds.add(e.pointerId)
-  if(touchIds.size===2){commands.hide();return}
-  view.setPointerCapture(e.pointerId)
+  if(!capture(view,e))return
+  touchIds.set(e.pointerId,p)
+  if(touchIds.size===2){
+   const [a,b]=touchIds.values()
+   pair={start:performance.now(),x:(a.x+b.x)*.5,y:(a.y+b.y)*.5,span:max(14,hypot(a.x-b.x,a.y-b.y)),initial:cast.zoom,pan:false,pinch:false}
+   drag=null;return
+  }
+  if(touchIds.size>2){if(pair)pair.cancel=true;return}
+ }else if(e.button===2){
+  if(!document.pointerLockElement)capture(view,e)
+  lookMouse=e.pointerId;beginGlance()
+ }else if(e.button===1&&cast?.third&&!folio?.on){
+  e.preventDefault();distance(3.18);return
  }else if(e.button===0&&!flags.touch)pointer()
- drag={...JLPhone.point(e),id:e.pointerId}
+ drag={...p,id:e.pointerId}
 })
+const dragRate=()=>clamp(3.86/JLPhone.size().w,.00377,.00521)
 view.addEventListener('pointermove',e=>{
  if(document.pointerLockElement===view)return
- if(!drag||e.pointerId!==drag.id)return
- const k=e.pointerType==='touch'?clamp(3.86/JLPhone.size().w,.00377,.00521):.00353
+ const id=e.pointerId
+ if(touchIds.has(id)){
+  touchIds.set(id,JLPhone.point(e))
+  if(pair&&touchIds.size===2&&!pair.cancel){
+   const [a,b]=touchIds.values(),x=(a.x+b.x)*.5,y=(a.y+b.y)*.5,d=max(14,hypot(a.x-b.x,a.y-b.y))
+   const dx=x-pair.x,dy=y-pair.y
+   if(!pair.pinch&&abs(d-pair.span)>8)pair.pinch=true
+   if(pair.pinch&&!folio?.on)distance(pair.initial*pair.span/d)
+   if(!pair.pan&&hypot(dx,dy)>(pair.pinch?15:8)){beginGlance();pair.pan=true}
+   if(pair.pan&&glance){const k=dragRate();turn(dx*k,dy*k);pair.x=x;pair.y=y}
+   return
+  }
+ }
+ if(!drag||id!==drag.id)return
+ const k=e.pointerType==='touch'?dragRate():.00353
  const p=JLPhone.point(e)
  turn((p.x-drag.x)*k,(p.y-drag.y)*k)
  drag.x=p.x;drag.y=p.y
 })
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement===view)turn(e.movementX*.00205,e.movementY*.00205)})
-const release=e=>{touchIds.delete(e.pointerId);if(drag?.id===e.pointerId)drag=null}
+const release=e=>{
+ if(touchIds.delete(e.pointerId)&&pair&&touchIds.size<2){
+  const tap=e.type==='pointerup'&&!pair.cancel&&!pair.pan&&!pair.pinch&&performance.now()-pair.start<305
+  pair=null;endGlance()
+  if(tap&&!panel&&!court?.active)commands.hide()
+ }
+ if(lookMouse===e.pointerId){lookMouse=null;endGlance()}
+ if(drag?.id===e.pointerId)drag=null
+}
 for(let k of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(k,release)
 const stick=$('stickArea')
 let stickId=null,riseId=null,jumpLook=null
@@ -9302,6 +10197,8 @@ function stickMove(e){
  const r=JLPhone.rect(stick),p=JLPhone.point(e)
  if(!r.width||!r.height){stickReset();return}
  const x=p.x-r.x-r.width*.5,y=p.y-r.y-r.height*.5,d=hypot(x,y)
+ const lead=!folio?.on&&!shoal?.wade&&padPoints.size<2&&-y>r.height*.39&&abs(x)<-y*.43
+ showStride(lead&&-y>r.height*.76,lead)
  if(flags.pad){
   const v=padPoints.get(e.pointerId),idle=d<r.width*.135
   v[0]=idle||abs(x)<abs(y)*.414214?0:Math.sign(x)
@@ -9320,7 +10217,7 @@ stick.addEventListener('pointerdown',e=>{
  if(!ready||!flags.active||!flags.touch||panel||placing||court?.active||court?.pending||e.button!==0)return
  if(flags.pad?padPoints.size>=2:stickId!==null)return
  if(!capture(stick,e))return
- e.preventDefault();take(false);soundOn()
+ e.preventDefault();haltStride();take(false);soundOn()
  if(flags.pad)padPoints.set(e.pointerId,[0,0])
  if(stickId===null)stickId=e.pointerId
  if(w.pose>=0)stand()
@@ -9328,11 +10225,16 @@ stick.addEventListener('pointerdown',e=>{
 })
 stick.addEventListener('pointermove',stickMove)
 for(const name of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(name,e=>{
+ if(!padPoints.has(e.pointerId)&&e.pointerId!==stickId)return
+ const keep=name==='pointerup'&&stride.armed
  if(padPoints.delete(e.pointerId)){
   stickId=padPoints.keys().next().value??null;padVector()
  }else if(e.pointerId===stickId)stickReset()
+ showStride()
+ if(keep)cruise()
 })
 function resetThumbs(){
+ haltStride();endGlance(true);lookMouse=null;pair=null
  const id=jumpLook?.id
  if(id!=null)jumpRelease=performance.now()
  jumpLook=null;dropCapture(jumpButton,id)
@@ -9350,28 +10252,36 @@ for(let n of ['up','down']){
 }
 function manual(dt){
  const k=key=>+keys.has(key)
- let x=dx+k('KeyD')-k('KeyA'),y=dy+k('KeyW')-k('KeyS')
+ follow(dt)
+ if(stride.on&&(w.pose>=0||shoal?.wade||folio?.on))haltStride()
+ let x=dx+k('KeyD')-k('KeyA'),y=stride.on?1:dy+k('KeyW')-k('KeyS')
  if(shoal?.wade&&shoal.approach(dt,!!(x||y||rise||drag)))return
  if(w.fly){x+=k('ArrowRight')-k('ArrowLeft');y+=k('ArrowUp')-k('ArrowDown')}
  else if(k('ArrowUp')||k('ArrowDown')||k('ArrowLeft')||k('ArrowRight'))turn((k('ArrowRight')-k('ArrowLeft'))*dt*1.79,(k('ArrowDown')-k('ArrowUp'))*dt*1.25)
  const shift=k('ShiftLeft')||k('ShiftRight')
  const fast=flags.run||(w.fly?k('KeyY'):shift)
  const up=clamp(rise+k('Space')-(k('KeyQ')||shift),-1,1)
- const thumb=flags.touch&&stickId!==null
- const paceOnFoot=thumb?(fast?2.72+2.55*clamp((hypot(dx,dy)-.31)/.69,0,1):2.72):(fast?3.83:1.666)
- const a=w.a,s=sin(a),c=cos(a),speed=w.fly?(fast?47.:12.3):paceOnFoot,rate=speed/max(1,hypot(x,y))
+ const thumb=flags.touch&&(stickId!==null||stride.on)
+ const paceOnFoot=thumb?(fast?2.72+2.55*clamp((hypot(x,y)-.31)/.69,0,1):2.72):(fast?3.83:1.666)
+ const beforeX=w.p[0],beforeY=w.p[1]
+ const a=glance?.a??w.a,s=sin(a),c=cos(a),speed=w.fly?(fast?47.:12.3)*stride.fly:paceOnFoot*stride.walk,rate=speed/max(1,hypot(x,y))
  // 低于常规下限的池畔参考视点可原位接管。抬升后只许回到常规高度。
  const floorBefore=w.fly?clamp(w.p[2],-1.24,-1.):-1.
  w.step((y*c+x*s)*rate,(y*s-x*c)*rate,w.fly?up*speed:0,dt)
  w.p[0]=clamp(w.p[0],-564,541);w.p[1]=clamp(w.p[1],-434,432)
  if(w.fly){w.p[2]=clamp(w.p[2],floorBefore,749.);w.eyeZ=w.p[2]+1.63}
+ if(stride.on){
+  const ahead=c*(w.p[0]-beforeX)+s*(w.p[1]-beforeY)
+  stride.blocked=ahead<.19*speed*dt?stride.blocked+dt:0
+  if(stride.blocked>.29){haltStride();tell('前方有障碍，已停下',1150)}
+ }
 }
 
 let byTime=0,statsTime=0,loopTime=0,interval=[]
 // 动的时候每帧一次绘制。静止时在各次刷新间分摊额外采样，最后沿用画面。
 // 页面回到前台后丢掉暂停时长，以免一次移动数米。
 const pace={last:0,rest:false,inactive:false,lost:false,quiet:0,still:0,steady:0,
- early:0,longest:0,smooth:0,slow:0,lock:0,scene:null,mode:'载入',presented:0,running:0,wait:0,syncs:[]}
+ smooth:0,slow:0,lock:0,scene:null,mode:'载入',presented:0,running:0,wait:0,syncs:[]}
 function wake(){
  if(pace.rest||pace.inactive){prev=0;interval=[];statsTime=0}
  pace.rest=false;pace.last=performance.now();pace.still=0
@@ -9379,7 +10289,7 @@ function wake(){
 // 页面切换、改画幅或主动慢更新后，第一帧只重建采样起点。物理时钟保持原样。
 function resetBudgetWindow(){
  interval.length=0;statsTime=-1
- pace.slow=pace.smooth=pace.early=pace.longest=0
+ pace.slow=pace.smooth=0
 }
 function focusPage(){
  pace.inactive=false;wake();prev=0;resetBudgetWindow()
@@ -9387,9 +10297,10 @@ function focusPage(){
 function chooseBudget(fps,t,now,tail){
  const r=renderer
  if(args.has('fixed')||budget.level>1||pace.running<23||now<pace.lock||placing)return
- const slow=fps<29.3||fps<35&&tail>56
+ const goal=frameGoal()
+ const slow=fps<goal*.785||fps<goal*.9&&tail>2200/goal
  pace.slow=slow?pace.slow+1:0
- pace.smooth=fps>42&&tail<36?pace.smooth+1:0
+ pace.smooth=fps>goal*.937&&tail<1830/goal?pace.smooth+1:0
  // 先减少要再画一次的镜面与室外远物。一次慢帧不足以触发连续缩放。
  if(slow&&r.q>0&&!r.spare){
   r.spare=true;r.mirrorCam=null;r.reuse=null;pace.lock=now+1240
@@ -9434,10 +10345,11 @@ function describe(fps){
  if(flags.perf)$('perf').innerText=(fps?fps.toFixed(1)+' fps':pace.mode)+'　'+native.w+'×'+native.h+
   '\n'+(t.tri/1e4).toFixed(1)+' 万三角形　'+t.draws+' 批次\n几何 '+t.mb+' MiB　'+t.ready+' 个分区'+
   '\n'+(t.samples?'静止 '+t.samples+' 次采样':renderer.spare?'减轻反射负担':['流畅','均衡','精细'][renderer.q])+
-  (renderer.packed?' · 压缩贴图':' · 兼容贴图')
+  (renderer.packed?' · 压缩贴图':' · 兼容贴图')+(flags.eco?' · 省电':'')
 }
 function nextScene(t){
  if(!ready||document.hidden||pace.lost||court?.pending||budget.level===3)return
+ cadence.sample(t)
  const r=renderer,idleCourt=court?.active&&court?.solo?.guide
  const settled=!placing&&!r.inflight&&!r.queue.length&&!r.nearStale&&!r.stale&&
   abs(duskGoal-r.dusk)<.0024&&!w.motion.size
@@ -9445,7 +10357,7 @@ function nextScene(t){
   if(!pace.rest){pace.rest=true;pace.mode='球场待机';stopQueue();describe(0)}
   return
  }
- if(atelier?.visible||souvenir?.url)return
+ if(atelier?.visible||souvenir?.url||panel==='atlas')return
  if(souvenir?.active&&!souvenir.capture&&t-prev<(pace.inactive?325:32))return
  if(panel==='wardrobe'){
   if(t-prev>=(pace.inactive?300:35)&&onTime(t))render(t)
@@ -9454,7 +10366,8 @@ function nextScene(t){
  const panelUp=!flags.active||panel||idleCourt
  const changed=pace.scene&&(
   w.a!==pace.scene.a||w.pitch!==pace.scene.pitch||w.p.some((v,i)=>v!==pace.scene.p[i])||w.revision!==pace.scene.rev)
- const act=!panelUp&&(souvenir?.active||playing&&!playing.paused||court?.active||keys.size||dx||dy||rise||abs(w.bob)>.014||w.hop||abs(w.vz)>.006||drag||changed)
+ if(stride.on&&(panelUp||playing||court?.active||souvenir?.active||folio?.on||placing))haltStride()
+ const act=!panelUp&&(stride.on||glance||pair||souvenir?.active||playing&&!playing.paused||court?.active||keys.size||dx||dy||rise||abs(w.bob)>.014||w.hop||abs(w.vz)>.006||drag||changed)
  if(act){if(pace.rest)wake();pace.last=t}
  if(!settled&&(pace.rest||pace.still)){wake()}
  const quiet=panelUp?t-pace.last>180:t-pace.last>1540
@@ -9477,18 +10390,10 @@ function nextScene(t){
    samples=n
   }
  }else if(pace.rest)wake()
- const gap=panelUp&&settled?78:budget.level===2||db.meta.lightWeb&&!args.has('hz')&&!r.q?max(30.28,minRefresh):minRefresh
- if(!samples&&prev&&t-prev<gap){
-  // 限帧时记录各次回调之间最长的空档，避免把主动等刷新计为绘制过慢。
-  if(!panelUp&&gap>14.4){
-   pace.longest=max(pace.longest,t-(pace.early||prev))
-   pace.early=t
-  }
-  return
- }
- // 等过一轮仍未赶上，或 GPU 未交付，保留完整慢帧。
- if(pace.early&&t-pace.early>=gap)pace.early=pace.longest=0
- if(!onTime(t)){pace.early=pace.longest=0;return}
+ const desired=lockRate?1000/lockRate-1.1:cadence.gap(flags.eco)
+ const gap=panelUp&&settled?78:budget.level===2?max(30.28,desired):desired
+ if(!samples&&prev&&t-prev<gap)return
+ if(!onTime(t))return
  if(!samples&&pace.still){prev=0;pace.still=0}
  pace.mode=samples?'细化画面':panelUp?'浏览菜单':'漫游'
  render(t,samples,ambient)
@@ -9511,8 +10416,6 @@ function coverCam(){
 function render(now,samples=0,ambient=false){
  let diff=prev?Math.max(.001,Math.min(.125,(now-prev)/1000)):1/60
  const delta=prev?now-prev:16.67
- const measured=prev&&pace.early>prev?max(pace.longest,now-pace.early):delta
- pace.early=pace.longest=0
  prev=now;if(samples)diff=0;else loopTime+=diff
  if(!ready)return
  JLPhone.detach(!!court?.active)
@@ -9532,8 +10435,8 @@ function render(now,samples=0,ambient=false){
  if(cast)c=cast.tick(c,panel?0:diff,flags.active&&!court?.active&&!folio?.on)
  if(!court?.active&&cast)sound.giggle.sync(!panel&&flags.active&&!folio?.on&&cast.third&&!w.fly&&cast.act==='laugh'&&cast.matches(cast.id,cast.year)?cast.age:-1)
  if(!panel&&flags.active&&!court?.active&&!souvenir?.active){
-  if(now-byTime>88){nearby();status();if(playing)soundHint();byTime=now}
-  $('compass').style.transform='rotate('+((w.a-PI*.5)*180/PI)+'deg)'
+  if(now-byTime>88){nearby();status();atDesk?.update();if(playing)soundHint();byTime=now}
+  $('compass').style.transform='rotate('+((w.a-atlas.heading())*180/PI)+'deg)'
  }
  renderer.dusk+=(duskGoal-renderer.dusk)*(1-Math.exp(-diff*.916))
  renderer.render(c,samples?pace.quiet:loopTime,samples)
@@ -9542,12 +10445,12 @@ function render(now,samples=0,ambient=false){
  if(flags.active&&!panel&&!placing&&!samples&&!ambient&&!pace.inactive&&!court?.solo?.guide){
   if(statsTime<0){statsTime=now;return}
   pace.running++
-  stats.push(delta);interval.push(measured)
+  stats.push(delta);interval.push(delta)
   if(stats.length>420)stats.shift()
   if(now-statsTime>1160&&interval.length>8){
    const fps=1000*interval.length/interval.reduce((a,b)=>a+b,0)
-   // 性能面板仍显示真实提交间隔。
-   if(flags.perf)describe(1000*interval.length/stats.slice(-interval.length).reduce((a,b)=>a+b,0))
+   // 自适应和面板都使用实际绘制间隔，目标间隔已包含用户选择的帧率上限。
+   if(flags.perf)describe(fps)
    const sorted=interval.slice().sort((a,b)=>a-b)
    chooseBudget(fps,renderer.stats,now,sorted[Math.floor(.95*sorted.length)])
    interval=[];statsTime=now
@@ -9637,6 +10540,12 @@ try{
  keyName=profile.key
  cached=profile.current
  const input=cached.walkInput
+ stride.turn=Number.isFinite(input?.turn)?clamp(input.turn,.5,1.65):1
+ stride.walk=Number.isFinite(input?.walk)?clamp(input.walk,.55,1.65):1
+ stride.fly=Number.isFinite(input?.fly)?clamp(input.fly,.25,1.5):1
+ if(db.meta.siteMap?.edge)atlas.load(input?.goal)
+ else $('pinOpen').hidden=true
+ flags.eco=input?.eco===true
  flags.pad=input?.pad===true
  if(input?.coarse===defaultTouch&&typeof input.touch==='boolean'){
   flags.touch=input.touch;flags.run=flags.touch&&input.run===true
@@ -9676,6 +10585,7 @@ try{
  let whenResize
  JLPhone.init(()=>{
   resetThumbs();resetBudgetWindow()
+  if(panel==='atlas'){atlas.release();requestAnimationFrame(atlas.refresh)}
   clearTimeout(whenResize);wake()
   whenResize=setTimeout(setSize,65)
  },flags.touch&&args.get('wide')==='1')
@@ -9697,8 +10607,8 @@ try{
  }
  if(db.meta.study){$('edition').textContent='全校建筑试走　/　22 个分区';$('coverNote').textContent='阶段版　·　室内含推算和示意。场地、植被与光照施工中。'}
  $('resume').hidden=!cached.position
- folio=new JLFolio({db,w,renderer,flags,sound,remember,open,close,reset,goto,unlock,take,tell,status,size:setSize,ui:updateUI,sfx:soundOn,get panel(){return panel},get busy(){return placing},get dusk(){return duskGoal},setDusk(v){renderer.dusk=duskGoal=v?1:0;updateUI();storeLater()},clear(){keys.clear();dx=dy=rise=0;drag=null}})
- court=new JLPlayHub({db,w,renderer,folio,storePos,resumeClock(){wake();prev=0;interval=[];statsTime=0;stopQueue()},flags,sound,commands,soundOn,open,close,goto,take,tell,unlock,ui:updateUI,axes:()=>[dx,dy],clear(){keys.clear();dx=dy=rise=0;drag=null},save:storeLater,get panel(){return panel},get busy(){return placing}})
+ folio=new JLFolio({db,w,renderer,flags,sound,remember,open,close,reset,goto,unlock,take,tell,status,size:setSize,ui:updateUI,sfx:soundOn,get panel(){return panel},get busy(){return placing},get dusk(){return duskGoal},setDusk(v){renderer.dusk=duskGoal=v?1:0;updateUI();storeLater()},clear:resetThumbs})
+ court=new JLPlayHub({db,w,renderer,folio,storePos,resumeClock(){wake();prev=0;interval=[];statsTime=0;stopQueue()},flags,sound,commands,soundOn,open,close,goto,take,tell,unlock,ui:updateUI,axes:()=>[dx,dy],clear:resetThumbs,save:storeLater,get panel(){return panel},get busy(){return placing}})
  cast=renderer.cast=new JLCast(renderer,w,sound,cached.actor||{},{sync:updateUI,tell,wake,save:storeLater})
  atelier=new JLAtelier(cast,{wake,tell,unlock,ondelete:key=>souvenir?.forget(key)},cached.actor)
  souvenir=cast.group=new JLSouvenir(cast,atelier,{wake,tell,unlock,restore(){resetThumbs();prev=0;updateUI();wake()}})
@@ -9709,7 +10619,8 @@ try{
  }
  shoal.persist=(count,gold)=>write('JL1-Koi',{count,gold})
  if(cached.actor||court.style===cast.id)court.cut=cast.cut()
- window.JL={db,w,renderer,folio,court,cast,pace,wake,get pressure(){return budget.level},get solo(){return court.solo},commands,flags,locate,goto,render,storePos,nearby,guide,get playing(){return playing},get selected(){return current[pickIndex]},get stats(){return stats},get dt(){return prev},get ink(){return hasInk},get audio(){return sound},resumeMovie}
+ window.JL={db,w,renderer,folio,court,cast,pace,cadence,stride,wake,get pressure(){return budget.level},get solo(){return court.solo},commands,flags,atlas,locate,goto,render,storePos,nearby,guide,get playing(){return playing},get selected(){return current[pickIndex]},get stats(){return stats},get dt(){return prev},get ink(){return hasInk},get audio(){return sound},resumeMovie}
+ atDesk=initDesk()
  bar(1,'准备好了');ready=true
  await nextFrame()
  $('loading').hidden=true;$('pick').hidden=false
@@ -9726,11 +10637,13 @@ try{
  else if(args.get('start')==='stairs')await toStairs(args.get('building')||'T1',args.get('level')||3)
  else if(['go','seat','guide','map','lake','dining','waterfowl','wardrobe','trips'].includes(args.get('start')))await commands[args.get('start')]()
  else if(args.has('walkto')){
+  atDesk.incoming('walkto')
   const dest=db.rooms.find(v=>v.id===args.get('walkto'))
   if(dest&&db.meta.nav?.[dest.id])await walkTo(dest,queryWindow(dest,'walkto'))
   else tell('暂时没有这条路线，可以在楼层地图中选择。')
  }
  else if(args.has('room')){
+  atDesk.incoming('room')
   const dest=db.rooms.find(v=>v.id===args.get('room'))
   if(dest)await enterRoom(dest,queryWindow(dest,'room'))
  }

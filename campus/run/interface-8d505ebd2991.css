@@ -648,11 +648,11 @@ body.turned{
 .withTouch #stickArea.quick{border-color:#f7ffec;box-shadow:0 0 0 4px #e3ffcc5c,inset 0 0 0 1px #12313240}
 .withTouch #stickArea.quick i{background:#e6ffd4}
 /* 复用摇杆的逻辑视口、安全边、路线条和拍照避让。左手滑过分界时点亮相邻两键。 */
-#walkChoice{border:1px solid #dbe4d9;border-radius:15px;padding:9px 11px 10px;margin:0 0 12px;line-height:1.55}
-#walkChoice>div{display:grid;grid-template-columns:minmax(4em,1fr) 1fr 1fr;gap:5px;align-items:center;font-size:14px}
-#walkChoice strong{font-weight:600}
-#walkChoice button{background:#e5ede5;padding:7px 1px;min-height:42px;border-radius:11px}
-#walkChoice [aria-pressed=true]{background:#1b544a;color:#fff}
+#frameChoice,#walkChoice{border:1px solid #dbe4d9;border-radius:15px;padding:9px 11px 10px;margin:0 0 12px;line-height:1.55}
+#frameChoice,#walkChoice>div{display:grid;grid-template-columns:minmax(4em,1fr) 1fr 1fr;gap:5px;align-items:center;font-size:14px}
+#frameChoice strong,#walkChoice strong{font-weight:600}
+#frameChoice button,#walkChoice button{background:#e5ede5;padding:7px 1px;min-height:42px;border-radius:11px}
+#frameChoice [aria-pressed=true],#walkChoice [aria-pressed=true]{background:#1b544a;color:#fff}
 #walkTip{display:block;margin-top:7px;font-size:12px;color:#45635b}
 #walkPad,.withTouch.padWalk #stickArea i,body.flying #jump,body.takingPhoto #jump,#rail:not([hidden])~#touch #jump{display:none}
 .withTouch.padWalk{--diameter:138px}
@@ -836,6 +836,117 @@ body.turned{
 .withTouch.smallWide #courts.portal #soloSites button,.withTouch.slimTouch #courts.portal #soloSites button{font-size:12px}
 .withTouch.slimTouch #courts.portal #cutYear{padding-inline:5px}
 
+/* 只在摇杆越过上沿或自动前进时浮出。保留画面中心给互动、构图和取景。 */
+#moving{position:absolute;left:var(--pad);bottom:calc(var(--toe) + 44px);color:#f4ffef;background:#154e43ed;min-height:40px;border-radius:20px;font-size:14px;font-weight:600;padding:7px 14px;border:1px solid #d3f4cd9c;box-shadow:0 4px 14px #142b2438}
+.withTouch #moving{left:calc(var(--left-edge) + 13px);bottom:calc(var(--toe) + var(--diameter) + 23px);width:var(--diameter);padding:6px 1px;font-size:13px;touch-action:none}
+#moving:disabled{pointer-events:none;opacity:1;background:#f8fbefee;color:#1d483b}
+#moving.hold{background:#d7ffb8;color:#174d39}
+.takingPhoto #moving,#rail:not([hidden]) ~ #moving{display:none}
+.withTouch.wideTouch #moving{left:calc(var(--left-edge) + 18px)}
+.withTouch.shortTouch #moving{bottom:calc(var(--toe) + var(--diameter) + 10px);min-height:36px}
+#travelChoice{border:1px solid #dbe4d9;line-height:1.5;border-radius:15px;padding:11px;margin-bottom:12px}
+#travelChoice>div{display:grid;grid-template-columns:auto minmax(0,1fr) 3.3em;font-size:14px;gap:10px;align-items:center}
+#travelChoice label{font-weight:600}
+#travelChoice input{accent-color:#1b544a;width:100%;min-width:0;height:29px;margin:0;cursor:pointer}
+#travelChoice output{font-variant-numeric:tabular-nums;color:#245448;text-align:right}
+#travelChoice>.travelBtns{grid-template-columns:1fr 1fr;margin-top:7px;gap:6px}
+#travelChoice button{border-radius:11px;font-size:14px;padding:7px 3px;background:#e5ede5;min-height:42px}
+#travelChoice [data-cmd=cruise]{background:#1b544a;color:#fff}
+#travelChoice small{display:block;color:#45635b;margin-top:7px;font-size:12px}
+
+
+/* 选点地图跟随游戏的逻辑视口，转平手机时也能用双指放大。 */
+#map.panel>header #pinOpen{
+ margin:0 9px 0 auto;padding:6px 14px;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+ border-radius:30px;min-height:38px;width:auto;color:#f8fff6;background:#19574d;font-size:14px;font-weight:680
+}
+#map #pinOpen svg,#atlas button svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#map #pinOpen svg{width:17px;height:17px}
+#locButton.hasGoal #compass{color:#ffebbd;border-color:#ae592e;background:#ae4924}
+#locButton.hasGoal #here{color:#a03d18;font-weight:750}
+#atlas{
+ position:fixed;z-index:7;inset:max(16px,var(--gT,0px)) max(16px,var(--gR,0px)) max(16px,var(--gB,0px)) max(16px,var(--gL,0px));
+ max-width:1060px;max-height:780px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 258px;grid-template-rows:auto minmax(0,1fr);
+ grid-template-areas:"field head" "field detail";touch-action:none;overscroll-behavior:none;overflow:hidden;
+ background:var(--paper);color:#163e38;border-radius:22px;box-shadow:0 18px 96px #03171162,0 0 0 1px #476d5817;
+ user-select:none;-webkit-user-select:none;line-height:1.4
+}
+#atlas[hidden],#atlas [hidden],#map #pinOpen[hidden]{display:none!important}
+#atlas button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:42px;min-width:42px;padding:5px 9px;
+ font-size:14px;font-weight:650;background:#e7efe7;color:inherit;line-height:1.3;border-radius:13px;touch-action:manipulation}
+#atlas button:disabled{opacity:.46;cursor:default}
+#atlas button:not(:disabled):hover{box-shadow:inset 0 0 0 2px #47887866}
+#atlas button:active:not(:disabled){transform:scale(.97)}
+#atlas button:focus-visible,#map #pinOpen:focus-visible{outline:2px solid #c75729;outline-offset:2px}
+#atlas header{grid-area:head;display:flex;align-items:center;gap:7px;padding:18px 15px 0}
+#atlas h2{font-size:18px;letter-spacing:.006em;font-weight:750;margin:0;line-height:1.28}
+#atlas header button{border-radius:50%;padding:4px}
+#atlasClose{margin-left:auto}
+#atlas #atlasReturn span{display:none}
+#atlasField{grid-area:field;position:relative;overflow:hidden;background-color:#e8efe6;
+ background-image:linear-gradient(#78977b11 1px,transparent 1px),linear-gradient(90deg,#78977b11 1px,transparent 1px);
+ background-size:23px 23px;min-width:0;min-height:0}
+#atlasSvg{display:block;overflow:hidden;touch-action:none;width:100%;height:100%;outline:0;cursor:crosshair}
+#atlasSvg:active{cursor:grabbing}
+#atlasSvg>g{pointer-events:none}
+#atlasNames text{dominant-baseline:central;font-weight:680;text-anchor:middle;fill:#213c31;stroke:#f6faee;paint-order:stroke;stroke-linejoin:round}
+#atlasScene polygon{stroke:#203c3133;stroke-width:.7;vector-effect:non-scaling-stroke}
+#atlasZoom{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:2px;background:#fcfff8e8;border-radius:14px;
+ border:1px solid #365c5224;box-shadow:0 3px 9px #183b2c19;overflow:hidden}
+#atlasZoom button{background:transparent;font-size:23px;font-weight:475;border-radius:9px;min-height:40px;min-width:40px;color:#174b43}
+#atlasZoom button:nth-child(3){border-top:1px solid #396a5026}
+#atlas .atlasNorth{position:absolute;top:12px;left:14px;display:grid;justify-items:center;gap:3px;pointer-events:none;font-size:11px;font-weight:720}
+.atlasNorth span{width:15px;height:21px;background:linear-gradient(90deg,#164e3f 50%,#6c9081 50%);clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%)}
+#atlas .atlasScale{position:absolute;bottom:9px;left:13px;display:flex;gap:6px;align-items:end;pointer-events:none;
+ color:#335447;text-shadow:0 1px 2px white;font-size:11px;font-weight:560}
+#navScale{display:inline-block;white-space:nowrap;text-align:center;padding:0 0 2px;line-height:1.16;border-bottom:2px solid #184d41}
+#atlas .atlasScale small{font-size:9px;font-weight:540}
+#atlasDetail{grid-area:detail;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:15px 20px 26px}
+.atlasCoord{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+#navPlace{font-size:21px;line-height:1.3;font-weight:750;word-break:break-word}
+#navFar{font-size:13px;line-height:1.3;font-weight:700;color:#a8451f;white-space:nowrap}
+#navFar:empty{display:none}
+#navHint{margin:0;min-height:3.15em;color:#46645b;font-size:14px;line-height:1.57}
+#atlasActions{display:grid;gap:7px;grid-template-columns:1fr}
+#atlasActions button{border-radius:13px;font-size:15px;min-height:46px}
+#atlasActions #navWalk{background:#185449;color:white}
+#atlasActions #navLift{background:#dcebf0;color:#1a4850}
+#atlas #navClear{background:none;color:#a7471f;font-size:13px;min-height:33px;border:1px solid #ba65392e}
+body.withTouch #atlas{inset:max(8px,var(--gT)) var(--right-edge) max(8px,var(--gB)) var(--left-edge);border-radius:18px}
+@media(max-width:748px),(max-aspect-ratio:11/10){
+ body:not(.wideTouch) #atlas{
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-areas:"head" "field" "detail";max-width:680px
+ }
+ body:not(.wideTouch) #atlas header{padding:6px 10px;gap:13px}
+ body:not(.wideTouch) #atlas #atlasReturn{border-radius:20px;padding:4px 10px 4px 5px}
+ body:not(.wideTouch) #atlas #atlasReturn span{display:inline}
+ body:not(.wideTouch) #atlasDetail{padding:13px 14px;gap:7px}
+ body:not(.wideTouch) .atlasCoord{flex-direction:row;justify-content:space-between;align-items:center}
+ body:not(.wideTouch) #navPlace{font-size:17px}
+ body:not(.wideTouch) #navHint{font-size:13px;min-height:2.94em;line-height:1.45}
+ body:not(.wideTouch) #atlasActions{grid-template-columns:repeat(3,1fr);gap:5px}
+ body:not(.wideTouch) #atlasActions button{font-size:14px;min-height:43px;padding:6px 2px}
+}
+body:is(.withTouch,.shortTouch,.smallWide).wideTouch #atlas{grid-template-columns:minmax(0,1fr) 213px}
+body:is(.withTouch,.shortTouch,.smallWide).wideTouch #atlas header{padding:7px 9px 0}
+body:is(.withTouch,.shortTouch,.smallWide).wideTouch #atlasDetail{padding:5px 11px 10px;gap:8px}
+body:is(.withTouch,.shortTouch,.smallWide).wideTouch #navPlace{font-size:16px}
+body:is(.withTouch,.shortTouch,.smallWide).wideTouch #navHint{font-size:12px;min-height:3em;line-height:1.45}
+body:is(.withTouch,.shortTouch,.smallWide).wideTouch #atlasActions{gap:5px;grid-template-columns:1fr 1fr}
+body:is(.withTouch,.shortTouch,.smallWide).wideTouch #navWalk{grid-column:1/3}
+body:is(.withTouch,.shortTouch,.smallWide).wideTouch #atlasActions button{min-height:41px;font-size:14px;padding:4px}
+body.shortTouch #atlas{grid-template-columns:minmax(0,1fr) 190px}
+body.shortTouch #atlasZoom{right:6px;bottom:6px}
+body.shortTouch #atlasZoom button{min-height:36px;min-width:36px}
+body.shortTouch #atlasDetail{gap:5px;padding:5px 10px 7px}
+body.shortTouch #atlasActions button{min-height:36px;font-size:13px}
+body.shortTouch #atlas .atlasScale{left:8px;bottom:6px}
+body.shortTouch #atlas header button{min-width:36px;min-height:36px}
+body.shortTouch #navPlace{font-size:15px}
+body.shortTouch #navHint{line-height:1.37;min-height:2.8em}
+body.shortTouch #navClear{min-height:28px}
+
 
 /* 个人形象与合影。宽屏/锁竖屏下均以实际游戏视口为准。 */
 body.makingLook #portraitDesk[hidden],.studioPage[hidden],.studioPage [hidden],#wardrobe [hidden],#souvenir[hidden],#souvenir [hidden],#groupBtn[hidden]{display:none!important}
@@ -985,3 +1096,169 @@ body.wideTouch #souvenir #frameNote{font-size:12px}
 @media (pointer:coarse){#act kbd{display:none}.panel .help dl{row-gap:8px}#stand{font-size:13px}}
 #netProgress{display:block;margin:7px 0 0;font-size:12px;line-height:1.45;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#4a615c}
 @media(max-height:445px){#netProgress{margin-top:4px;font-size:11px}#loading a{margin-top:4px}}
+
+/* 一封塞在课本里的纸条。纯 CSS、内联线稿，静态界面不需要额外的三维渲染。 */
+#mailHome,#mailDesk,#mailDot{
+ --ml-ink:#173f39;--ml-deep:#1c574b;--ml-sand:#f3e4c6;--ml-rule:#183e3529;--ml-rust:#98401e;--ml-dim:#47615b;
+ --ml-font:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;
+ color:var(--ml-ink);font:normal 15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ -webkit-text-size-adjust:100%;text-align:left
+}
+#mailHome,#mailDesk *,#mailHome *,#mailDesk,#mailDot{box-sizing:border-box}
+#mailHome{display:flex;align-items:center;gap:clamp(10px,1.9vw,28px);margin:clamp(14px,2vw,23px) 0 0;border-radius:17px;padding:14px clamp(20px,3.1vw,57px);background:linear-gradient(105deg,#f8ecd4 0%,#f3e5c8 90%);position:relative}
+#mailHome .ml-art{flex:0 0 clamp(64px,7.7vw,100px);align-self:center;line-height:0}
+#mailHome .ml-home-copy{flex:1}
+#mailHome .ml-home-copy strong{display:block;font:700 clamp(18px,1.6vw,23px)/1.5 var(--ml-font);letter-spacing:.075em}
+#mailHome .ml-home-copy span{font-size:14px;color:#615336}
+#mailHome .ml-home-go{display:flex;align-items:center;gap:10px}
+#mailHome button,#mailDesk button,#mailDot{
+ appearance:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;max-width:100%;
+ padding:9px 16px;background:#fffef8;border:1px solid var(--ml-rule);color:var(--ml-ink);font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ margin:0;border-radius:12px;box-shadow:none;touch-action:manipulation;white-space:normal;text-align:center;user-select:none;-webkit-tap-highlight-color:transparent
+}
+#mailHome button{border-radius:30px;padding:10px clamp(15px,2vw,28px);background:transparent;border-color:#9177496b}
+#mailHome #mailWrite,#mailDesk .ml-go,#mailDesk [aria-pressed=true],#mailDot.ml-waiting{background:var(--ml-deep);color:#fffdf2;border-color:transparent}
+#mailHome button:focus-visible,#mailDesk button:focus-visible,#mailDot:focus-visible,#mlDigits:focus-visible{outline:3px solid #db8c43;outline-offset:1px}
+#mailHome button:active,#mailDesk button:active,#mailDot:active{filter:brightness(.9)}
+#mailDesk svg,#mailDot svg{display:block;fill:none;stroke:currentColor;flex:none;width:21px;height:21px;stroke-width:1.7}
+#mailDesk[hidden],dialog#mailDesk:not([open]),#mailDot[hidden],body.takingPhoto #mailDot,body.ballOn #mailDot{display:none!important}
+#mailDot{position:absolute;pointer-events:auto;left:50%;top:calc(var(--head,14px) + 57px);z-index:2;transform:translateX(-50%);border-radius:28px;padding-inline:18px;background:#ffedc5;border-color:#9a714c55;box-shadow:0 2px 12px #452e151f;font-size:14px}
+#mailDot.ml-waiting{background:#ffe6a9;color:#183f37;border-color:#fff3ce;box-shadow:0 3px 16px #1b24174d}
+#mailDot.ml-waiting:after{content:"";height:7px;width:7px;background:#af472b;border-radius:50%;margin-left:1px}
+html.ml-show{overflow:hidden;overscroll-behavior:none}
+#mailDesk{color-scheme:light;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;background:transparent;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+ margin:0;z-index:21;display:flex;flex-direction:column;align-items:center;touch-action:pan-y;-webkit-overflow-scrolling:touch;
+ --gap:clamp(10px,1.6vw,24px);
+ padding:max(10px,var(--gT,env(safe-area-inset-top))) max(12px,var(--gR,env(safe-area-inset-right))) max(10px,var(--gB,env(safe-area-inset-bottom))) max(12px,var(--gL,env(safe-area-inset-left)))}
+#mailDesk::backdrop{background:#092b28ac}
+aside#mailDesk{background:#092b2863}
+#mailDesk .ml-paper{box-sizing:border-box;flex:none;position:relative;overflow:hidden;margin:auto 0;width:min(755px,100%);border-radius:22px;background:#fffaf0;box-shadow:0 17px 54px #11221935;isolation:isolate}
+#mailDesk .ml-paper:after{content:"";position:absolute;right:0;bottom:0;width:21px;height:21px;clip-path:polygon(100% 0,100% 100%,0 100%);background:#e8d7b3;pointer-events:none}
+#mailDesk .ml-bar{position:relative;display:flex;align-items:center;gap:11px;padding:9px 13px;border-bottom:1px solid var(--ml-rule);background:#fffdf6}
+#mailDesk .ml-bar>div{flex:1;display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+#mailDesk .ml-bar>svg{margin-left:10px;margin-right:6px;color:var(--ml-rust);width:25px;height:25px}
+#mlTitle{color:var(--ml-ink);outline:0;font:730 clamp(18px,2.55vw,25px)/1.3 var(--ml-font);letter-spacing:.045em}
+#mailDesk .ml-bar small{font-size:13px;font-variant-numeric:tabular-nums;color:var(--ml-rust);white-space:nowrap}
+#mailDesk .ml-flat{padding:0;min-width:44px;width:44px;height:44px;min-height:44px;border:0;background:transparent}
+#mailDesk .ml-flat:last-child{border-radius:50%;background:#193a300d}
+#mailDesk .ml-split{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);align-items:stretch}
+#mailDesk .ml-side,#mailDesk .ml-main{display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0;padding:clamp(20px,3vw,30px)}
+#mailDesk .ml-side{border-right:1px dashed #a181555c;background-color:#f9efd9;background-image:repeating-linear-gradient(0deg,#49756912 0 1px,transparent 1px 29px)}
+#mailDesk .ml-main{background:#fffaf0}
+#mailDesk label,#mailDesk p,#mailDesk button,#mailDesk input{letter-spacing:.012em}
+#mailDesk .ml-side p,#mailDesk .ml-main p{margin:0;display:block}
+#mailDesk .ml-tag{color:var(--ml-rust);font-size:13px;font-weight:650;letter-spacing:.09em;line-height:1.5}
+#mailDesk p.ml-status,#mailDesk p.ml-info,#mailDesk .ml-hint,#mailDesk .ml-picked span,#mailDesk .ml-delivery span{color:var(--ml-dim);font-size:14px;line-height:1.6}
+#mailDesk .ml-line-list,#mailDesk .ml-stack,#mailDesk .ml-history{display:grid;gap:7px}
+#mailDesk .ml-line-list button,#mailDesk .ml-history button{font-size:14px;justify-content:space-between;text-align:left;padding:9px 12px;gap:5px}
+#mailDesk .ml-line-list button svg{width:15px;color:#9e6841}
+#mailDesk .ml-history button{gap:5px;padding-inline:8px;font-size:12px}
+#mailDesk .ml-history button span:first-child{font-size:14px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:.025em;color:var(--ml-rust)}
+#mailDesk .ml-history small{color:var(--ml-dim);font-size:12px}
+#mailDesk .ml-group{display:grid;gap:6px}
+#mailDesk .ml-group label,#mailDesk .ml-room-title{font-size:13px;font-weight:600;color:#604c2d}
+#mailDesk .ml-group>div,#mailDesk .ml-row{display:flex;gap:5px;align-items:center}
+#mailDesk .ml-group button{flex:1;min-width:0;padding:7px 3px;border-radius:10px;font-variant-numeric:tabular-nums}
+#mailDesk .ml-row{display:grid;grid-template-columns:repeat(5,1fr);margin-top:9px;gap:6px}
+#mailDesk button.ml-room{padding:5px 0;position:relative;min-width:0;border-radius:9px;font-size:15px}
+#mailDesk button.ml-room:after{content:"";width:55%;height:2px;position:absolute;bottom:5px;background:#b0ccbc;border-radius:2px}
+#mailDesk button.ml-room[aria-pressed=true]:after{background:#ffdf95}
+#mailDesk .ml-row .ml-room:nth-child(6){grid-column:1}
+#mailDesk .ml-room-title{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;letter-spacing:.12em}
+#mailDesk .ml-room-title span{font-size:14px;letter-spacing:.045em;color:var(--ml-ink)}
+#mailDesk .ml-picked,#mailDesk .ml-delivery{display:grid;gap:4px}
+#mailDesk .ml-picked b,#mailDesk .ml-delivery b{color:var(--ml-ink);font-size:16px;line-height:1.4}
+#mailDesk .ml-ticket{display:grid;gap:6px;font-size:15px}
+#mailDesk .ml-ticket b{font:740 clamp(23px,3.75vw,34px)/1.35 var(--ml-font);letter-spacing:.04em}
+#mailDesk .ml-ticket em{font-size:13px;justify-self:start;font-style:normal;background:#fdf9ed;border:1px solid #9d76494d;border-radius:24px;line-height:1.4;padding:6px 11px;color:#765523}
+#mailDesk p.ml-hand{color:#21453e;font:600 clamp(19px,2.8vw,26px)/1.6 "Kaiti SC","KaiTi","STKaiti",var(--ml-font);letter-spacing:.045em}
+#mailDesk .ml-meet{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#mailDesk .ml-meet button{padding:17px 6px;gap:9px;flex-direction:column}
+#mailDesk .ml-meet button b,#mailDesk .ml-meet button small{display:block;line-height:1.45}
+#mailDesk .ml-meet button small{color:var(--ml-dim);font-weight:400;font-size:13px}
+#mailDesk .ml-meet svg{color:#97542f;width:29px;height:29px}
+#mailDesk .ml-codebox{display:grid;gap:3px}
+#mailDesk .ml-code{font:700 clamp(33px,6.2vw,51px)/1.35 ui-monospace,"SFMono-Regular",monospace;letter-spacing:.14em;user-select:text;-webkit-user-select:text;cursor:text;word-break:keep-all}
+#mailDesk .ml-actions,#mailDesk .ml-short{display:flex;gap:7px;flex-wrap:wrap}
+#mailDesk .ml-actions button{flex:1;padding:10px;min-width:max-content}
+#mailDesk .ml-short button{padding:0;background:transparent;color:var(--ml-deep);font-size:14px;text-decoration:underline;text-underline-offset:5px;border:none}
+#mailDesk button.ml-soft{font-size:14px;color:#4c625b;background:#1538310c}
+#mailDesk .ml-short{justify-content:flex-start;gap:1.3em}
+#mailDesk .ml-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;min-width:0}
+#mailDesk .ml-pad button{font-size:19px;line-height:1.2;padding:9px 3px;font-variant-numeric:tabular-nums;min-height:50px}
+#mailDesk .ml-pad .ml-go,#mailDesk .ml-pad .ml-soft{font-size:15px}
+#mlDigits{width:100%;height:58px;background:#fffdf7;color:var(--ml-ink);border-radius:11px;border:1px solid #856e4f63;font:600 clamp(27px,4.2vw,38px)/1 monospace;letter-spacing:.11em;text-align:center;padding:5px 4px;outline-offset:1px;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#mlDigits::placeholder{color:#677c70;opacity:.85;letter-spacing:0}
+@media(hover:hover){
+ #mailHome button:hover,#mailDesk button:hover,#mailDot:hover{box-shadow:inset 0 0 0 2px #bd7d3dad}
+}
+@media(min-width:901px){#mailDesk .ml-split{min-height:330px}}
+@media(max-width:680px){
+ #mailHome{display:grid;grid-template-columns:50px minmax(0,1fr);padding:14px 15px;gap:8px 10px}
+ #mailHome .ml-home-go{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+ #mailHome .ml-home-copy span{font-size:13px}
+ #mailHome .ml-home-go button{font-size:14px}
+}
+#mailDesk.ml-slim .ml-split{grid-template-columns:100%}
+#mailDesk.ml-slim .ml-side{border-right:0;border-bottom:1px dashed #a181555c}
+#mailDesk.ml-slim .ml-main,#mailDesk.ml-slim .ml-side{gap:11px;padding:15px 18px}
+#mailDesk.ml-slim .ml-ticket{gap:3px}
+#mailDesk.ml-slim .ml-bar{padding:6px 8px;gap:5px}
+#mailDesk.ml-slim .ml-group{gap:4px}
+#mailDesk.ml-slim .ml-code{font-size:clamp(34px,9vw,43px)}
+#mailDesk.ml-slim[data-step=letter] .ml-ticket,#mailDesk.ml-slim[data-step=receipt] .ml-ticket{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px}
+#mailDesk.ml-slim[data-step=letter] .ml-ticket b,#mailDesk.ml-slim[data-step=receipt] .ml-ticket b{font-size:18px}
+#mailDesk.ml-slim[data-step=letter] .ml-ticket .ml-tag,#mailDesk.ml-slim[data-step=receipt] .ml-ticket .ml-tag{display:none}
+#mailDesk.ml-slim .ml-picked span{font-size:12px}
+#mailDesk.ml-slim .ml-main .ml-status{font-size:13px}
+#mailDesk.ml-shortpage{padding-block:max(5px,var(--gT,env(safe-area-inset-top))) max(5px,var(--gB,env(safe-area-inset-bottom)))}
+#mailDesk.ml-shortpage .ml-bar{padding:3px 9px;gap:7px}
+#mailDesk.ml-shortpage .ml-bar .ml-flat{width:40px;height:40px;min-height:40px;min-width:40px}
+#mailDesk.ml-shortpage .ml-main,#mailDesk.ml-shortpage .ml-side{gap:10px;padding:13px 17px}
+#mailDesk.ml-shortpage .ml-picked span,#mailDesk.ml-shortpage p.ml-info,#mailDesk.ml-shortpage p.ml-status,#mailDesk.ml-shortpage .ml-hint{font-size:13px;line-height:1.5}
+#mailDesk.ml-shortpage .ml-group{gap:3px}
+#mailDesk.ml-shortpage .ml-pad button{min-height:46px}
+#mailDesk.ml-shortpage .ml-meet button{padding:11px 6px}
+#mailDesk.ml-shortpage .ml-stack{gap:8px}
+#mailDesk.ml-shortpage .ml-line-list,#mailDesk.ml-shortpage .ml-history{gap:4px}
+#mailDesk.ml-shortpage .ml-line-list button,#mailDesk.ml-shortpage .ml-history button{padding-block:6px}
+#mailDesk.ml-shortpage.ml-tiny .ml-main,#mailDesk.ml-shortpage.ml-tiny .ml-side{gap:6px;padding:9px 12px}
+#mailDesk.ml-shortpage.ml-tiny .ml-pad button{min-height:43px}
+#mailDesk.ml-shortpage.ml-tiny .ml-group button,#mailDesk.ml-shortpage.ml-tiny .ml-room{min-height:39px}
+#mailDesk.ml-shortpage.ml-tiny .ml-line-list button,#mailDesk.ml-shortpage.ml-tiny .ml-history button{min-height:37px;font-size:13px;line-height:1.35;padding:5px 8px}
+#mailDesk.ml-shortpage.ml-tiny .ml-history button{font-size:12px}
+#mailDesk.ml-shortpage.ml-tiny .ml-ticket b{font-size:20px}
+#mailDesk.ml-shortpage.ml-tiny .ml-code{font-size:31px}
+#mailDesk.ml-shortpage.ml-tiny .ml-picked span{font-size:12px}
+#mailDesk.ml-shortpage.ml-tiny .ml-row{margin-top:5px}
+#mailDesk.ml-shortpage.ml-tiny .ml-room-title span{font-size:13px}
+#mailDesk.ml-shortpage.ml-tiny .ml-actions button{padding:7px 8px;font-size:14px}
+#mailDesk.ml-shortpage.ml-tiny #mlDigits{font-size:27px;height:45px}
+@media(prefers-reduced-motion:no-preference){
+ #mailDesk .ml-paper{animation:ml-rise .2s ease-out both}
+ #mailDot.ml-waiting{animation:ml-rise .25s ease-out both}
+ @keyframes ml-rise{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+}
+@media(max-width:390px) and (max-height:650px){
+ #mailDesk.ml-slim .ml-main,#mailDesk.ml-slim .ml-side{padding:9px 13px;gap:6px}
+ #mailDesk.ml-slim .ml-group{gap:2px}
+ #mailDesk.ml-slim .ml-group button,#mailDesk.ml-slim .ml-room{min-height:40px}
+ #mailDesk.ml-slim .ml-row{margin-top:4px;gap:4px}
+ #mailDesk.ml-slim .ml-bar{padding:2px 6px}
+ #mailDesk.ml-slim .ml-picked span{font-size:12px;line-height:1.4}
+}
+#mailDesk .ml-hand,#mailDesk .ml-delivery b,#mailDesk .ml-hint{text-wrap:balance}
+#mailDesk.ml-same .ml-paper{animation:none!important}
+#mailDesk .ml-room-title{letter-spacing:.02em}
+#mailDesk .ml-ticket,#mailDesk .ml-hand,#mailDesk .ml-hint{position:relative}
+#mailDesk[data-step=guess] .ml-side,#mailDesk[data-step=answer] .ml-side,#mailDesk[data-step=destination] .ml-side{position:relative}
+#mailDesk[data-step=guess] .ml-side:after,#mailDesk[data-step=destination] .ml-side:after{
+ content:"";position:absolute;top:16px;right:21px;width:14px;height:33px;border:2px solid #557a73;border-radius:12px;rotate:18deg;box-shadow:inset 0 0 0 2.5px #fbefd8,inset 0 0 0 4px #77938d;opacity:.72;pointer-events:none
+}
+#mailDesk.ml-tiny .ml-side:after,#mailDesk.ml-slim .ml-side:after{display:none}
+@media(max-height:311px){
+ #mailDesk.ml-shortpage.ml-tiny .ml-main,#mailDesk.ml-shortpage.ml-tiny .ml-side{padding:6px 10px;gap:5px}
+ #mailDesk.ml-shortpage.ml-tiny .ml-bar{padding-block:0}
+ #mailDesk.ml-shortpage.ml-tiny .ml-line-list button,#mailDesk.ml-shortpage.ml-tiny .ml-history button{min-height:35px;font-size:12px}
+ #mailDesk.ml-shortpage.ml-tiny .ml-line-list,#mailDesk.ml-shortpage.ml-tiny .ml-history{gap:3px}
+}

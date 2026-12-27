@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob:"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>回到吉林一中 · 校园漫游</title><meta name="color-scheme" content="light">
-<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="run/interface-c9b582c83c28.css">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="run/interface-8d505ebd2991.css">
 <link rel="preload" href="assets/manifest-eccbb18a6500.bin" as="fetch" crossorigin="anonymous">
 <script src="../health.js" defer></script></head>
 <body>
@@ -31,6 +31,7 @@
  <div id="rail" hidden><div><span id="routeLabel">当年上学的路</span><span id="routeStage"></span></div><button data-cmd="listenAlong" id="listenAlong" hidden title="允许浏览器播放脚步声和上课铃">开声音</button><button data-cmd="halt" id="halt" title="暂停或继续走">暂停</button><button data-cmd="take">接管</button><i id="routeProgress"></i></div>
  <div id="actionRow"><button class="glass" data-cmd="ashore" id="ashore" hidden>上岸</button><button class="glass" data-cmd="stand" id="stand" hidden>起身　Esc</button><button data-cmd="use" class="glass" id="act" hidden><kbd>E</kbd><span id="actionName"></span></button><button class="glass" data-cmd="cycle" id="cycle" hidden title="切换附近的交互对象">⇥</button></div>
  <div class="glass" id="hint" hidden></div>
+ <button class="glass" data-cmd="cruise" id="moving" type="button" title="停止自动前进　=" hidden disabled>前进中 · 停止</button>
  <div id="touch"><div id="stickArea" role="group" aria-label="移动摇杆，轻推慢走，推满快走"><i></i>
   <span id="walkPad" aria-hidden="true"><b data-way="n"></b><b data-way="w"></b><b data-way="e"></b><b data-way="s"></b><em></em></span>
  </div><div id="touchCtrl"><button data-cmd="run" class="glass" id="run" aria-pressed="false" title="当前快走，切换到快跑" aria-label="当前快走，切换到快跑">快走</button>
@@ -114,18 +115,62 @@
  </section>
 </aside>
 <aside id="map" class="panel" hidden>
- <header><h2>去哪里</h2><button data-cmd="close" aria-label="关闭">×</button></header>
+ <header><h2>去哪里</h2><button id="pinOpen" data-cmd="pin"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22C10 19 4 13 4 9a8 8 0 0 1 16 0c0 4-6 10-8 13Z"/><circle cx="12" cy="9" r="2.7"/></svg><span>自由选点</span></button><button data-cmd="close" aria-label="关闭">×</button></header>
  <button class="offerTrips" data-cmd="trips">选择散步路线或收藏位置　↗</button><section class="grid2"><button data-cmd="overview">俯瞰全校</button><button data-cmd="reset">回到东门</button><button data-cmd="seat">教室最后一排</button><button data-cmd="stairs" hidden>教学楼主梯</button><button data-trip="stairs" hidden>从主梯上三楼</button><button data-cmd="guide">当年上学的路</button><button data-cmd="fish">鲤跃广场抓鱼</button><button data-cmd="lake">湖边喂鸽子</button><button data-cmd="dining">食堂外喂鸽子</button></section>
  <div id="mapWrap"><svg id="plan" viewBox="-380 -322 760 650" aria-label="北向总图 · 点选楼栋"></svg><small>北 ↑　© OpenStreetMap contributors</small></div>
  <div id="outside" aria-label="室外地点"></div>
  <div id="selector"><div id="types"></div><div id="buildings"></div><section id="buildingInfo"></section><div id="floors"></div><div id="spots"></div><div id="rooms"></div></div>
 </aside>
+<aside id="atlas" hidden role="dialog" aria-modal="true" aria-labelledby="atlasTitle">
+ <header>
+  <button data-cmd="map" id="atlasReturn" aria-label="回到楼层总图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg><span>总图</span></button>
+  <h2 id="atlasTitle">自由选点</h2>
+  <button data-cmd="close" id="atlasClose" aria-label="关闭地图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg></button>
+ </header>
+ <div id="atlasField">
+  <svg id="atlasSvg" tabindex="0" role="application" aria-label="点地图选位置，拖动平移，滚轮或双指缩放。方向键移动选点，回车设路标。">
+   <g id="atlasScene"></g>
+   <path id="navLine" fill="none" stroke="#aa4b29" vector-effect="non-scaling-stroke" stroke-width="1.8" stroke-dasharray="1.3 6" stroke-linecap="round" stroke-opacity=".76"/>
+   <g id="atlasNames"></g>
+   <g id="navSafe"><circle r="7" fill="#fff" stroke="#13524a" stroke-width="2.5"/><circle r="2.7" fill="#13524a"/></g>
+   <g id="navFoot"><circle r="9" fill="#fff" stroke="#175b52" stroke-width="2"/><path d="M0-14 6 5 0 2-6 5Z" fill="#146b63" stroke="#fff" stroke-width="1.4"/></g>
+   <g id="navPin"><circle r="7" fill="#eb683e44" stroke="#f46635" stroke-width="1.4"/><path d="M0 0C-2-5-13-15-13-23A13 13 0 1 1 13-23C13-15 2-5 0 0Z" fill="#c74c26" stroke="#fff" stroke-width="2.4"/><circle cy="-23" r="4.6" fill="#fff8e4"/></g>
+  </svg>
+  <span class="atlasNorth" aria-hidden="true">北<span></span></span>
+  <div id="atlasZoom">
+   <button data-cmd="pinMore" title="放大" aria-label="放大地图">+</button>
+   <button data-cmd="pinLess" title="缩小" aria-label="缩小地图">−</button>
+   <button data-cmd="pinCenter" title="全校" aria-label="查看全校"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+   <button data-cmd="pinMe" title="我在这里" aria-label="选中当前位置"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m10 5h-5M12 22v-5M2 12h5"/><circle cx="12" cy="12" r=".8"/></svg></button>
+  </div>
+  <div class="atlasScale"><span id="navScale"></span><small>© OpenStreetMap contributors</small></div>
+ </div>
+ <section id="atlasDetail">
+  <div class="atlasCoord"><strong id="navPlace"></strong><output id="navFar"></output></div>
+  <p id="navHint" role="status"></p>
+  <div id="atlasActions">
+   <button data-cmd="pinWalk" id="navWalk">设路标</button>
+   <button data-cmd="pinDrop" id="navDrop">到地面</button>
+   <button data-cmd="pinLift" id="navLift">飞到上空</button>
+  </div>
+  <button data-cmd="pinClear" id="navClear" hidden>清除路标</button>
+ </section>
+</aside>
 <aside id="more" class="panel" hidden>
  <header><h2>漫游手册</h2><button data-cmd="close" aria-label="关闭">×</button></header>
  <div id="qualityRow"><small>显示质量</small><div id="quality" class="lineBtns"><button data-quality="0">流畅</button><button data-quality="1">均衡</button><button data-quality="2">精细</button></div></div>
+ <div id="frameChoice" role="group" aria-label="运动帧率"><strong>运动帧率</strong><button type="button" data-cadence="auto" aria-pressed="true">自动</button><button type="button" data-cadence="save" aria-pressed="false">省电</button></div>
  <section id="walkChoice" aria-label="触屏移动方式">
   <div role="group" aria-label="左手移动"><strong>触屏移动</strong><button type="button" data-cmd="stickMode" id="useStick" aria-pressed="true">摇杆</button><button type="button" data-cmd="padMode" id="usePad" aria-pressed="false">方向键</button></div>
   <small id="walkTip">轻推慢走，推满快走。点右下角的速度键切换步速。</small>
+ </section>
+ <section id="travelChoice" aria-label="漫游操作">
+  <div><label for="turnGain">转向灵敏度</label><input id="turnGain" type="range" min="50" max="165" step="5" value="100"><output id="turnLabel" for="turnGain">100%</output></div>
+  <div><label for="walkGain">步行和跑步</label><input id="walkGain" type="range" min="55" max="165" step="5" value="100"><output id="walkLabel" for="walkGain">100%</output></div>
+  <div><label for="flyGain">飞行速度</label><input id="flyGain" type="range" min="25" max="150" step="5" value="100"><output id="flyLabel" for="flyGain">100%</output></div>
+  <div class="travelBtns"><button type="button" data-cmd="cruise">自动前进　＝</button><button type="button" data-cmd="normalView">重置视角与速度</button></div>
+  <small>向上滑出摇杆或方向键，松开就能自动走、跑或平飞。碰到障碍会停，轻推摇杆也可接管。</small>
+  <small>双指拖动环看，松手回正。第三人称双指捏合调远近，双指轻点隐藏界面。</small>
  </section>
  <section class="grid2">
  <button data-cmd="wardrobe">更衣室　U</button><button data-cmd="diy">照片形象</button><button data-cmd="group">一起合影　I</button><button data-cmd="perspective" id="moreEye">第一人称　V</button><button data-cmd="fish">鲤跃广场抓鱼</button><button data-cmd="lake">湖边喂鸽子</button><button data-cmd="dining">食堂外喂鸽子</button>
@@ -137,6 +182,9 @@
  <p class="touchHelp">在「触屏移动」选摇杆或方向键。方向键滑到两键之间可斜走，滑回中心停步。右手拖动画面转头，点「跳」起跳，也可从跳键拖动转头。速度键显示当前档位，点「快走」切到快跑，再点切回。把手机转横就能横屏逛，锁定竖屏时可在校园内点「横屏」。</p>
  <p>点画面锁定鼠标并转头，也可按住拖动。按 <kbd>Esc</kbd> 放开鼠标、起身或退出面板。</p>
  <dl>
+ <dt>0</dt><dd>打开自由选点地图。点击空地直接前往，或设个路标自己走。左上角箭头指向目标。</dd>
+ <dt>＝</dt><dd>自动前进。再按一次停止，按移动键可立即接管。</dd>
+ <dt>鼠标右键</dt><dd>按住环看，松开回正，行进方向不变。第三人称滚轮调远近，中键重置距离。</dd>
  <dt>W A S D</dt><dd>步行。Shift 加速，方向键转头。空格在地面起跳，落地后可再跳。</dd>
  <dt>E　/　Tab</dt><dd>使用当前物品，或切换附近物品。</dd>
  <dt>V　/　U</dt><dd>切换第一与第三人称，或试穿校服。第三人称按 X 招手，Z 回望，奶蛙按 L 捧腹大笑，滚轮调整跟随距离。</dd>
@@ -279,5 +327,5 @@
   </div>
  </div>
 </section>
-<script src="run/play-9d5d199a751a.js"></script>
+<script src="run/play-4f28c58527c3.js"></script>
 </body></html>
