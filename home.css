@@ -195,11 +195,12 @@ footer a{border-bottom:1px solid var(--line)}
 .passInfo button:hover{background-color:#206256}
 #dropPass,#keepPass{background:#e3e9df;color:#365b4b}
 #passMessage{font-size:13px;color:#894128}
-.recess{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0 27px}
+.recess{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:16px 0 27px}
 .recess>a{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;font-weight:570;color:var(--sea);background:#f2f1e8;border-radius:14px;padding:9px}
 .recess>a:hover{background:#e5ece2}
 .recess svg{width:26px;height:26px;stroke-width:1.55;flex:none}
 .recess a:nth-child(2n) svg{color:#a45933}
+@media(max-width:1040px){.recess{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:738px){
  .passGrid{grid-template-columns:1fr;gap:14px}
  #passTicket{max-width:374px;width:100%;margin:auto;padding:clamp(14px,4.9vw,23px)}

@@ -75,6 +75,8 @@
 - 打开[更衣室的照片入口](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=diy)，从本机选经本人同意的单人全身正面照。对齐眼睛、肩线、衣摆、脚踝，选择发型和穿搭。正脸和衣服颜色取自照片，侧面、背面和身形依靠模型补全。可以换回校服，再去跑、跳或飞行。
 - [相机里点「同行」](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=group)，在同一台设备上放最多四个形象。飞行中也能打开合影。拖动转向，捏合或滚轮调距离。选姿势后按圆钮或空格，保存干净画面。需要留底请先保存，关闭预览后网页不再保留合影。
 - 照片和生成的形象都在设备上处理，不会上传。下载自动定位组件约 16 MB，普通浏览时只在使用自动定位时加载。整包离线下载会包含这个工具。也能手动对齐。只在明确勾选后才保存生成的形象，保存在浏览器里，移除请到更衣室。请勿在公用电脑上保存。
+- [学子湖游泳](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=swim&view=third) 可以从岸边走到水里，也能从[自由选点](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=pin)直接选中水面。浅水涉水，深水游泳。点「划水」或按空格加速，靠近岸边即可走上去。也能点「上岸」回到附近的岸边。在石柱间对准链条，按空格翻越。水深、下水和翻越均为游戏设定。
+- [第三人称捧鱼](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=fish&view=third) 到池边按 E 或点「下水抓鱼」，站稳等鱼游近，再点鱼名或按 E。合手捧起时计数，之后自动放归。按 V 或点人称按钮，可以换成第一视角看手里的锦鲤。
 - [鲤跃广场下水抓鱼](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=fish)，收集三种图鉴后在首页查看摸鱼证。[到学子湖边](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=waterfowl)试着追鸭子、大鹅。动物会躲开或回头追你。
 - 首页有「添加到桌面」和可选的「我的校友卡」。纪念卡号、进度和收藏只存在当前浏览器。无需登录，校园漫游进度只保存在本机。篮球支持跨设备单挑。[手机安装入口](https://cs-yb633.github.io/JiLin-No.1-High-School/?install=1)。iPhone 在 Safari 添加到主屏幕后，从桌面图标打开「离线校园」，再下载约 98 MB 的离线包。中途关闭可以续传，更新和移除都在同一位置。清除网站数据或系统回收空间后可能需要重新下载。
 - 操场北边白楼的用途经校友确认为卫生间。外侧标志和公共入口为示意。食堂内饰仍在等照片核对。

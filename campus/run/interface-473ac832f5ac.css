@@ -648,11 +648,11 @@ body.turned{
 .withTouch #stickArea.quick{border-color:#f7ffec;box-shadow:0 0 0 4px #e3ffcc5c,inset 0 0 0 1px #12313240}
 .withTouch #stickArea.quick i{background:#e6ffd4}
 /* 复用摇杆的逻辑视口、安全边、路线条和拍照避让。左手滑过分界时点亮相邻两键。 */
-#walkChoice{border:1px solid #dbe4d9;border-radius:15px;padding:9px 11px 10px;margin:0 0 12px;line-height:1.55}
-#walkChoice>div{display:grid;grid-template-columns:minmax(4em,1fr) 1fr 1fr;gap:5px;align-items:center;font-size:14px}
-#walkChoice strong{font-weight:600}
-#walkChoice button{background:#e5ede5;padding:7px 1px;min-height:42px;border-radius:11px}
-#walkChoice [aria-pressed=true]{background:#1b544a;color:#fff}
+#frameChoice,#walkChoice{border:1px solid #dbe4d9;border-radius:15px;padding:9px 11px 10px;margin:0 0 12px;line-height:1.55}
+#frameChoice,#walkChoice>div{display:grid;grid-template-columns:minmax(4em,1fr) 1fr 1fr;gap:5px;align-items:center;font-size:14px}
+#frameChoice strong,#walkChoice strong{font-weight:600}
+#frameChoice button,#walkChoice button{background:#e5ede5;padding:7px 1px;min-height:42px;border-radius:11px}
+#frameChoice [aria-pressed=true],#walkChoice [aria-pressed=true]{background:#1b544a;color:#fff}
 #walkTip{display:block;margin-top:7px;font-size:12px;color:#45635b}
 #walkPad,.withTouch.padWalk #stickArea i,body.flying #jump,body.takingPhoto #jump,#rail:not([hidden])~#touch #jump{display:none}
 .withTouch.padWalk{--diameter:138px}
@@ -671,6 +671,8 @@ body.turned{
 .withTouch:not(.flying):not(.takingPhoto) #touchCtrl{bottom:calc(var(--toe) + 12px);pointer-events:none}
 .withTouch #touchCtrl #jump:not([hidden]){align-content:center;background:#f9fbf0f2;line-height:1;font-size:12px}
 #jump svg{display:block;margin:0 auto 1px}
+#jump.swim svg{transform:rotate(44deg);color:#166885}
+.withTouch #touchCtrl #jump.swim:not([hidden]){background:#def6fcf5;color:#164d66;font-weight:700}
 #jump.inAir svg{transform:translateY(-3px)}
 .withTouch #touchCtrl #jump.inAir{color:#fff;background:#21574feb}
 @media(prefers-reduced-motion:no-preference){#jump svg{transition:transform .11s ease-out}}
@@ -835,6 +837,117 @@ body.turned{
 .withTouch.smallWide #courts.portal .strips button,.withTouch.slimTouch #courts.portal .strips button{font-size:12px}
 .withTouch.smallWide #courts.portal #soloSites button,.withTouch.slimTouch #courts.portal #soloSites button{font-size:12px}
 .withTouch.slimTouch #courts.portal #cutYear{padding-inline:5px}
+
+/* 只在摇杆越过上沿或自动前进时浮出。保留画面中心给互动、构图和取景。 */
+#moving{position:absolute;left:var(--pad);bottom:calc(var(--toe) + 44px);color:#f4ffef;background:#154e43ed;min-height:40px;border-radius:20px;font-size:14px;font-weight:600;padding:7px 14px;border:1px solid #d3f4cd9c;box-shadow:0 4px 14px #142b2438}
+.withTouch #moving{left:calc(var(--left-edge) + 13px);bottom:calc(var(--toe) + var(--diameter) + 23px);width:var(--diameter);padding:6px 1px;font-size:13px;touch-action:none}
+#moving:disabled{pointer-events:none;opacity:1;background:#f8fbefee;color:#1d483b}
+#moving.hold{background:#d7ffb8;color:#174d39}
+.takingPhoto #moving,#rail:not([hidden]) ~ #moving{display:none}
+.withTouch.wideTouch #moving{left:calc(var(--left-edge) + 18px)}
+.withTouch.shortTouch #moving{bottom:calc(var(--toe) + var(--diameter) + 10px);min-height:36px}
+#travelChoice{border:1px solid #dbe4d9;line-height:1.5;border-radius:15px;padding:11px;margin-bottom:12px}
+#travelChoice>div{display:grid;grid-template-columns:auto minmax(0,1fr) 3.3em;font-size:14px;gap:10px;align-items:center}
+#travelChoice label{font-weight:600}
+#travelChoice input{accent-color:#1b544a;width:100%;min-width:0;height:29px;margin:0;cursor:pointer}
+#travelChoice output{font-variant-numeric:tabular-nums;color:#245448;text-align:right}
+#travelChoice>.travelBtns{grid-template-columns:1fr 1fr;margin-top:7px;gap:6px}
+#travelChoice button{border-radius:11px;font-size:14px;padding:7px 3px;background:#e5ede5;min-height:42px}
+#travelChoice [data-cmd=cruise]{background:#1b544a;color:#fff}
+#travelChoice small{display:block;color:#45635b;margin-top:7px;font-size:12px}
+
+
+/* 选点地图跟随游戏的逻辑视口，转平手机时也能用双指放大。 */
+#map.panel>header #pinOpen{
+ margin:0 9px 0 auto;padding:6px 14px;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+ border-radius:30px;min-height:38px;width:auto;color:#f8fff6;background:#19574d;font-size:14px;font-weight:680
+}
+#map #pinOpen svg,#atlas button svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#map #pinOpen svg{width:17px;height:17px}
+#locButton.hasGoal #compass{color:#ffebbd;border-color:#ae592e;background:#ae4924}
+#locButton.hasGoal #here{color:#a03d18;font-weight:750}
+#atlas{
+ position:fixed;z-index:7;inset:max(16px,var(--gT,0px)) max(16px,var(--gR,0px)) max(16px,var(--gB,0px)) max(16px,var(--gL,0px));
+ max-width:1060px;max-height:780px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 258px;grid-template-rows:auto minmax(0,1fr);
+ grid-template-areas:"field head" "field detail";touch-action:none;overscroll-behavior:none;overflow:hidden;
+ background:var(--paper);color:#163e38;border-radius:22px;box-shadow:0 18px 96px #03171162,0 0 0 1px #476d5817;
+ user-select:none;-webkit-user-select:none;line-height:1.4
+}
+#atlas[hidden],#atlas [hidden],#map #pinOpen[hidden]{display:none!important}
+#atlas button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:42px;min-width:42px;padding:5px 9px;
+ font-size:14px;font-weight:650;background:#e7efe7;color:inherit;line-height:1.3;border-radius:13px;touch-action:manipulation}
+#atlas button:disabled{opacity:.46;cursor:default}
+#atlas button:not(:disabled):hover{box-shadow:inset 0 0 0 2px #47887866}
+#atlas button:active:not(:disabled){transform:scale(.97)}
+#atlas button:focus-visible,#map #pinOpen:focus-visible{outline:2px solid #c75729;outline-offset:2px}
+#atlas header{grid-area:head;display:flex;align-items:center;gap:7px;padding:18px 15px 0}
+#atlas h2{font-size:18px;letter-spacing:.006em;font-weight:750;margin:0;line-height:1.28}
+#atlas header button{border-radius:50%;padding:4px}
+#atlasClose{margin-left:auto}
+#atlas #atlasReturn span{display:none}
+#atlasField{grid-area:field;position:relative;overflow:hidden;background-color:#e8efe6;
+ background-image:linear-gradient(#78977b11 1px,transparent 1px),linear-gradient(90deg,#78977b11 1px,transparent 1px);
+ background-size:23px 23px;min-width:0;min-height:0}
+#atlasSvg{display:block;overflow:hidden;touch-action:none;width:100%;height:100%;outline:0;cursor:crosshair}
+#atlasSvg:active{cursor:grabbing}
+#atlasSvg>g{pointer-events:none}
+#atlasNames text{dominant-baseline:central;font-weight:680;text-anchor:middle;fill:#213c31;stroke:#f6faee;paint-order:stroke;stroke-linejoin:round}
+#atlasScene polygon{stroke:#203c3133;stroke-width:.7;vector-effect:non-scaling-stroke}
+#atlasZoom{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:2px;background:#fcfff8e8;border-radius:14px;
+ border:1px solid #365c5224;box-shadow:0 3px 9px #183b2c19;overflow:hidden}
+#atlasZoom button{background:transparent;font-size:23px;font-weight:475;border-radius:9px;min-height:40px;min-width:40px;color:#174b43}
+#atlasZoom button:nth-child(3){border-top:1px solid #396a5026}
+#atlas .atlasNorth{position:absolute;top:12px;left:14px;display:grid;justify-items:center;gap:3px;pointer-events:none;font-size:11px;font-weight:720}
+.atlasNorth span{width:15px;height:21px;background:linear-gradient(90deg,#164e3f 50%,#6c9081 50%);clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%)}
+#atlas .atlasScale{position:absolute;bottom:9px;left:13px;display:flex;gap:6px;align-items:end;pointer-events:none;
+ color:#335447;text-shadow:0 1px 2px white;font-size:11px;font-weight:560}
+#navScale{display:inline-block;white-space:nowrap;text-align:center;padding:0 0 2px;line-height:1.16;border-bottom:2px solid #184d41}
+#atlas .atlasScale small{font-size:9px;font-weight:540}
+#atlasDetail{grid-area:detail;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:15px 20px 26px}
+.atlasCoord{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+#navPlace{font-size:21px;line-height:1.3;font-weight:750;word-break:break-word}
+#navFar{font-size:13px;line-height:1.3;font-weight:700;color:#a8451f;white-space:nowrap}
+#navFar:empty{display:none}
+#navHint{margin:0;min-height:3.15em;color:#46645b;font-size:14px;line-height:1.57}
+#atlasActions{display:grid;gap:7px;grid-template-columns:1fr}
+#atlasActions button{border-radius:13px;font-size:15px;min-height:46px}
+#atlasActions #navWalk{background:#185449;color:white}
+#atlasActions #navLift{background:#dcebf0;color:#1a4850}
+#atlas #navClear{background:none;color:#a7471f;font-size:13px;min-height:33px;border:1px solid #ba65392e}
+body.withTouch #atlas{inset:max(8px,var(--gT)) var(--right-edge) max(8px,var(--gB)) var(--left-edge);border-radius:18px}
+@media(max-width:748px),(max-aspect-ratio:11/10){
+ body:not(.wideTouch) #atlas{
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-areas:"head" "field" "detail";max-width:680px
+ }
+ body:not(.wideTouch) #atlas header{padding:6px 10px;gap:13px}
+ body:not(.wideTouch) #atlas #atlasReturn{border-radius:20px;padding:4px 10px 4px 5px}
+ body:not(.wideTouch) #atlas #atlasReturn span{display:inline}
+ body:not(.wideTouch) #atlasDetail{padding:13px 14px;gap:7px}
+ body:not(.wideTouch) .atlasCoord{flex-direction:row;justify-content:space-between;align-items:center}
+ body:not(.wideTouch) #navPlace{font-size:17px}
+ body:not(.wideTouch) #navHint{font-size:13px;min-height:2.94em;line-height:1.45}
+ body:not(.wideTouch) #atlasActions{grid-template-columns:repeat(3,1fr);gap:5px}
+ body:not(.wideTouch) #atlasActions button{font-size:14px;min-height:43px;padding:6px 2px}
+}
+body:is(.withTouch,.shortTouch,.smallWide).wideTouch #atlas{grid-template-columns:minmax(0,1fr) 213px}
+body:is(.withTouch,.shortTouch,.smallWide).wideTouch #atlas header{padding:7px 9px 0}
+body:is(.withTouch,.shortTouch,.smallWide).wideTouch #atlasDetail{padding:5px 11px 10px;gap:8px}
+body:is(.withTouch,.shortTouch,.smallWide).wideTouch #navPlace{font-size:16px}
+body:is(.withTouch,.shortTouch,.smallWide).wideTouch #navHint{font-size:12px;min-height:3em;line-height:1.45}
+body:is(.withTouch,.shortTouch,.smallWide).wideTouch #atlasActions{gap:5px;grid-template-columns:1fr 1fr}
+body:is(.withTouch,.shortTouch,.smallWide).wideTouch #navWalk{grid-column:1/3}
+body:is(.withTouch,.shortTouch,.smallWide).wideTouch #atlasActions button{min-height:41px;font-size:14px;padding:4px}
+body.shortTouch #atlas{grid-template-columns:minmax(0,1fr) 190px}
+body.shortTouch #atlasZoom{right:6px;bottom:6px}
+body.shortTouch #atlasZoom button{min-height:36px;min-width:36px}
+body.shortTouch #atlasDetail{gap:5px;padding:5px 10px 7px}
+body.shortTouch #atlasActions button{min-height:36px;font-size:13px}
+body.shortTouch #atlas .atlasScale{left:8px;bottom:6px}
+body.shortTouch #atlas header button{min-width:36px;min-height:36px}
+body.shortTouch #navPlace{font-size:15px}
+body.shortTouch #navHint{line-height:1.37;min-height:2.8em}
+body.shortTouch #navClear{min-height:28px}
 
 
 /* 个人形象与合影。宽屏/锁竖屏下均以实际游戏视口为准。 */
@@ -1151,4 +1264,3 @@ aside#mailDesk{background:#092b2863}
  #mailDesk.ml-shortpage.ml-tiny .ml-line-list button,#mailDesk.ml-shortpage.ml-tiny .ml-history button{min-height:35px;font-size:12px}
  #mailDesk.ml-shortpage.ml-tiny .ml-line-list,#mailDesk.ml-shortpage.ml-tiny .ml-history{gap:3px}
 }
-
