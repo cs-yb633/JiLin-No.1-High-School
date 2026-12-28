@@ -696,8 +696,12 @@ body.turned{
 .withTouch .panel:not(#courts){width:min(462px,calc(100% - var(--left-edge) - var(--right-edge)));top:var(--head);bottom:max(9px,var(--gB));right:var(--right-edge);padding:16px 16px 22px}
 .withTouch .panel>header{margin:0 0 10px}.withTouch .panel>header button{min-width:40px;min-height:40px}
 .withTouch .panel .grid2 button{padding:10px 4px;min-height:42px}
-.withTouch .panel #qualityRow{flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.withTouch .panel #quality button{padding:8px 11px}
+#qualityRow{flex-wrap:wrap}
+#qualityStatus{font-size:13px;color:#214f47;font-weight:600}
+#quality button[aria-pressed=true]{background:#1b544a;color:#fff;box-shadow:inset 0 0 0 2px #16483c}
+#quality button{transition:none}
+.withTouch .panel #qualityRow{gap:8px;margin-bottom:10px}
+.withTouch .panel #quality button{padding:8px 11px;min-height:42px}
 .withTouch #writer{width:min(900px,calc(100% - var(--left-edge) - var(--right-edge)));max-height:calc(100% - var(--head) - var(--gB));touch-action:pan-y}
 .withTouch #typeIn{font-size:16px}
 .withTouch #chalk{max-height:calc(.46 * var(--play-h))}
@@ -1090,6 +1094,120 @@ body.wideTouch #souvenir #frameNote{font-size:12px}
 #souvenir #frameNote{min-height:40px;background-color:#fff4da;font-size:13px}
 #souvenir #frameNote:hover{background-color:#fcecc9}
 
+
+/* 演奏时画面仍是所在楼层的实景，琴键在下方，不经过旋转坐标的二次缩放。 */
+body:has(#piano:not([hidden])) #hud{visibility:hidden}
+body:has(#piano:not([hidden])) #veil{background:linear-gradient(#1420303d,transparent 30% 61%,#121f365e)}
+#piano{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:4px;pointer-events:none;touch-action:none;color:#fff;--gap:clamp(7px,1.3vw,15px);padding:max(9px,var(--gT,0px)) max(var(--gR,0px),var(--gap)) max(10px,var(--gB,0px)) max(var(--gL,0px),var(--gap))}
+#piano[hidden]{display:none}
+#piano header,#piano .pianoBox{pointer-events:auto;box-sizing:border-box;background:linear-gradient(123deg,#273c5bf9,#121e36f7);border:1px solid #ffffff29;box-shadow:0 9px 36px #09142542}
+#piano header{padding:7px 8px 7px 16px;display:flex;gap:7px;align-items:center;width:min(100%,800px);border-radius:16px}
+#piano header>span{flex:1;min-width:0;text-align:left}
+#pianoTitle{font:650 18px/1.2 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.03em}
+#pianoInfo{display:block;margin-top:4px;color:#c4d3ea;font:12px/1.4 system-ui,sans-serif;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#piano button{min-width:0;font-size:14px;font-weight:550;line-height:1;color:#fff;box-shadow:inset 0 0 0 1px #d0e0fa24;background:#f4f8ff18;min-height:39px;padding:0 15px;letter-spacing:0;touch-action:none;border:0;border-radius:9px;cursor:pointer}
+#piano button:disabled{opacity:.45;cursor:default}
+#piano button[aria-pressed=true],#piano #pianoExit{color:#172744;background:#f7e4be}
+#pianoExit span{font:20px/1 system-ui;vertical-align:-1px}
+#piano .pianoBox{width:min(100%,1120px);padding:6px 10px 10px;border-radius:17px}
+.pianoTools{display:flex;align-items:center;gap:6px;padding-bottom:6px}
+.pianoTools .octaves{display:flex;align-items:center;justify-content:center;gap:4px;margin-right:auto}
+#piano .octaves button{font-size:19px;min-width:42px;padding:0}
+#pianoRange{text-align:center;min-width:33px;font:650 15px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.pianoTools i{display:inline-block;width:8px;height:8px;margin-right:6px;vertical-align:1px;background:#fa6968;border-radius:100%}
+#piano [data-keytool=capture][aria-pressed=true]{background:#ad2739;color:white}
+#ivories{position:relative;height:clamp(85px,calc(var(--play-h,100vh) * .265),205px);border-top:4px solid #a4263d;background:#172138;box-shadow:0 -1px 0 #d9bd91;overflow:hidden;border-radius:4px 4px 8px 8px;touch-action:none;-webkit-touch-callout:none}
+#piano #ivories button{display:flex;position:absolute;align-items:center;justify-content:flex-end;flex-direction:column;gap:6px;top:0;min-height:0;padding:0 0 12px;left:calc(var(--pos)*100% / var(--count));border-radius:0 0 5px 5px;transition:background-color .08s;width:calc(100% / var(--count) - 1px);height:100%;font:600 13px/1.1 system-ui,sans-serif;user-select:none}
+#piano #ivories .ivory{color:#596882;background:linear-gradient(#d9d6cf,#fffefa 23%,#fcfcfb);box-shadow:inset 0 -5px #d6d3ce,inset 1px 0 2px #fff}
+#piano #ivories .ebony{z-index:2;width:calc(68% / var(--count));height:60%;transform:translateX(-50%);background:linear-gradient(103deg,#29384d,#141b2a 65%,#28303d);box-shadow:0 3px 3px #15254280,inset 0 -5px #101926;color:#f4f2f0}
+#ivories kbd{font:600 11px/1 ui-monospace,monospace;color:inherit;opacity:.76}
+#piano #ivories button.pressed{color:#68292b;background:#ffccb1;box-shadow:inset 0 5px 15px #bd734865,inset 0 -2px #d79671}
+#piano #ivories .ebony.pressed{color:#fff;background:#bc2a45;box-shadow:inset 0 -2px #542139,0 2px 4px #3434496e}
+.withTouch #ivories kbd,.withTouch .ebony span{display:none}
+.withTouch:not(.wideTouch) #piano header{padding-left:10px}
+.withTouch:not(.wideTouch) #pianoTitle{font-size:16px}
+.withTouch:not(.wideTouch) #piano .pianoBox{padding:6px}
+.withTouch:not(.wideTouch) #piano button,.smallWide #piano button{padding:0 7px;font-size:13px;min-height:40px}
+.withTouch:not(.wideTouch) #piano .octaves button{min-width:32px}
+.withTouch:not(.wideTouch) .pianoTools{gap:4px}
+.withTouch:not(.wideTouch) #pianoRange{min-width:23px;font-size:12px}
+.slimTouch .pianoTools i{display:none}
+.slimTouch #piano .pianoTools button{font-size:12px;padding:0 5px}
+.shortTouch #piano header{padding-block:4px}
+.shortTouch #ivories{height:clamp(59px,calc(var(--play-h)*.25),90px)}
+@media(pointer:fine){#piano button:focus-visible{outline:2px solid #f6bc65;outline-offset:-3px}#piano button:not(:disabled):hover{filter:brightness(1.1)}}
+
+/* 和桌面校章一致的深蓝与朱红。低画质不依赖页面背景模糊。 */
+:root{--ink:#192f58;--paper:#f8f9fc;--brick:#b91b39;--muted:#506580;--j1:#192f60;--j2:#274783;--jred:#b81938;--jice:#e8eef8;--jnote:#455a79}
+#cover{background:linear-gradient(94deg,#fcfdff 0%,#f4f7ffef 27%,#f4f7ff8a 50%,#f4f7ff07 83%);color:#172d5b}
+#cover .school{display:inline-flex;align-items:center;gap:11px;letter-spacing:.13em;color:var(--j1)}
+.school svg{width:2.15em;height:2.15em;flex:none}
+#cover .rule{background:#aebed3}
+#cover .eyebrow{color:var(--jred)}
+#cover h1,#cover .coverTop{color:var(--j1)}
+#cover .lead,#cover .foot,#cover #loadingText,#cover #netProgress{color:#314968}
+#loader{height:4px;background:#dbe4f0;border-radius:12px;overflow:hidden}
+#loader>div{background:linear-gradient(90deg,#182d62 0%,#264c8b 75%,#c51339 75.1%)}
+.pair button{border-color:#1f376642;background:#fbfdffed;color:var(--j1)}
+#pick .pair button.primary{color:#fff;background:var(--j1)}
+#cover .shortcuts button{color:var(--j1);border-color:#1c356334}
+body.withTouch:not(.wideTouch) #cover{background:linear-gradient(112deg,#f7f9fffa,#f7f9ffc7 68%,#f7f9ff5c)}
+body .glass,#rail,body .panel,#writer{color:var(--j1);background-color:#f9fbffed;box-shadow:0 3px 16px #0b1d4426,inset 0 0 0 1px #fff9}
+body .glass button{color:inherit}
+#loc.glass,#buttons.glass{border:1px solid #20375912}
+#loc #here,#loc #locButton small{color:var(--jnote)}
+#loc #compass{color:var(--jred);border-color:#1c397f54;background:#fffaff99}
+#buttons button.on,#more .on,#quality button[aria-pressed=true],body .panel button.on{color:#fff;background:var(--j1);box-shadow:inset 0 0 0 1px #1b336c}
+body .panel:not([hidden]){background-color:#f9fbfff9}
+body .panel>header{background-color:#f9fbff;color:var(--j1);border-bottom:1px solid #162d5619}
+body .panel>header h2{color:var(--j1)}
+body .panel>header>button:last-child{background:#e7edf8;color:var(--j1)}
+.panel header small,#more small,#qualityStatus{color:var(--jnote)}
+#more #qualityStatus{color:var(--j1);font-weight:700}
+#quality button:not(.on),#more .lineBtns button:not(.on){background:#e8eef7;color:#1b3969}
+#more input[type=range]{accent-color:var(--j2)}
+#hud #toast,#hud #hint,#hud #act,#hud #wideButton{background:#182f61e8;color:#fff}
+#hud #act{box-shadow:0 3px 12px #081d4636,inset 0 2px #ffffff35}
+#map button[data-cmd=piano]{background:#1a3368;color:#fff}
+#map #pinOpen{color:var(--j1);border-color:#1b346338}
+#hud #jump,#hud #run,#hud #rise,#hud #sink{background-color:#f7faffef;color:#172d5d;border-color:#fff9}
+#hud #jump svg{stroke:#203d78}
+#hud #run[aria-pressed=true],#hud #jump.inAir{background-color:#193364;color:#fff}
+#hud #jump.inAir svg{stroke:white}
+#hud #run[aria-pressed=true]{box-shadow:inset 0 3px #cb2845,0 3px 16px #0a1e4130}
+#hud #stickArea:not(.padWalk #stickArea){background-color:#1429561a;box-shadow:inset 0 0 0 3px #182e5b26,0 3px 11px #14274917}
+#mailDesk,#mailDot{--ml-ink:#162d58;--ml-deep:#223e74;--ml-rule:#233e712b;--ml-rust:#a02837}
+body.withTouch #hud .glass,body.withTouch .panel{-webkit-backdrop-filter:none;backdrop-filter:none}
+body.withTouch.wideTouch #cover{background:linear-gradient(97deg,#fcfdfffc,#f5f8ffef 32%,#f7faff69 75%,#f5f8ff25)}
+body.withTouch.shortTouch .school svg{width:1.6em;height:1.6em}
+
+/* 校友与奶蛙共用一套蓝白试衣背景，衣料原有颜色由模型保留。 */
+body.tailoring{background:#e6edf8}
+#toast:not([hidden]){background:#182f61ed;color:#fff}
+body #wardrobe{color:var(--j1);background:radial-gradient(ellipse at 26% 45%,transparent 20%,#b8c9ee30 64%,#7e93c529 100%)}
+#wardrobe .choices{background:#fcfdff;box-shadow:0 8px 29px #192d5817,inset 0 0 0 1px #29448514}
+#wardrobe .choices header{border-color:#dde4f1}
+#wardrobe .choices h2{display:flex;align-items:center;gap:.44em;color:var(--j1)}
+#wardrobe .choices h2::before{content:"";height:.79em;width:.185em;border-radius:4px;background:linear-gradient(#bf1739 0 41%,transparent 41% 51%,#193669 51%)}
+#wardrobe .choices h3,#wardrobe .fitHead strong,#wardrobe #myHeight{color:#192f60}
+#wardrobe .choices h3 small,#wardrobe .fitHead,#wardrobe #myStyle{color:var(--jnote)}
+#wardrobe #personHeight{accent-color:#1c3970}
+#wardrobe .choices header button,#wardrobe .fits button,#wardrobe .controlLine button{color:#203966;background:#e8eef9}
+#wardrobe .fits button[aria-pressed=false] small{color:#54647e}
+#wardrobe .fits button[aria-pressed=true] small{color:#f6f9ff}
+#wardrobe .choosing #createLook{color:#98203b;background:#f9e5e9}
+#wardrobe .fits button[aria-pressed=true],#wardrobe .controlLine button[aria-pressed=true],#wardrobe .fitSpin [data-try=wave],#wardrobe .fitSpin [data-try=laugh]{background:#1b366c;color:#fff}
+#wardrobe .fitSpin button{background:#fff;color:#1b3568}
+#wardrobe .fitSpin [data-try=laugh]{background:#a91835}
+#wardrobe #applySuit{color:#fff;background:#163466}
+#wardrobe :is(button,input):focus-visible,#wardrobe #fitStage:focus-visible{outline-color:var(--jred)}
+#wardrobe #fitNote.waiting{color:white;background:#132e5eec}
+#fitList{scrollbar-color:#c2cee4 transparent;overscroll-behavior:contain}
+#wardrobe #fitSource{line-height:1.54}
+body.withTouch #wardrobe #fitList{padding-bottom:8px}
+#hud #dpad button,#hud #stickArea #nub{color:var(--j1)}
+#hud #run.on,#hud #wideButton:not([hidden]),#hud #stand:not([hidden]){background-color:#182e60e8;color:white}
+body #toast:empty{display:none}
 
 .toHome{position:absolute;color:#f8faf7;background:rgba(16,51,54,.76);text-decoration:none;font-size:13px;right:max(19px,env(safe-area-inset-right));top:max(17px,env(safe-area-inset-top));padding:8px 16px;border-radius:30px;font-weight:560;z-index:2}
 #loading a{display:inline-block;cursor:pointer;color:#824326;border-bottom:1px solid #a04a31;font-size:14px;margin-top:12px}

@@ -449,3 +449,128 @@ aside#mailDesk{background:#092b2863}
  #mailDesk.ml-shortpage.ml-tiny .ml-line-list,#mailDesk.ml-shortpage.ml-tiny .ml-history{gap:3px}
 }
 
+
+/* 白底校章、蓝色校服和红色题字 */
+:root{--paper:#f8f9fc;--ink:#162747;--sea:#172c5a;--aqua:#254885;--sub:#54647f;--line:#243f711f;--seal:#be1435;--gold:#ffe4bc}
+body{background:linear-gradient(90deg,#b5233d 0 22%,#1b3365 22%) top/100% 3px no-repeat,var(--paper)}
+.brand img{border-radius:50%;width:48px;height:48px}
+.brand b{font-weight:750}
+.brand small{color:#52617d;letter-spacing:.13em}
+header nav a{color:#1f355b}
+header nav a:hover,.heading a:hover,summary:hover,.photos a:hover h3{color:var(--seal)}
+header nav .more{border-color:#23396c47}
+.hero{background:#122b53;box-shadow:0 12px 26px #172c5a0e}
+body .hero:before{background:linear-gradient(94deg,#0e234bf7,#122852de 23%,#182e554a 49%,transparent 68%),linear-gradient(0deg,#07162c44,transparent 41%)}
+.hero .eyebrow{color:#fff2d3}
+.hero .eyebrow span{width:27px;opacity:.83}
+.hero h1{font-weight:800}
+.hero .primary a:first-child{background:#c51939;color:white;box-shadow:0 4px 20px #37152848}
+.hero .primary a:first-child:hover{background:#a9112e}
+.hero .primary a:last-of-type{background:#13244d87;color:#fff;border:1px solid #ffffff9e}
+.hero .primary a:last-of-type:hover{background:#152e5b}
+.hero .signature{color:#fff}
+.road>a{background:#e8eef8}.road>a:hover{background:#e0e9f9}
+.round{background:#243f78}
+.itinerary,.road small{color:#435675}
+.itinerary i,.itinerary i:first-child,.itinerary i:last-child{border-color:#526d9e}
+.itinerary i:first-child,.itinerary i:last-child{background:#526d9e}
+#mailHome,#mailDesk,#mailDot{--ml-ink:#162d58;--ml-deep:#223e74;--ml-rule:#233e712b;--ml-rust:#a02837;--ml-dim:#604d36}
+#mailHome{background-color:#f6efe4}
+#mailHome #mailWrite{background:#193369;color:#fff}
+#mailHome #mailRead{color:#193369;border-color:#19336952}
+.desk summary svg{color:#284a87}
+#passTicket{background:linear-gradient(154deg,#25487f,#172753);border-top:3px solid #b8213f}
+.tune{display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);padding:clamp(18px,2.3vw,32px);border-radius:18px;margin:16px 0 20px;background:linear-gradient(125deg,#17284b,#254881);color:#fff}
+.tune h3{font:700 clamp(18px,2vw,24px)/1.35 var(--serif);letter-spacing:.045em;color:#fff}
+.tune p{margin:5px 0 0;font-size:14px;line-height:1.45;color:#e3ebfc}
+.tune .pianoGlyph{display:grid;place-items:center;color:#ffe3b9}
+.pianoGlyph svg{width:62px;height:auto;stroke-width:2.1}
+.tuneDoors{margin-left:auto;display:flex;gap:9px}
+.tuneDoors a{min-height:43px;border-radius:13px;display:flex;align-items:center;justify-content:center;min-width:82px;padding:4px 13px;background:#ffffff17;border:1px solid #ffffff4d;font-size:14px;white-space:nowrap}
+.tuneDoors a:hover,.tuneDoors a:focus-visible{background:#fcf4e6;color:var(--sea)}
+@media(max-width:850px){.brand img{width:42px;height:42px}.pianoGlyph svg{width:45px}.tune p{font-size:13px}.tuneDoors a{min-width:65px;padding-inline:9px}}
+@media(max-width:680px) and (orientation:portrait){
+ .brand img{width:37px;height:37px}
+ header{height:71px}.brand small{letter-spacing:.04em}
+ body .hero:before{background:linear-gradient(0deg,#142c57 0,#142c57 calc(100% - 68vw),#142c57d5 calc(100% - 54vw),#142c5700 calc(100% - 34vw))}
+ .hero p br{display:inline}.hero p{font-size:clamp(13px,3.51vw,17px)}.hero .primary{margin-top:18px}
+}
+@media(max-width:650px){.tune{display:grid;grid-template-columns:auto 1fr;padding:17px;gap:14px}.tune p{margin-top:3px}.tuneDoors{grid-column:1/-1;margin-left:0}.tuneDoors a{flex:1}}
+@media(max-width:351px){.brand img{width:31px;height:31px}}
+@media(orientation:landscape){.hero p br{display:inline}}
+
+/* 捕捉安装版的竖向窗口。横拿时不做二次翻转。 */
+html.jl-port{height:100%;overflow:hidden}
+html.jl-port body{position:fixed;top:0;left:0;transform:translateX(var(--jl-h)) rotate(90deg);transform-origin:0 0;width:var(--jl-w);height:var(--jl-h);max-width:none;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:max(3px,env(safe-area-inset-right)) max(var(--margin,15px),env(safe-area-inset-bottom)) max(28px,env(safe-area-inset-left)) max(var(--margin,15px),env(safe-area-inset-top));--margin:max(14px,3.5vh);-webkit-text-size-adjust:100%}
+html.jl-port header{height:clamp(48px,15.5vw,72px)}
+html.jl-port .brand img{width:34px;height:34px}
+html.jl-port nav{font-size:14px;gap:16px}
+html.jl-port nav .thanksNav{display:inline-flex}
+html.jl-port .hero{min-height:calc(var(--jl-h) - clamp(48px,15.5vw,72px) - 14px - env(safe-area-inset-left));padding:0;align-items:center;border-radius:18px}
+html.jl-port .hero picture,html.jl-port .hero img.cover{height:100%;width:100%}
+html.jl-port .hero:before{background:linear-gradient(94deg,#10244af7,#112b58c7 31%,#162b4a40 57%,transparent 72%),linear-gradient(0deg,#07162c42,transparent 38%)}
+html.jl-port .hero .cover{object-position:73% 51%}
+html.jl-port .heroInk{padding:3.8vw 4.5vh}
+html.jl-port .eyebrow{font-size:13px}
+html.jl-port .hero h1{font-size:clamp(28px,min(6vh,11.45vw),57px);line-height:1.17;margin:2.5vw 0}
+html.jl-port .hero p{font-size:clamp(13px,3.85vw,17px);line-height:1.5}
+html.jl-port .hero .primary{margin-top:3.8vw;font-size:15px}
+html.jl-port .hero .primary a{min-height:44px;padding:8px 19px}
+html.jl-port .hero .again{margin-top:7px}
+html.jl-port .photos{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:359px){html.jl-port .hero .eyebrow{display:none}}
+html.jl-installed #desk,html.jl-installed .jl-browser{display:none}
+html:not(.jl-installed) .jl-landscape{display:none}
+
+/* 安卓横屏首页。短边只有 300 到 400 dp 的手机也能直接进入游戏。 */
+@media (orientation:landscape) and (max-height:560px){
+ body{--margin:clamp(13px,3.3vw,38px);--top:clamp(50px,15.5vh,70px)}
+ header{height:var(--top)}
+ .brand{gap:9px}
+ .brand img{width:33px;height:33px}
+ .brand b{font-size:17px}.brand small{font-size:9px}
+ nav{gap:clamp(13px,2.6vw,27px);font-size:14px}
+ nav a{gap:6px;min-height:44px}
+ nav .more{padding:7px 14px}
+ .hero{min-height:calc(100vh - var(--top) - 13px);padding:0;align-items:center;border-radius:18px}
+ .hero picture,.hero img.cover{height:100%;width:100%}
+ .hero .cover{object-position:74% 52%}
+ .hero:before{background:linear-gradient(96deg,#10244af7 0%,#112b58cc 29%,#162b4a4d 54%,transparent 76%),linear-gradient(0deg,#07162c2e,transparent 35%)}
+ .heroInk{padding:clamp(14px,4.7vh,28px) clamp(22px,4.3vw,62px)}
+ .eyebrow{gap:9px;font-size:clamp(12px,3.2vh,15px)}
+ h1{font-size:clamp(30px,min(6.1vw,11.4vh),59px);line-height:1.18;letter-spacing:.06em;margin:clamp(8px,2.8vh,14px) 0 9px}
+ .hero p{font-size:clamp(13px,3.84vh,17px);letter-spacing:.04em;line-height:1.56}
+ .hero p br{display:initial}
+ .primary{gap:11px;font-size:clamp(14px,4vh,17px);margin-top:clamp(13px,4.6vh,23px)}
+ .primary a,.primary a:first-child{flex:none;min-height:46px;gap:10px;padding:10px 1.4em}
+ .again{width:max-content;min-height:38px;margin:5px 0 -7px 1px;font-size:13px}
+ .signature{bottom:16px;right:18px;font-size:11px}
+ .road{margin-top:13px}
+}
+@media (orientation:landscape) and (max-height:360px){
+ .brand small,.signature{display:none}
+ .heroInk{padding-block:12px}
+ h1{margin:7px 0;font-size:clamp(30px,10.6vh,38px)}
+ .hero p{font-size:13px;line-height:1.49}
+ .primary{margin-top:11px}
+ .again{margin-top:1px}
+}
+@media (orientation:landscape) and (max-height:301px){
+ .hero .eyebrow,.hero p{display:none}
+ .heroInk{padding-block:8px}
+ h1{margin-top:2px}
+}
+@media (orientation:landscape) and (max-width:735px){
+ nav .more{display:none}
+ nav{font-size:13px;gap:16px}
+ nav svg{display:none}
+}
+@media (orientation:landscape) and (max-width:510px){
+ .brand small,nav .thanksNav{display:none}
+ nav{gap:12px}
+ .primary a,.primary a:first-child{padding-inline:.9em;gap:5px}
+ .hero p{max-width:20em}
+}
+@media (orientation:landscape) and (min-height:561px){
+ .hero .again{min-height:44px;padding-inline:7px;margin-left:-6px}
+}

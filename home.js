@@ -1,3 +1,72 @@
+;(function(){
+ // 有些 WebKit 转屏时仅更新窗口尺寸，布局视口和媒体查询一直沿用旧方向。
+ // 仅当两者持续相反，且未缩放或编辑文字时，重新提交一次等效的视口宽度。
+ const viewport=window.visualViewport&&document.querySelector('meta[name="viewport"]')
+ if(viewport){
+  let timer=0,attempt='',pending=false
+  const inspect=()=>{
+   if(pending)return
+   const doc=document.documentElement,v=window.visualViewport,w=innerWidth,h=innerHeight
+   if(!w||!h||!v||Math.abs(v.scale-1)>.01||document.activeElement?.matches('input,textarea,select,[contenteditable]'))return
+   // visualViewport 有时已更新，根布局仍停在原方向。软键盘只缩短高度，不调整宽度。
+   if((doc.clientWidth>doc.clientHeight)===(w>h)||Math.abs(w-doc.clientWidth)<24)return
+   if(attempt===w+'x'+h||!viewport.content.includes('width=device-width'))return
+   attempt=w+'x'+h;pending=true
+   const saved=viewport.content,exact=saved.replace('width=device-width','width='+w)
+   viewport.content=exact
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(viewport.content===exact)viewport.content=saved
+    pending=false
+   }))
+  }
+  const queue=()=>{
+   if(pending)return
+   if(attempt!==innerWidth+'x'+innerHeight)attempt=''
+   clearTimeout(timer);timer=setTimeout(inspect,180)
+  }
+  window.addEventListener('resize',queue)
+  window.addEventListener('orientationchange',queue)
+  window.addEventListener('pageshow',queue)
+  window.visualViewport.addEventListener('resize',queue)
+ }
+ const target=document.documentElement
+ if(!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches&&!window.JL1AndroidBack)return
+ target.classList.add('jl-installed')
+ const sync=()=>{
+  if(innerWidth<120||innerHeight<120)return
+  const port=innerHeight>innerWidth
+  const before=target.classList.contains('jl-port')
+  const old=before?document.body.scrollTop:scrollY
+  target.style.setProperty('--jl-w',innerHeight+'px')
+  target.style.setProperty('--jl-h',innerWidth+'px')
+  target.classList.toggle('jl-port',port)
+  if(port!==before&&old>0){if(port)document.body.scrollTop=old;else scrollTo({top:old,behavior:'instant'})}
+ }
+ sync()
+ for(const type of ['resize','pageshow','orientationchange'])window.addEventListener(type,sync)
+ // 物理竖屏时按旋转后的纵轴滚动，保留长按、按钮和表单。
+ let slide=null
+ const release=()=>{slide=null}
+ addEventListener('touchstart',e=>{
+  release()
+  if(!target.classList.contains('jl-port')||e.touches.length!==1||e.target.closest('textarea,select,input,[role=dialog],dialog,#drawing'))return
+  const t=e.touches[0]
+  slide={x:t.clientX,y:t.clientY,top:document.body.scrollTop}
+ },{passive:true})
+ addEventListener('touchmove',e=>{
+  if(!slide||!e.cancelable||e.touches.length!==1)return
+  const t=e.touches[0],d=t.clientX-slide.x
+  if(!slide.active){
+   if(Math.abs(d)<5)return
+   if(Math.abs(t.clientY-slide.y)>Math.abs(d)){release();return}
+   slide.active=true
+  }
+  e.preventDefault()
+  document.body.scrollTop=slide.top+d
+ },{passive:false})
+ for(const k of ['touchend','touchcancel','pagehide'])addEventListener(k,release,{passive:true})
+})()
+
 'use strict'
 // 第一屏只请求封面。页面较短或直接打开锚点时，也会补齐可见的卡片。
 ;(function(){
@@ -153,6 +222,9 @@ const stamp=()=>Date.now().toString(36)
 let state=null,busy=false,confirm=false,manual=false,partial=false,active=null,refreshing=0
 const mb=n=>(n/1000000).toFixed(1)
 const intent=new URL('_pocket_target_',base).href
+const before=new URL('_pocket_before_',base).href,swap=new URL('_pocket_swap_',base).href
+// 只允许内容寻址的游戏文件进入过渡层。HTML、工具、照片、带参数的链接均不参与。
+const immutable=url=>url.startsWith(base.href)&&/^campus\/(?:assets|run|roll|addons)\/[a-zA-Z0-9_-]+-([0-9a-f]{12})\.(?:js|css|bin|png|webp|jpg)$/.exec(url.slice(base.href.length))?.[1]
 let courtHint=new URLSearchParams(location.search).get('need')==='court'
 // 在只有校园的离线状态下留在可用的主页，避免点球场进入浏览器断网页。
 document.addEventListener('click',e=>{
@@ -173,18 +245,18 @@ function buttons(){
  btn.hidden=busy||confirm
  btn.disabled=busy
  btn.classList.toggle('plain',!complete&&!!lite)
- btn.textContent=partial&&choice==='full'?'继续下载':complete?'检查并更新':mini?'补齐完整包 · 再存约 39 MB':'完整包 · 占用约 71 MB'
+ btn.textContent=partial&&choice==='full'?'继续下载':complete?'检查并更新':mini?'补齐完整包 · 再存约 39 MB':'完整包 · 占用约 72 MB'
  if(lite){
   lite.hidden=busy||confirm||complete
   lite.disabled=busy
-  lite.textContent=partial&&choice==='walk'?'继续下载漫游包':mini?'检查漫游包更新':'漫游包 · 占用约 32 MB'
+  lite.textContent=partial&&choice==='walk'?'继续下载漫游包':mini?'检查漫游包更新':'漫游包 · 占用约 33 MB'
  }
  cancel.hidden=!busy;drop.hidden=busy||!(partial||state);keep.hidden=!confirm
  drop.textContent=confirm?'确认移除':'移除离线包'
  play.hidden=busy||confirm
  play.firstChild.nodeValue=state?'走进校园 ':'直接玩 '
  panel.toggleAttribute('data-saved',!!state)
- $('packBrief').textContent=busy?'保存中':partial?'尚未下完':state?'已保存 · '+mb(state.bytes)+' MB':'漫游包 · 占用约 32 MB'
+ $('packBrief').textContent=busy?'保存中':partial?'尚未下完':state?'已保存 · '+mb(state.bytes)+' MB':'漫游包 · 占用约 33 MB'
  $('packTitle').textContent=busy?(choice==='walk'?'正在保存漫游包':'正在保存完整包'):partial?'上次还没下完':state?(mini?'漫游包已就绪':'完整包已就绪'):'想没网也能逛校园？'
 }
 const current=async()=>{
@@ -366,6 +438,12 @@ async function tasks(pack,target,previous){
    sources.get(q.url).push(c)
   }
  }
+ // 回退到上一版或恢复中断时也可用过渡层。storeOne 仍按本次清单重新验长、验摘要。
+ const archive=await caches.open(meta)
+ for(const q of await archive.keys())if(immutable(q.url)){
+  if(!sources.has(q.url))sources.set(q.url,[])
+  sources.get(q.url).push(archive)
+ }
  for(const piece of pack.pieces){
   const indices=piece[3]
   if(indices.some(i=>sources.has(new URL(pack.entries[i][0],base).href)))continue
@@ -436,6 +514,37 @@ async function exclusive(fn){
 async function prune(except){
  for(const n of await caches.keys())if(ours(n)&&n!==except)await caches.delete(n)
 }
+// 索引缓存兼收上一版独有的指纹资源。旧卡只清除 b 开头的数据包，卸载时则一并删除索引。
+async function bridge(cards,prev,pack,actual){
+ if(!prev||prev.name===pack.name)return
+ const old=await caches.open(prev.name)
+ const wanted=new Map()
+ for(const {url} of await old.keys()){
+  const hash=immutable(url)
+  if(hash&&!actual.has(url)&&!pack.slices?.[url.slice(base.href.length)])wanted.set(url,hash)
+ }
+ // 同一校园版本从漫游包补到完整版时，保留前一次更新的过渡层。
+ if(!wanted.size)return
+ const slices={}
+ for(const [path,part]of Object.entries(prev.slices||{})){
+  if(Array.isArray(part)&&wanted.has(new URL(part[0],base).href))slices[path]=part
+ }
+ const snapshot={name:prev.name,kind:prev.kind,slices}
+ // 元数据与指纹文件共用同一个索引，确认移除时一次清掉。
+ for(const {url}of await cards.keys())if(immutable(url)&&!wanted.has(url))await cards.delete(url)
+ await cards.put(before,new Response(JSON.stringify(snapshot)))
+ let bytes=0
+ for(const [url,hash]of wanted){
+  const held=await old.match(url)
+  const sum=held?.headers.get('x-jl-checked')
+  const n=Number(held?.headers.get('content-length'))
+  if(held?.status!==200||!/^[a-f0-9]{64}$/.test(sum)||!sum.startsWith(hash)||!Number.isSafeInteger(n)||n<=0||bytes+n>20*1024*1024)continue
+  bytes+=n
+  // Cache.put 逐项消费响应，不在内存里展开模型。每转存一项就释放旧包对应项。
+  if((await cards.match(url))?.headers.get('x-jl-checked')!==sum)await cards.put(url,held)
+  await old.delete(url)
+ }
+}
 async function install(kind){
  if(busy||confirm)return
  choice=kind
@@ -461,7 +570,7 @@ async function install(kind){
    stop()
    const target=await caches.open(pack.name)
    const cards=await caches.open(meta)
-   await cards.put(intent,new Response(kind))
+   await cards.put(intent,new Response(kind,{headers:{'X-JL-Bridge':'1'}}))
    const {jobs,sources}=await tasks(pack,target,prev)
    let index=0,load=0,count=0,failure
    goal=pack.bytes
@@ -530,10 +639,19 @@ async function install(kind){
    stop()
    cancel.hidden=true
    const next={name:pack.name,bytes:doneBytes,count,time:Date.now(),kind,slices:pack.slices}
+   // 切换后的极短窗口内仍可从旧包读取，失败不影响原子启用。
+   if(prev&&prev.name!==pack.name)try{
+    await cards.put(swap,new Response(JSON.stringify({target:pack.name,old:{name:prev.name,kind:prev.kind,slices:prev.slices}})))
+   }catch{}
    await cards.put(slot,new Response(JSON.stringify(next),{headers:{'Content-Type':'application/json'}}))
    if((await current())?.name!==pack.name)throw Error('evicted')
    await cards.delete(intent)
-   await prune(pack.name)
+   // 已验证的新版本先启用。空间紧张、旧资源被回收时，不让可选的过渡副本阻断升级。
+   try{await bridge(cards,prev,pack,actual)}catch{}
+   if((await current())?.name===pack.name){
+    await cards.delete(swap)
+    await prune(pack.name)
+   }
    message=!load?'已核对，当前是最新版。':prev?'已更新。重新进入校园就能用新版。':'已保存，可以关掉网络试试。下次从同一图标进入。'
   })
  }catch(e){

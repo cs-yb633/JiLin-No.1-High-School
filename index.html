@@ -2,10 +2,10 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob: 'sha256-SRZ9yn0p3urix+ogMKZQw/DyeAJnFWar5q8hE+ucMLc='"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob: 'sha256-haeDNtc6kRyq8oOieu2ARWc2hjW7BGmNiFhM3Cso79c='"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="从松江南路走进记忆中的吉林一中。推开教室的门，在最后一排坐一会儿，或去操场打个球。校友制作的交互式三维校园。">
-<meta name="theme-color" content="#f8f6ee">
+<meta name="theme-color" content="#f8f9fc">
 <link rel="icon" href="mark.svg">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="./images/desk-180.png">
@@ -465,6 +465,131 @@ aside#mailDesk{background:#092b2863}
  #mailDesk.ml-shortpage.ml-tiny .ml-line-list,#mailDesk.ml-shortpage.ml-tiny .ml-history{gap:3px}
 }
 
+
+/* 白底校章、蓝色校服和红色题字 */
+:root{--paper:#f8f9fc;--ink:#162747;--sea:#172c5a;--aqua:#254885;--sub:#54647f;--line:#243f711f;--seal:#be1435;--gold:#ffe4bc}
+body{background:linear-gradient(90deg,#b5233d 0 22%,#1b3365 22%) top/100% 3px no-repeat,var(--paper)}
+.brand img{border-radius:50%;width:48px;height:48px}
+.brand b{font-weight:750}
+.brand small{color:#52617d;letter-spacing:.13em}
+header nav a{color:#1f355b}
+header nav a:hover,.heading a:hover,summary:hover,.photos a:hover h3{color:var(--seal)}
+header nav .more{border-color:#23396c47}
+.hero{background:#122b53;box-shadow:0 12px 26px #172c5a0e}
+body .hero:before{background:linear-gradient(94deg,#0e234bf7,#122852de 23%,#182e554a 49%,transparent 68%),linear-gradient(0deg,#07162c44,transparent 41%)}
+.hero .eyebrow{color:#fff2d3}
+.hero .eyebrow span{width:27px;opacity:.83}
+.hero h1{font-weight:800}
+.hero .primary a:first-child{background:#c51939;color:white;box-shadow:0 4px 20px #37152848}
+.hero .primary a:first-child:hover{background:#a9112e}
+.hero .primary a:last-of-type{background:#13244d87;color:#fff;border:1px solid #ffffff9e}
+.hero .primary a:last-of-type:hover{background:#152e5b}
+.hero .signature{color:#fff}
+.road>a{background:#e8eef8}.road>a:hover{background:#e0e9f9}
+.round{background:#243f78}
+.itinerary,.road small{color:#435675}
+.itinerary i,.itinerary i:first-child,.itinerary i:last-child{border-color:#526d9e}
+.itinerary i:first-child,.itinerary i:last-child{background:#526d9e}
+#mailHome,#mailDesk,#mailDot{--ml-ink:#162d58;--ml-deep:#223e74;--ml-rule:#233e712b;--ml-rust:#a02837;--ml-dim:#604d36}
+#mailHome{background-color:#f6efe4}
+#mailHome #mailWrite{background:#193369;color:#fff}
+#mailHome #mailRead{color:#193369;border-color:#19336952}
+.desk summary svg{color:#284a87}
+#passTicket{background:linear-gradient(154deg,#25487f,#172753);border-top:3px solid #b8213f}
+.tune{display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);padding:clamp(18px,2.3vw,32px);border-radius:18px;margin:16px 0 20px;background:linear-gradient(125deg,#17284b,#254881);color:#fff}
+.tune h3{font:700 clamp(18px,2vw,24px)/1.35 var(--serif);letter-spacing:.045em;color:#fff}
+.tune p{margin:5px 0 0;font-size:14px;line-height:1.45;color:#e3ebfc}
+.tune .pianoGlyph{display:grid;place-items:center;color:#ffe3b9}
+.pianoGlyph svg{width:62px;height:auto;stroke-width:2.1}
+.tuneDoors{margin-left:auto;display:flex;gap:9px}
+.tuneDoors a{min-height:43px;border-radius:13px;display:flex;align-items:center;justify-content:center;min-width:82px;padding:4px 13px;background:#ffffff17;border:1px solid #ffffff4d;font-size:14px;white-space:nowrap}
+.tuneDoors a:hover,.tuneDoors a:focus-visible{background:#fcf4e6;color:var(--sea)}
+@media(max-width:850px){.brand img{width:42px;height:42px}.pianoGlyph svg{width:45px}.tune p{font-size:13px}.tuneDoors a{min-width:65px;padding-inline:9px}}
+@media(max-width:680px) and (orientation:portrait){
+ .brand img{width:37px;height:37px}
+ header{height:71px}.brand small{letter-spacing:.04em}
+ body .hero:before{background:linear-gradient(0deg,#142c57 0,#142c57 calc(100% - 68vw),#142c57d5 calc(100% - 54vw),#142c5700 calc(100% - 34vw))}
+ .hero p br{display:inline}.hero p{font-size:clamp(13px,3.51vw,17px)}.hero .primary{margin-top:18px}
+}
+@media(max-width:650px){.tune{display:grid;grid-template-columns:auto 1fr;padding:17px;gap:14px}.tune p{margin-top:3px}.tuneDoors{grid-column:1/-1;margin-left:0}.tuneDoors a{flex:1}}
+@media(max-width:351px){.brand img{width:31px;height:31px}}
+@media(orientation:landscape){.hero p br{display:inline}}
+
+/* 捕捉安装版的竖向窗口。横拿时不做二次翻转。 */
+html.jl-port{height:100%;overflow:hidden}
+html.jl-port body{position:fixed;top:0;left:0;transform:translateX(var(--jl-h)) rotate(90deg);transform-origin:0 0;width:var(--jl-w);height:var(--jl-h);max-width:none;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:max(3px,env(safe-area-inset-right)) max(var(--margin,15px),env(safe-area-inset-bottom)) max(28px,env(safe-area-inset-left)) max(var(--margin,15px),env(safe-area-inset-top));--margin:max(14px,3.5vh);-webkit-text-size-adjust:100%}
+html.jl-port header{height:clamp(48px,15.5vw,72px)}
+html.jl-port .brand img{width:34px;height:34px}
+html.jl-port nav{font-size:14px;gap:16px}
+html.jl-port nav .thanksNav{display:inline-flex}
+html.jl-port .hero{min-height:calc(var(--jl-h) - clamp(48px,15.5vw,72px) - 14px - env(safe-area-inset-left));padding:0;align-items:center;border-radius:18px}
+html.jl-port .hero picture,html.jl-port .hero img.cover{height:100%;width:100%}
+html.jl-port .hero:before{background:linear-gradient(94deg,#10244af7,#112b58c7 31%,#162b4a40 57%,transparent 72%),linear-gradient(0deg,#07162c42,transparent 38%)}
+html.jl-port .hero .cover{object-position:73% 51%}
+html.jl-port .heroInk{padding:3.8vw 4.5vh}
+html.jl-port .eyebrow{font-size:13px}
+html.jl-port .hero h1{font-size:clamp(28px,min(6vh,11.45vw),57px);line-height:1.17;margin:2.5vw 0}
+html.jl-port .hero p{font-size:clamp(13px,3.85vw,17px);line-height:1.5}
+html.jl-port .hero .primary{margin-top:3.8vw;font-size:15px}
+html.jl-port .hero .primary a{min-height:44px;padding:8px 19px}
+html.jl-port .hero .again{margin-top:7px}
+html.jl-port .photos{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:359px){html.jl-port .hero .eyebrow{display:none}}
+html.jl-installed #desk,html.jl-installed .jl-browser{display:none}
+html:not(.jl-installed) .jl-landscape{display:none}
+
+/* 安卓横屏首页。短边只有 300 到 400 dp 的手机也能直接进入游戏。 */
+@media (orientation:landscape) and (max-height:560px){
+ body{--margin:clamp(13px,3.3vw,38px);--top:clamp(50px,15.5vh,70px)}
+ header{height:var(--top)}
+ .brand{gap:9px}
+ .brand img{width:33px;height:33px}
+ .brand b{font-size:17px}.brand small{font-size:9px}
+ nav{gap:clamp(13px,2.6vw,27px);font-size:14px}
+ nav a{gap:6px;min-height:44px}
+ nav .more{padding:7px 14px}
+ .hero{min-height:calc(100vh - var(--top) - 13px);padding:0;align-items:center;border-radius:18px}
+ .hero picture,.hero img.cover{height:100%;width:100%}
+ .hero .cover{object-position:74% 52%}
+ .hero:before{background:linear-gradient(96deg,#10244af7 0%,#112b58cc 29%,#162b4a4d 54%,transparent 76%),linear-gradient(0deg,#07162c2e,transparent 35%)}
+ .heroInk{padding:clamp(14px,4.7vh,28px) clamp(22px,4.3vw,62px)}
+ .eyebrow{gap:9px;font-size:clamp(12px,3.2vh,15px)}
+ h1{font-size:clamp(30px,min(6.1vw,11.4vh),59px);line-height:1.18;letter-spacing:.06em;margin:clamp(8px,2.8vh,14px) 0 9px}
+ .hero p{font-size:clamp(13px,3.84vh,17px);letter-spacing:.04em;line-height:1.56}
+ .hero p br{display:initial}
+ .primary{gap:11px;font-size:clamp(14px,4vh,17px);margin-top:clamp(13px,4.6vh,23px)}
+ .primary a,.primary a:first-child{flex:none;min-height:46px;gap:10px;padding:10px 1.4em}
+ .again{width:max-content;min-height:38px;margin:5px 0 -7px 1px;font-size:13px}
+ .signature{bottom:16px;right:18px;font-size:11px}
+ .road{margin-top:13px}
+}
+@media (orientation:landscape) and (max-height:360px){
+ .brand small,.signature{display:none}
+ .heroInk{padding-block:12px}
+ h1{margin:7px 0;font-size:clamp(30px,10.6vh,38px)}
+ .hero p{font-size:13px;line-height:1.49}
+ .primary{margin-top:11px}
+ .again{margin-top:1px}
+}
+@media (orientation:landscape) and (max-height:301px){
+ .hero .eyebrow,.hero p{display:none}
+ .heroInk{padding-block:8px}
+ h1{margin-top:2px}
+}
+@media (orientation:landscape) and (max-width:735px){
+ nav .more{display:none}
+ nav{font-size:13px;gap:16px}
+ nav svg{display:none}
+}
+@media (orientation:landscape) and (max-width:510px){
+ .brand small,nav .thanksNav{display:none}
+ nav{gap:12px}
+ .primary a,.primary a:first-child{padding-inline:.9em;gap:5px}
+ .hero p{max-width:20em}
+}
+@media (orientation:landscape) and (min-height:561px){
+ .hero .again{min-height:44px;padding-inline:7px;margin-left:-6px}
+}
 </style>
 
 </head>
@@ -479,16 +604,16 @@ aside#mailDesk{background:#092b2863}
  <symbol id="again" viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9.3 9.3 0 1 1 2 8m7-12v6l3.5 2.4"/></symbol>
 </svg>
 <header>
- <a href="./" aria-label="校园首页" class="brand"><img alt="" src="mark.svg" width="39" height="39"><div><b>吉林一中</b><small>校友记忆计划</small></div></a>
+ <a href="./" aria-label="校园首页" class="brand"><img alt="" src="images/desk-180.png" width="46" height="46"><div><b>吉林一中</b><small>校友记忆计划</small></div></a>
  <nav><a href="map.html"><svg><use href="#lane"/></svg>校园地图</a><a href="campus/?start=wardrobe"><svg><use href="#shirt"/></svg>换校服</a><a href="#people" class="thanksNav">贡献名单</a><a href="#how" class="more">怎么玩</a></nav>
 </header>
 <main>
  <section class="hero">
   <picture><source media="(max-width:680px)" srcset="images/morning-small.webp"><img class="cover" src="images/morning.webp" alt="吉林一中东门、校名石和远处的钟楼。" fetchpriority="high" width="1600" height="900"></picture>
   <div class="heroInk">
-   <div class="eyebrow"><svg><use href="#light"/></svg>松江南路 1 号<span></span>夏天</div>
+   <div class="eyebrow"><svg><use href="#light"/></svg>松江南路 1 号<span></span>夏日</div>
    <h1>回到吉林一中</h1>
-   <p>推开教室后门。<br>看看最后一排靠窗的座位，还晒不晒。</p>
+   <p>推开教室后门，坐到最后一排。<br>窗外还是那片操场吗？</p>
    <div class="primary">
     <a href="campus/?start=go">走进校园<svg><use href="#arrow"/></svg></a>
     <a href="court/"><svg><use href="#ball"/></svg>去打球</a>
@@ -554,7 +679,7 @@ aside#mailDesk{background:#092b2863}
      </li>
      <li><b>上拉共享面板，选「添加到主屏幕」</b><span>没找到？滑到列表最底下，点「编辑操作」，再点「添加到主屏幕」旁的 ＋。</span></li>
      <li><b>确认添加</b><span>如果看到「作为网页 App 打开」，保持开启。点右上角「添加」。</span></li>
-     <li><b>从主屏幕回校</b><span>点星星图标，选「走进校园」就能玩。没网也想逛，再到「离线校园」下漫游包。</span></li>
+     <li><b>从主屏幕回校</b><span>点「吉林一中」校徽，横拿手机，选「走进校园」。离线游玩可先下载漫游包。</span></li>
     </ol>
    </div>
    <p id="deskNote">先添加到桌面。再点桌面上的「吉林一中」，展开首页的「离线校园」就能下载。</p>
@@ -638,6 +763,13 @@ aside#mailDesk{background:#092b2863}
      <a href="campus/?start=flowers&amp;building=T3">3 号楼<svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
    </section>
+   <section class="tune" aria-labelledby="tuneName">
+    <div class="pianoGlyph" aria-hidden="true"><svg viewBox="0 0 74 55"><rect width="72" height="53" x="1" y="1" rx="5"/><path d="M11 2v50m10-50v50M31 2v50m11-50v50M52 2v50M62 2v50"/><path fill="currentColor" d="M8 2h6v30H8zM18 2h6v30h-6zM39 2h6v30h-6zM49 2h6v30h-6zM59 2h6v30h-6z"/></svg></div>
+    <div><h3 id="tuneName">三楼的钢琴</h3><p>去大厅弹一段，听听自己的旋律。</p></div>
+    <div class="tuneDoors" aria-label="选择去弹琴的教学楼">
+     <a href="campus/?start=piano&amp;building=T1">1 号楼</a><a href="campus/?start=piano&amp;building=T2">2 号楼</a><a href="campus/?start=piano&amp;building=T3">3 号楼</a>
+    </div>
+   </section>
    <div class="recess" aria-label="课间活动">
     <a href="campus/?start=diy"><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M4 9V5q0-2 2-2h4M18 3h4q2 0 2 2v4M4 19v4q0 2 2 2h4m8 0h4q2 0 2-2v-4"/><circle cx="14" cy="11" r="4"/><path d="M7 21q2-5 7-5t7 5"/></svg><span>照片做人物</span></a>
     <a href="campus/?start=group"><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M6 8h3l2-3h6l2 3h3q3 0 3 3v10q0 2-3 2H6q-3 0-3-2V11q0-3 3-3z"/><circle cx="14" cy="15" r="5"/><path d="M21 11h.5"/></svg><span>一起合影</span></a>
@@ -659,9 +791,10 @@ aside#mailDesk{background:#092b2863}
   </div>
  </section>
  <section class="qa" id="how"><h2>怎么玩</h2>
- <details><summary>在手机上逛校园</summary><p>左下摇杆轻推慢走，推满快走。右上角「•••」可换成方向键。右下角显示当前步速，点一下切换。点「跳」起跳，右手拖动画面转头。手机转横就能横屏逛。锁了竖屏时点地名下的「横屏」，再点「转回」恢复。靠近门、座位或鸽群时，点画面下方的动作键。右上角可切换第一人称和第三人称，点左上角的地名可选楼层。</p><p>换上奶蛙，用第三人称点「大笑」听它捧腹。上课铃和声音开关在右上角的「•••」里。也可以直接<a href="campus/?start=milk">试试奶蛙的笑声</a>。</p><p>微信里打不开时，请用系统浏览器打开。首次进校园会加载模型和光照，手机建议先用流畅画质。浏览器需支持 WebGL 2。</p></details>
+ <details><summary>在手机上逛校园</summary><p>左下摇杆轻推慢走，推满快走。右上角「•••」可换成方向键。右下角显示当前步速，点一下切换。点「跳」起跳，右手拖动画面转头。<span class="jl-browser">浏览器能横竖屏切换，锁定竖屏时可点地名下的「横屏」。</span><span class="jl-landscape">安装后横拿手机游玩。系统锁定竖屏时，画面会自动转为横向。</span>靠近门、座位或鸽群时，点画面下方的动作键。右上角可切换第一人称和第三人称，点左上角的地名可选楼层。</p><p>换上奶蛙，用第三人称点「大笑」听它捧腹。上课铃和声音开关在右上角的「•••」里。也可以直接<a href="campus/?start=milk">试试奶蛙的笑声</a>。</p><p>微信里打不开时，请用系统浏览器打开。首次进校园会加载模型和光照，手机建议先用流畅画质。浏览器需支持 WebGL 2。</p></details>
  <details><summary>怎么和朋友一起飞、一起拍照？</summary><p>点「第三人称」所在的视角键切换视角。飞行时，前后左右控制平移，单独按升、降改变高度。低头看校园也能平飞。靠近屋顶和墙面时，换个方向绕开。</p><p>进<a href="campus/?start=group">合影</a>，点「同行」选本机形象。最多四人同框，大家共用一台设备取景。拖动画面转向，双指捏合调远近。点圆钮拍照，选择保存或长按图片。</p><p><a href="campus/?start=diy">用全身照做人物</a>前请取得本人同意。建议用光线均匀、正面站立、全身完整的单人照。照片在设备上处理。可选择将生成的贴图和造型留在本机，随时在更衣室删除。脸部与衣服尽量跟随照片，侧面和背面由模型补齐。</p></details>
  <details><summary>怎么回自己的教室？</summary><p>打开<a href="floors.html">楼层导览</a>，选一栋楼、点楼层，再点房间。要去普通教室的后排，勾上「坐靠窗后排」就行。可以直接搜索模型编号、地名或“3号楼 2层”。</p><p>在<a href="campus/?start=map">总图</a>里选楼栋和楼层。选「从东门步行」，勾上「普通教室坐靠窗后排」，再选教室。走到后门后会继续走到窗边，坐下后你可以转头看黑板。教室序号只用于在模型里找路。<br><kbd>WASD</kbd> 走路，按住鼠标拖动转头。<kbd>E</kbd> 推门、坐下或起身，<kbd>Tab</kbd> 换交互对象。<kbd>V</kbd> 切换视角，<kbd>U</kbd> 换装，<kbd>G</kbd> 选楼层。用奶蛙时按 <kbd>L</kbd> 捧腹大笑，按 <kbd>B</kbd> 听上课铃。按 <kbd>C</kbd> 拍照，<kbd>T</kbd> 看黄昏，<kbd>F</kbd> 自由飞行。更多操作在右上角。</p></details>
+ <details><summary>三楼大厅怎么弹琴？</summary><p>走到钢琴前点「弹钢琴」。手机可以按住几个键一起弹，也可以滑奏。电脑用 A、S、D、F、G、H、J、K 弹白键，W、E、T、Y、U 弹黑键，按住 Shift 升一个八度，空格延音。点「录下」能记住最多 45 秒按键，点「回放」听一遍。刷新或退出网页会清空记录。</p></details>
  <details><summary>怎么下水游泳、捧鱼？</summary><p>在游戏里，从学子湖浅滩走进水里就会游泳。点「划水」加速，或朝岸边游。想马上回岸边，点「上岸」。靠近石柱之间的链条时，可以点「翻越」。电脑上用空格键翻越和划水。</p><p>到鲤跃广场，点「下水抓鱼」。在池里稍等，鱼靠近时点下方鱼名或按 <kbd>E</kbd>，角色会把鱼轻轻放回水里。点顶部人称按钮，或按 <kbd>V</kbd> 换个角度看。</p></details>
  <details><summary>和朋友打 1 对 1，也能独自练球</summary><p>点「去打球」→「1 对 1」，一人开房，另一人扫码或输入 8 位房间码。先得 7 分获胜。按住贴防，找准时机抢断、盖帽，抢下球后先带到弧线外。</p><p>在一起打球时，两人连同一个 Wi-Fi 或热点，选「同网开房」。异地约球选「开个房间」。暂停时可以看线路和延迟。</p><p>没网也可以选「离线陪练」。联机请只邀请熟人。开房或加入时，连接服务和直连对手可能看到 IP。比赛只需临时配对信息、预设角色编号、游戏操作和场上状态。</p><p>从“去打球”单独打开球场，横过手机更方便。左手摇杆，右手点按或滑动运球，按住投篮到绿区松手。上篮时再点一次投篮换手，第二下把摇杆推向持球侧可同手拉杆。独练里点「动作」切换脚步或看慢放，点「选点」练五点全绿。可选体育馆、东门场和西球场。</p><p>电脑上也能从校园按 <kbd>K</kbd> 进入单人半场，用鼠标左键投篮、右键运球。动作包按需加载。</p></details>
  <details><summary>关于这次复原</summary><p>以 2023 年夏季前后的吉林市第一中学为主，结合不同时期的公开影像和校友回忆。模型包含 22 个分区。三栋教学楼的主梯、窗下的花和湖边木桥参考了同学们提供的照片与视频。走得进去的房间中有些按同校相邻空间推算，位置和编号不能当作真实导览。可以在漫游菜单里打开资料标注。</p><p>校园更衣室中，21 级两季由校友确认。20、22、23、24、25 级两季参考活动影像重绘，23 级短袖有灰格和粉格可选，24 级短袖有蓝袖和红袖可选。22 级和 25 级可另选研学连帽外套。待核款式可借穿 21 级。单人球场也可试穿上述款式。游戏进度、黑板字迹和相册保存在当前浏览器，清理网站数据后会丢失。</p></details>
@@ -675,7 +808,76 @@ aside#mailDesk{background:#092b2863}
  </section>
 </main>
 <footer><span>校友制作 · 非学校官方网站</span><span>轮廓参考 <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">© OpenStreetMap 贡献者</a>　材质 <a href="https://polyhaven.com/" rel="noreferrer">Poly Haven</a></span></footer>
-<script>'use strict'
+<script>;(function(){
+ // 有些 WebKit 转屏时仅更新窗口尺寸，布局视口和媒体查询一直沿用旧方向。
+ // 仅当两者持续相反，且未缩放或编辑文字时，重新提交一次等效的视口宽度。
+ const viewport=window.visualViewport&&document.querySelector('meta[name="viewport"]')
+ if(viewport){
+  let timer=0,attempt='',pending=false
+  const inspect=()=>{
+   if(pending)return
+   const doc=document.documentElement,v=window.visualViewport,w=innerWidth,h=innerHeight
+   if(!w||!h||!v||Math.abs(v.scale-1)>.01||document.activeElement?.matches('input,textarea,select,[contenteditable]'))return
+   // visualViewport 有时已更新，根布局仍停在原方向。软键盘只缩短高度，不调整宽度。
+   if((doc.clientWidth>doc.clientHeight)===(w>h)||Math.abs(w-doc.clientWidth)<24)return
+   if(attempt===w+'x'+h||!viewport.content.includes('width=device-width'))return
+   attempt=w+'x'+h;pending=true
+   const saved=viewport.content,exact=saved.replace('width=device-width','width='+w)
+   viewport.content=exact
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(viewport.content===exact)viewport.content=saved
+    pending=false
+   }))
+  }
+  const queue=()=>{
+   if(pending)return
+   if(attempt!==innerWidth+'x'+innerHeight)attempt=''
+   clearTimeout(timer);timer=setTimeout(inspect,180)
+  }
+  window.addEventListener('resize',queue)
+  window.addEventListener('orientationchange',queue)
+  window.addEventListener('pageshow',queue)
+  window.visualViewport.addEventListener('resize',queue)
+ }
+ const target=document.documentElement
+ if(!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches&&!window.JL1AndroidBack)return
+ target.classList.add('jl-installed')
+ const sync=()=>{
+  if(innerWidth<120||innerHeight<120)return
+  const port=innerHeight>innerWidth
+  const before=target.classList.contains('jl-port')
+  const old=before?document.body.scrollTop:scrollY
+  target.style.setProperty('--jl-w',innerHeight+'px')
+  target.style.setProperty('--jl-h',innerWidth+'px')
+  target.classList.toggle('jl-port',port)
+  if(port!==before&&old>0){if(port)document.body.scrollTop=old;else scrollTo({top:old,behavior:'instant'})}
+ }
+ sync()
+ for(const type of ['resize','pageshow','orientationchange'])window.addEventListener(type,sync)
+ // 物理竖屏时按旋转后的纵轴滚动，保留长按、按钮和表单。
+ let slide=null
+ const release=()=>{slide=null}
+ addEventListener('touchstart',e=>{
+  release()
+  if(!target.classList.contains('jl-port')||e.touches.length!==1||e.target.closest('textarea,select,input,[role=dialog],dialog,#drawing'))return
+  const t=e.touches[0]
+  slide={x:t.clientX,y:t.clientY,top:document.body.scrollTop}
+ },{passive:true})
+ addEventListener('touchmove',e=>{
+  if(!slide||!e.cancelable||e.touches.length!==1)return
+  const t=e.touches[0],d=t.clientX-slide.x
+  if(!slide.active){
+   if(Math.abs(d)<5)return
+   if(Math.abs(t.clientY-slide.y)>Math.abs(d)){release();return}
+   slide.active=true
+  }
+  e.preventDefault()
+  document.body.scrollTop=slide.top+d
+ },{passive:false})
+ for(const k of ['touchend','touchcancel','pagehide'])addEventListener(k,release,{passive:true})
+})()
+
+'use strict'
 // 第一屏只请求封面。页面较短或直接打开锚点时，也会补齐可见的卡片。
 ;(function(){
  const cards=document.querySelectorAll('img[data-preview]')
@@ -830,6 +1032,9 @@ const stamp=()=>Date.now().toString(36)
 let state=null,busy=false,confirm=false,manual=false,partial=false,active=null,refreshing=0
 const mb=n=>(n/1000000).toFixed(1)
 const intent=new URL('_pocket_target_',base).href
+const before=new URL('_pocket_before_',base).href,swap=new URL('_pocket_swap_',base).href
+// 只允许内容寻址的游戏文件进入过渡层。HTML、工具、照片、带参数的链接均不参与。
+const immutable=url=>url.startsWith(base.href)&&/^campus\/(?:assets|run|roll|addons)\/[a-zA-Z0-9_-]+-([0-9a-f]{12})\.(?:js|css|bin|png|webp|jpg)$/.exec(url.slice(base.href.length))?.[1]
 let courtHint=new URLSearchParams(location.search).get('need')==='court'
 // 在只有校园的离线状态下留在可用的主页，避免点球场进入浏览器断网页。
 document.addEventListener('click',e=>{
@@ -850,18 +1055,18 @@ function buttons(){
  btn.hidden=busy||confirm
  btn.disabled=busy
  btn.classList.toggle('plain',!complete&&!!lite)
- btn.textContent=partial&&choice==='full'?'继续下载':complete?'检查并更新':mini?'补齐完整包 · 再存约 39 MB':'完整包 · 占用约 71 MB'
+ btn.textContent=partial&&choice==='full'?'继续下载':complete?'检查并更新':mini?'补齐完整包 · 再存约 39 MB':'完整包 · 占用约 72 MB'
  if(lite){
   lite.hidden=busy||confirm||complete
   lite.disabled=busy
-  lite.textContent=partial&&choice==='walk'?'继续下载漫游包':mini?'检查漫游包更新':'漫游包 · 占用约 32 MB'
+  lite.textContent=partial&&choice==='walk'?'继续下载漫游包':mini?'检查漫游包更新':'漫游包 · 占用约 33 MB'
  }
  cancel.hidden=!busy;drop.hidden=busy||!(partial||state);keep.hidden=!confirm
  drop.textContent=confirm?'确认移除':'移除离线包'
  play.hidden=busy||confirm
  play.firstChild.nodeValue=state?'走进校园 ':'直接玩 '
  panel.toggleAttribute('data-saved',!!state)
- $('packBrief').textContent=busy?'保存中':partial?'尚未下完':state?'已保存 · '+mb(state.bytes)+' MB':'漫游包 · 占用约 32 MB'
+ $('packBrief').textContent=busy?'保存中':partial?'尚未下完':state?'已保存 · '+mb(state.bytes)+' MB':'漫游包 · 占用约 33 MB'
  $('packTitle').textContent=busy?(choice==='walk'?'正在保存漫游包':'正在保存完整包'):partial?'上次还没下完':state?(mini?'漫游包已就绪':'完整包已就绪'):'想没网也能逛校园？'
 }
 const current=async()=>{
@@ -1043,6 +1248,12 @@ async function tasks(pack,target,previous){
    sources.get(q.url).push(c)
   }
  }
+ // 回退到上一版或恢复中断时也可用过渡层。storeOne 仍按本次清单重新验长、验摘要。
+ const archive=await caches.open(meta)
+ for(const q of await archive.keys())if(immutable(q.url)){
+  if(!sources.has(q.url))sources.set(q.url,[])
+  sources.get(q.url).push(archive)
+ }
  for(const piece of pack.pieces){
   const indices=piece[3]
   if(indices.some(i=>sources.has(new URL(pack.entries[i][0],base).href)))continue
@@ -1113,6 +1324,37 @@ async function exclusive(fn){
 async function prune(except){
  for(const n of await caches.keys())if(ours(n)&&n!==except)await caches.delete(n)
 }
+// 索引缓存兼收上一版独有的指纹资源。旧卡只清除 b 开头的数据包，卸载时则一并删除索引。
+async function bridge(cards,prev,pack,actual){
+ if(!prev||prev.name===pack.name)return
+ const old=await caches.open(prev.name)
+ const wanted=new Map()
+ for(const {url} of await old.keys()){
+  const hash=immutable(url)
+  if(hash&&!actual.has(url)&&!pack.slices?.[url.slice(base.href.length)])wanted.set(url,hash)
+ }
+ // 同一校园版本从漫游包补到完整版时，保留前一次更新的过渡层。
+ if(!wanted.size)return
+ const slices={}
+ for(const [path,part]of Object.entries(prev.slices||{})){
+  if(Array.isArray(part)&&wanted.has(new URL(part[0],base).href))slices[path]=part
+ }
+ const snapshot={name:prev.name,kind:prev.kind,slices}
+ // 元数据与指纹文件共用同一个索引，确认移除时一次清掉。
+ for(const {url}of await cards.keys())if(immutable(url)&&!wanted.has(url))await cards.delete(url)
+ await cards.put(before,new Response(JSON.stringify(snapshot)))
+ let bytes=0
+ for(const [url,hash]of wanted){
+  const held=await old.match(url)
+  const sum=held?.headers.get('x-jl-checked')
+  const n=Number(held?.headers.get('content-length'))
+  if(held?.status!==200||!/^[a-f0-9]{64}$/.test(sum)||!sum.startsWith(hash)||!Number.isSafeInteger(n)||n<=0||bytes+n>20*1024*1024)continue
+  bytes+=n
+  // Cache.put 逐项消费响应，不在内存里展开模型。每转存一项就释放旧包对应项。
+  if((await cards.match(url))?.headers.get('x-jl-checked')!==sum)await cards.put(url,held)
+  await old.delete(url)
+ }
+}
 async function install(kind){
  if(busy||confirm)return
  choice=kind
@@ -1138,7 +1380,7 @@ async function install(kind){
    stop()
    const target=await caches.open(pack.name)
    const cards=await caches.open(meta)
-   await cards.put(intent,new Response(kind))
+   await cards.put(intent,new Response(kind,{headers:{'X-JL-Bridge':'1'}}))
    const {jobs,sources}=await tasks(pack,target,prev)
    let index=0,load=0,count=0,failure
    goal=pack.bytes
@@ -1207,10 +1449,19 @@ async function install(kind){
    stop()
    cancel.hidden=true
    const next={name:pack.name,bytes:doneBytes,count,time:Date.now(),kind,slices:pack.slices}
+   // 切换后的极短窗口内仍可从旧包读取，失败不影响原子启用。
+   if(prev&&prev.name!==pack.name)try{
+    await cards.put(swap,new Response(JSON.stringify({target:pack.name,old:{name:prev.name,kind:prev.kind,slices:prev.slices}})))
+   }catch{}
    await cards.put(slot,new Response(JSON.stringify(next),{headers:{'Content-Type':'application/json'}}))
    if((await current())?.name!==pack.name)throw Error('evicted')
    await cards.delete(intent)
-   await prune(pack.name)
+   // 已验证的新版本先启用。空间紧张、旧资源被回收时，不让可选的过渡副本阻断升级。
+   try{await bridge(cards,prev,pack,actual)}catch{}
+   if((await current())?.name===pack.name){
+    await cards.delete(swap)
+    await prune(pack.name)
+   }
    message=!load?'已核对，当前是最新版。':prev?'已更新。重新进入校园就能用新版。':'已保存，可以关掉网络试试。下次从同一图标进入。'
   })
  }catch(e){

@@ -2,13 +2,17 @@
 'use strict'
 const base=new URL(self.registration.scope),meta='jl1-pocket-v1-index',slot=new URL('_pocket_current_',base).href
 const selected=/^jl1-pocket-v1-b[0-9a-f]{20}$/
+const before=new URL('_pocket_before_',base).href,swap=new URL('_pocket_swap_',base).href
+const intent=new URL('_pocket_target_',base).href
+const immutable=url=>url.startsWith(base.href)&&/^campus\/(?:assets|run|roll|addons)\/[a-zA-Z0-9_-]+-([0-9a-f]{12})\.(?:js|css|bin|png|webp|jpg)$/.exec(url.slice(base.href.length))?.[1]
+const record=async key=>(await caches.match(key,{cacheName:meta}))?.json()
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()))
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
-async function fileFromPack(key,range){
- const state=await caches.match(slot,{cacheName:meta})
- if(!state)return
- const entry=await state.json()
- if(!selected.test(entry.name))return
+self.addEventListener('activate',e=>{
+ e.waitUntil(self.clients.claim())
+ // 旧版主页开始更新后才接管时，可能已有新文件在暂存包中。
+ e.waitUntil(rescue().catch(()=>{}))
+})
+async function lookup(key,entry){
  let stored=await caches.match(key,{cacheName:entry.name})
  if(!stored&&entry.kind==='walk'&&entry.slices&&key.startsWith(base.href+'campus/assets/')){
   const file=key.slice(base.href.length),part=entry.slices[file]
@@ -16,13 +20,35 @@ async function fileFromPack(key,range){
   const [path,start,len,h]=part
   if(!/^campus\/assets\/(?:front[AB]|cloth)-[a-f0-9]{12}\.bin$/.test(path)||!Number.isSafeInteger(start)||!Number.isSafeInteger(len)||start<0||len<1||!/^[a-f0-9]{64}$/.test(h))return
   const owner=await caches.match(new URL(path,base).href,{cacheName:entry.name})
-  if(!owner||owner.status!==200||!owner.headers.has('x-jl-checked'))return
+  if(!owner||owner.status!==200||!owner.headers.get('x-jl-checked')?.startsWith(immutable(new URL(path,base).href)))return
   const data=await owner.blob()
   if(start+len>data.size)return
   const type=file.endsWith('.webp')?'image/webp':file.endsWith('.png')?'image/png':'application/octet-stream'
   stored=new Response(data.slice(start,start+len,type),{headers:{'Content-Type':type,'Content-Length':String(len),'X-JL-Checked':h,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})
  }
- if(!stored||stored.status!==200||!stored.headers.has('x-jl-checked'))return
+ return stored
+}
+async function fileFromPack(key,range){
+ const entry=await record(slot)
+ if(!selected.test(entry?.name))return
+ if(legacyName&&legacyName!==entry.name)clearSession()
+ const fingerprint=immutable(key)
+ let stored=await lookup(key,entry)
+ // 页面、主页脚本和所有非指纹 URL 永远只读当前包。切片和范围请求同样可由上一版提供。
+ if(!stored&&fingerprint){
+  // 正好在读 slot 和取文件之间发生过切换时，兼容新旧包共用的资源。
+  const live=await record(slot)
+  if(!selected.test(live?.name))return
+  if(live.name!==entry.name)stored=await lookup(key,live)
+  const changing=!stored&&await record(swap)
+  if(changing?.target===live.name&&selected.test(changing.old?.name))stored=await lookup(key,changing.old)
+  if(!stored){
+   const old=await record(before)
+   if(selected.test(old?.name))stored=await lookup(key,{name:meta,kind:old.kind,slices:old.slices})
+  }
+ }
+ const hash=stored?.headers.get('x-jl-checked')
+ if(stored?.status!==200||!hash||fingerprint&&(!/^[a-f0-9]{64}$/.test(hash)||!hash.startsWith(fingerprint)))return
  if(!range)return stored
  const part=/^bytes=(\d*)-(\d*)$/.exec(range)
  if(!part||!(part[1]||part[2]))return
@@ -35,12 +61,73 @@ async function fileFromPack(key,range){
  headers.set('Content-Length',String(end-start+1))
  return new Response(blob.slice(start,end+1),{status:206,headers})
 }
+// 37 版主页已经载入时无法替换它的删除逻辑。它先复用本机文件，再发起带 verify 的
+// 变更请求。只在已有校园页的旧版升级中，按同名异指纹把对应原件转存到原索引。
+// waitUntil 不拦截校验请求，不探测网络，也不复制一整座校园。
+let session,release,legacyName
+function clearSession(){
+ clearTimeout(release)
+ session=legacyName=null
+}
+const stem=url=>url.replace(/-[0-9a-f]{12}(?=\.[a-z]+$)/,'')
+async function legacy(){
+ const flag=await caches.match(intent,{cacheName:meta})
+ if(!flag)return
+ if(flag.headers.has('x-jl-bridge'))return false
+ const entry=await record(slot)
+ if(!selected.test(entry?.name))return
+ const tabs=await self.clients.matchAll({type:'window',includeUncontrolled:true})
+ if(!tabs.some(c=>[base.pathname+'campus/',base.pathname+'campus/index.html'].includes(new URL(c.url).pathname)))return false
+ const cards=await caches.open(meta),old=await caches.open(entry.name)
+ const files=new Map()
+ for(const {url}of await old.keys())if(immutable(url))files.set(stem(url),url)
+ return {cards,old,files,entry,size:0,tail:Promise.resolve()}
+}
+async function rescue(key){
+ const work=session??=legacy()
+ const state=await work
+ if(session!==work)return
+ clearTimeout(release)
+ release=setTimeout(clearSession,30000)
+ if(!state){if(state===undefined)clearSession();return}
+ const {files,entry,old,cards}=state
+ legacyName=entry.name
+ if(!key){
+  for(const name of await caches.keys())if(selected.test(name)&&name!==entry.name){
+   for(const {url}of await (await caches.open(name)).keys())if(immutable(url))await rescue(url)
+  }
+  return
+ }
+ const url=files.get(stem(key))
+ if(!url||url===key)return
+ files.delete(stem(key))
+ state.tail=state.tail.then(async()=>{
+  const held=await old.match(url),h=held?.headers.get('x-jl-checked'),n=Number(held?.headers.get('content-length'))
+  if(held?.status!==200||!/^[a-f0-9]{64}$/.test(h)||!h.startsWith(immutable(url))||!Number.isSafeInteger(n)||n<1||state.size+n>20*1024*1024)return
+  if(!state.size){
+   const prev=await record(before)
+   if(prev?.name!==entry.name){
+    for(const {url}of await cards.keys())if(immutable(url))await cards.delete(url)
+    await cards.put(before,new Response(JSON.stringify({name:entry.name,kind:entry.kind,slices:entry.slices})))
+   }
+  }
+  state.size+=n
+  if((await cards.match(url))?.headers.get('x-jl-checked')!==h)await cards.put(url,held)
+ }).catch(()=>{})
+ return state.tail
+}
 self.addEventListener('fetch',e=>{
  const req=e.request
- if(req.method!=='GET'||req.headers.get('x-jl-load')==='verify')return
+ if(req.method!=='GET')return
  const u=new URL(req.url)
  if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname))return
  let name=u.pathname.slice(base.pathname.length)
+ if(req.headers.get('x-jl-load')==='verify'){
+  if(name==='pocket-index.json')clearSession()
+  const key=base.href+name
+  if(immutable(key))e.waitUntil(rescue(key).catch(()=>{}))
+  return
+ }
  if(!name||name.endsWith('/'))name+='index.html'
  if(!/^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(name)||name.includes('..')||['pocket-index.json','pocket-sw.js'].includes(name))return
  const key=new URL(name,base).href

@@ -320,10 +320,10 @@ Object.assign(M,{panel,icon,save})
 ;
 window.JLFrames={"gate":"roll/gate-3b85cd9f3228.jpg","badge":"roll/badge-52d019e047c5.jpg","sky":"roll/sky-cb04d76aca13.jpg","arc":"roll/arc-bc6f14f2ef20.jpg","hall":"roll/hall-defb3fea09e4.jpg","desk":"roll/desk-a82af58680be.jpg","note":"roll/note-d36bece36cff.jpg","between":"roll/between-e7fbc0085ae6.jpg","canopy":"roll/canopy-0ee0f0802995.jpg","bridge":"roll/bridge-3587fe1968ee.jpg","physics":"roll/physics-306efb4b62f0.jpg","west":"roll/west-3bdde3b930fe.jpg","shelves":"roll/shelves-71e88b537360.jpg","lunch":"roll/lunch-b0fa911fe3c2.jpg","prints":"roll/prints-58b986e74259.jpg","dome":"roll/dome-bb7c46ef6972.jpg","water":"roll/water-e84afdf86c4d.jpg","red":"roll/red-d58eba662aa8.jpg","shuttle":"roll/shuttle-0a69e6e1de30.jpg","spin":"roll/spin-23df7f824c0b.jpg","hoops":"roll/hoops-9226d91a5672.jpg","field":"roll/field-9452ab19be59.jpg","stage":"roll/stage-c24b0ea92014.jpg","sunset":"roll/sunset-7d933db9cec8.jpg"}
 ;
-window.JLCatalog={"bins":{"manifest":["assets/manifest-eccbb18a6500.bin",12202328,1],"E_shell":["assets/E_shell-a1998370ec2f.bin",677560,1],"E_f1":["assets/E_f1-ee2d9497e4ab.bin",42944,1],"furniture":["assets/furniture-2d483b63a7e6.bin",5874788,1],"G_shell":["assets/G_shell-fbc7b08792bd.bin",4642392,1],"windows":["assets/windows-e6988a4165c8.bin",2134672,1],"land":["assets/land-59e4dece077c.bin",22772568,1],"kit":["assets/kit-018019748efa.bin",6252592,1],"G_f1":["assets/G_f1-a3a157037f68.bin",1081760,1],"books":["assets/books-c4593c4475ae.bin",11409312,1],"G_f2":["assets/G_f2-4ac9a874aad1.bin",1074304,1],"G_f3":["assets/G_f3-7df1b0bbe8bd.bin",1063792,1],"G_f4":["assets/G_f4-0f1212aae71e.bin",1127216,1],"G_f5":["assets/G_f5-d94da9ad8145.bin",816240,1],"L_shell":["assets/L_shell-f39cab66b91c.bin",1810864,1],"L_f1":["assets/L_f1-53c56c35c13f.bin",463728,1],"L_f2":["assets/L_f2-4db6ecc22a98.bin",328744,1],"L_f3":["assets/L_f3-20e39efbc2eb.bin",327064,1],"L_f4":["assets/L_f4-e86d15eb01e8.bin",465320,1],"L_f5":["assets/L_f5-893f3b1e95f1.bin",174792,1],"T1_shell":["assets/T1_shell-cab49695e0f0.bin",2229920,1],"T1_f1":["assets/T1_f1-7a9307dc3347.bin",890624,1],"T1_f2":["assets/T1_f2-5b8898b1ee65.bin",926544,1],"T1_f3":["assets/T1_f3-920d0c08a342.bin",793424,1],"T1_f4":["assets/T1_f4-380306815ec9.bin",798296,1],"T1_f5":["assets/T1_f5-884b81b36806.bin",762792,1],"T2_shell":["assets/T2_shell-1f50ae01b69e.bin",2276432,1],"T2_f1":["assets/T2_f1-b796a186674c.bin",1070960,1],"T2_f2":["assets/T2_f2-ec192e0df828.bin",1337264,1],"T2_f3":["assets/T2_f3-e1c23ffa7599.bin",719712,1],"T2_f4":["assets/T2_f4-ffbd3e810665.bin",1166856,1],"T2_f5":["assets/T2_f5-bbff9bd279c3.bin",672080,1],"T3_shell":["assets/T3_shell-9b3c51dae3f5.bin",2257664,1],"T3_f1":["assets/T3_f1-f07b5c9d95dc.bin",927720,1],"T3_f2":["assets/T3_f2-78a2c4c73690.bin",966496,1],"T3_f3":["assets/T3_f3-ac92bce8235a.bin",843168,1],"T3_f4":["assets/T3_f4-02e2f60a9110.bin",848696,1],"T3_f5":["assets/T3_f5-6b05872696f6.bin",758984,1],"X_shell":["assets/X_shell-482d0a6ea54f.bin",2328376,1],"X_f1":["assets/X_f1-5926b83e2489.bin",783000,1],"X_f2":["assets/X_f2-7a94e5bad0cb.bin",985384,1],"X_f3":["assets/X_f3-180a23e3aa66.bin",805744,1],"X_f4":["assets/X_f4-fd9ca8d6f3a9.bin",857184,1],"D_shell":["assets/D_shell-078dc4766f8b.bin",866360,1],"D_f1":["assets/D_f1-cb7d2d519422.bin",523712,1],"D_f2":["assets/D_f2-a688d83cef8c.bin",492328,1],"D_f3":["assets/D_f3-46dc8b3e0055.bin",463016,1],"N_shell":["assets/N_shell-8c8f39b21583.bin",1749120,1],"N_f1":["assets/N_f1-55dd14aadd89.bin",337280,1],"N_f2":["assets/N_f2-87f2fab56f6d.bin",355752,1],"N_f3":["assets/N_f3-3eaf342ae2c4.bin",369736,1],"N_f4":["assets/N_f4-7810006da1ee.bin",393624,1],"N_f5":["assets/N_f5-67eb3ce8579c.bin",387256,1],"S_shell":["assets/S_shell-b459b9c5529f.bin",1553280,1],"S_f1":["assets/S_f1-1ae388db2ddb.bin",312800,1],"S_f2":["assets/S_f2-f47f7e6160ee.bin",331272,1],"S_f3":["assets/S_f3-58df4b7376dd.bin",345256,1],"S_f4":["assets/S_f4-a30b830c4e28.bin",369144,1],"S_f5":["assets/S_f5-92883ba290c0.bin",362776,1],"A_shell":["assets/A_shell-cd4f8cbaf9a6.bin",954664,1],"A_f1":["assets/A_f1-b8c45faf37f4.bin",247768,1],"A_f2":["assets/A_f2-6683af5ad50a.bin",292968,1],"A_f3":["assets/A_f3-441dd5c7bfe7.bin",376824,1],"A_f4":["assets/A_f4-cff6e30afd1f.bin",270960,1],"C_shell":["assets/C_shell-1097c336e4d9.bin",206344,1],"C_f1":["assets/C_f1-a3bc94e6967b.bin",38048,1],"P_f1":["assets/P_f1-9d3dd74d90a0.bin",42160,1],"P_shell":["assets/P_shell-ad4f3e85f3b7.bin",1535736,1],"P_f2":["assets/P_f2-a25d44b1616e.bin",29552,1],"P_f3":["assets/P_f3-b3cfb54e3bb6.bin",95504,1],"K_shell":["assets/K_shell-3eba4a17abd3.bin",1846032,1],"K_f1":["assets/K_f1-514521189ddb.bin",1449056,1],"K_f2":["assets/K_f2-9c4f82a4e2ce.bin",511648,1],"KW_shell":["assets/KW_shell-0f124bece262.bin",283776,1],"KW_f1":["assets/KW_f1-988a0ec2a57a.bin",1605864,1],"KE_shell":["assets/KE_shell-09f71dcb4b58.bin",219992,1],"KE_f1":["assets/KE_f1-a3dd53538caa.bin",539296,1],"Y_shell":["assets/Y_shell-3402ee99ad56.bin",692544,1],"Y_f1":["assets/Y_f1-6ac1425589a1.bin",412528,1],"Y_f2":["assets/Y_f2-4b57994e8976.bin",159776,1],"H_shell":["assets/H_shell-ecba110da525.bin",1038144,1],"H_f1":["assets/H_f1-756bc1bc134b.bin",187352,1],"H_f2":["assets/H_f2-9d834ae0c00e.bin",15504,1],"F_shell":["assets/F_shell-881650d1ed97.bin",366192,1],"F_f1":["assets/F_f1-13f3e8013810.bin",240080,1],"U_shell":["assets/U_shell-574e2fcb3273.bin",194480,1],"U_f1":["assets/U_f1-12731f10c409.bin",54368,1],"B_f1":["assets/B_f1-57ad784b26e9.bin",475320,1],"B_shell":["assets/B_shell-96b8f7480661.bin",1149792,1],"B_f2":["assets/B_f2-7f79cd38419c.bin",10608,1],"R_shell":["assets/R_shell-9192fb4828af.bin",3927648,1],"R_f2":["assets/R_f2-fcec5e55273c.bin",148056,1],"R_f1":["assets/R_f1-4c6df5a1934e.bin",1304488,1],"R_f5":["assets/R_f5-da2207d3248d.bin",4080,1],"R_f3":["assets/R_f3-2c28b7f9c949.bin",89104,1],"R_f4":["assets/R_f4-c2f9df501680.bin",39440,1],"trees":["assets/trees-f6c12f102355.bin",1446796,1],"distance":["assets/distance-f609a7418c0c.bin",2493980,1],"bake":["assets/bake-357f30d7e2b7.bin",16777216,1],"paint8":["assets/paint8-f4f82def4992.bin",4194304,1],"mate-flight":["assets/mate-flight-a391981426c6.bin",41916,1],"mate-frog":["assets/mate-frog-4968d9cd290f.bin",587352,1],"mate-student":["assets/mate-student-9604cd062639.bin",256972,1],"mate-pigeon":["assets/mate-pigeon-b74269105286.bin",498272,1],"mate-host4":["assets/mate-host4-d0bed139e3b2.bin",2560824,1],"mate-easy4":["assets/mate-easy4-e1dafc47606a.bin",1443064,1],"mate-host5":["assets/mate-host5-d338a0d3b5a3.bin",1828912,1],"mate-easy5":["assets/mate-easy5-d338a0d3b5a3.bin",1828912,1],"mate-host6":["assets/mate-host6-712d1c00cbca.bin",4508104,1],"mate-easy6":["assets/mate-easy6-8b4438763567.bin",2542464,1],"mate-host7":["assets/mate-host7-981d4d181f9e.bin",2707296,1],"mate-easy7":["assets/mate-easy7-4dbd6aa4049d.bin",1532704,1],"mate-host8":["assets/mate-host8-ecf8d4f10f56.bin",4152304,1],"mate-easy8":["assets/mate-easy8-195fdeb4c2a3.bin",2403272,1],"mate-host224":["assets/mate-host224-6d9048969ec8.bin",2709864,1],"mate-easy224":["assets/mate-easy224-7ac777f5108d.bin",1508856,1],"mate-host226":["assets/mate-host226-485b5a47f469.bin",4657144,1],"mate-easy226":["assets/mate-easy226-903005266a7f.bin",2608256,1],"mate-host254":["assets/mate-host254-82963dd6626c.bin",2560824,1],"mate-easy254":["assets/mate-easy254-88ce216bed51.bin",1443064,1],"mate-host256":["assets/mate-host256-5aa41152e8f7.bin",4508104,1],"mate-easy256":["assets/mate-easy256-602ebce74371.bin",2542464,1],"mate-host257":["assets/mate-host257-70523c842329.bin",2707296,1],"mate-easy257":["assets/mate-easy257-46ed100fdf84.bin",1532704,1],"mate-host258":["assets/mate-host258-1f47ee3cc62c.bin",4152304,1],"mate-easy258":["assets/mate-easy258-76325648a8a9.bin",2403272,1],"mate-host2504":["assets/mate-host2504-e8f6df30feab.bin",2709864,1],"mate-easy2504":["assets/mate-easy2504-23041bd0f201.bin",1508856,1],"mate-host2506":["assets/mate-host2506-3fa97879da01.bin",4657144,1],"mate-easy2506":["assets/mate-easy2506-2eb6152c3c2b.bin",2608256,1],"mate-host204":["assets/mate-host204-27edeeba4fc9.bin",2560824,1],"mate-easy204":["assets/mate-easy204-d48a3453138f.bin",1443064,1],"mate-host206":["assets/mate-host206-3c58c58874fa.bin",4508104,1],"mate-easy206":["assets/mate-easy206-de47bd3a4ba1.bin",2542464,1],"mate-host207":["assets/mate-host207-4dae48666251.bin",2707296,1],"mate-easy207":["assets/mate-easy207-0c77e88397b7.bin",1532704,1],"mate-host208":["assets/mate-host208-f04d172de168.bin",4152304,1],"mate-easy208":["assets/mate-easy208-341d4e8965ae.bin",2403272,1],"mate-host2204":["assets/mate-host2204-7ea13f265615.bin",2560824,1],"mate-easy2204":["assets/mate-easy2204-ab962faa75ec.bin",1443064,1],"mate-host2206":["assets/mate-host2206-649622493497.bin",4508104,1],"mate-easy2206":["assets/mate-easy2206-2a2afb347bfb.bin",2542464,1],"mate-host2207":["assets/mate-host2207-bdc6df808d5e.bin",2707296,1],"mate-easy2207":["assets/mate-easy2207-0b6dddc266c3.bin",1532704,1],"mate-host2208":["assets/mate-host2208-d40c600c53f1.bin",4152304,1],"mate-easy2208":["assets/mate-easy2208-443ee1b8ca9c.bin",2403272,1],"mate-host234":["assets/mate-host234-0fbb48e0b4e3.bin",2560824,1],"mate-easy234":["assets/mate-easy234-cd07d00a11d7.bin",1443064,1],"mate-host236":["assets/mate-host236-4443b7c59a0a.bin",4508104,1],"mate-easy236":["assets/mate-easy236-e0cc0789eb65.bin",2542464,1],"mate-host237":["assets/mate-host237-4dae48666251.bin",2707296,1],"mate-easy237":["assets/mate-easy237-0c77e88397b7.bin",1532704,1],"mate-host238":["assets/mate-host238-f04d172de168.bin",4152304,1],"mate-easy238":["assets/mate-easy238-341d4e8965ae.bin",2403272,1],"mate-host2307":["assets/mate-host2307-4dae48666251.bin",2707296,1],"mate-easy2307":["assets/mate-easy2307-0c77e88397b7.bin",1532704,1],"mate-host2308":["assets/mate-host2308-f04d172de168.bin",4152304,1],"mate-easy2308":["assets/mate-easy2308-341d4e8965ae.bin",2403272,1],"mate-host244":["assets/mate-host244-bad484f7473a.bin",2560824,1],"mate-easy244":["assets/mate-easy244-676043c9f74e.bin",1443064,1],"mate-host246":["assets/mate-host246-5c802a2e4a00.bin",4508104,1],"mate-easy246":["assets/mate-easy246-005795594e3d.bin",2542464,1],"mate-host247":["assets/mate-host247-54e1e37d475b.bin",2707296,1],"mate-easy247":["assets/mate-easy247-cdea63c99c98.bin",1532704,1],"mate-host248":["assets/mate-host248-de064a43aee7.bin",4152304,1],"mate-easy248":["assets/mate-easy248-7b43f431f6c0.bin",2403272,1],"mate-host2407":["assets/mate-host2407-54e1e37d475b.bin",2707296,1],"mate-easy2407":["assets/mate-easy2407-cdea63c99c98.bin",1532704,1],"mate-host2408":["assets/mate-host2408-de064a43aee7.bin",4152304,1],"mate-easy2408":["assets/mate-easy2408-7b43f431f6c0.bin",2403272,1],"audio":["assets/audio-e1fdcd156e66.bin",1206621,0],"mate-calls":["assets/mate-calls-c110c4364752.bin",36612,0]},"images":{"tiles":["assets/tiles0-f39d446943da.webp","assets/tiles1-0a68824cad1b.webp","assets/tiles2-626f4f97352c.webp","assets/tiles3-fee3fc2c91ac.webp","assets/tiles4-0f49244e9408.webp","assets/tiles5-4516bf59996f.webp","assets/tiles6-3e2d0f7477a8.webp","assets/tiles7-af873588dfea.webp","assets/tiles8-24888dad15fd.webp","assets/tiles9-776cb3c60907.webp","assets/tiles10-8cab569e8169.webp"],"graphic":["assets/graphic0-4f9cbe5e63b2.webp","assets/graphic1-986f2bfea743.webp","assets/graphic2-f5b16536b1b9.webp"],"foliage":["assets/foliage0-5bcb77c04965.webp","assets/foliage1-ee9070dabd3e.webp"],"paint":["assets/paint0-5b1de559e8df.png"],"mate-crest4":"assets/mate-crest4-a940c5d20500.png","mate-crest6":"assets/mate-crest6-c3223ce799e0.png","mate-crest7":"assets/mate-crest7-91b0eec4b2ad.png","mate-crest8":"assets/mate-crest8-33592f27f1ba.png","mate-crest224":"assets/mate-crest224-208eb83ae72b.png","mate-crest226":"assets/mate-crest226-2b6c3c8a323e.png","mate-crest254":"assets/mate-crest254-41f87c4b47eb.png","mate-crest256":"assets/mate-crest256-6d3e5e058d3a.png","mate-crest257":"assets/mate-crest257-46f34de5a457.png","mate-crest258":"assets/mate-crest258-041288bd61a1.png","mate-crest2504":"assets/mate-crest2504-67fc50148579.png","mate-crest2506":"assets/mate-crest2506-da47c8896f88.png","mate-crest204":"assets/mate-crest204-dd4b2f871aff.png","mate-crest206":"assets/mate-crest206-61b27309578e.png","mate-crest207":"assets/mate-crest207-568c79499eda.png","mate-crest208":"assets/mate-crest208-923734def2d2.png","mate-crest2204":"assets/mate-crest2204-97dca7ea9c38.png","mate-crest2206":"assets/mate-crest2206-0ebee6fae793.png","mate-crest2207":"assets/mate-crest2207-101a6cec4bda.png","mate-crest2208":"assets/mate-crest2208-848cc98de07e.png","mate-crest234":"assets/mate-crest234-5f1d2ab7402a.png","mate-crest236":"assets/mate-crest236-2fc30f26da61.png","mate-crest237":"assets/mate-crest237-81ee2cb8cc46.png","mate-crest238":"assets/mate-crest238-09bd9a31ba31.png","mate-crest2307":"assets/mate-crest2307-1c3bbc04cebd.png","mate-crest2308":"assets/mate-crest2308-c6b0a39fe3a5.png","mate-crest244":"assets/mate-crest244-c35e73d5ca4a.png","mate-crest246":"assets/mate-crest246-0c45b811b57d.png","mate-crest247":"assets/mate-crest247-9db746e02f88.png","mate-crest248":"assets/mate-crest248-e29f9441b6d6.png","mate-crest2407":"assets/mate-crest2407-4ee4dc91c2a9.png","mate-crest2408":"assets/mate-crest2408-c3de08dbc6a8.png"},"sounds":{"audio":[["yard",0,600547],["room",600547,348569],["sole0",949116,4014],["sole1",953130,4014],["sole2",957144,4014],["sole3",961158,4014],["sole4",965172,4014],["sole5",969186,4014],["sole6",973200,4014],["sole7",977214,4014],["door",981228,8821],["close",990049,7567],["light",997616,4432],["off",1002048,5477],["curtain",1007525,13000],["book",1020525,11119],["page",1031644,11537],["seat",1043181,12582],["stand",1055763,10075],["chalk",1065838,2551],["wipe",1068389,5268],["bell",1073657,75233],["laugh",1148890,57731]],"mate-calls":[["coo",0,19628],["wings",19628,10604],["seeds",30232,6380]]},"groups":{"assets/frontA-731d2b4c2ef5.bin":[978114,[["assets/G_shell-fbc7b08792bd.bin",0,270437],["assets/R_shell-9192fb4828af.bin",270437,152628],["assets/L_shell-f39cab66b91c.bin",423065,111106],["assets/T1_shell-cab49695e0f0.bin",534171,102192],["assets/P_shell-ad4f3e85f3b7.bin",636363,93492],["assets/H_shell-ecba110da525.bin",729855,75436],["assets/E_shell-a1998370ec2f.bin",805291,54081],["assets/A_shell-cd4f8cbaf9a6.bin",859372,50599],["assets/D_shell-078dc4766f8b.bin",909971,36410],["assets/KW_shell-0f124bece262.bin",946381,17554],["assets/KE_shell-09f71dcb4b58.bin",963935,14179]]],"assets/frontB-017628caef51.bin":[812649,[["assets/K_shell-3eba4a17abd3.bin",0,194912],["assets/X_shell-482d0a6ea54f.bin",194912,124696],["assets/T2_shell-1f50ae01b69e.bin",319608,109192],["assets/T3_shell-9b3c51dae3f5.bin",428800,101044],["assets/N_shell-8c8f39b21583.bin",529844,76456],["assets/S_shell-b459b9c5529f.bin",606300,72892],["assets/B_shell-96b8f7480661.bin",679192,50729],["assets/Y_shell-3402ee99ad56.bin",729921,37582],["assets/F_shell-881650d1ed97.bin",767503,18785],["assets/C_shell-1097c336e4d9.bin",786288,15505],["assets/U_shell-574e2fcb3273.bin",801793,10856]]],"assets/cloth-e8b8c464d0ee.bin":[1157990,[["assets/tiles0-f39d446943da.webp",0,526],["assets/tiles1-0a68824cad1b.webp",526,4112],["assets/tiles2-626f4f97352c.webp",4638,78894],["assets/tiles3-fee3fc2c91ac.webp",83532,83254],["assets/tiles4-0f49244e9408.webp",166786,74562],["assets/tiles5-4516bf59996f.webp",241348,23818],["assets/tiles6-3e2d0f7477a8.webp",265166,52020],["assets/tiles7-af873588dfea.webp",317186,63320],["assets/tiles8-24888dad15fd.webp",380506,81756],["assets/tiles9-776cb3c60907.webp",462262,50442],["assets/tiles10-8cab569e8169.webp",512704,10368],["assets/graphic1-986f2bfea743.webp",523072,30930],["assets/graphic2-f5b16536b1b9.webp",554002,5300],["assets/foliage0-5bcb77c04965.webp",559302,527944],["assets/foliage1-ee9070dabd3e.webp",1087246,70744]]]},"diffs":{"mate-host254":"mate-host4","mate-easy254":"mate-easy4","mate-host256":"mate-host6","mate-easy256":"mate-easy6","mate-host257":"mate-host7","mate-easy257":"mate-easy7","mate-host258":"mate-host8","mate-easy258":"mate-easy8","mate-host2504":"mate-host224","mate-easy2504":"mate-easy224","mate-host2506":"mate-host226","mate-easy2506":"mate-easy226","mate-host204":"mate-host4","mate-easy204":"mate-easy4","mate-host206":"mate-host6","mate-easy206":"mate-easy6","mate-host207":"mate-host7","mate-easy207":"mate-easy7","mate-host208":"mate-host8","mate-easy208":"mate-easy8","mate-host2204":"mate-host4","mate-easy2204":"mate-easy4","mate-host2206":"mate-host6","mate-easy2206":"mate-easy6","mate-host2207":"mate-host7","mate-easy2207":"mate-easy7","mate-host2208":"mate-host8","mate-easy2208":"mate-easy8","mate-host234":"mate-host4","mate-easy234":"mate-easy4","mate-host236":"mate-host6","mate-easy236":"mate-easy6","mate-host237":"mate-host7","mate-easy237":"mate-easy7","mate-host238":"mate-host8","mate-easy238":"mate-easy8","mate-host2307":"mate-host7","mate-easy2307":"mate-easy7","mate-host2308":"mate-host8","mate-easy2308":"mate-easy8","mate-host244":"mate-host4","mate-easy244":"mate-easy4","mate-host246":"mate-host6","mate-easy246":"mate-easy6","mate-host247":"mate-host7","mate-easy247":"mate-easy7","mate-host248":"mate-host8","mate-easy248":"mate-easy8","mate-host2407":"mate-host7","mate-easy2407":"mate-easy7","mate-host2408":"mate-host8","mate-easy2408":"mate-easy8"}}
+window.JLCatalog={"bins":{"manifest":["assets/manifest-08a7145e7581.bin",12227777,1],"E_shell":["assets/E_shell-a1998370ec2f.bin",677560,1],"E_f1":["assets/E_f1-ee2d9497e4ab.bin",42944,1],"furniture":["assets/furniture-2d483b63a7e6.bin",5874788,1],"G_shell":["assets/G_shell-e88c2b5da3bb.bin",4638176,1],"windows":["assets/windows-dd1c7949e0c2.bin",2138888,1],"land":["assets/land-bcae32acd604.bin",23157672,1],"kit":["assets/kit-c5bb9daacbe0.bin",6447428,1],"G_f1":["assets/G_f1-a3a157037f68.bin",1081760,1],"books":["assets/books-c4593c4475ae.bin",11409312,1],"G_f2":["assets/G_f2-4ac9a874aad1.bin",1074304,1],"G_f3":["assets/G_f3-7df1b0bbe8bd.bin",1063792,1],"G_f4":["assets/G_f4-0f1212aae71e.bin",1127216,1],"G_f5":["assets/G_f5-d94da9ad8145.bin",816240,1],"L_shell":["assets/L_shell-f39cab66b91c.bin",1810864,1],"L_f1":["assets/L_f1-53c56c35c13f.bin",463728,1],"L_f2":["assets/L_f2-4db6ecc22a98.bin",328744,1],"L_f3":["assets/L_f3-20e39efbc2eb.bin",327064,1],"L_f4":["assets/L_f4-e86d15eb01e8.bin",465320,1],"L_f5":["assets/L_f5-893f3b1e95f1.bin",174792,1],"T1_shell":["assets/T1_shell-cab49695e0f0.bin",2229920,1],"T1_f1":["assets/T1_f1-7a9307dc3347.bin",890624,1],"T1_f2":["assets/T1_f2-5b8898b1ee65.bin",926544,1],"T1_f3":["assets/T1_f3-920d0c08a342.bin",793424,1],"T1_f4":["assets/T1_f4-380306815ec9.bin",798296,1],"T1_f5":["assets/T1_f5-884b81b36806.bin",762792,1],"T2_shell":["assets/T2_shell-1f50ae01b69e.bin",2276432,1],"T2_f1":["assets/T2_f1-b796a186674c.bin",1070960,1],"T2_f2":["assets/T2_f2-ec192e0df828.bin",1337264,1],"T2_f3":["assets/T2_f3-e1c23ffa7599.bin",719712,1],"T2_f4":["assets/T2_f4-ffbd3e810665.bin",1166856,1],"T2_f5":["assets/T2_f5-bbff9bd279c3.bin",672080,1],"T3_shell":["assets/T3_shell-9b3c51dae3f5.bin",2257664,1],"T3_f1":["assets/T3_f1-f07b5c9d95dc.bin",927720,1],"T3_f2":["assets/T3_f2-78a2c4c73690.bin",966496,1],"T3_f3":["assets/T3_f3-ac92bce8235a.bin",843168,1],"T3_f4":["assets/T3_f4-02e2f60a9110.bin",848696,1],"T3_f5":["assets/T3_f5-6b05872696f6.bin",758984,1],"X_shell":["assets/X_shell-482d0a6ea54f.bin",2328376,1],"X_f1":["assets/X_f1-5926b83e2489.bin",783000,1],"X_f2":["assets/X_f2-7a94e5bad0cb.bin",985384,1],"X_f3":["assets/X_f3-180a23e3aa66.bin",805744,1],"X_f4":["assets/X_f4-fd9ca8d6f3a9.bin",857184,1],"D_shell":["assets/D_shell-078dc4766f8b.bin",866360,1],"D_f1":["assets/D_f1-4e589a1211a0.bin",1625996,1],"D_f2":["assets/D_f2-a688d83cef8c.bin",492328,1],"D_f3":["assets/D_f3-46dc8b3e0055.bin",463016,1],"N_shell":["assets/N_shell-8c8f39b21583.bin",1749120,1],"N_f1":["assets/N_f1-55dd14aadd89.bin",337280,1],"N_f2":["assets/N_f2-87f2fab56f6d.bin",355752,1],"N_f3":["assets/N_f3-3eaf342ae2c4.bin",369736,1],"N_f4":["assets/N_f4-7810006da1ee.bin",393624,1],"N_f5":["assets/N_f5-67eb3ce8579c.bin",387256,1],"S_shell":["assets/S_shell-b459b9c5529f.bin",1553280,1],"S_f1":["assets/S_f1-1ae388db2ddb.bin",312800,1],"S_f2":["assets/S_f2-f47f7e6160ee.bin",331272,1],"S_f3":["assets/S_f3-58df4b7376dd.bin",345256,1],"S_f4":["assets/S_f4-a30b830c4e28.bin",369144,1],"S_f5":["assets/S_f5-92883ba290c0.bin",362776,1],"A_shell":["assets/A_shell-cd4f8cbaf9a6.bin",954664,1],"A_f1":["assets/A_f1-b8c45faf37f4.bin",247768,1],"A_f2":["assets/A_f2-6683af5ad50a.bin",292968,1],"A_f3":["assets/A_f3-441dd5c7bfe7.bin",376824,1],"A_f4":["assets/A_f4-cff6e30afd1f.bin",270960,1],"C_shell":["assets/C_shell-1097c336e4d9.bin",206344,1],"C_f1":["assets/C_f1-a3bc94e6967b.bin",38048,1],"P_f1":["assets/P_f1-9d3dd74d90a0.bin",42160,1],"P_shell":["assets/P_shell-ad4f3e85f3b7.bin",1535736,1],"P_f2":["assets/P_f2-a25d44b1616e.bin",29552,1],"P_f3":["assets/P_f3-b3cfb54e3bb6.bin",95504,1],"K_shell":["assets/K_shell-3eba4a17abd3.bin",1846032,1],"K_f1":["assets/K_f1-514521189ddb.bin",1449056,1],"K_f2":["assets/K_f2-9c4f82a4e2ce.bin",511648,1],"KW_shell":["assets/KW_shell-0f124bece262.bin",283776,1],"KW_f1":["assets/KW_f1-988a0ec2a57a.bin",1605864,1],"KE_shell":["assets/KE_shell-09f71dcb4b58.bin",219992,1],"KE_f1":["assets/KE_f1-a3dd53538caa.bin",539296,1],"Y_shell":["assets/Y_shell-3402ee99ad56.bin",692544,1],"Y_f1":["assets/Y_f1-6ac1425589a1.bin",412528,1],"Y_f2":["assets/Y_f2-4b57994e8976.bin",159776,1],"H_shell":["assets/H_shell-47fac904fdf6.bin",1044944,1],"H_f1":["assets/H_f1-756bc1bc134b.bin",187352,1],"H_f2":["assets/H_f2-9d834ae0c00e.bin",15504,1],"F_shell":["assets/F_shell-881650d1ed97.bin",366192,1],"F_f1":["assets/F_f1-031075c2cf9f.bin",205888,1],"U_shell":["assets/U_shell-574e2fcb3273.bin",194480,1],"U_f1":["assets/U_f1-12731f10c409.bin",54368,1],"B_f1":["assets/B_f1-57ad784b26e9.bin",475320,1],"B_shell":["assets/B_shell-96b8f7480661.bin",1149792,1],"B_f2":["assets/B_f2-7f79cd38419c.bin",10608,1],"R_shell":["assets/R_shell-eae54ff265ef.bin",3943152,1],"R_f2":["assets/R_f2-fcec5e55273c.bin",148056,1],"R_f1":["assets/R_f1-4c6df5a1934e.bin",1304488,1],"R_f5":["assets/R_f5-da2207d3248d.bin",4080,1],"R_f3":["assets/R_f3-2c28b7f9c949.bin",89104,1],"R_f4":["assets/R_f4-c2f9df501680.bin",39440,1],"trees":["assets/trees-f6c12f102355.bin",1446796,1],"distance":["assets/distance-505d4f61f7fc.bin",2487452,1],"bake":["assets/bake-357f30d7e2b7.bin",16777216,1],"paint8":["assets/paint8-f4f82def4992.bin",4194304,1],"mate-flight":["assets/mate-flight-a391981426c6.bin",41916,1],"mate-frog":["assets/mate-frog-4968d9cd290f.bin",587352,1],"mate-student":["assets/mate-student-9604cd062639.bin",256972,1],"mate-pigeon":["assets/mate-pigeon-b74269105286.bin",498272,1],"mate-host4":["assets/mate-host4-d0bed139e3b2.bin",2560824,1],"mate-easy4":["assets/mate-easy4-e1dafc47606a.bin",1443064,1],"mate-host5":["assets/mate-host5-d338a0d3b5a3.bin",1828912,1],"mate-easy5":["assets/mate-easy5-d338a0d3b5a3.bin",1828912,1],"mate-host6":["assets/mate-host6-712d1c00cbca.bin",4508104,1],"mate-easy6":["assets/mate-easy6-8b4438763567.bin",2542464,1],"mate-host7":["assets/mate-host7-981d4d181f9e.bin",2707296,1],"mate-easy7":["assets/mate-easy7-4dbd6aa4049d.bin",1532704,1],"mate-host8":["assets/mate-host8-ecf8d4f10f56.bin",4152304,1],"mate-easy8":["assets/mate-easy8-195fdeb4c2a3.bin",2403272,1],"mate-host224":["assets/mate-host224-6d9048969ec8.bin",2709864,1],"mate-easy224":["assets/mate-easy224-7ac777f5108d.bin",1508856,1],"mate-host226":["assets/mate-host226-485b5a47f469.bin",4657144,1],"mate-easy226":["assets/mate-easy226-903005266a7f.bin",2608256,1],"mate-host254":["assets/mate-host254-82963dd6626c.bin",2560824,1],"mate-easy254":["assets/mate-easy254-88ce216bed51.bin",1443064,1],"mate-host256":["assets/mate-host256-5aa41152e8f7.bin",4508104,1],"mate-easy256":["assets/mate-easy256-602ebce74371.bin",2542464,1],"mate-host257":["assets/mate-host257-70523c842329.bin",2707296,1],"mate-easy257":["assets/mate-easy257-46ed100fdf84.bin",1532704,1],"mate-host258":["assets/mate-host258-1f47ee3cc62c.bin",4152304,1],"mate-easy258":["assets/mate-easy258-76325648a8a9.bin",2403272,1],"mate-host2504":["assets/mate-host2504-e8f6df30feab.bin",2709864,1],"mate-easy2504":["assets/mate-easy2504-23041bd0f201.bin",1508856,1],"mate-host2506":["assets/mate-host2506-3fa97879da01.bin",4657144,1],"mate-easy2506":["assets/mate-easy2506-2eb6152c3c2b.bin",2608256,1],"mate-host204":["assets/mate-host204-27edeeba4fc9.bin",2560824,1],"mate-easy204":["assets/mate-easy204-d48a3453138f.bin",1443064,1],"mate-host206":["assets/mate-host206-3c58c58874fa.bin",4508104,1],"mate-easy206":["assets/mate-easy206-de47bd3a4ba1.bin",2542464,1],"mate-host207":["assets/mate-host207-4dae48666251.bin",2707296,1],"mate-easy207":["assets/mate-easy207-0c77e88397b7.bin",1532704,1],"mate-host208":["assets/mate-host208-f04d172de168.bin",4152304,1],"mate-easy208":["assets/mate-easy208-341d4e8965ae.bin",2403272,1],"mate-host2204":["assets/mate-host2204-7ea13f265615.bin",2560824,1],"mate-easy2204":["assets/mate-easy2204-ab962faa75ec.bin",1443064,1],"mate-host2206":["assets/mate-host2206-649622493497.bin",4508104,1],"mate-easy2206":["assets/mate-easy2206-2a2afb347bfb.bin",2542464,1],"mate-host2207":["assets/mate-host2207-bdc6df808d5e.bin",2707296,1],"mate-easy2207":["assets/mate-easy2207-0b6dddc266c3.bin",1532704,1],"mate-host2208":["assets/mate-host2208-d40c600c53f1.bin",4152304,1],"mate-easy2208":["assets/mate-easy2208-443ee1b8ca9c.bin",2403272,1],"mate-host234":["assets/mate-host234-0fbb48e0b4e3.bin",2560824,1],"mate-easy234":["assets/mate-easy234-cd07d00a11d7.bin",1443064,1],"mate-host236":["assets/mate-host236-4443b7c59a0a.bin",4508104,1],"mate-easy236":["assets/mate-easy236-e0cc0789eb65.bin",2542464,1],"mate-host237":["assets/mate-host237-4dae48666251.bin",2707296,1],"mate-easy237":["assets/mate-easy237-0c77e88397b7.bin",1532704,1],"mate-host238":["assets/mate-host238-f04d172de168.bin",4152304,1],"mate-easy238":["assets/mate-easy238-341d4e8965ae.bin",2403272,1],"mate-host2307":["assets/mate-host2307-4dae48666251.bin",2707296,1],"mate-easy2307":["assets/mate-easy2307-0c77e88397b7.bin",1532704,1],"mate-host2308":["assets/mate-host2308-f04d172de168.bin",4152304,1],"mate-easy2308":["assets/mate-easy2308-341d4e8965ae.bin",2403272,1],"mate-host244":["assets/mate-host244-bad484f7473a.bin",2560824,1],"mate-easy244":["assets/mate-easy244-676043c9f74e.bin",1443064,1],"mate-host246":["assets/mate-host246-5c802a2e4a00.bin",4508104,1],"mate-easy246":["assets/mate-easy246-005795594e3d.bin",2542464,1],"mate-host247":["assets/mate-host247-54e1e37d475b.bin",2707296,1],"mate-easy247":["assets/mate-easy247-cdea63c99c98.bin",1532704,1],"mate-host248":["assets/mate-host248-de064a43aee7.bin",4152304,1],"mate-easy248":["assets/mate-easy248-7b43f431f6c0.bin",2403272,1],"mate-host2407":["assets/mate-host2407-54e1e37d475b.bin",2707296,1],"mate-easy2407":["assets/mate-easy2407-cdea63c99c98.bin",1532704,1],"mate-host2408":["assets/mate-host2408-de064a43aee7.bin",4152304,1],"mate-easy2408":["assets/mate-easy2408-7b43f431f6c0.bin",2403272,1],"audio":["assets/audio-e1fdcd156e66.bin",1206621,0],"mate-calls":["assets/mate-calls-c110c4364752.bin",36612,0]},"images":{"tiles":["assets/tiles0-f39d446943da.webp","assets/tiles1-0a68824cad1b.webp","assets/tiles2-626f4f97352c.webp","assets/tiles3-fee3fc2c91ac.webp","assets/tiles4-0f49244e9408.webp","assets/tiles5-4516bf59996f.webp","assets/tiles6-3e2d0f7477a8.webp","assets/tiles7-af873588dfea.webp","assets/tiles8-24888dad15fd.webp","assets/tiles9-776cb3c60907.webp","assets/tiles10-8cab569e8169.webp"],"graphic":["assets/graphic0-4e46a346b72f.webp","assets/graphic1-986f2bfea743.webp","assets/graphic2-f5b16536b1b9.webp"],"foliage":["assets/foliage0-5bcb77c04965.webp","assets/foliage1-ee9070dabd3e.webp"],"paint":["assets/paint0-5b1de559e8df.png"],"mate-crest4":"assets/mate-crest4-a940c5d20500.png","mate-crest6":"assets/mate-crest6-c3223ce799e0.png","mate-crest7":"assets/mate-crest7-91b0eec4b2ad.png","mate-crest8":"assets/mate-crest8-33592f27f1ba.png","mate-crest224":"assets/mate-crest224-208eb83ae72b.png","mate-crest226":"assets/mate-crest226-2b6c3c8a323e.png","mate-crest254":"assets/mate-crest254-41f87c4b47eb.png","mate-crest256":"assets/mate-crest256-6d3e5e058d3a.png","mate-crest257":"assets/mate-crest257-46f34de5a457.png","mate-crest258":"assets/mate-crest258-041288bd61a1.png","mate-crest2504":"assets/mate-crest2504-67fc50148579.png","mate-crest2506":"assets/mate-crest2506-da47c8896f88.png","mate-crest204":"assets/mate-crest204-dd4b2f871aff.png","mate-crest206":"assets/mate-crest206-61b27309578e.png","mate-crest207":"assets/mate-crest207-568c79499eda.png","mate-crest208":"assets/mate-crest208-923734def2d2.png","mate-crest2204":"assets/mate-crest2204-97dca7ea9c38.png","mate-crest2206":"assets/mate-crest2206-0ebee6fae793.png","mate-crest2207":"assets/mate-crest2207-101a6cec4bda.png","mate-crest2208":"assets/mate-crest2208-848cc98de07e.png","mate-crest234":"assets/mate-crest234-5f1d2ab7402a.png","mate-crest236":"assets/mate-crest236-2fc30f26da61.png","mate-crest237":"assets/mate-crest237-81ee2cb8cc46.png","mate-crest238":"assets/mate-crest238-09bd9a31ba31.png","mate-crest2307":"assets/mate-crest2307-1c3bbc04cebd.png","mate-crest2308":"assets/mate-crest2308-c6b0a39fe3a5.png","mate-crest244":"assets/mate-crest244-c35e73d5ca4a.png","mate-crest246":"assets/mate-crest246-0c45b811b57d.png","mate-crest247":"assets/mate-crest247-9db746e02f88.png","mate-crest248":"assets/mate-crest248-e29f9441b6d6.png","mate-crest2407":"assets/mate-crest2407-4ee4dc91c2a9.png","mate-crest2408":"assets/mate-crest2408-c3de08dbc6a8.png"},"sounds":{"audio":[["yard",0,600547],["room",600547,348569],["sole0",949116,4014],["sole1",953130,4014],["sole2",957144,4014],["sole3",961158,4014],["sole4",965172,4014],["sole5",969186,4014],["sole6",973200,4014],["sole7",977214,4014],["door",981228,8821],["close",990049,7567],["light",997616,4432],["off",1002048,5477],["curtain",1007525,13000],["book",1020525,11119],["page",1031644,11537],["seat",1043181,12582],["stand",1055763,10075],["chalk",1065838,2551],["wipe",1068389,5268],["bell",1073657,75233],["laugh",1148890,57731]],"mate-calls":[["coo",0,19628],["wings",19628,10604],["seeds",30232,6380]]},"groups":{"assets/frontA-25f285159786.bin":[980763,[["assets/G_shell-e88c2b5da3bb.bin",0,270008],["assets/R_shell-eae54ff265ef.bin",270008,154862],["assets/L_shell-f39cab66b91c.bin",424870,111106],["assets/T1_shell-cab49695e0f0.bin",535976,102192],["assets/P_shell-ad4f3e85f3b7.bin",638168,93492],["assets/H_shell-47fac904fdf6.bin",731660,76280],["assets/E_shell-a1998370ec2f.bin",807940,54081],["assets/A_shell-cd4f8cbaf9a6.bin",862021,50599],["assets/D_shell-078dc4766f8b.bin",912620,36410],["assets/KW_shell-0f124bece262.bin",949030,17554],["assets/KE_shell-09f71dcb4b58.bin",966584,14179]]],"assets/frontB-017628caef51.bin":[812649,[["assets/K_shell-3eba4a17abd3.bin",0,194912],["assets/X_shell-482d0a6ea54f.bin",194912,124696],["assets/T2_shell-1f50ae01b69e.bin",319608,109192],["assets/T3_shell-9b3c51dae3f5.bin",428800,101044],["assets/N_shell-8c8f39b21583.bin",529844,76456],["assets/S_shell-b459b9c5529f.bin",606300,72892],["assets/B_shell-96b8f7480661.bin",679192,50729],["assets/Y_shell-3402ee99ad56.bin",729921,37582],["assets/F_shell-881650d1ed97.bin",767503,18785],["assets/C_shell-1097c336e4d9.bin",786288,15505],["assets/U_shell-574e2fcb3273.bin",801793,10856]]],"assets/cloth-e8b8c464d0ee.bin":[1157990,[["assets/tiles0-f39d446943da.webp",0,526],["assets/tiles1-0a68824cad1b.webp",526,4112],["assets/tiles2-626f4f97352c.webp",4638,78894],["assets/tiles3-fee3fc2c91ac.webp",83532,83254],["assets/tiles4-0f49244e9408.webp",166786,74562],["assets/tiles5-4516bf59996f.webp",241348,23818],["assets/tiles6-3e2d0f7477a8.webp",265166,52020],["assets/tiles7-af873588dfea.webp",317186,63320],["assets/tiles8-24888dad15fd.webp",380506,81756],["assets/tiles9-776cb3c60907.webp",462262,50442],["assets/tiles10-8cab569e8169.webp",512704,10368],["assets/graphic1-986f2bfea743.webp",523072,30930],["assets/graphic2-f5b16536b1b9.webp",554002,5300],["assets/foliage0-5bcb77c04965.webp",559302,527944],["assets/foliage1-ee9070dabd3e.webp",1087246,70744]]]},"diffs":{"mate-host254":"mate-host4","mate-easy254":"mate-easy4","mate-host256":"mate-host6","mate-easy256":"mate-easy6","mate-host257":"mate-host7","mate-easy257":"mate-easy7","mate-host258":"mate-host8","mate-easy258":"mate-easy8","mate-host2504":"mate-host224","mate-easy2504":"mate-easy224","mate-host2506":"mate-host226","mate-easy2506":"mate-easy226","mate-host204":"mate-host4","mate-easy204":"mate-easy4","mate-host206":"mate-host6","mate-easy206":"mate-easy6","mate-host207":"mate-host7","mate-easy207":"mate-easy7","mate-host208":"mate-host8","mate-easy208":"mate-easy8","mate-host2204":"mate-host4","mate-easy2204":"mate-easy4","mate-host2206":"mate-host6","mate-easy2206":"mate-easy6","mate-host2207":"mate-host7","mate-easy2207":"mate-easy7","mate-host2208":"mate-host8","mate-easy2208":"mate-easy8","mate-host234":"mate-host4","mate-easy234":"mate-easy4","mate-host236":"mate-host6","mate-easy236":"mate-easy6","mate-host237":"mate-host7","mate-easy237":"mate-easy7","mate-host238":"mate-host8","mate-easy238":"mate-easy8","mate-host2307":"mate-host7","mate-easy2307":"mate-easy7","mate-host2308":"mate-host8","mate-easy2308":"mate-easy8","mate-host244":"mate-host4","mate-easy244":"mate-easy4","mate-host246":"mate-host6","mate-easy246":"mate-easy6","mate-host247":"mate-host7","mate-easy247":"mate-easy7","mate-host248":"mate-host8","mate-easy248":"mate-easy8","mate-host2407":"mate-host7","mate-easy2407":"mate-easy7","mate-host2408":"mate-host8","mate-easy2408":"mate-easy8"}}
 ;
 /* GitHub Pages 只读分区。带内容摘要的文件可以跨页面复用浏览器缓存。
-   传输仍有进度时不因总时长超限打断，失败只重取当前资源。 */
+   流式读取按进度续时，移动 WebKit 给大分区留出单独的下载时间。 */
 (function(scope){
 'use strict'
 const {images,bins,sounds}=scope.JLCatalog
@@ -358,6 +358,98 @@ function pause(ms,watch=false){
   if(watch)scope.addEventListener('online',done,{once:true})
  })
 }
+// 大网格的清单含准确解压长度。分块写入最终缓冲，不用 Response 在
+// 连续切楼时再拼出一整份楼层、地形或光照。超长、截断、校验失败一律重试。
+async function collectBytes(stream,n){
+ if(!n||n<131072||typeof stream.getReader!=='function')return new Response(stream).arrayBuffer()
+ if(!Number.isSafeInteger(n)||n>67108864)throw Error('资源长度异常')
+ const out=new Uint8Array(n),reader=stream.getReader()
+ let offset=0
+ try{
+  for(;;){
+   const {done,value}=await reader.read()
+   if(done)break
+   if(value.byteLength>n-offset)throw Error('传输超出清单')
+   out.set(value,offset);offset+=value.byteLength
+  }
+  if(offset!==n)throw Error('传输未完成')
+  return out.buffer
+ }catch(e){reader.cancel().catch(()=>{});throw e}
+ finally{reader.releaseLock()}
+}
+// 单独处理 iPhone 和 iPad 的分区，避免下载流与原生解压流组合时的停顿。
+// 单块写入目标缓冲，耗时较长时把主线程交回页面处理触控和绘制。
+const apple=!!scope.navigator&&(/iP(?:hone|ad|od)/i.test(scope.navigator.userAgent)||
+ (scope.navigator.platform==='MacIntel'||/Macintosh/.test(scope.navigator.userAgent))&&scope.navigator.maxTouchPoints>1)
+/*
+(The MIT License)
+
+Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+// (C) 1995-2013 Jean-loup Gailly and Mark Adler
+// (C) 2014-2017 Vitaly Puzrin and Andrey Tupitsin
+//
+// This software is provided 'as-is', without any express or implied
+// warranty. In no event will the authors be held liable for any damages
+// arising from the use of this software.
+//
+// Permission is granted to anyone to use this software for any purpose,
+// including commercial applications, and to alter it and redistribute it
+// freely, subject to the following restrictions:
+//
+// 1. The origin of this software must not be misrepresented; you must not
+//   claim that you wrote the original software. If you use this software
+//   in a product, an acknowledgment in the product documentation would be
+//   appreciated but is not required.
+// 2. Altered source versions must be plainly marked as such, and must not be
+//   misrepresented as being the original software.
+// 3. This notice may not be removed or altered from any source distribution.
+const JLInflator=apple&&(function(module,exports){
+/*! pako 2.1.0 (github.com/nodeca/pako) @license (MIT AND Zlib) · header adapted for offline bundle */
+!function(e,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports):"function"==typeof define&&define.amd?define(["exports"],t):t((e="undefined"!=typeof globalThis?globalThis:e||self).pako={})}(this,(function(e){"use strict";var t=(e,t,i,n)=>{let a=65535&e|0,r=e>>>16&65535|0,o=0;for(;0!==i;){o=i>2e3?2e3:i,i-=o;do{a=a+t[n++]|0,r=r+a|0}while(--o);a%=65521,r%=65521}return a|r<<16|0};const i=new Uint32Array((()=>{let e,t=[];for(var i=0;i<256;i++){e=i;for(var n=0;n<8;n++)e=1&e?3988292384^e>>>1:e>>>1;t[i]=e}return t})());var n=(e,t,n,a)=>{const r=i,o=a+n;e^=-1;for(let i=a;i<o;i++)e=e>>>8^r[255&(e^t[i])];return-1^e};const a=16209;var r=function(e,t){let i,n,r,o,s,l,d,f,c,h,u,w,b,m,k,_,g,p,v,x,y,E,R,A;const Z=e.state;i=e.next_in,R=e.input,n=i+(e.avail_in-5),r=e.next_out,A=e.output,o=r-(t-e.avail_out),s=r+(e.avail_out-257),l=Z.dmax,d=Z.wsize,f=Z.whave,c=Z.wnext,h=Z.window,u=Z.hold,w=Z.bits,b=Z.lencode,m=Z.distcode,k=(1<<Z.lenbits)-1,_=(1<<Z.distbits)-1;e:do{w<15&&(u+=R[i++]<<w,w+=8,u+=R[i++]<<w,w+=8),g=b[u&k];t:for(;;){if(p=g>>>24,u>>>=p,w-=p,p=g>>>16&255,0===p)A[r++]=65535&g;else{if(!(16&p)){if(0==(64&p)){g=b[(65535&g)+(u&(1<<p)-1)];continue t}if(32&p){Z.mode=16191;break e}e.msg="invalid literal/length code",Z.mode=a;break e}v=65535&g,p&=15,p&&(w<p&&(u+=R[i++]<<w,w+=8),v+=u&(1<<p)-1,u>>>=p,w-=p),w<15&&(u+=R[i++]<<w,w+=8,u+=R[i++]<<w,w+=8),g=m[u&_];i:for(;;){if(p=g>>>24,u>>>=p,w-=p,p=g>>>16&255,!(16&p)){if(0==(64&p)){g=m[(65535&g)+(u&(1<<p)-1)];continue i}e.msg="invalid distance code",Z.mode=a;break e}if(x=65535&g,p&=15,w<p&&(u+=R[i++]<<w,w+=8,w<p&&(u+=R[i++]<<w,w+=8)),x+=u&(1<<p)-1,x>l){e.msg="invalid distance too far back",Z.mode=a;break e}if(u>>>=p,w-=p,p=r-o,x>p){if(p=x-p,p>f&&Z.sane){e.msg="invalid distance too far back",Z.mode=a;break e}if(y=0,E=h,0===c){if(y+=d-p,p<v){v-=p;do{A[r++]=h[y++]}while(--p);y=r-x,E=A}}else if(c<p){if(y+=d+c-p,p-=c,p<v){v-=p;do{A[r++]=h[y++]}while(--p);if(y=0,c<v){p=c,v-=p;do{A[r++]=h[y++]}while(--p);y=r-x,E=A}}}else if(y+=c-p,p<v){v-=p;do{A[r++]=h[y++]}while(--p);y=r-x,E=A}for(;v>2;)A[r++]=E[y++],A[r++]=E[y++],A[r++]=E[y++],v-=3;v&&(A[r++]=E[y++],v>1&&(A[r++]=E[y++]))}else{y=r-x;do{A[r++]=A[y++],A[r++]=A[y++],A[r++]=A[y++],v-=3}while(v>2);v&&(A[r++]=A[y++],v>1&&(A[r++]=A[y++]))}break}}break}}while(i<n&&r<s);v=w>>3,i-=v,w-=v<<3,u&=(1<<w)-1,e.next_in=i,e.next_out=r,e.avail_in=i<n?n-i+5:5-(i-n),e.avail_out=r<s?s-r+257:257-(r-s),Z.hold=u,Z.bits=w};const o=15,s=new Uint16Array([3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258,0,0]),l=new Uint8Array([16,16,16,16,16,16,16,16,17,17,17,17,18,18,18,18,19,19,19,19,20,20,20,20,21,21,21,21,16,72,78]),d=new Uint16Array([1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577,0,0]),f=new Uint8Array([16,16,16,16,17,17,18,18,19,19,20,20,21,21,22,22,23,23,24,24,25,25,26,26,27,27,28,28,29,29,64,64]);var c=(e,t,i,n,a,r,c,h)=>{const u=h.bits;let w,b,m,k,_,g,p=0,v=0,x=0,y=0,E=0,R=0,A=0,Z=0,S=0,T=0,O=null;const U=new Uint16Array(16),D=new Uint16Array(16);let I,B,N,C=null;for(p=0;p<=o;p++)U[p]=0;for(v=0;v<n;v++)U[t[i+v]]++;for(E=u,y=o;y>=1&&0===U[y];y--);if(E>y&&(E=y),0===y)return a[r++]=20971520,a[r++]=20971520,h.bits=1,0;for(x=1;x<y&&0===U[x];x++);for(E<x&&(E=x),Z=1,p=1;p<=o;p++)if(Z<<=1,Z-=U[p],Z<0)return-1;if(Z>0&&(0===e||1!==y))return-1;for(D[1]=0,p=1;p<o;p++)D[p+1]=D[p]+U[p];for(v=0;v<n;v++)0!==t[i+v]&&(c[D[t[i+v]]++]=v);if(0===e?(O=C=c,g=20):1===e?(O=s,C=l,g=257):(O=d,C=f,g=0),T=0,v=0,p=x,_=r,R=E,A=0,m=-1,S=1<<E,k=S-1,1===e&&S>852||2===e&&S>592)return 1;for(;;){I=p-A,c[v]+1<g?(B=0,N=c[v]):c[v]>=g?(B=C[c[v]-g],N=O[c[v]-g]):(B=96,N=0),w=1<<p-A,b=1<<R,x=b;do{b-=w,a[_+(T>>A)+b]=I<<24|B<<16|N|0}while(0!==b);for(w=1<<p-1;T&w;)w>>=1;if(0!==w?(T&=w-1,T+=w):T=0,v++,0==--U[p]){if(p===y)break;p=t[i+c[v]]}if(p>E&&(T&k)!==m){for(0===A&&(A=E),_+=x,R=p-A,Z=1<<R;R+A<y&&(Z-=U[R+A],!(Z<=0));)R++,Z<<=1;if(S+=1<<R,1===e&&S>852||2===e&&S>592)return 1;m=T&k,a[m]=E<<24|R<<16|_-r|0}}return 0!==T&&(a[_+T]=p-A<<24|64<<16|0),h.bits=E,0},h={Z_NO_FLUSH:0,Z_PARTIAL_FLUSH:1,Z_SYNC_FLUSH:2,Z_FULL_FLUSH:3,Z_FINISH:4,Z_BLOCK:5,Z_TREES:6,Z_OK:0,Z_STREAM_END:1,Z_NEED_DICT:2,Z_ERRNO:-1,Z_STREAM_ERROR:-2,Z_DATA_ERROR:-3,Z_MEM_ERROR:-4,Z_BUF_ERROR:-5,Z_NO_COMPRESSION:0,Z_BEST_SPEED:1,Z_BEST_COMPRESSION:9,Z_DEFAULT_COMPRESSION:-1,Z_FILTERED:1,Z_HUFFMAN_ONLY:2,Z_RLE:3,Z_FIXED:4,Z_DEFAULT_STRATEGY:0,Z_BINARY:0,Z_TEXT:1,Z_UNKNOWN:2,Z_DEFLATED:8};const{Z_FINISH:u,Z_BLOCK:w,Z_TREES:b,Z_OK:m,Z_STREAM_END:k,Z_NEED_DICT:_,Z_STREAM_ERROR:g,Z_DATA_ERROR:p,Z_MEM_ERROR:v,Z_BUF_ERROR:x,Z_DEFLATED:y}=h,E=16180,R=16190,A=16191,Z=16192,S=16194,T=16199,O=16200,U=16206,D=16209,I=e=>(e>>>24&255)+(e>>>8&65280)+((65280&e)<<8)+((255&e)<<24);function B(){this.strm=null,this.mode=0,this.last=!1,this.wrap=0,this.havedict=!1,this.flags=0,this.dmax=0,this.check=0,this.total=0,this.head=null,this.wbits=0,this.wsize=0,this.whave=0,this.wnext=0,this.window=null,this.hold=0,this.bits=0,this.length=0,this.offset=0,this.extra=0,this.lencode=null,this.distcode=null,this.lenbits=0,this.distbits=0,this.ncode=0,this.nlen=0,this.ndist=0,this.have=0,this.next=null,this.lens=new Uint16Array(320),this.work=new Uint16Array(288),this.lendyn=null,this.distdyn=null,this.sane=0,this.back=0,this.was=0}const N=e=>{if(!e)return 1;const t=e.state;return!t||t.strm!==e||t.mode<E||t.mode>16211?1:0},C=e=>{if(N(e))return g;const t=e.state;return e.total_in=e.total_out=t.total=0,e.msg="",t.wrap&&(e.adler=1&t.wrap),t.mode=E,t.last=0,t.havedict=0,t.flags=-1,t.dmax=32768,t.head=null,t.hold=0,t.bits=0,t.lencode=t.lendyn=new Int32Array(852),t.distcode=t.distdyn=new Int32Array(592),t.sane=1,t.back=-1,m},z=e=>{if(N(e))return g;const t=e.state;return t.wsize=0,t.whave=0,t.wnext=0,C(e)},F=(e,t)=>{let i;if(N(e))return g;const n=e.state;return t<0?(i=0,t=-t):(i=5+(t>>4),t<48&&(t&=15)),t&&(t<8||t>15)?g:(null!==n.window&&n.wbits!==t&&(n.window=null),n.wrap=i,n.wbits=t,z(e))},L=(e,t)=>{if(!e)return g;const i=new B;e.state=i,i.strm=e,i.window=null,i.mode=E;const n=F(e,t);return n!==m&&(e.state=null),n};let M,H,j=!0;const K=e=>{if(j){M=new Int32Array(512),H=new Int32Array(32);let t=0;for(;t<144;)e.lens[t++]=8;for(;t<256;)e.lens[t++]=9;for(;t<280;)e.lens[t++]=7;for(;t<288;)e.lens[t++]=8;for(c(1,e.lens,0,288,M,0,e.work,{bits:9}),t=0;t<32;)e.lens[t++]=5;c(2,e.lens,0,32,H,0,e.work,{bits:5}),j=!1}e.lencode=M,e.lenbits=9,e.distcode=H,e.distbits=5},P=(e,t,i,n)=>{let a;const r=e.state;return null===r.window&&(r.wsize=1<<r.wbits,r.wnext=0,r.whave=0,r.window=new Uint8Array(r.wsize)),n>=r.wsize?(r.window.set(t.subarray(i-r.wsize,i),0),r.wnext=0,r.whave=r.wsize):(a=r.wsize-r.wnext,a>n&&(a=n),r.window.set(t.subarray(i-n,i-n+a),r.wnext),(n-=a)?(r.window.set(t.subarray(i-n,i),0),r.wnext=n,r.whave=r.wsize):(r.wnext+=a,r.wnext===r.wsize&&(r.wnext=0),r.whave<r.wsize&&(r.whave+=a))),0};var Y={inflateReset:z,inflateReset2:F,inflateResetKeep:C,inflateInit:e=>L(e,15),inflateInit2:L,inflate:(e,i)=>{let a,o,s,l,d,f,h,B,C,z,F,L,M,H,j,Y,G,X,W,q,J,Q,V=0;const $=new Uint8Array(4);let ee,te;const ie=new Uint8Array([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]);if(N(e)||!e.output||!e.input&&0!==e.avail_in)return g;a=e.state,a.mode===A&&(a.mode=Z),d=e.next_out,s=e.output,h=e.avail_out,l=e.next_in,o=e.input,f=e.avail_in,B=a.hold,C=a.bits,z=f,F=h,Q=m;e:for(;;)switch(a.mode){case E:if(0===a.wrap){a.mode=Z;break}for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(2&a.wrap&&35615===B){0===a.wbits&&(a.wbits=15),a.check=0,$[0]=255&B,$[1]=B>>>8&255,a.check=n(a.check,$,2,0),B=0,C=0,a.mode=16181;break}if(a.head&&(a.head.done=!1),!(1&a.wrap)||(((255&B)<<8)+(B>>8))%31){e.msg="incorrect header check",a.mode=D;break}if((15&B)!==y){e.msg="unknown compression method",a.mode=D;break}if(B>>>=4,C-=4,J=8+(15&B),0===a.wbits&&(a.wbits=J),J>15||J>a.wbits){e.msg="invalid window size",a.mode=D;break}a.dmax=1<<a.wbits,a.flags=0,e.adler=a.check=1,a.mode=512&B?16189:A,B=0,C=0;break;case 16181:for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(a.flags=B,(255&a.flags)!==y){e.msg="unknown compression method",a.mode=D;break}if(57344&a.flags){e.msg="unknown header flags set",a.mode=D;break}a.head&&(a.head.text=B>>8&1),512&a.flags&&4&a.wrap&&($[0]=255&B,$[1]=B>>>8&255,a.check=n(a.check,$,2,0)),B=0,C=0,a.mode=16182;case 16182:for(;C<32;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.head&&(a.head.time=B),512&a.flags&&4&a.wrap&&($[0]=255&B,$[1]=B>>>8&255,$[2]=B>>>16&255,$[3]=B>>>24&255,a.check=n(a.check,$,4,0)),B=0,C=0,a.mode=16183;case 16183:for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.head&&(a.head.xflags=255&B,a.head.os=B>>8),512&a.flags&&4&a.wrap&&($[0]=255&B,$[1]=B>>>8&255,a.check=n(a.check,$,2,0)),B=0,C=0,a.mode=16184;case 16184:if(1024&a.flags){for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.length=B,a.head&&(a.head.extra_len=B),512&a.flags&&4&a.wrap&&($[0]=255&B,$[1]=B>>>8&255,a.check=n(a.check,$,2,0)),B=0,C=0}else a.head&&(a.head.extra=null);a.mode=16185;case 16185:if(1024&a.flags&&(L=a.length,L>f&&(L=f),L&&(a.head&&(J=a.head.extra_len-a.length,a.head.extra||(a.head.extra=new Uint8Array(a.head.extra_len)),a.head.extra.set(o.subarray(l,l+L),J)),512&a.flags&&4&a.wrap&&(a.check=n(a.check,o,L,l)),f-=L,l+=L,a.length-=L),a.length))break e;a.length=0,a.mode=16186;case 16186:if(2048&a.flags){if(0===f)break e;L=0;do{J=o[l+L++],a.head&&J&&a.length<65536&&(a.head.name+=String.fromCharCode(J))}while(J&&L<f);if(512&a.flags&&4&a.wrap&&(a.check=n(a.check,o,L,l)),f-=L,l+=L,J)break e}else a.head&&(a.head.name=null);a.length=0,a.mode=16187;case 16187:if(4096&a.flags){if(0===f)break e;L=0;do{J=o[l+L++],a.head&&J&&a.length<65536&&(a.head.comment+=String.fromCharCode(J))}while(J&&L<f);if(512&a.flags&&4&a.wrap&&(a.check=n(a.check,o,L,l)),f-=L,l+=L,J)break e}else a.head&&(a.head.comment=null);a.mode=16188;case 16188:if(512&a.flags){for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(4&a.wrap&&B!==(65535&a.check)){e.msg="header crc mismatch",a.mode=D;break}B=0,C=0}a.head&&(a.head.hcrc=a.flags>>9&1,a.head.done=!0),e.adler=a.check=0,a.mode=A;break;case 16189:for(;C<32;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}e.adler=a.check=I(B),B=0,C=0,a.mode=R;case R:if(0===a.havedict)return e.next_out=d,e.avail_out=h,e.next_in=l,e.avail_in=f,a.hold=B,a.bits=C,_;e.adler=a.check=1,a.mode=A;case A:if(i===w||i===b)break e;case Z:if(a.last){B>>>=7&C,C-=7&C,a.mode=U;break}for(;C<3;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}switch(a.last=1&B,B>>>=1,C-=1,3&B){case 0:a.mode=16193;break;case 1:if(K(a),a.mode=T,i===b){B>>>=2,C-=2;break e}break;case 2:a.mode=16196;break;case 3:e.msg="invalid block type",a.mode=D}B>>>=2,C-=2;break;case 16193:for(B>>>=7&C,C-=7&C;C<32;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if((65535&B)!=(B>>>16^65535)){e.msg="invalid stored block lengths",a.mode=D;break}if(a.length=65535&B,B=0,C=0,a.mode=S,i===b)break e;case S:a.mode=16195;case 16195:if(L=a.length,L){if(L>f&&(L=f),L>h&&(L=h),0===L)break e;s.set(o.subarray(l,l+L),d),f-=L,l+=L,h-=L,d+=L,a.length-=L;break}a.mode=A;break;case 16196:for(;C<14;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(a.nlen=257+(31&B),B>>>=5,C-=5,a.ndist=1+(31&B),B>>>=5,C-=5,a.ncode=4+(15&B),B>>>=4,C-=4,a.nlen>286||a.ndist>30){e.msg="too many length or distance symbols",a.mode=D;break}a.have=0,a.mode=16197;case 16197:for(;a.have<a.ncode;){for(;C<3;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.lens[ie[a.have++]]=7&B,B>>>=3,C-=3}for(;a.have<19;)a.lens[ie[a.have++]]=0;if(a.lencode=a.lendyn,a.lenbits=7,ee={bits:a.lenbits},Q=c(0,a.lens,0,19,a.lencode,0,a.work,ee),a.lenbits=ee.bits,Q){e.msg="invalid code lengths set",a.mode=D;break}a.have=0,a.mode=16198;case 16198:for(;a.have<a.nlen+a.ndist;){for(;V=a.lencode[B&(1<<a.lenbits)-1],j=V>>>24,Y=V>>>16&255,G=65535&V,!(j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(G<16)B>>>=j,C-=j,a.lens[a.have++]=G;else{if(16===G){for(te=j+2;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(B>>>=j,C-=j,0===a.have){e.msg="invalid bit length repeat",a.mode=D;break}J=a.lens[a.have-1],L=3+(3&B),B>>>=2,C-=2}else if(17===G){for(te=j+3;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}B>>>=j,C-=j,J=0,L=3+(7&B),B>>>=3,C-=3}else{for(te=j+7;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}B>>>=j,C-=j,J=0,L=11+(127&B),B>>>=7,C-=7}if(a.have+L>a.nlen+a.ndist){e.msg="invalid bit length repeat",a.mode=D;break}for(;L--;)a.lens[a.have++]=J}}if(a.mode===D)break;if(0===a.lens[256]){e.msg="invalid code -- missing end-of-block",a.mode=D;break}if(a.lenbits=9,ee={bits:a.lenbits},Q=c(1,a.lens,0,a.nlen,a.lencode,0,a.work,ee),a.lenbits=ee.bits,Q){e.msg="invalid literal/lengths set",a.mode=D;break}if(a.distbits=6,a.distcode=a.distdyn,ee={bits:a.distbits},Q=c(2,a.lens,a.nlen,a.ndist,a.distcode,0,a.work,ee),a.distbits=ee.bits,Q){e.msg="invalid distances set",a.mode=D;break}if(a.mode=T,i===b)break e;case T:a.mode=O;case O:if(f>=6&&h>=258){e.next_out=d,e.avail_out=h,e.next_in=l,e.avail_in=f,a.hold=B,a.bits=C,r(e,F),d=e.next_out,s=e.output,h=e.avail_out,l=e.next_in,o=e.input,f=e.avail_in,B=a.hold,C=a.bits,a.mode===A&&(a.back=-1);break}for(a.back=0;V=a.lencode[B&(1<<a.lenbits)-1],j=V>>>24,Y=V>>>16&255,G=65535&V,!(j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(Y&&0==(240&Y)){for(X=j,W=Y,q=G;V=a.lencode[q+((B&(1<<X+W)-1)>>X)],j=V>>>24,Y=V>>>16&255,G=65535&V,!(X+j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}B>>>=X,C-=X,a.back+=X}if(B>>>=j,C-=j,a.back+=j,a.length=G,0===Y){a.mode=16205;break}if(32&Y){a.back=-1,a.mode=A;break}if(64&Y){e.msg="invalid literal/length code",a.mode=D;break}a.extra=15&Y,a.mode=16201;case 16201:if(a.extra){for(te=a.extra;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.length+=B&(1<<a.extra)-1,B>>>=a.extra,C-=a.extra,a.back+=a.extra}a.was=a.length,a.mode=16202;case 16202:for(;V=a.distcode[B&(1<<a.distbits)-1],j=V>>>24,Y=V>>>16&255,G=65535&V,!(j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(0==(240&Y)){for(X=j,W=Y,q=G;V=a.distcode[q+((B&(1<<X+W)-1)>>X)],j=V>>>24,Y=V>>>16&255,G=65535&V,!(X+j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}B>>>=X,C-=X,a.back+=X}if(B>>>=j,C-=j,a.back+=j,64&Y){e.msg="invalid distance code",a.mode=D;break}a.offset=G,a.extra=15&Y,a.mode=16203;case 16203:if(a.extra){for(te=a.extra;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.offset+=B&(1<<a.extra)-1,B>>>=a.extra,C-=a.extra,a.back+=a.extra}if(a.offset>a.dmax){e.msg="invalid distance too far back",a.mode=D;break}a.mode=16204;case 16204:if(0===h)break e;if(L=F-h,a.offset>L){if(L=a.offset-L,L>a.whave&&a.sane){e.msg="invalid distance too far back",a.mode=D;break}L>a.wnext?(L-=a.wnext,M=a.wsize-L):M=a.wnext-L,L>a.length&&(L=a.length),H=a.window}else H=s,M=d-a.offset,L=a.length;L>h&&(L=h),h-=L,a.length-=L;do{s[d++]=H[M++]}while(--L);0===a.length&&(a.mode=O);break;case 16205:if(0===h)break e;s[d++]=a.length,h--,a.mode=O;break;case U:if(a.wrap){for(;C<32;){if(0===f)break e;f--,B|=o[l++]<<C,C+=8}if(F-=h,e.total_out+=F,a.total+=F,4&a.wrap&&F&&(e.adler=a.check=a.flags?n(a.check,s,F,d-F):t(a.check,s,F,d-F)),F=h,4&a.wrap&&(a.flags?B:I(B))!==a.check){e.msg="incorrect data check",a.mode=D;break}B=0,C=0}a.mode=16207;case 16207:if(a.wrap&&a.flags){for(;C<32;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(4&a.wrap&&B!==(4294967295&a.total)){e.msg="incorrect length check",a.mode=D;break}B=0,C=0}a.mode=16208;case 16208:Q=k;break e;case D:Q=p;break e;case 16210:return v;default:return g}return e.next_out=d,e.avail_out=h,e.next_in=l,e.avail_in=f,a.hold=B,a.bits=C,(a.wsize||F!==e.avail_out&&a.mode<D&&(a.mode<U||i!==u))&&P(e,e.output,e.next_out,F-e.avail_out),z-=e.avail_in,F-=e.avail_out,e.total_in+=z,e.total_out+=F,a.total+=F,4&a.wrap&&F&&(e.adler=a.check=a.flags?n(a.check,s,F,e.next_out-F):t(a.check,s,F,e.next_out-F)),e.data_type=a.bits+(a.last?64:0)+(a.mode===A?128:0)+(a.mode===T||a.mode===S?256:0),(0===z&&0===F||i===u)&&Q===m&&(Q=x),Q},inflateEnd:e=>{if(N(e))return g;let t=e.state;return t.window&&(t.window=null),e.state=null,m},inflateGetHeader:(e,t)=>{if(N(e))return g;const i=e.state;return 0==(2&i.wrap)?g:(i.head=t,t.done=!1,m)},inflateSetDictionary:(e,i)=>{const n=i.length;let a,r,o;return N(e)?g:(a=e.state,0!==a.wrap&&a.mode!==R?g:a.mode===R&&(r=1,r=t(r,i,n,0),r!==a.check)?p:(o=P(e,i,n,n),o?(a.mode=16210,v):(a.havedict=1,m)))},inflateInfo:"pako inflate (from Nodeca project)"};const G=(e,t)=>Object.prototype.hasOwnProperty.call(e,t);var X=function(e){const t=Array.prototype.slice.call(arguments,1);for(;t.length;){const i=t.shift();if(i){if("object"!=typeof i)throw new TypeError(i+"must be non-object");for(const t in i)G(i,t)&&(e[t]=i[t])}}return e},W=e=>{let t=0;for(let i=0,n=e.length;i<n;i++)t+=e[i].length;const i=new Uint8Array(t);for(let t=0,n=0,a=e.length;t<a;t++){let a=e[t];i.set(a,n),n+=a.length}return i};let q=!0;try{String.fromCharCode.apply(null,new Uint8Array(1))}catch(e){q=!1}const J=new Uint8Array(256);for(let e=0;e<256;e++)J[e]=e>=252?6:e>=248?5:e>=240?4:e>=224?3:e>=192?2:1;J[254]=J[254]=1;var Q=e=>{if("function"==typeof TextEncoder&&TextEncoder.prototype.encode)return(new TextEncoder).encode(e);let t,i,n,a,r,o=e.length,s=0;for(a=0;a<o;a++)i=e.charCodeAt(a),55296==(64512&i)&&a+1<o&&(n=e.charCodeAt(a+1),56320==(64512&n)&&(i=65536+(i-55296<<10)+(n-56320),a++)),s+=i<128?1:i<2048?2:i<65536?3:4;for(t=new Uint8Array(s),r=0,a=0;r<s;a++)i=e.charCodeAt(a),55296==(64512&i)&&a+1<o&&(n=e.charCodeAt(a+1),56320==(64512&n)&&(i=65536+(i-55296<<10)+(n-56320),a++)),i<128?t[r++]=i:i<2048?(t[r++]=192|i>>>6,t[r++]=128|63&i):i<65536?(t[r++]=224|i>>>12,t[r++]=128|i>>>6&63,t[r++]=128|63&i):(t[r++]=240|i>>>18,t[r++]=128|i>>>12&63,t[r++]=128|i>>>6&63,t[r++]=128|63&i);return t},V=(e,t)=>{const i=t||e.length;if("function"==typeof TextDecoder&&TextDecoder.prototype.decode)return(new TextDecoder).decode(e.subarray(0,t));let n,a;const r=new Array(2*i);for(a=0,n=0;n<i;){let t=e[n++];if(t<128){r[a++]=t;continue}let o=J[t];if(o>4)r[a++]=65533,n+=o-1;else{for(t&=2===o?31:3===o?15:7;o>1&&n<i;)t=t<<6|63&e[n++],o--;o>1?r[a++]=65533:t<65536?r[a++]=t:(t-=65536,r[a++]=55296|t>>10&1023,r[a++]=56320|1023&t)}}return((e,t)=>{if(t<65534&&e.subarray&&q)return String.fromCharCode.apply(null,e.length===t?e:e.subarray(0,t));let i="";for(let n=0;n<t;n++)i+=String.fromCharCode(e[n]);return i})(r,a)},$=(e,t)=>{(t=t||e.length)>e.length&&(t=e.length);let i=t-1;for(;i>=0&&128==(192&e[i]);)i--;return i<0||0===i?t:i+J[e[i]]>t?i:t},ee={2:"need dictionary",1:"stream end",0:"","-1":"file error","-2":"stream error","-3":"data error","-4":"insufficient memory","-5":"buffer error","-6":"incompatible version"};var te=function(){this.input=null,this.next_in=0,this.avail_in=0,this.total_in=0,this.output=null,this.next_out=0,this.avail_out=0,this.total_out=0,this.msg="",this.state=null,this.data_type=2,this.adler=0};var ie=function(){this.text=0,this.time=0,this.xflags=0,this.os=0,this.extra=null,this.extra_len=0,this.name="",this.comment="",this.hcrc=0,this.done=!1};const ne=Object.prototype.toString,{Z_NO_FLUSH:ae,Z_FINISH:re,Z_OK:oe,Z_STREAM_END:se,Z_NEED_DICT:le,Z_STREAM_ERROR:de,Z_DATA_ERROR:fe,Z_MEM_ERROR:ce}=h;function he(e){this.options=X({chunkSize:65536,windowBits:15,to:""},e||{});const t=this.options;t.raw&&t.windowBits>=0&&t.windowBits<16&&(t.windowBits=-t.windowBits,0===t.windowBits&&(t.windowBits=-15)),!(t.windowBits>=0&&t.windowBits<16)||e&&e.windowBits||(t.windowBits+=32),t.windowBits>15&&t.windowBits<48&&0==(15&t.windowBits)&&(t.windowBits|=15),this.err=0,this.msg="",this.ended=!1,this.chunks=[],this.strm=new te,this.strm.avail_out=0;let i=Y.inflateInit2(this.strm,t.windowBits);if(i!==oe)throw new Error(ee[i]);if(this.header=new ie,Y.inflateGetHeader(this.strm,this.header),t.dictionary&&("string"==typeof t.dictionary?t.dictionary=Q(t.dictionary):"[object ArrayBuffer]"===ne.call(t.dictionary)&&(t.dictionary=new Uint8Array(t.dictionary)),t.raw&&(i=Y.inflateSetDictionary(this.strm,t.dictionary),i!==oe)))throw new Error(ee[i])}function ue(e,t){const i=new he(t);if(i.push(e),i.err)throw i.msg||ee[i.err];return i.result}he.prototype.push=function(e,t){const i=this.strm,n=this.options.chunkSize,a=this.options.dictionary;let r,o,s;if(this.ended)return!1;for(o=t===~~t?t:!0===t?re:ae,"[object ArrayBuffer]"===ne.call(e)?i.input=new Uint8Array(e):i.input=e,i.next_in=0,i.avail_in=i.input.length;;){for(0===i.avail_out&&(i.output=new Uint8Array(n),i.next_out=0,i.avail_out=n),r=Y.inflate(i,o),r===le&&a&&(r=Y.inflateSetDictionary(i,a),r===oe?r=Y.inflate(i,o):r===fe&&(r=le));i.avail_in>0&&r===se&&i.state.wrap>0&&0!==e[i.next_in];)Y.inflateReset(i),r=Y.inflate(i,o);switch(r){case de:case fe:case le:case ce:return this.onEnd(r),this.ended=!0,!1}if(s=i.avail_out,i.next_out&&(0===i.avail_out||r===se))if("string"===this.options.to){let e=$(i.output,i.next_out),t=i.next_out-e,a=V(i.output,e);i.next_out=t,i.avail_out=n-t,t&&i.output.set(i.output.subarray(e,e+t),0),this.onData(a)}else this.onData(i.output.length===i.next_out?i.output:i.output.subarray(0,i.next_out));if(r!==oe||0!==s){if(r===se)return r=Y.inflateEnd(this.strm),this.onEnd(r),this.ended=!0,!0;if(0===i.avail_in)break}}return!0},he.prototype.onData=function(e){this.chunks.push(e)},he.prototype.onEnd=function(e){e===oe&&("string"===this.options.to?this.result=this.chunks.join(""):this.result=W(this.chunks)),this.chunks=[],this.err=e,this.msg=this.strm.msg};var we=he,be=ue,me=function(e,t){return(t=t||{}).raw=!0,ue(e,t)},ke=ue,_e=h,ge={Inflate:we,inflate:be,inflateRaw:me,ungzip:ke,constants:_e};e.Inflate=we,e.constants=_e,e.default=ge,e.inflate=be,e.inflateRaw=me,e.ungzip=ke,Object.defineProperty(e,"__esModule",{value:!0})}));
+
+return exports.Inflate
+})({},{});
+async function expandPart(payload,n){
+ if(!Number.isSafeInteger(n)||n<1||n>67108864)throw Error('资源长度异常')
+ const out=new Uint8Array(n),d=new JLInflator({windowBits:15,chunkSize:65536})
+ let done=0
+ d.onData=buf=>{
+  if(buf.byteLength>n-done)throw Error('传输超出清单')
+  out.set(buf,done);done+=buf.byteLength
+ }
+ const input=payload instanceof Uint8Array?payload:new Uint8Array(payload)
+ let at=0,t=performance.now()
+ while(at<input.length){
+  const next=Math.min(input.length,at+49152)
+  if(!d.push(input.subarray(at,next),next===input.length)||d.err)throw Error('分区解压失败')
+  at=next
+  if(performance.now()-t>8&&at<input.length){
+   await new Promise(ok=>setTimeout(ok,0))
+   t=performance.now()
+  }
+ }
+ if(!d.ended||d.strm.avail_in||done!==n)throw Error('分片长度异常')
+ return out.buffer
+}
 async function transfer(url,bytes,expand,image=false,attempts=3){
  try{
   for(let i=0;i<attempts;i++){
@@ -381,6 +473,18 @@ async function transfer(url,bytes,expand,image=false,attempts=3){
     renew()
     const res=await fetch(url,{signal:ctrl.signal,credentials:'same-origin',mode:'cors',redirect:'error',cache:i?'reload':'force-cache'})
     if(!res.ok||res.status!==200)throw Error('HTTP '+res.status)
+    if(apple){
+     // 下载有首包后给慢网留出时间。只有单个请求受限，入口和重试都能继续。
+     clearTimeout(alarm)
+     alarm=setTimeout(()=>ctrl.abort(),[35000,55000,85000][i])
+     const payload=await res.arrayBuffer()
+     if(!payload.byteLength||payload.byteLength>67108864)throw Error('资源长度异常')
+     tick(payload.byteLength);clearTimeout(alarm)
+     const data=expand?await expandPart(payload,bytes):payload
+     if(!data.byteLength||bytes&&data.byteLength!==bytes)throw Error('传输未完成')
+     if(image)return await imageFromBytes(url,data)
+     return data
+    }
     let stream=res.body
     if(!stream)stream=(await res.blob()).stream()
     if(scope.TransformStream){
@@ -391,7 +495,7 @@ async function transfer(url,bytes,expand,image=false,attempts=3){
      clearTimeout(alarm);alarm=setTimeout(()=>ctrl.abort(),60000)
     }
     if(expand)stream=stream.pipeThrough(new DecompressionStream('deflate'))
-    const data=await new Response(stream).arrayBuffer()
+    const data=await collectBytes(stream,bytes)
     if(!data.byteLength||bytes&&data.byteLength!==bytes)throw Error('传输未完成')
     if(!seen)tick(+res.headers.get('content-length')||data.byteLength)
     if(image)return await imageFromBytes(url,data)
@@ -437,7 +541,8 @@ async function shared(url,bytes,expand,image=false){
   const data=new Uint8Array(source,start,len)
   if(image)return await imageFromBytes(url,data)
   let raw
-  if(expand)raw=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()
+  if(expand&&apple)raw=await expandPart(data,bytes)
+  else if(expand)raw=await collectBytes(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate')),bytes)
   else raw=data.slice().buffer
   if(raw.byteLength!==bytes)throw Error('分片长度异常')
   return raw
@@ -499,7 +604,7 @@ scope.JLHttp=Object.freeze({loadFile,download,picture,retry})
 })(window)
 
 ;
-window.JLShaders={"cine.frag":"//COMMON\nin vec2 tex;\nuniform sampler2D linearHDR;\nuniform sampler2D geometry;\nuniform mat3 basis;\nuniform vec2 inverse;\nuniform float farfield;\nuniform float samplePhase;\nuniform float weight;\nout vec4 pixel;\nvec3 positionOf(vec2 at,float d){return normalize(basis*vec3(at*2.-1.,1.))*d;}\nvoid main(){\n vec3 a=texture(linearHDR,tex).rgb;\n vec4 g=texture(geometry,tex);\n float d=g.w;\n float h=dot(a,vec3(.22,.7,.08));\n vec3 ao=vec3(1.);\n if(d>0.02 && d<391.&&length(g.xyz)>.46){\n  vec3 n=normalize(g.xyz),p=positionOf(tex,d);\n  float occ=0.,ct=0.;\n  float rnd=hashP(floor(tex/inverse))+samplePhase;\n  vec2 rot=vec2(cos(rnd*2.*PI),sin(rnd*2.*PI));\n  float span=clamp(.315+d*.0158,.315,4.3);\n  float rmax=clamp(span/max(.0001,d*length(basis[1])*2.),2.3*inverse.y,.144);\n  vec3 back=vec3(.0);\n#if LEVEL < 1\n  const int NT=8;\n#elif LEVEL < 2\n  const int NT=11;\n#elif LEVEL < 3\n  const int NT=17;\n#else\n  const int NT=24;\n#endif\n  for(int i=0;i<NT;i++){\n   float r=(float(i)+.617)/float(NT);\n   vec2 v=tex+rot*vec2(inverse.x/inverse.y,1.)*(r*rmax*r+1.13*inverse.y);\n   float z=textureLod(geometry,v,0.).w;\n   vec3 q=positionOf(v,z);\n   vec3 u=q-p;\n   float ulen=max(.001,length(u));\n   float delta=dot(n,u)/ulen;\n   float w=1.-smoothstep(span*.31,span,ulen);\n   float o=clamp(delta-.043-(.0018+.00029*d)/ulen,0.,1.)*w;\n   occ+=o;\n#if LEVEL >= 2\n   vec4 color=textureLod(linearHDR,v,0.);\n   back+=o*min(color.rgb,vec3(2.7));\n#endif\n   ct+=1.;\n   rot=mat2(-.737368878,.675490294,-.675490294,-.737368878)*rot;\n  }\n  float factor=1.-smoothstep(169.,394.,d);\n  ao*=1.-factor*min(.655,3.417*occ/ct);\n  a*=ao;\n  a+=back*factor*min(vec3(.411),vec3(.136)+a*.644)/ct;\n }\n float corner=dot(tex-.5,tex-.5);\n a*=1.-corner*(.184+.27*corner);\n pixel=vec4(min(vec3(16.),max(vec3(0.),a*exposure))*weight,weight);\n}\n\n","common.glsl":"const float PI=3.14159265359;\nuniform vec3 cam;\nuniform float time;\nuniform float dusk;\nuniform vec3 sun;\nuniform sampler2D sky;\nuniform float exposure;\nuniform float weather;\nvec3 enviro(vec3 d,float lod){\n vec2 tc=vec2(atan(d.y,d.x)*.159154943+.7582,asin(clamp(d.z,-.99999,.99999))*.318309886+.5);\n vec3 s=textureLod(sky,tc,lod).rgb;\n vec3 a=s*s;\n a=vec3(.019)+a*vec3(.798,1.098,1.482)*1.306;\n float luma=dot(a,vec3(.26,.66,.08));\n a=mix(a,vec3(luma)*vec3(.986,1.,1.06),smoothstep(.556,.873,luma)*.39);\n a+=vec3(.135,.108,.089)*(1.-smoothstep(.0,.16,abs(d.z)));\n float g=max(0.,dot(sun,d));\n a+=vec3(1.,.946,.838)*(.29*pow(g,9.)+.46*pow(g,44.)+1.42*pow(g,588.)+3.6*smoothstep(.99989,.99998,g));\n vec3 evening=mix(vec3(1.57,.553,.239),vec3(.103,.181,.368),smoothstep(-.04,.276,d.z));\n evening*=vec3(.39,.45,.52)+s*.63;\n evening+=vec3(1.3,.49,.208)*(1.565*pow(g,34.)+2.84*pow(g,512.));\n return mix(a,evening,dusk);\n}\nvec3 viewColor(vec3 rgb){\n vec3 x=max(rgb*exposure,vec3(0.));\n // 中间调线性过渡，高光肩部保留层次\n vec3 a=(x*(1.873*x+.196)+.000615)/(x*(1.768*x+.697)+.256);\n a=pow(clamp(a,0.,1.),vec3(.47));\n float y=dot(a,vec3(.222,.694,.084));\n return clamp(mix(vec3(y),a,1.113),0.,1.);\n}\nfloat hashP(vec2 p){\n vec3 p3=fract(p.xyx*.1031);\n p3+=dot(p3,p3.yzx+33.33);\n return fract((p3.x+p3.y)*p3.z);\n}\n","depth.frag":"in vec2 uv;\nflat in float kind;\nflat in float tx;\nuniform sampler2D leafMap;\nvoid main(){\n if(kind==3.||kind==10.||tx==14.)discard;\n if(kind==6.&&texture(leafMap,uv).a<.5)discard;\n}\n","depth.vert":"layout(location=0) in vec3 inPos;\nlayout(location=1) in uvec4 inN;\nlayout(location=2) in vec2 inUV;\nlayout(location=4) in vec4 inTr;\nlayout(location=5) in vec4 inScale;\nuniform mat4 VP;\nuniform sampler2D lut;\nout vec2 uv;\nflat out float kind;\nflat out float tx;\nvoid main(){\n vec2 r=vec2(cos(inTr.w),sin(inTr.w));\n mat2 T=mat2(r,vec2(-r.y,r.x));\n vec3 p=inPos*inScale.xyz;\n p.xy=T*p.xy;\n p+=inTr.xyz;\n vec4 m=texelFetch(lut,ivec2(int(inN.w),1),0);\n kind=m.a; tx=m.x;\n uv=inUV;\n gl_Position=VP*vec4(p,1.);\n}\n","drops.frag":"in vec2 pos;\nin vec4 art;\nlayout(location=0)out vec4 pixel;\nvoid main(){\n if(art.w<.0){\n  float r=length(pos);\n  pixel=vec4(art.rgb*(.876+.26*pos.y),.993*(1.-smoothstep(.63,1.,r)));\n }else{\n  vec2 p=vec2(abs(pos.x)-.21,pos.y);\n  float w=exp(-dot(pos*pos,vec2(4.6,5.9)));\n  float tap=exp(-dot(p*p,vec2(24.,12.)));\n  pixel=vec4(.026,.039,.054,art.w*(.6*tap+.79*w)*smoothstep(.0,.22,1.-max(abs(pos.x),abs(pos.y))));\n }\n}\n","drops.vert":"layout(location=0)in vec4 item;\nlayout(location=1)in vec4 style;\nuniform mat4 VP;\nuniform vec3 right0;\nuniform vec3 up0;\nout vec2 pos;\nout vec4 art;\nvoid main(){\n vec2 p=vec2(gl_VertexID%2,gl_VertexID/2)*2.-1.;\n vec3 t;\n if(style.w<.0)t=(right0*p.x+up0*p.y)*item.w;\n else{\n  vec2 y=style.xy;\n  t=vec3((y*p.y+vec2(-y.y,y.x)*p.x*style.z)*item.w,.0);\n }\n gl_Position=VP*vec4(t+item.xyz,1.);\n art=style;\n pos=p;\n}\n","finish.frag":"//COMMON\nin vec2 tex;\nuniform sampler2D accum;\nuniform sampler2D geometry;\nuniform sampler2D desktop;\nuniform vec2 inverse;\nuniform float sampleCount;\nuniform float stock;\nuniform float lineframe;\nuniform float opacity;\nuniform float bloom;\nuniform float grain;\nuniform float barrel;\nuniform float edgeMix;\nuniform float white;\nuniform vec3 tint;\nout vec4 pixel;\nfloat luma(vec3 a){return dot(a,vec3(.213,.716,.071));}\nvec3 develop(vec3 rgb){\n // 中性灰点与亮部的软肩。对偏色高光使用同一亮度相关系数。\n vec3 c=max(vec3(0.),rgb*tint);\n float m=luma(c);\n vec3 v=(c*(1.769*c+.213)+.00073)/(c*(1.761*c+.682)+.285);\n float y=(m*(1.769*m+.213)+.00073)/(m*(1.761*m+.682)+.285);\n float sat=mix(1.024,.827,smoothstep(.48,2.46,m));\n v=mix(vec3(y),v,sat);\n v=mix(v,vec3(min(1.,y)),.226*smoothstep(.6,1.,y));\n v=pow(clamp(v,0.,1.),vec3(.469));\n vec3 u=v*(1.041-.049*v);\n u+=vec3(.003,.008,.019)*(1.-y)*(1.-y)+vec3(.009,.001,-.017)*y*(1.-y);\n return clamp(u,0.,1.);\n}\nfloat border(vec2 st,vec4 mid,vec3 al){\n vec4 n=texture(geometry,st);\n float x=abs(n.w-mid.w)/max(.002,mid.w);\n float a=smoothstep(.083,.65,length(n.xyz-mid.xyz));\n float j=length(textureLod(accum,st,0.).rgb-al);\n return max(max(.91*a,smoothstep(.015,.055,x)),.744*smoothstep(.129,.23,j));\n}\nvoid main(){\n vec2 u=tex-.5;\n vec2 uv=u*(1.-barrel*(.74-dot(u,u)))+.5;\n vec3 a=textureLod(accum,uv,0.).rgb;\n vec3 x=textureLod(accum,uv+vec2(inverse.x,0.),0.).rgb;\n vec3 y=textureLod(accum,uv+vec2(0.,inverse.y),0.).rgb;\n vec3 z=textureLod(accum,uv-vec2(inverse.x,0.),0.).rgb;\n vec3 w=textureLod(accum,uv-vec2(0.,inverse.y),0.).rgb;\n vec3 lo=(x+y+z+w)*.25;\n vec3 high=a-lo;\n float diff=length(high);\n float edge=smoothstep(.076,.533,diff);\n float contrast=edgeMix*mix(.158,.064,edge);\n vec3 q=max(vec3(.0),a+contrast*clamp(high,vec3(-.136),vec3(.235)));\n if(sampleCount<1.9)q=mix(q,lo,.308*edge);\n vec3 near=textureLod(accum,uv,1.65).rgb;\n vec3 ave=textureLod(accum,uv,3.43).rgb;\n vec3 far=textureLod(accum,uv,5.07).rgb;\n vec3 wide=textureLod(accum,uv,6.75).rgb;\n vec3 diffusion=near*.22+ave*.38+far*.243+wide*.157;\n vec3 glare=max(diffusion-.644,vec3(.0));\n vec3 hdr=mix(q,diffusion,bloom*.036)+bloom*(glare*.093+wide*.013);\n vec3 rgb=develop(hdr);\n if(lineframe>0.){\n  vec4 mid=texture(geometry,uv);\n  float ed=0.;\n  for(int i=0;i<4;i++){\n   vec2 delta=vec2(float((i&1)*2-1),float((i>>1)*2-1))*vec2(.651,.711)*inverse;\n   ed+=border(uv+delta,mid,a);\n  }\n  float f=clamp(ed*.369,0.,1.);\n  float d=clamp(1.-smoothstep(58.,239.,mid.w),.094,1.);\n  vec3 sheet=vec3(.955,.96,.979);\n  vec3 ink=mix(vec3(.135,.157,.213),vec3(.28,.117,.477),smoothstep(.1,.9,tex.x));\n  float sweep=1.-smoothstep(.0,.133,abs(lineframe-.63*tex.x-.211*(1.-tex.y)-.074));\n  ink=mix(ink,vec3(.419,.293,.86),sweep);\n  float seen=smoothstep(-.144,.017,lineframe-.515*tex.x-.205*(1.-tex.y));\n  sheet-=.051*d*(1.-min(1.,luma(a)));\n  sheet=mix(sheet,ink,f*d);\n  float real=smoothstep(.0,.423,lineframe-.729-.261*tex.x-.19*(1.-tex.y));\n  rgb=mix(mix(vec3(.994),sheet,seen),rgb,real);\n  if(opacity>0.)rgb=mix(rgb,textureLod(desktop,tex,0.).rgb,opacity);\n }\n float s=(hashP(gl_FragCoord.xy+fract(time*vec2(.853,3.711))*8192.)-.5);\n rgb+=grain*s*mix(.61,1.,smoothstep(.09,.34,luma(rgb)));\n pixel=vec4(mix(clamp(rgb,0.,1.),vec3(.018,.023,.033),stock),1.);\n}\n","grade.frag":"// 输出分辨率下的边缘平滑。只在有亮度落差的位置付出斜向采样代价。\n// 保留近处校名、制服字样和黑板线条。接触暗部统计使用同一份不透明深度。\nin vec2 tex;\nuniform sampler2D scene;\nuniform sampler2D depthBuf;\nuniform vec2 invSize;\nuniform vec2 zf;\nuniform float quality;\nout vec4 pixel;\nfloat depth(vec2 p){\n float z=texture(depthBuf,p).r;\n return zf.x/(1.-z*(1.-zf.x/zf.y));\n}\nfloat Y(vec3 a){return dot(a,vec3(.258,.63,.112));}\nvec3 coverage(vec3 a,vec3 l,vec3 r,vec3 b,vec3 t){\n float m=Y(a),L=Y(l),R=Y(r),B=Y(b),T=Y(t);\n float hi=max(m,max(max(L,R),max(B,T)));\n float lo=min(m,min(min(L,R),min(B,T)));\n vec3 avg=.25*(l+r+b+t);\n float range=hi-lo;\n // 色差低的地方适量保留木纹和布纹，不在深浅交界画亮边。\n vec3 fine=clamp((a-avg)*.213,vec3(-.019),vec3(.019));\n if(range<max(.042,hi*.101))return a+fine;\n vec2 gradient=vec2(T-B,L-R);\n float magnitude=max(abs(gradient.x),abs(gradient.y));\n float iso=smoothstep(.19,.59,magnitude/max(.001,range));\n vec2 d=invSize*gradient/max(.037,magnitude);\n vec3 along=(texture(scene,tex+.629*d).rgb+texture(scene,tex-.629*d).rgb)*.5;\n vec3 slow=(texture(scene,tex+1.445*d).rgb+texture(scene,tex-1.445*d).rgb)*.5;\n float k=1.-smoothstep(.08,.48,abs(Y(slow)-m)/max(.02,range));\n vec3 filterC=mix(along,slow,.317*k);\n float edge=smoothstep(.053,.34,range);\n float jag=smoothstep(.088,.419,abs(m-Y(avg))/range);\n float mixW=.284*edge*mix(.54,1.,jag);\n vec3 coarse=mix(a,avg,mixW);\n return mix(coarse,mix(a,filterC,(.451+.369*jag)*edge),iso);\n}\nvoid main(){\n vec3 a=texture(scene,tex).rgb;\n vec2 X=vec2(invSize.x,0.),V=vec2(0.,invSize.y);\n vec3 l=texture(scene,tex-X).rgb,r=texture(scene,tex+X).rgb;\n vec3 b=texture(scene,tex-V).rgb,t=texture(scene,tex+V).rgb;\n vec3 outC=coverage(a,l,r,b,t);\n float z=depth(tex);\n float f=0.;\n if(z<82.&&quality>.55){\n  float rad=clamp((.175/invSize.y)/z,2.33,23.);\n  vec2 sh=vec2(.83,.56);\n  int count=quality>1.5?6:3;\n  for(int i=0;i<6;i++){\n   if(i>=count)break;\n   float stepLen=quality>1.5?.133+.152*float(i):.169+.336*float(i);\n   vec2 delta=sh*stepLen*rad*invSize;\n   float p=depth(tex+delta);\n   float q=depth(tex-delta);\n   float a1=z-min(p,q);\n   float edge=clamp((2.*z-p-q)*.75/max(a1,.0001),0.,1.);\n   float s=max(.004,z*.0016);\n   f+=smoothstep(s*.39,s*2.76,a1)*(1.-smoothstep(s*31.+.049,s*77.+.23,a1))*(.282+.718*edge);\n   sh=mat2(-.7374,.6755,-.6755,-.7374)*sh;\n  }\n  f*=quality>1.5?.042:.071;\n }\n outC*=1.-min(.217,f);\n vec2 tc=tex*(1.-tex.yx);\n float vig=tc.x*tc.y*16.;\n outC*=.939+.061*smoothstep(0.,.96,vig);\n outC=outC*vec3(1.01,1.003,.988)+vec3(.003,.004,.007);\n pixel=vec4(outC,1.);\n}\n","ink.frag":"in vec2 tex;\nuniform sampler2D board;\nuniform float dusk;\nout vec4 pixel;\nvoid main(){\n vec4 a=texture(board,tex);\n if(a.a<.026)discard;\n pixel=vec4(a.rgb*(1.-dusk*.32),a.a*.926);\n}\n","ink.vert":"layout(location=0) in vec3 inPos;\nlayout(location=1) in vec2 inUV;\nuniform mat4 VP;\nout vec2 tex;\nvoid main(){\n tex=inUV;gl_Position=VP*vec4(inPos,1.);\n}\n","mate.frag":"in vec3 rest;\nin vec3 world_normal;\nin vec3 eye_direction;\nin vec4 dye;\nin vec2 coord;\nin float facingCloth;\nuniform float likeness;\nuniform vec2 portrait_info;\nuniform vec4 face;\nuniform float dusk;\nuniform float indoors;\nuniform vec3 bird_color;\nuniform vec3 key_light;\nuniform sampler2D print_map;\nlayout(location=0)out vec4 pixel;\n// 奶蛙的表皮与脸共用材质。基础形取自三视图，闭眼与开口取录屏的前俯、后仰帧。\n// 正面 +X，+Y 是角色的左侧，所有坐标单位都是米。\nfloat f_ink(float d,float aa){\n\treturn 1.-smoothstep(-aa,aa,d);\n}\nvec3 frog_light(vec3 dye,vec3 p,vec3 n,vec3 l,vec3 v,float dusk0,float room,float blocked,float occlusion){\n\tfloat ln=dot(l,n);\n\tfloat vn=clamp(dot(v,n),0.,1.);\n\tfloat sky=clamp(.51+.49*n.z,0.,1.);\n\tfloat diffuse=clamp((ln+.51)/1.51,0.,1.);\n\tfloat warm=clamp(.5+.5*ln,0.,1.);\n\tfloat facing=pow(1.-vn,3.);\n\tfloat soft=pow(max(.0,dot(normalize(v+l),n)),14.);\n\tfloat upward=clamp(.51+.49*reflect(-v,n).z,0.,1.);\n\tfloat shadow=clamp(blocked,.0,1.);\n\t// 罩在漫射层上的微暖反弹。球馆灯与日光的色温、边缘反射各自保留。\n\tvec3 ambient=mix(vec3(.451,.362,.295),vec3(.797,.852,.978),sky);\n\tvec3 key=mix(vec3(1.,.982,.918),vec3(.928,.838,.738),room);\n\tkey*=mix(vec3(1.),vec3(1.075,.629,.356),dusk0);\n\tambient*=mix(vec3(1.),vec3(.623,.633,.681),dusk0);\n\tambient*=1.-.081*room;\n\tvec3 hue=dye;\n\t// 近景用连续方程复原腹斑，消除跨过稀疏三角形的锯齿。\n\tfloat z=(p.z-1.016)/(p.z>1.016?.377:.214);\n\tfloat h=p.y/.402;\n\tfloat body=(1.-smoothstep(.926,1.098,z*z+h*h))*smoothstep(.35,.624,dye.b);\n\tfloat front=smoothstep(.01,.142,p.x)*(1.-smoothstep(.336,.39,abs(p.y)));\n\tvec3 yellow=mix(vec3(.935,.694,.294),vec3(1.,.918,.417),smoothstep(.36,1.816,p.z));\n\tvec3 belly=mix(yellow,vec3(1.,.946,.854),body);\n\tfloat ventral=smoothstep(.58,.763,p.z)*(1.-smoothstep(1.392,1.493,p.z))*front;\n\thue=mix(hue,belly,.769*ventral);\n\tfloat foot=.766+.234*smoothstep(.017,.214,p.z);\n\tfloat ao=foot*(1.-1.038*occlusion);\n\tvec3 light=ambient*(.714+.125*warm)+key*(.62*diffuse)*mix(.453,1.,shadow);\n\tvec3 radiance=hue*hue*light*ao;\n\tradiance+=vec3(.08,.058,.027)*diffuse*diffuse*mix(.264,1.,shadow)*ao;\n\tradiance+=key*soft*(.065+.018*room)*(.32+.68*shadow);\n\tradiance+=vec3(.098,.13,.179)*upward*(.1+.9*facing);\n\tradiance+=vec3(.097,.046,.013)*max(0.,-ln)*(.13+.87*facing);\n\tradiance+=vec3(.05,.025,.001)*(.9-.63*sky)*ao*smoothstep(.38,.693,p.z);\n\t// 高光柔和滚降，同时给眼窝、手指间留明暗。\n\tvec3 x=max(vec3(.0),radiance);\n\treturn clamp(sqrt(x*1.182/(1.+.293*x))*.992,vec3(.003),vec3(1.));\n}\nvec3 frog_color(vec3 base,vec3 bindpos,vec4 mood,float sunset,float room){\n\tfloat h=abs(bindpos.y);\n\tfloat pz=bindpos.z;\n\tfloat px=clamp(max(fwidth(bindpos.y),fwidth(pz))*.571,.00031,.027);\n\tvec3 light=mix(vec3(1.),vec3(.924,.742,.634),sunset)*mix(1.,.937,room);\n\tvec3 c=base;\n\tif(bindpos.x<.016||pz<1.438||pz>1.916)return c;\n\tfloat sleepy=clamp(-mood.w,0.,1.);\n\tfloat blink=smoothstep(.062,.975,mood.y);\n\tfloat laugh=smoothstep(.317,.944,mood.x);\n\t// 眼心距约 83 像素，外缘宽约 32 像素。仅保留眼球表面的弱窗光。\n\tfloat yy=pz-1.8004;\n\tfloat xx=h-.11665+.198*yy;\n\tfloat angle=mix(.011,-.009,sleepy);\n\tfloat arch=angle*(1.-pow(clamp(abs(xx)/.04,0.,1.),2.))-.002;\n\tfloat height=max(.00062,.0517*(1.-blink));\n\tvec2 uv=vec2(xx/.044,(yy-arch*blink)/height);\n\tfloat radius=length(uv);\n\tfloat aa=clamp(px/max(.004,height),.006,1.73);\n\tfloat mask=f_ink(radius-1.,aa)*(1.-smoothstep(.772,.966,blink));\n\tfloat cap=smoothstep(-.923,.886,uv.y-.26*uv.x);\n\tvec3 iris=mix(vec3(.368,.532,.225),vec3(.62,.797,.402),cap);\n\tiris*=.73+.27*f_ink(radius-.921,max(aa,.106));\n\tfloat pupil=length((uv+vec2(.039,.067))*vec2(1.,.973));\n\tiris=mix(iris,vec3(.018,.025,.009),f_ink(pupil-.536,aa));\n\tvec2 gl=vec2(bindpos.y<0.?-uv.x:uv.x,uv.y);\n\tfloat shine=length((gl-vec2(.241,.211))*vec2(.94,1.34));\n\tiris+=vec3(.314,.362,.391)*exp(-shine*shine*118.)*(1.-smoothstep(.078,.356,aa));\n\tiris+=vec3(.086,.102,.139)*exp(-shine*shine*9.)+.051*cap*cap;\n\tfloat ao=1.-smoothstep(.961,1.23+aa,radius);\n\tc*=1.-.166*ao*(1.-blink);\n\tc=mix(c,iris*mix(vec3(1.),light,.72),mask);\n\tfloat line=length(vec2(max(abs(xx)-.037,0.),yy-arch));\n\tfloat eyelid=exp(-line*line/.000468)*smoothstep(.171,.931,blink);\n\tc=mix(c,c*vec3(.916,.81,.69),eyelid);\n\tc=mix(c,vec3(.189,.164,.048)*light,f_ink(line-.0048,px)*smoothstep(.65,.974,blink));\n\t// 原貌嘴线约 3 像素弧高。下巴随表情目标下沉，齿缘贴合嘴角。\n\tfloat w=.082+.036*laugh;\n\tfloat x=h/w;\n\tfloat u=min(x,1.);\n\tfloat q=max(.0,1.-u*u);\n\tfloat lip=1.6968+.0087*u*u+(.001-.009*q)*laugh;\n\tfloat gap=.151*laugh*pow(q,.655);\n\tfloat md=length(vec2(max(h-w,0.),pz-lip+gap*.5))-.5*gap;\n\tfloat width=.0005+.0031*pow(q,.67);\n\tfloat soft=q*(1.-laugh);\n\tfloat shade=(pz-lip-.0005)/.0066;\n\tfloat bright=(pz-lip+.0066)/.0066;\n\tc=mix(c,vec3(1.,.894,.517)*light,.326*exp(-bright*bright)*soft);\n\tc=mix(c,vec3(.51,.254,.041)*light,.36*exp(-shade*shade)*soft);\n\tc*=1.-.234*exp(-md*md/.000148)*laugh;\n\tfloat ink=f_ink(md-width,max(px,.0016));\n\tif(px>.0046&&laugh<.001)ink*=clamp(.0065/px,.22,1.);\n\tfloat depth=clamp((lip-pz)/max(gap,.0001),0.,1.);\n\tvec3 mouth=mix(vec3(.203,.086,.018),mix(vec3(.047,.021,.019),vec3(.157,.067,.062),depth*depth),laugh);\n\tfloat teeth=smoothstep(.371,.872,laugh);\n\tfloat rise=lip-pz;\n\tfloat ftop=gap*.159+.0011*cos(23.*u);\n\tfloat top=f_ink(rise-ftop,px)*smoothstep(.0001,.0041+px,rise)*smoothstep(.0,.049,gap);\n\tfloat low=f_ink(gap-rise-.164*gap,px)*smoothstep(.001,.006+px,gap-rise);\n\tlow*=1.-smoothstep(.645,.833,u);\n\tfloat tongue=smoothstep(.619,.873,depth-.16*u*u)*f_ink(u-.65,max(.091,aa*.4));\n\tmouth=mix(mouth,vec3(.466,.177,.168),tongue*teeth);\n\tmouth=mix(mouth,mix(vec3(.632,.566,.463),vec3(.996,.955,.813),q),teeth*max(top,low*.825));\n\tc=mix(c,mouth*light,ink);\n\treturn c;\n}\n\n// 校友眼球的局部坐标以毫米标定，左右眼上方由眼睑投下一层浅影。\nvec3 eye_studio(vec2 uv,vec3 rest,vec3 n,vec3 v,vec3 l,float eve,float room,float blink){\n vec2 p=uv-vec2(.499,.502);\n float aa=clamp(max(fwidth(uv.x),fwidth(uv.y))*.523,.001,.28);\n float d=length(p);\n float r=clamp(d/.18,.0,1.);\n float a=atan(p.y,p.x+.00001);\n vec3 sclera=vec3(.838,.786,.725);\n float haze=clamp(.663+.306*dot(l,n)+.125*n.z,.29,1.);\n vec3 c=sclera*haze;\n float iris=f_ink(d-.18,aa);\n float filaments=(.067*sin(a*41.+sin(a*11.))+.041*sin(a*71.+r*3.))*(1.-smoothstep(.016,.05,aa));\n vec3 chestnut=mix(vec3(.121,.076,.052),vec3(.334,.197,.112),.6-.38*sin(a)+filaments);\n vec3 center=mix(vec3(.076,.045,.027),chestnut,1.-smoothstep(.746,1.001,r));\n center=mix(center,vec3(.025,.019,.02),f_ink(d-.091,aa));\n c=mix(c,center,iris);\n c*=.726+.274*(1.-smoothstep(-.036,.171,p.y+.21*blink));\n c*=1.-.222*smoothstep(.223,.54,abs(p.x));\n vec2 u=vec2((rest.y<0.?-1.:1.)*p.x,p.y);\n float glint=length((u-vec2(.039,.014))*vec2(.89,1.37));\n float reflection=.934*f_ink(glint-.028,aa)+.218*exp(-glint*glint/.0033);\n reflection*=1.-smoothstep(.047,.099,aa);\n c+=vec3(.874,.954,1.)*(reflection+.058*max(.0,dot(l,n))*(1.-r));\n c=mix(c,c*vec3(.814,.696,.591),eve)*mix(1.,.878,room);\n return c;\n}\n\nfloat jlsq(float v){return v*v;}\nfloat pupil_noise(vec2 p){\n vec3 h=fract(p.xyx*vec3(.1423,.1231,.1307));\n h+=dot(h,h.yzx+21.813);\n return fract((h.x+h.y)*h.z);\n}\n// 服装近景的同一张脸。校友的五官按合成人体绑定空间着色。\nvec3 student_skin(vec3 tint,vec3 p,vec3 n,vec3 v,vec3 l,float night,float room,float shade,float wink,float happy){\n float is_head=smoothstep(1.629,1.72,p.z);\n float mask=smoothstep(.044,.08,p.x)*is_head;\n float scale=max(.00017,fwidth(p.z)*.571);\n float y=abs(p.y),z=p.z;\n vec3 skin=tint;\n float eye_d=y-.033;\n float cheek=exp(-jlsq((z-1.783)/.026)-jlsq((y-.049)/.025));\n float temple=smoothstep(.045,.085,y)*(1.-smoothstep(1.78,1.83,z));\n float reddening=mask*cheek+.584*temple*is_head;\n skin*=mix(vec3(1.),vec3(1.007,.939,.955),reddening);\n float shadow_eye=exp(-eye_d*eye_d/.00048-(z-1.817)*(z-1.817)/.000139)*mask;\n float forehead=smoothstep(1.815,1.873,z-.012*sin(95.*p.y))*(1.-.12*n.z);\n float jaw=1.-smoothstep(1.677,1.712,z);\n float occlusion=1.-.105*shadow_eye-.31*forehead-.231*jaw*smoothstep(1.567,1.67,z);\n float rim=max(.0,dot(n,l));\n float sky=clamp(n.z*.52+.48,0.,1.);\n float diffuse=clamp((dot(n,l)+.378)/1.378,.0,1.);\n vec3 warm=mix(vec3(1.06,.943,.85),vec3(.961,.872,.821),room);\n vec3 side=mix(vec3(.36,.286,.281),vec3(.647,.718,.862),sky);\n side*=mix(vec3(1.),vec3(.45,.497,.647),night);\n warm*=mix(vec3(1.),vec3(1.081,.571,.327),night);\n float gloss=pow(max(.0,dot(normalize(v+l),n)),27.);\n float edge=pow(1.-clamp(dot(v,n),.0,1.),3.7);\n float fleck=pupil_noise(floor(vec2(p.y*2430.+p.x*847.,p.z*2657.)));\n skin*=1.+(fleck-.5)*.051*(1.-smoothstep(.00025,.00116,scale));\n vec3 energy=skin*skin*(.829*side+warm*diffuse*.811*mix(.259,1.,shade))*occlusion;\n energy+=warm*.047*gloss*(.41+.59*shade);\n energy+=vec3(.055,.059,.073)*edge*(.36+.64*sky)+vec3(.162,.02,.01)*max(.0,-dot(l,n))*edge;\n vec3 c=sqrt(max(vec3(.001),energy*1.167/(1.+energy*.364)));\n if(mask>.01){\n  float u=clamp((y-.011)/.049,0.,1.);\n  float raised=sin(.865*3.141593*u);\n  float base=1.824+.0039*raised-.0027*u*u+.0027*happy+.0013*(p.y<.0?u:1.-u);\n  float hairs=sin((y-.41*(z-base)) * 6319.+sin(y*359.))*(1.-smoothstep(.00019,.00061,scale));\n  float width=(.0033+.00069*raised)*(1.-.787*pow(u,2.94))*(1.+.098*hairs);\n  float brow=smoothstep(.009,.016,y)*(1.-smoothstep(.054,.062,y))*f_ink(abs(z-base)-width,.00128+scale);\n  float arch=exp(-.5*jlsq((z-base)/.006))*smoothstep(.007,.016,y)*(1.-smoothstep(.049,.066,y));\n  c*=1.-.136*arch*mask;\n  vec3 ink=vec3(.103,.069,.06)*(.956+.2*hairs+.103*rim);\n  c=mix(c,ink,.87*brow*mask);\n  float d=abs(eye_d)/.016;\n  float h=1.808+.00416*(1.-d*d)+.095*eye_d-.0069*wink;\n  float fold=f_ink(abs(z-h)-.00079,.00051+scale)*(1.-smoothstep(.76,1.139,d));\n  c=mix(c,ink,.542*fold*mask);\n  c*=1.-.13*exp(-jlsq((z-h-.0032)/.00129))*mask*(1.-smoothstep(.74,1.21,d))*(1.-wink);\n }\n return clamp(c,.001,1.);\n}\nvec3 student_hair(vec3 base,vec2 uv,vec3 n,vec3 v,vec3 l,float night,float room,float shade){\n float x=fract(uv.x),y=uv.y,k=floor(uv.x);\n float a=x+.046*sin(3.7*y+.77*k)+.015*cos(y*4.62+1.37*k);\n float f=fwidth(uv.x);\n float ripple=(1.-smoothstep(.042,.218,f))*(.059*sin(42.*a+3.*k)+.104*cos(21.3*a+k));\n ripple+=.139*sin(134.*a+2.91*k)*(1.-smoothstep(.014,.047,f));\n float nL=max(.0,dot(l,n)),t=clamp(.41+.59*n.z,0.,1.);\n float gloss=pow(max(.0,dot(v,reflect(-l,n))),5.);\n float edge=pow(1.-clamp(dot(v,n),0.,1.),3.);\n vec3 c=base*(.571+.361*nL+.393*t)*(1.+ripple);\n c+=vec3(.106,.108,.125)*(.28+.72*shade)*(gloss+.39*t*t)*(.73+.27*sin(12.*a+k));\n c+=vec3(.085,.107,.157)*edge*(.16+.84*t);\n return c*mix(vec3(1.),vec3(.829,.659,.544),night)*mix(1.,.944,room);\n}\n\n// 校服和鸽羽，实时相机和试衣镜共用。输入和返回值采用 sRGB。\nvec3 finish_cloth(vec3 src,vec3 n,vec3 eyevec,vec3 lightdir,vec3 vbind,float tag,vec4 outfit,float day_end,float shelter,vec4 delight,vec3 plumage,vec2 coord01){\n\tvec3 v=normalize(eyevec);\n\tvec3 l=normalize(lightdir);\n\tn=normalize(n);\n\tif(dot(n,v)<-.021&&tag!=8.)n=-n;\n\tfloat facing=max(.0,dot(n,v));\n\tfloat edge=pow(1.-min(1.,facing),3.2);\n\tfloat up=clamp(.5+n.z*.5,0.,1.);\n\tif(tag==1.)return student_skin(src,vbind,n,v,l,day_end,shelter,1.,delight.y,delight.x);\n\tif(tag==4.)return student_hair(src,vec2(coord01.x,1.-coord01.y),n,v,l,day_end,shelter,1.);\n\tif(tag==14.)return eye_studio(vec2(coord01.x,1.-coord01.y),vbind,n,v,l,day_end,shelter,delight.y);\n\tbool bird=tag>=15.;\n\tbool frog=tag==8.;\n\tbool eye=tag==9.||tag==10.||tag==19.;\n\tbool fabric=tag==2.||tag==5.||tag==7.;\n\tbool skin=tag==1.;\n\tvec3 c=src;\n\tif(tag==7.)c=mix(src,outfit.rgb,outfit.a);\n\tif(frog){\n\t\tvec3 surface=frog_light(src,vbind,n,l,v,day_end,shelter,1.,.0);\n\t\treturn frog_color(surface,vbind,delight,day_end,shelter);\n\t}\n\t\n\tif(fabric){\n\t\tfloat px=length(fwidth(vbind));\n\t\tvec2 t=vec2(vbind.y*383.+vbind.x*325.,(vbind.z+.13*vbind.y)*364.);\n\t\tfloat weave=sin(t.x*6.283)*cos(t.y*6.283);\n\t\tc*=1.+weave*.062*(1.-smoothstep(.00051,.0021,px));\n\t}\n\tif(bird){\n\t\tif(tag==16.){\n\t\t\tvec3 pearl=mix(vec3(.594,.346,.647),vec3(.138,.727,.56),smoothstep(.034,.675,facing+.29*n.z-.115*n.x));\n\t\t\tc=mix(c,mix(pearl*.51,pearl,.684),plumage.x*.629);\n\t\t}\n\t\tif(tag==17.)c=mix(c,c*plumage.y,.749);\n\t\tif(tag<18.)c=mix(c,vec3(.985,.943,.873)*(.445+.653*c.r),plumage.z);\n\t}\n\tfloat k=dot(l,n);\n\tfloat wrap=frog?.292:(skin?.154:.119);\n\tfloat diffuse=clamp((k+wrap)/(1.+wrap),.0,1.);\n\tif(frog||bird)diffuse=.44*diffuse+.37*smoothstep(-.126,.15,k)+.19*smoothstep(.39,.924,k);\n\tvec3 ambient=mix(vec3(.307,.266,.266),vec3(.59,.665,.796),up);\n\tvec3 direct=mix(vec3(1.066,.962,.796),vec3(1.27,.686,.346),day_end);\n\tdirect*=mix(1.,.445,shelter);\n\tambient*=mix(vec3(1.),vec3(.53,.586,.736),day_end);\n\tfloat occ=1.;\n\tif(!bird){\n\t\tocc*=.694+.306*smoothstep(.024,.38,vbind.z);\n\t\tif(tag==7.)occ*=1.-.16*smoothstep(1.335,1.496,vbind.z);\n\t\tif(frog)occ*=.79+.21*smoothstep(1.472,1.667,vbind.z);\n\t}\n\tvec3 h=normalize(v+l);\n\tfloat spec=pow(max(.0,dot(n,h)),eye?114.:(fabric?21.:(frog?33.:38.)));\n\tfloat intensity=eye?.32:(frog?.048:(skin?.034:(fabric?.009:.019)));\n\tvec3 rgb=c*c*(ambient+direct*diffuse)*occ;\n\trgb+=direct*intensity*spec;\n\trgb+=edge*(mix(vec3(.152,.181,.237),vec3(.44,.394,.305),up))*(eye?.118:(fabric?.113:.294))*(1.-.46*day_end);\n\tif(eye){\n\t\trgb+=vec3(.066,.102,.113)*smoothstep(.36,.96,reflect(-v,n).z);\n\t}\n\tif(frog||skin)rgb+=vec3(.062,.016,.007)*edge*max(.0,-dot(l,v));\n\tvec3 result=sqrt(max(vec3(.00004),rgb*1.131/(1.+.407*rgb)));\n\t\n\treturn clamp(result,vec3(.0),vec3(1.));\n}\n\nvoid main(){\n float tag=floor(dye.a*255.+.5);\n vec4 patch0=texture(print_map,likeness==2.?vec2(.390625,0.)+coord*.609375:coord);\n if(likeness==1.)patch0.a*=facingCloth;\n vec3 col=finish_cloth(dye.rgb,world_normal,eye_direction,key_light,rest,floor(dye.a*255.+.5),patch0,dusk,indoors,face,bird_color,coord);\n if(likeness>.5&&(tag==1.||tag==14.)&&rest.z>1.661&&rest.x>.016){\n  // 原正面头部取样坐标系，以瞳孔间距及双眼高度对齐。绕到耳后渐隐。\n  // 两套头型的瞳距分别为 65.06 与 61.16 mm，越过面颊后自然过渡。\n  float aperture=portrait_info.x;\n  float sharp=portrait_info.y;\n  vec2 metric=vec2(rest.y*aperture,1.80835-rest.z);\n  // 第二套头型的鼻底和唇缝距眼轴更近，使用分段的纵向收缩，避免叠出第二道嘴。\n  float compactHead=smoothstep(1.01,1.05,aperture);\n  float jaw=smoothstep(.011,.062,metric.y);\n  float yMap=metric.y*(1.+compactHead*(.092+.125*jaw)*smoothstep(-.009,.028,metric.y));\n  vec2 mapUV=vec2(.5,.4)+vec2(metric.x,yMap)/vec2(.17134,.23725);\n  vec4 front=texture(print_map,(vec2(8.)+clamp(mapUV,vec2(.004),vec2(.996))*376.)/1024.);\n  float w=front.a*smoothstep(.026,.071,rest.x)*(1.-smoothstep(.052,.079,abs(rest.y)));\n  vec3 n=normalize(world_normal),v=normalize(eye_direction),l=normalize(key_light);\n  if(dot(n,v)<0.)n=-n;\n  float key=clamp(.27+.73*dot(n,l),0.,1.);\n  vec3 light=vec3(.834,.86,.915)*(.958+.075*n.z)+vec3(.254,.223,.175)*mix(key,.47,indoors);\n  light*=mix(vec3(1.),vec3(.88,.784,.787),dusk);\n  vec3 clean=min(vec3(1.),front.rgb*light);\n  // 保留原有虹膜、眼球高光、唇缝和眨眼。照片细节不足时让三维表面承担更多的光照。\n  vec2 dEye=vec2(abs(metric.x)-.03253,metric.y);\n  float eyeZone=1.-smoothstep(.009,.024,length(dEye*vec2(.705,1.29)));\n  float lid=1.-smoothstep(.12,.83,face.y);\n  float colorMix=mix(.627,.92,sharp);\n  colorMix*=mix(1.,.52+.33*sharp,eyeZone)*(1.-eyeZone*(1.-lid));\n  if(tag==14.)colorMix=lid*mix(.105,.35,sharp);\n  // 照片中的刘海不会在模型的发际线下再出现一层。\n  float edge=smoothstep(1.672,1.713,rest.z)*(1.-smoothstep(.008,.025,-metric.y));\n  float centerBrow=1.-smoothstep(.010,.022,abs(metric.x));\n  edge*=1.-.98*centerBrow*smoothstep(.005,.014,-metric.y);\n  col=mix(col,clean,colorMix*w*edge);\n }\n pixel=vec4(col,1.);\n}\n","mate.vert":"layout(location=0)in vec3 vertex0;\nlayout(location=1)in vec3 normal0;\nlayout(location=2)in vec4 tint;\nlayout(location=3)in vec4 joints;\nlayout(location=4)in vec2 st;\nlayout(location=5)in vec4 delta;\nuniform mat4 VP;\nuniform vec3 cam;\nuniform vec4 bones[78];\nuniform vec4 face;\nuniform vec4 place;\nuniform vec2 angle;\nout vec3 rest;\nout vec3 world_normal;\nout vec3 eye_direction;\nout vec4 dye;\nout vec2 coord;\nuniform float likeness;\nout float facingCloth;\n// 奶蛙的弧形截面目标。权重在短袖、秋装、原貌三套网格间共用。\nvec3 round_face_vec(vec3 p,vec2 lip,float tag,float mouthex,float wink){\n if(abs(tag-8.)>.35)return vec3(0.);\n float a=p.z>1.748?wink:mouthex;\n return vec3(lip.x,.053*p.y*clamp(-lip.x*16.,0.,1.),lip.y)*a;\n}\nvec3 round_target(vec3 pos,vec4 goal,vec3 lip,float breath){\n float t=smoothstep(.652,.866,pos.z)*(1.-smoothstep(1.068,1.48,pos.z))*smoothstep(-.036,.33,pos.x);\n vec3 a=vec3(goal.x+.029*breath*t+lip.z,pos.y*(1.+.041*breath*t)+lip.y,goal.y-lip.x);\n // 下巴回收时，略向左肩偏头。嘴和眼在弯腰的三分之四视角仍然可见。\n float nod=-.529*smoothstep(1.405,1.725,pos.z)*smoothstep(-.243,.064,pos.x);\n vec2 q=a.xz-vec2(.654,1.24);\n a.xz=vec2(.654,1.24)+vec2(q.x*cos(nod)+q.y*sin(nod),q.y*cos(nod)-q.x*sin(nod));\n float turn=.556*smoothstep(1.382,1.777,pos.z)*smoothstep(-.365,-.061,pos.x);\n float c=cos(turn),s=sin(turn);\n float z=a.z-1.244;\n return vec3(a.x,c*a.y-s*z,1.244+s*a.y+c*z);\n}\nvec3 round_normal(vec3 n,float turn,float h){\n float nod=turn-.361*smoothstep(1.405,1.733,h);\n float s=sin(nod),c=cos(nod);\n float z=c*n.z-s*n.x;\n float tilt=.423*smoothstep(1.382,1.777,h);\n return vec3(c*n.x+s*n.z,cos(tilt)*n.y-sin(tilt)*z,sin(tilt)*n.y+cos(tilt)*z);\n}\n\nvoid main(){\n int i=int(joints.x+.1),j=int(joints.y+.1);\n vec4 x=mix(bones[3*i],bones[3*j],joints.z);\n vec4 y=mix(bones[3*i+1],bones[3*j+1],joints.z);\n vec4 z=mix(bones[3*i+2],bones[3*j+2],joints.z);\n float part=floor(tint.a*255.+.5);\n rest=vertex0;\n float mouth=part==8.?smoothstep(.32,.93,face.x):face.x;\n\tvec3 lip=joints.w>=4.?round_face_vec(vertex0,vec2(st.x,1.-st.y),part,mouth,face.y):delta.xyz*(joints.w>1.5?face.y:mouth);\n facingCloth=1.;\n if(likeness==1.&&part==7.){\n  lip=vec3(0.);facingCloth=delta.x;\n }\n vec3 p=vertex0+lip;\n if(part==13.&&face.w<.0){\n  float u=2.*st.x-1.;\n  p+=vec3(.011,.0085*sign(p.y),-.025)*(1.-u*u)*(-face.w);\n }else if(joints.w>1.5&&joints.w<3.5&&face.w<.0)p.x+=.024*face.w;\n if(i<=1){\n  float amt=smoothstep(.66,.978,p.z)*(1.-smoothstep(1.07,1.44,p.z))*smoothstep(.04,.34,p.x);\n  p.xy*=1.+.022*face.z*amt;\n }\n vec4 q=vec4(p,1.);\n vec3 body=vec3(dot(x,q),dot(y,q),dot(z,q));\n vec3 n=vec3(dot(x.xyz,normal0),dot(y.xyz,normal0),dot(z.xyz,normal0));\n if(joints.w>=4.&&face.w>1.){\n  float f=clamp(face.w-1.,0.,1.)*(joints.w-4.);\n  vec4 tar=vec4(round_target(vertex0,vec4(delta.xyz,joints.w),lip,face.z),1.);\n  vec3 bend_n=round_normal(normal0,delta.z,vertex0.z);\n  body=mix(body,vec3(dot(bones[0],tar),dot(bones[1],tar),dot(bones[2],tar)),f);\n  n=mix(n,vec3(dot(bones[0].xyz,bend_n),dot(bones[1].xyz,bend_n),dot(bones[2].xyz,bend_n)),f);\n }\n if((i==10||i==13)&&j==i+1){\n  float shrink=clamp(1.-length(n),0.,.83);\n  body+=n*(part==8.?.061:.047)*shrink/max(.225,1.-shrink);\n }\n mat2 xy=mat2(angle,vec2(-angle.y,angle.x));\n vec3 pt=place.xyz+vec3(xy*body.xy,body.z)*place.w;\n world_normal=vec3(xy*n.xy,n.z);\n eye_direction=cam-pt;\n dye=tint;\n coord=st;\n gl_Position=VP*vec4(pt,1.);\n}\n","ripples.frag":"in float alpha;\nin float pearl;\nuniform float dusk;\nout vec4 color;\nvoid main(){\n color=vec4(mix(vec3(.57,.89,.86),vec3(.98,.99,.967),pearl)*(1.-.35*dusk),alpha);\n}\n","ripples.vert":"layout(location=0) in vec4 splash;\nuniform mat4 VP;\nuniform float swell;\nout float alpha;\nout float pearl;\nvec2 turn(float a){return vec2(cos(a),sin(a));}\nvoid main(){\n int j=gl_VertexID/6,corner=gl_VertexID%6;\n int c=corner==3?0:corner>3?corner-2:corner;\n float rim=(c==2||c==3)?1.:0.;\n float u=(c==1||c==2)?1.:0.;\n float t=splash.z,gain=abs(splash.w);\n vec3 pt=vec3(splash.xy,splash.w<0.?-.307:-.273);\n if(splash.w< -1.99){\n  // 两道碎白浪沿肩后展开。方向取实际速度，u 和 rim 分别为沿程与横向。\n  float side=j<62?-1.:1.;\n  float q=(mod(float(j),62.)+u)/62.;\n  float strength=-splash.w-2.;\n  float pulse=6.283185*(3.*q-swell*1.82)+side*.67;\n  vec2 dir=turn(splash.z);\n  float band=.046+.032*strength;\n  float wing=.303+q*(.52+.288*strength)+.027*cos(pulse*2.)+.016*sin(31.416*q+side*swell);\n  float back=.159-(.92+.98*strength)*q+.033*sin(pulse);\n  pt.xy+=back*dir+side*(wing+rim*band)*vec2(-dir.y,dir.x);\n  pearl=.72+.235*cos(pulse-.13);\n  alpha=(.49+.24*cos(pulse)+.125*sin(79.*q))*(1.-smoothstep(.13,1.,q))*(1.-.76*rim)*strength;\n }else if(j<112){\n  float second=step(56.,float(j));\n  float d=max(0.,t-second*.158);\n  float a=(float(j)+u)*.11219974;\n  float radius=.043+gain*(.95-.9*exp(-2.49*d));\n  radius+=.015*sin(4.*a+gain)+.009*cos(9.*a+t*3.);\n  pt.xy+=turn(a)*(radius+rim*(splash.w<0.?.031+.019*gain:.013+.012*gain)*(1.-t*.69));\n  alpha=mix(.39,.22,second)*smoothstep(0.,.09,d)*(1.-smoothstep(.18,1.,d))*(1.-.77*rim);\n  pearl=(splash.w<0.?.61:.22)+sin(a*5.)*.179;\n  if(splash.w<0.)alpha*=1.57+.38*sin(13.*a+5.*t);\n }else{\n  float k=float(j-112);\n  float rand=fract(k*.7597+.326);\n  float d=max(0.,t-.064*rand)*(1.871+fract(k*.363));\n  float speed=.129+.34*fract(k*.9917+k*.34);\n  vec2 v=turn(k*2.39996);\n  pt.xy+=v*(.049+.138*rand*gain+speed*gain*d)+.015*(u-.5)*vec2(-v.y,v.x);\n  pt.z+=max(0.,d-d*d)*(.66+.93*fract(k*4.142))*gain+rim*.026*(1.-d);\n  alpha=.75*smoothstep(0.,.06,d)*(1.-smoothstep(.5,1.,d));\n  pearl=1.;\n }\n gl_Position=VP*vec4(pt,1.);\n}\n","screen.vert":"out vec2 tex;\nvoid main(){\n tex=vec2((gl_VertexID<<1)&2,gl_VertexID&2);\n gl_Position=vec4(tex*2.-1.,1.,1.);\n}\n","sky.frag":"//COMMON\nin vec2 tex;\nuniform mat3 basis;\nlayout(location=0) out vec4 pixel;\n#ifdef MOVIE\nlayout(location=1) out vec4 gbuf;\n#endif\nvoid main(){\n vec3 dir=normalize(basis*vec3(tex*2.-1.,1.));\n vec3 color=enviro(dir,0.);\n float haze=exp(-max(dir.z,0.)*11.);\n color=mix(color,mix(vec3(.748,.904,1.215),vec3(1.029,.526,.326),dusk),haze*.648);\n#ifdef MOVIE\n pixel=vec4(color,1.);\n gbuf=vec4(0.,0.,0.,1.e4);\n#else\n pixel=vec4(viewColor(color),1.);\n#endif\n}\n","world.frag":"//COMMON\nin vec3 pt;\nin vec3 nor;\nin vec2 uv;\nin vec4 variation;\nflat in vec4 surf;\nflat in vec4 opt;\nflat in vec4 pbr;\nflat in vec4 extra;\nflat in vec4 obj;\nflat in vec2 variationUV;\nuniform highp sampler2DArray tiles;\nuniform sampler2D atlas;\nuniform sampler2D leafMap;\nuniform sampler2D paintMap;\nuniform sampler2D grassMap;\nuniform sampler2D flagMap;\nuniform highp sampler2DShadow shadowTex;\nuniform highp sampler2DShadow zoneTex;\nuniform mat4 shadowVP;\nuniform mat4 zoneVP;\nuniform vec4 shInfo;\nuniform vec4 spot;\nuniform vec4 spotEx;\nuniform float quality;\nuniform vec4 bound;\nuniform float passGlass;\nuniform float focusDist;\nuniform float mirrored;\nuniform mat4 mirrorVP;\nuniform vec4 mirrorPlane;\nuniform sampler2D reflectMap;\nuniform sampler2D bounceMap;\nuniform sampler2D probeLut;\nuniform float probeStep;\nvec4 fieldAt(vec3 pp,int idx,out float ok){\n vec4 a=texelFetch(probeLut,ivec2(0,idx),0);\n vec4 b=texelFetch(probeLut,ivec2(1,idx),0);\n vec2 uv=(pp.xy-a.xy)*a.z;\n vec2 bd=b.zw-uv-1.;\n float edge=min(min(uv.x,uv.y),min(bd.x,bd.y));\n ok=smoothstep(.0,1.88,edge);\n uv=clamp(uv,vec2(.0),b.zw-vec2(1.))+.5+b.xy;\n if(idx==0)return textureLod(bounceMap,uv*probeStep,0.);\n vec4 h=texelFetch(probeLut,ivec2(2,idx),0);\n float z=pp.z-a.w;\n ok*=1.-smoothstep(h.w+.371,h.w+1.833,z);\n vec3 bracket=clamp((vec3(z)-h.xyz)/(h.yzw-h.xyz),0.,1.);\n float height=bracket.x+bracket.y+bracket.z;\n float left=min(2.,floor(height));\n vec2 lo=vec2(mod(left,2.),floor(left*.5));\n vec2 hi=vec2(1.-lo.x,floor((left+1.)*.5));\n vec4 x=textureLod(bounceMap,(uv+lo*b.zw)*probeStep,0.);\n vec4 y=textureLod(bounceMap,(uv+hi*b.zw)*probeStep,0.);\n return mix(x,y,height-left);\n}\nvec3 undoView(vec3 c){\n#ifdef MOVIE\n return c;\n#else\n // 求解曝光映射的正根，得到同单位的线性反照度\n float y=dot(c,vec3(.222,.694,.084));\n vec3 f=pow(max(vec3(.0),mix(vec3(y),c,.89847)),vec3(2.12766));\n vec3 a=vec3(1.873)-1.768*f;\n vec3 b=vec3(.196)-.697*f;\n vec3 k=vec3(.000615)-.256*f;\n return max(vec3(0.),(sqrt(max(vec3(0.),b*b-4.*a*k))-b)/(2.*a*exposure));\n#endif\n}\nvec4 planar(vec3 normal,vec3 N,vec3 world,bool pool){\n vec4 u=mirrorVP*vec4(world,1.);\n vec2 screen=u.xy/max(u.w,.0001)*.5+.5;\n if(pool){\n  screen.y+=.193*N.y+.0021*sin(3.92*world.x-3.*time);\n  screen.x+=.082*N.x;\n }else{\n  vec2 c=vec2(uv.x*3.076,uv.y*2.717);\n  screen+=vec2(sin(c.x+.321*sin(c.y)),sin(c.y+.458*sin(c.x)))*vec2(.0024,.0031);\n }\n float confidence=1.-smoothstep(.426,.5,max(abs(screen.x-.5),abs(screen.y-.5)));\n confidence*=step(.02,u.w)*step(.975,abs(dot(mirrorPlane.xyz,normal)));\n confidence*=1.-smoothstep(pool?.051:.184,pool?.397:1.38,abs(dot(mirrorPlane.xyz,world)-mirrorPlane.w));\n return vec4(undoView(texture(reflectMap,screen).rgb),confidence);\n}\nlayout(location=0) out vec4 pixel;\n#ifdef MOVIE\nlayout(location=1) out vec4 gbuf;\n#endif\nvec3 planeUV(vec3 p,vec3 n){\n vec3 ax=abs(n);\n if(ax.z>max(ax.x,ax.y))return vec3(p.xy,0.);\n return ax.x>ax.y?vec3(p.yz,1.):vec3(p.xz,2.);\n}\nfloat shadowRead(highp sampler2DShadow tex,vec3 p,float radius,float bias){\n vec3 t=p*.5+.5;\n t.z-=bias;\n#ifdef MOVIE\n vec2 ax=vec2(.79,.43)*radius;\n vec2 ay=vec2(-ax.y,ax.x);\n vec2 bx=vec2(.173,-.521)*radius;\n vec2 by=vec2(-bx.y,bx.x);\n return (texture(tex,t+vec3(ax,0.))+texture(tex,t-vec3(ax,0.))+texture(tex,t+vec3(ay,0.))+texture(tex,t-vec3(ay,0.))+texture(tex,t+vec3(bx,0.))+texture(tex,t-vec3(bx,0.))+texture(tex,t+vec3(by,0.))+texture(tex,t-vec3(by,0.)))*.125;\n#else\n if(quality<1.5)return texture(tex,t);\n vec2 ax=vec2(.442,.231)*radius;\n vec2 ay=vec2(-ax.y,ax.x);\n return .25*(texture(tex,t+vec3(ax,0.))+texture(tex,t-vec3(ax,0.))+texture(tex,t+vec3(ay,0.))+texture(tex,t-vec3(ay,0.)));\n#endif\n}\nfloat sd(vec3 P,vec3 N,float nl){\n float mul=sqrt(max(0.,1.-nl*nl));\n vec3 a=(shadowVP*vec4(P+N*(shInfo.z*(.38+.94*mul)),1.)).xyz;\n float edge=max(abs(a.x),abs(a.y));\n float close=1.;\n if(edge<.998&&a.z<1.&&a.z>-.998){\n  close=shadowRead(shadowTex,a,shInfo.x,.000012+.0027*shInfo.z);\n  if(edge<.87)return close;\n }\n vec3 b=(zoneVP*vec4(P+N*shInfo.w*(.34+.82*mul),1.)).xyz;\n float farShadow=1.;\n if(max(max(abs(b.x),abs(b.y)),abs(b.z))<.999)farShadow=shadowRead(zoneTex,b,shInfo.y,.000052+.00034*shInfo.w);\n return mix(close,farShadow,smoothstep(.87,.998,edge));\n}\n// 使用几何导数建立切向基。墙、桌面和树干分别沿投影、模型 UV 和周向纹理取样。\nvec3 grainNormal(vec3 n,vec3 dp,vec3 dq,vec2 dt,vec2 ds,vec2 slope){\n vec3 a=cross(dq,n),b=cross(n,dp);\n vec3 T=a*dt.x+b*ds.x,B=a*dt.y+b*ds.y;\n float q=inversesqrt(max(max(dot(T,T),dot(B,B)),1.e-18));\n return normalize(n+(T*slope.x+B*slope.y)*q);\n}\nfloat seam(vec2 u,float width){\n vec2 d=abs(fract(u+.5)-.5);\n vec2 w=fwidth(u)*.813;\n vec2 n=1.-smoothstep(vec2(width)-w,vec2(width)+w,d);\n return max(n.x,n.y)*clamp(1.-.93*max(w.x,w.y),0.,1.);\n}\n#ifndef MOVIE\nfloat thinBar(float gap,float width,float pixelFoot){\n float a=max(.00001,.58*pixelFoot);\n return clamp((width+a-gap)*.5/a,0.,min(1.,width/a));\n}\nfloat mullions(vec4 par){\n float n=par.x-1.;\n vec2 bw=par.zw;\n vec2 d=fwidth(uv);\n vec2 span=max(vec2(.0001),1.-bw);\n vec2 u=(uv-.5*bw)/span;\n float y=min(uv.y,1.-uv.y);\n float post=abs(fract(u.x*n+.5)-.5)*span.x/n;\n float w=thinBar(post,bw.x*.56,d.x);\n float z=thinBar(y,bw.y,d.y);\n if(par.y<0.){\n  float r=abs(par.y);\n  z=max(z,thinBar(abs(fract(uv.y*r+.5)-.5)/r,bw.y*.5,d.y));\n }else if(par.y>0.)z=max(z,thinBar(abs(uv.y-par.y),bw.y*.56,d.y));\n return w+(1.-w)*z;\n}\n#endif\n#ifndef MOVIE\nuniform sampler2D inkPage;\nuniform float showTally;\nbool displayBoard(vec3 place,vec3 face,out vec4 col){\n if(showTally<.5)return false;\n vec3 p=place-vec3(-312.175,17.625,7.483);\n if(abs(p.x)>4.67||abs(p.z)>2.29||abs(abs(p.y)-27.847)>.049||abs(face.y)<.97)return false;\n vec2 st=vec2(p.x*sign(p.y)/9.316,p.z/4.53)+.5;\n vec3 base=texture(inkPage,st).rgb;\n col=vec4(base*(1.-.094*abs(st.y-.51))+vec3(.017,.028,.036),1.);\n return true;\n}\n#endif\n// 北廊釉砖，按灯盘和靠窗侧的实际平面位置求反射点。粗糙度只保留朦胧亮斑。\n// 与教学楼三条北廊同一坐标；不增渲染通道也不采集学生照片。\nvec3 corridorSheen(vec3 p,vec3 r,float lamps,float day,float gloss){\n vec3 info=p.y<67.?vec3(-47.,75.,42.):p.y<121.?vec3(-70.,46.,94.):vec3(-81.,43.,148.);\n float fromGlass=info.z-p.y;\n if(p.x<info.x||p.x>info.y||fromGlass<.125||fromGlass>3.286||r.z<.061)return vec3(0.);\n float reach=3.038/r.z;\n vec2 hit=p.xy+r.xy*reach;\n float count=floor((info.y-info.x)/3.88+.5);\n float pitch=(info.y-info.x-1.747)/count;\n float u=abs(fract((hit.x-info.x-.747)/pitch)-.5)*pitch;\n float spread=.127+min(1.3,reach*.017);\n float square=max(u,abs(info.z-1.67-hit.y));\n float cone=1.-smoothstep(.205,.291+spread,square);\n cone*=smoothstep(info.x,info.x+.6,hit.x)*(1.-smoothstep(info.y-.6,info.y,hit.x));\n vec3 color=vec3(.138,.138,.146)*cone*lamps*(1.-smoothstep(7.,23.,reach));\n if(r.y>.002){\n  float d=fromGlass/r.y;\n  float z=r.z*d;\n  float edge=clamp(.061+d*.036,.065,.54);\n  float b=smoothstep(.916-edge,.98+edge,z)*(1.-smoothstep(2.626-edge,2.675+edge,z));\n  float rel=p.x+r.x*d-info.x;\n  float width=rel<43.544?5.443:info.z<67.?4.87133:info.z<121.?4.187:4.65046;\n  float t=abs(fract((rel-(rel<43.544?0.:63.544))/width)-.5);\n  float pane=1.-smoothstep(.171,.369,t);\n  float side=smoothstep(-.25,.35,rel)*(1.-smoothstep(info.y-info.x-.36,info.y-info.x+.25,rel));\n  color+=vec3(.153,.169,.192)*b*side*day*mix(.19,1.,pane)*(1.-smoothstep(8.,26.,d));\n }\n return color*gloss;\n}\nvoid main(){\n #ifndef SOLID_PASS\n if(mirrored<-.5 && (dot(pt,mirrorPlane.xyz)-mirrorPlane.w<.02||opt.a==2.||pbr.a==5.))discard;\n #endif\n vec3 ray=cam-pt;\n float dist=max(.00001,length(ray));\n vec3 V=ray/dist;\n vec3 N=normalize(nor);\n if(dot(V,N)<0.) N=-N;\n float nl=clamp(dot(N,sun),0.,1.);\n float nv=max(.003,dot(N,V));\n vec3 ref=reflect(-V,N);\n vec3 base=surf.rgb;\n #ifndef MOVIE\n if(displayBoard(pt,N,pixel))return;\n if(opt.w==11.){\n  float rail=mullions(obj);\n  float fres=pow(max(0.,1.-nv),4.32);\n  float skyH=smoothstep(-.26,.21,ref.z);\n  vec3 env=enviro(ref,1.74)*mix(vec3(.566,.686,.822),vec3(1.),smoothstep(-.29,.38,ref.z));\n  vec3 skyTint=mix(vec3(.433,.547,.539),vec3(.54,.69,.951),skyH);\n  vec3 glass=mix(vec3(.085,.147,.176),base*base,vec3(.42,.363,.351))*(.021+.05*skyH)*(1.-.86*dusk);\n  glass+=env*skyTint*(mix(.012,.039,skyH)+.061*fres);\n  glass+=vec3(.009,.013,.015)*(.775+.65*variationUV.x);\n  vec3 light=mix(vec3(.208,.256,.334),vec3(.092,.098,.151),dusk);\n  float vis=sd(pt,N,nl);\n  light+=mix(vec3(1.681,1.503,1.233),vec3(1.312,.48,.19),dusk)*nl*vis;\n  vec3 frame=variation.rgb*variation.rgb*light;\n  vec3 C=mix(glass,frame,rail);\n  float hazeD=1.-exp(-dist*(.000265+weather*.000788));\n  vec3 hazeG=mix(vec3(.694,.8,.97),vec3(.581,.338,.33),dusk);\n  C=mix(C,hazeG,clamp(hazeD*hazeD*.759+hazeD*.364,0.,.862));\n  pixel=vec4(viewColor(C),1.);return;\n }\n #endif\n float alpha=surf.a;\n float tx=opt.x,sc=opt.y,amount=opt.z,kind=opt.a;\n float rough=pbr.r,metal=pbr.g,emit=pbr.b,effect=pbr.a;\n vec3 macroNormal=N;\n float specularExtra=0.;\n float glazeTile=0.;\n\n float fading=smoothstep(44.,120.,dist);\n bool koi=(kind==1.&&effect==5.);\n bool glaze=kind==1.&&!koi;\n bool water=kind==2.||koi;\n bool leaf=kind==6.||kind==4.;\n #ifndef SOLID_PASS\n if(kind==10.){vec2 a=vec2(uv.x+uv.y,uv.x-uv.y)*9.374;float v=seam(a,.034);if(v<.319||dist>68.)discard;}\n if(kind==3.){\n  vec4 g=texture(atlas,uv);\n  if(g.a<.357)discard;\n  base=g.rgb;\n }else\n #endif\n if(kind==7.&&tx==15.){\n  base=texture(flagMap,uv).rgb;\n }\n #ifndef SOLID_PASS\n else if(kind==6.){\n  vec4 c=(tx==14.)?texture(grassMap,uv):texture(leafMap,uv);\n  if(c.a<.365)discard;\n  base*=c.rgb;\n }\n #endif\n else if(tx>0.&&tx<11.){\n  vec3 proj=planeUV(pt,N);\n  vec2 m=proj.xy;\n  if(tx==7.||tx==9.)m=uv;\n  if(tx==6.)m=uv;\n  // 大片重复的课桌面有不同的裁板位置。书页、标语与板书保持原 UV。\n  vec2 tc=m/sc;\n  if(tx==7.)tc+=variationUV;\n  vec3 tex=texture(tiles,vec3(tc,tx)).rgb;\n  base*=mix(vec3(1.),tex*1.992,amount);\n  if(textureSize(tiles,0).z>=21&&quality>.5&&mirrored>=0.&&dist<42.){\n   vec3 mic=texture(tiles,vec3(tc,tx+10.)).rgb-.501961;\n   float f=(1.-smoothstep(8.,41.,dist))*smoothstep(.02,.39,amount);\n   if(effect==1.)f=.58*(1.-smoothstep(4.,20.,dist));\n   vec2 slope=mic.rg*f*1.415;\n   if(tx==7.)slope*=1.45;\n   N=grainNormal(N,dFdx(pt),dFdy(pt),dFdx(tc),dFdy(tc),slope);\n   nv=max(.003,dot(N,V));\n   ref=reflect(-V,N);\n   rough=clamp(rough+mic.b*1.15*f,.104,.97);\n   nl=clamp(dot(N,sun),0.,1.);\n  }\n  if(tx==7.){\n   float variation0=hashP(floor(variationUV*31.));\n   base*=mix(vec3(.982,.946,.895),vec3(1.008,1.008,1.027),variation0);\n   rough=clamp(rough+.093*(variation0-.45),.174,.92);\n   specularExtra=.034;\n  }\n  if(tx==10.)base*=1.-.159*seam(m/vec2(.624,.343),.013);\n  if(tx==8.)base*=1.-.179*seam(m/vec2(5.441,5.436),.0045);\n  if(tx==3.)base*=mix(.943,1.067,texture(tiles,vec3(m*.0231,tx)).g);\n  if(tx==4.){\n   vec2 meadow=mat2(.845,.535,-.535,.845)*m;\n   float deep=texture(tiles,vec3(meadow*.00325,4.)).g-.5;\n   float edge=texture(tiles,vec3(m*.0107,4.)).g-.5;\n   float damp=clamp(2.21*deep+1.62*edge,-.21,.184);\n   base*=1.+damp*vec3(1.08,.86,.595);\n   base+=vec3(.008,.006,.004)*smoothstep(.04,.14,damp);\n  }\n  if(effect==1.){\n   vec2 ss=m/(proj.z<.51?.797:.462);\n   float line=seam(ss,.0038);\n   vec2 f=floor(ss);\n   base*=1.-.207*line-.026*hashP(f);\n   rough+=.13*line;\n   glazeTile=1.-line*.8;\n   specularExtra=.069*glazeTile;\n  }\n  if(effect==2.)base*=.978+.016*sin(uv.y*180.);\n  if(effect==3.)base*=.944+.09*texture(tiles,vec3(uv*.54,2.)).g;\n }\n if(effect==10.&&abs(N.z)<.25){\n  vec2 v=uv/vec2(3.075,3.);\n  vec2 f=abs(fract(v)-.5);\n  vec2 m=(1.-smoothstep(vec2(.255,.26)-fwidth(v)*.514,vec2(.255,.26)+fwidth(v)*.514,f));\n  float b=m.x*m.y;\n  float band=seam(vec2(v.x/42.+.61,v.y),.025);\n  vec3 win=vec3(.203,.252,.289)*(.488+hashP(floor(v)+floor(pt.xy*.011))*.499);\n  base=mix(base*(.99-.139*band),win,b);\n }\n if(water){\n  vec2 uv0=pt.xy*.061;\n  float s=sin(uv0.x*53.+time*1.5+sin(uv0.y*41.))+sin(uv0.y*92.-time*1.317);\n  vec2 b=texture(tiles,vec3(uv0+time*.0031,3.)).rg;\n  N=normalize(vec3((b-.492)*.283+vec2(.012*s,.021*s),1.));\n  ref=reflect(-V,N);nv=max(.003,dot(N,V));\n }\n if(extra.x==1.&&pt.z>.018&&pt.z<.04){\n  vec2 a=pt.xy;\n  if(a.x>190.)a+=vec2(-530.,15.);\n  vec2 tc=(a+vec2(350.,85.))/vec2(280.,256.);\n  float v=texture(paintMap,tc).r;\n  float cov=smoothstep(.037,.85,v);\n  base=mix(base,vec3(.967,.971,.924),clamp(v*1.08+(cov-v)*.41,0.,1.));\n }\n base*=variation.rgb;\n base=base*base;\n float occ=clamp(variation.a,.197,1.);\n float indoor=clamp(obj.r,0.,1.);\n // 即使是和主体合批的内廊铺面，仍取所在楼层的室内照度，避免背光处泛蓝。\n if(effect==1.&&obj.w>.1)indoor=max(indoor,.847);\n float lamps=clamp(obj.g,0.,1.);\n float diff=sd(pt,macroNormal,clamp(dot(macroNormal,sun),0.,1.));\n float fres=pow(1.-clamp(nv,0.,1.),4.32);\n float against=max(dot(-V,sun),.0);\n float lightH=clamp(.54+.46*N.z,0.,1.);\n vec3 diffuseLight=mix(vec3(.114,.094,.081),vec3(.338,.435,.621),lightH)*(.76+.24*clamp(N.y*.57+N.x*.43+.73,0.,1.));\n vec3 warm=mix(vec3(1.01,.903,.738),vec3(1.423,.468,.154),dusk);\n float outdoorTint=1.-dusk*.78;\n diffuseLight*=mix(vec3(1.),vec3(.361,.444,.713),dusk);\n vec3 sunlight=warm*mix(1.665,.958,dusk)*(1.-weather*.66);\n // 基于窗光、天光、可操作灯具及实际前后墙距离的室内照明\n float roomLamp=lamps;\n if(bound.x<bound.y&&abs(pt.z-spot.z)<1.99){\n  vec2 dp=pt.xy-spot.xy;\n  vec2 local=abs(vec2(dot(spotEx.xy,dp),dot(vec2(-spotEx.y,spotEx.x),dp)));\n  bool belongs=spotEx.z>0.?all(lessThan(local,spotEx.zw)):(pt.x>bound.x&&pt.x<bound.y&&pt.y>bound.z&&pt.y<bound.w);\n  if(belongs){indoor=1.;roomLamp=spot.w;}\n }\n float lowZ=pt.z-obj.z;\n float ao=1.;\n if(indoor>.001){\n  float L=clamp(1.-max(0.,lowZ-2.22)*.345,0.,1.);\n  vec3 ambient=mix(vec3(.136,.115,.101),vec3(.239,.259,.327),lightH)*outdoorTint;\n  vec3 ceilLight=vec3(.261,.262,.247)*(.676+.324*lightH)*roomLamp;\n  diffuseLight=mix(diffuseLight,ambient+ceilLight,indoor);\n  ao=mix(.832,1.,smoothstep(.017,.382,lowZ)+max(0.,N.z)*.85);\n  ao=min(ao,1.);\n }\n // 光照场按楼层寻址。在墙边从实际可见面内侧取值，近物保留几何和贴图的接触遮挡。\n if(probeStep>0.&&indoor>.01&&obj.w>.1&&!water&&!glaze){\n  float valid;\n  vec4 v=fieldAt(pt+N*vec3(.215,.215,.238),int(obj.w+.5),valid);\n  float visibility=.315+.759*v.r;\n  float day=v.g*(.664+.768*v.g);\n  float bounce=v.b*(.438+.606*v.b);\n  vec3 skylight=vec3(.392,.562,.828)*day+vec3(.061,.069,.094);\n  vec3 inter=skylight*outdoorTint*(.831+.169*lightH);\n  inter+=bounce*warm*(1.-weather*.583)*(.844-.458*dusk);\n  inter+=vec3(.479,.469,.438)*(.125+v.a*.887)*roomLamp*(.724+.276*lightH);\n  float f=valid*min(1.,indoor*1.254);\n  diffuseLight=mix(diffuseLight,inter*visibility,f);\n  ao=mix(ao,1.,f*.815);\n }else if(probeStep>0.&&pt.z<2.6&&!water&&!glaze){\n  float valid;\n  vec4 v=fieldAt(pt+N*.167,0,valid);\n  float f=(1.-smoothstep(.071,2.48,pt.z))*valid;\n  diffuseLight*=mix(vec3(1.),(vec3(.246,.236,.278)+v.r*.317+v.g*v.g*vec3(.479,.485,.478)),f);\n  ao*=mix(1.,.754+.246*v.r,f);\n }\n // 薄叶近似透射，背光方向保留一层绿色\n if(leaf){\n  diffuseLight*=1.143;\n  nl=.26+abs(dot(N,sun))*.605;\n  sunlight*=mix(.89,1.39,pow(against,3.));\n  occ*=mix(.806,1.03,clamp((pt.z-.71)*.229,0.,1.));\n }\n float L=max(.0,dot(N,normalize(sun+V)));\n float sh=pow(L,max(4.,2./(rough*rough*rough+.004)-2.));\n float fi=(.039+.69*metal)*(.133+.867*pow(1.-rough,1.2));\n vec3 radiance=base*(diffuseLight+sunlight*nl*diff)*occ*ao;\n if(quality>.5&&glazeTile>.01&&macroNormal.z>.83&&dist<25.&&abs(lowZ)<.06&&obj.w>.1)\n  radiance+=corridorSheen(pt,ref,roomLamp,outdoorTint,glazeTile*occ)*(.647+.406*fres)*(1.-smoothstep(17.,25.,dist));\n radiance+=sunlight*(sh*(.049+metal*.44)*(1.78-rough))*diff*nl;\n vec3 haze=mix(vec3(.694,.8,.97),vec3(.581,.338,.33),dusk);\n if(kind==3.&&emit>0.)radiance+=base*emit;\n if(kind==5.)radiance=base*(emit*(.018+.982*roomLamp)+.253);\n if(kind==9.)radiance+=base*(.063+2.4*dusk);\n if(glaze||water||kind==8.){\n  vec3 r=enviro(ref,glaze?1.737:2.1);\n  r*=mix(vec3(.566,.686,.822),vec3(1.),smoothstep(-.29,.38,ref.z));\n  if(mirrored>.5&&(water||glaze||kind==8.)){\n   vec4 reflected=planar(water?vec3(0.,0.,1.):N,N,pt,water);\n   r=mix(r,reflected.rgb,reflected.a);\n  }\n  if(effect==9.)r*=.055;\n  float refl=.174+fres*.73;\n  if(glaze){\n   // 背光看向窗外，透光占主要部分。逆向看室内，室内相对曝光降低并反射周边天空\n   float back=smoothstep(.0,.26,dot(nor,V));\n   float outdoorPane=1.-smoothstep(.02,.78,indoor);\n   float mirror=smoothstep(3.1,24.,dist);\n   float exterior=(effect==7.?0.:outdoorPane)*max(mirror*.868,back);\n   float ground=smoothstep(-.26,.21,ref.z);\n   float lineNoise=.958+.042*cos(uv.x*5.+uv.y*.23);\n   float reflectivity=mix(.012,.039,ground)+.061*fres;\n   vec3 envTint=mix(vec3(.433,.547,.539),vec3(.54,.69,.951),ground);\n   vec3 tint=mix(vec3(.085,.147,.176),base,vec3(.42,.363,.351));\n   vec3 outside=tint*(.021+.05*ground)*(1.-.86*dusk)+r*envTint*reflectivity;\n   vec3 through=mix(base*.193,r*.39,.13+fres*.39);\n   radiance=mix(through,outside*lineNoise,exterior);\n   radiance+=sunlight*sh*diff*.262;\n   alpha=mix(clamp(alpha*.601+fres*.286,.043,.54),.339+mirror*.587+.12*alpha+.128*fres,exterior);\n   alpha=clamp(alpha,.038,.958);\n  }else if(water){\n   radiance=mix(base*.47,r,(koi?.241:.24)+.741*fres);\n   if(koi)alpha=clamp(.474+.61*fres,.46,.968);\n   radiance+=sunlight*pow(max(dot(sun,ref),0.),363.)*.94;\n  }else if(effect==11.){\n   float vign=clamp(.931+.058*sin(3.2*uv.x+.1)*cos(2.6*uv.y-.4),.83,1.);\n   vec3 behind=base*mix(.119,.193,smoothstep(.06,.256,ref.z))*(1.-dusk*.72);\n   vec3 film=mix(vec3(.076,.165,.205),vec3(.099,.201,.304),smoothstep(-.07,.25,ref.z));\n   radiance=(behind+r*film*(.733+fres*.565))*.751*vign;\n   radiance+=sunlight*sh*diff*.478;\n  }else radiance=mix(radiance*.46,r*(.251+base*.616),clamp(.362+fres*.43,0.,1.));\n }else if(metal>.22||specularExtra>.01||tx==9.){\n  vec3 env=enviro(ref,rough*5.+1.);\n  radiance+=env*((fi+specularExtra)*mix(.316,1.,fres))*(1.-indoor*.682);\n  if(indoor>.1){\n   float gloss=smoothstep(.02,.61,1.-rough);\n   vec3 H=normalize(vec3(.036,-.276,.92)+V);\n   float lobe=pow(max(.0,dot(N,H)),max(7.,2./max(.001,rough*rough*rough)));\n   radiance+=vec3(.054,.052,.049)*lobe*roomLamp*gloss*indoor;\n  }\n }\n float pathDist=min(1550.,dist)+max(0.,dist-1550.)*.107;\n float f=1.-exp(-pathDist*(.000265+weather*.000788));\n radiance=mix(radiance,haze,clamp(f*f*.759+f*.364,.0,.862));\n#ifdef MOVIE\n pixel=vec4(radiance,alpha);\n gbuf=vec4(N,dist);\n#else\n pixel=vec4(viewColor(radiance),alpha);\n#endif\n}\n","world.vert":"layout(location=0) in vec3 inPos;\nlayout(location=1) in uvec4 inN;\nlayout(location=2) in vec2 inUV;\nlayout(location=3) in vec4 inTint;\nlayout(location=4) in vec4 inTr;\nlayout(location=5) in vec4 inScale;\nlayout(location=6) in vec4 inParams;\nuniform mat4 VP;\nuniform vec3 cam;\nuniform sampler2D lut;\nuniform float time;\nuniform float autumn;\nuniform vec4 netHit;\nout vec3 pt;\nout vec3 nor;\nout vec2 uv;\nout vec4 variation;\nflat out vec4 surf;\nflat out vec4 opt;\nflat out vec4 pbr;\nflat out vec4 extra;\nflat out vec4 obj;\nflat out vec2 variationUV;\nvoid main(){\n vec3 ss=inScale.xyz;\n vec2 r=vec2(cos(inTr.w),sin(inTr.w));\n mat2 T=mat2(r,vec2(-r.y,r.x));\n vec3 p=inPos*ss;\n p.xy=T*p.xy;\n p+=inTr.xyz;\n int slot=int(inN.w);\n vec3 n=vec3(inN.xyz);\n n=(n-256.*step(vec3(128.),n))*.007874016;\n n/=max(abs(ss),vec3(.001));\n n.xy=T*n.xy;\n nor=normalize(n);\n uv=inUV;\n obj=inParams;\n variationUV=fract(inTr.xy*vec2(.83727,.70824)+inTr.z*vec2(.4358,.9262));\n variation=inTint*vec4(inScale.www,1.);\n surf=texelFetch(lut,ivec2(slot,0),0);\n opt=texelFetch(lut,ivec2(slot,1),0);\n pbr=texelFetch(lut,ivec2(slot,2),0);\n extra=texelFetch(lut,ivec2(slot,3),0);\n #ifndef MOVIE\n // 远景窗只有一个共用网格。保留实测开口、颜色、扇数和横档，减轻窄边闪烁。\n if(inParams.x>1.5){\n  surf=texelFetch(lut,ivec2(int(inScale.w)-1,0),0);\n  variation=texelFetch(lut,ivec2(int(inScale.y)-1,0),0);\n  opt.a=11.;extra=vec4(0.);\n  pt=p;gl_Position=VP*vec4(p,1.);return;\n }\n #endif\n // 局部摆动只作用在植物尖端及独立悬挂旗帜\n if(pbr.a==6.){\n  float phase=inScale.x*33.1+inScale.w*17.;\n  float tail=1.-smoothstep(-.285,.058,inPos.x);\n  p.xy+=T*vec2(.009*sin(time*2.3+phase),(.007+.044*tail)*sin(inPos.x*10.+time*7.5+phase));\n }\n if(opt.a==6.){\n  float f=clamp(inPos.z*.15,0.,1.);\n  p.xy+=f*vec2(.046,.029)*sin(time*2.14+p.x*.385+p.y*.217+p.z*1.845);\n }\n if(opt.a==7. && opt.x==15. && (inParams.z>1.5||inPos.z>8.)){\n  p.y+=.104*sin(6.*inUV.x-time*4.)*inUV.x;\n  p.z+=.056*sin(10.11*inUV.x-time*4.)*inUV.x;\n }\n if(netHit.w>0. && p.z<netHit.z-.018&&p.z>netHit.z-.425){\n  vec2 off=p.xy-netHit.xy;\n  if(dot(off,off)<.0605){\n   float t=netHit.w,dep=smoothstep(.0,.411,netHit.z-p.z);\n   float swing=sin(t*18.74)*exp(-5.3*t);\n   float bulge=exp(-136.*(netHit.z-p.z-3.64*t)*(netHit.z-p.z-3.64*t));\n   p.xy+=dep*(off*(bulge*.277+.142*swing)+vec2(-.061,.041)*swing);\n   p.z-=dep*.146*swing;\n  }\n }\n pt=p;\n gl_Position=VP*vec4(p,1.);\n // 高空使用同一枝叶俯投的轮廓，地面视点隐藏顶层切口\n if(opt.a==6.&&opt.x==12.&&inUV.y<.7498&&abs(n.z)>.995){\n  vec3 dc=cam-inTr.xyz;\n  if(abs(dc.z)<.656*length(dc.xy))gl_Position=vec4(0.,0.,2.,1.);\n }\n // 线漆与大面积平面在远景的深度差通常小于 1 个量化步长。\n if(p.z>.02683&&p.z<.0543&&inParams.z==0.){\n  gl_Position.z-=gl_Position.w*(.00000054+clamp((p.z-.027)*52.,0.,1.)*.00000047);\n }\n if(extra.x==2.&&p.z>.0269&&p.z<.0461&&(p.x< -74.&&p.x> -344.&&p.y> -71.&&p.y<111.||p.x>190.&&p.x<285.&&p.y>115.&&p.y<142.)){\n  gl_Position=vec4(0.,0.,2.,1.);\n }\n // 远景贴字独立于背板的深度值，在深度精度变差时仍保留刻度与校名\n if(opt.a==3.){\n  float w=gl_Position.w;\n  gl_Position.z-=min(.000000197*w,.000064);\n }\n}\n","carp.vert":"layout(location=0) in vec3 rest;\nlayout(location=1) in vec3 normal0;\nlayout(location=2) in vec3 part;\nuniform mat4 VP;\nuniform vec4 seat;\nuniform vec4 motion;\nuniform vec3 view0;\nout vec3 vRest;\nout vec3 vPart;\nout vec3 vEye;\nout vec3 vNormal;\nout float depth;\nvoid main(){\n float a=motion.x,t=motion.y,pulse=motion.z,dive=motion.w;\n float w=22.36*t-6.48*rest.x;\n float lean=(.074+.175*pulse)*sin(w-.44)+.045*cos(17.52*t);\n float pull=smoothstep(-.024,.286,-rest.x);\n float swing=(.195+.337*pulse)*sin(w)*pull;\n float flap=part.z==3.?(.44+.17*pulse)*sin(21.*t+part.y*1.34)*part.x:0.;\n float roll=lean+flap*sign(rest.y);\n mat3 tilt=mat3(1,0,0,0,cos(roll),sin(roll),0,-sin(roll),cos(roll));\n mat3 twist=mat3(cos(swing),sin(swing),0,-sin(swing),cos(swing),0,0,0,1);\n mat3 pitch=mat3(cos(dive),0,sin(dive),0,1,0,-sin(dive),0,cos(dive));\n mat3 move=mat3(cos(a),sin(a),0,-sin(a),cos(a),0,0,0,1)*pitch;\n vec3 bend=vec3(-.098,0.,.007);\n vec3 body=move*(twist*(tilt*rest-bend)+bend);\n vec3 pos=seat.xyz+seat.w*body;\n depth=pos.z;\n vRest=rest;\n vPart=part;\n vEye=view0-pos;\n vNormal=move*twist*tilt*normal0;\n gl_Position=VP*vec4(pos,1.);\n}\n","carp.frag":"in vec3 vRest;\nin vec3 vPart;\nin vec3 vEye;\nin vec3 vNormal;\nin float depth;\nuniform float kind;\nuniform vec4 light;\nlayout(location=0)out vec4 pixel;\nfloat oval(vec2 p,vec2 k){\n return 1.-smoothstep(.84,1.,length(p/k));\n}\nvoid main(){\n vec3 eye=normalize(vEye),n=normalize(vNormal);\n if(dot(n,eye)<0.)n=-n;\n float z=vRest.z,x=vRest.x,y=vRest.y,u=vPart.x,v=vPart.y,part=vPart.z;\n vec3 white=vec3(.991,.922,.783),red=vec3(.933,.212,.071),gold=vec3(1.,.611,.142);\n vec3 coat=kind>1.5?white:kind>.5?gold:red;\n vec3 secondary=kind>1.5?red:kind>.5?vec3(1.,.826,.367):white;\n vec3 albedo=coat;\n if(part<.5){\n  float wave=.0033*sin(124.*x+312.*y)+.0019*sin(285.*x-150.*y);\n  vec2 p=vec2(x+wave,y+.006*cos(40.*x));\n  float ink=oval(p-vec2(.070,.003),vec2(.046,.042));\n  ink=max(ink,oval(p-vec2(-.024,-.038),vec2(.043,.025)));\n  ink=max(ink,oval(p-vec2(-.114,.004),vec2(.029,.016)));\n  ink*=smoothstep(-.008,.014,z);\n  albedo=mix(coat,secondary,ink);\n  float ventral=1.-smoothstep(-.05,-.011,z);\n  albedo=mix(albedo,white,ventral*(kind<.5?.49:.34));\n  vec2 tile=vec2(83.*x,v*15.);\n  float band=floor(tile.y);\n  vec2 cell=vec2(fract(tile.x+.5*mod(band,2.)),fract(tile.y)-.5);\n  float arc=cell.x-.11-.92*cell.y*cell.y;\n  float fade=smoothstep(.0025,.012,.012-fwidth(x))*smoothstep(.16,.27,u)*(1.-smoothstep(.8,.9,u));\n  albedo*=1.+fade*(.084*cos(6.283*arc)-.106*exp(-120.*arc*arc));\n  float gills=abs(x-.089+.009*sin(z*82.));\n  albedo*=1.-.23*(1.-smoothstep(.0001,.0035,gills))*smoothstep(.013,.032,abs(y));\n }else if(part<3.5){\n  float comb=part>1.5&&part<2.5?u:v;\n  float end=part>1.5&&part<2.5?v:u;\n  float ribs=.48+.52*sin(79.*comb+3.*end);\n  albedo=mix(coat,white,(.118+.154*ribs+.284*smoothstep(.65,1.,end)));\n  albedo=mix(albedo,red,.174);\n }else if(part<4.5)albedo=vec3(.97,.714,.288);\n else if(part<5.5)albedo=vec3(.046,.042,.056);\n else if(part<6.5)albedo=vec3(1.);\n else albedo=mix(coat,vec3(.77,.233,.116),.61);\n vec3 key=normalize(light.xyz+vec3(.16,.07,.36));\n float lam=max(0.,dot(n,key));\n float wet=pow(max(0.,dot(n,normalize(eye+key))),39.);\n float rim=pow(max(0.,1.-max(0.,dot(eye,n))),3.);\n vec3 color=albedo*(.724+.083*n.z+.263*lam)+vec3(.99,.978,.87)*wet*.224+rim*vec3(.097,.129,.183);\n float water=1.-smoothstep(-.304,-.273,depth);\n color*=mix(vec3(1.),vec3(.89,.954,.927),water);\n color*=mix(vec3(1.),vec3(.674,.533,.526),light.w);\n pixel=vec4(color,1.);\n}\n"};window.JLNativeMaps=null;window.JLPages=[12202328,["version",11,12],["materials",25,35470],["textures",35482,35713],["meshes",35723,506527,[142810,249893,357460,464532,506526]],["nodes",506536,6648213,[608537,713375,818040,921936,1026301,1133316,1240341,1347360,1454364,1561383,1668430,1775495,1882534,1989556,2096573,2203638,2310674,2417707,2524767,2631372,2738326,2845224,2952270,3059316,3166327,3270668,3375026,3482076,3589102,3696155,3803198,3910223,4017312,4124378,4231423,4338497,4445547,4552608,4659619,4766682,4873751,4980763,5087826,5194876,5301938,5409005,5516101,5623153,5730189,5837216,5944290,6051297,6158313,6265342,6372371,6479451,6586480,6648212]],["coll",6648221,8528484,[6720729,6796003,6869391,6945098,7017248,7089797,7162283,7236010,7310920,7385656,7461923,7546405,7630316,7715639,7794247,7871736,7949342,8029675,8114764,8201241,8287786,8373278,8460100,8528483]],["decks",8528493,8687235,[8598282,8668845,8687234]],["actions",8687246,11216748,[8794425,8901449,9008507,9115522,9222591,9329601,9436696,9543717,9650759,9757781,9864890,9971958,10079037,10186105,10293152,10400178,10507242,10614309,10721334,10828391,10935479,11042537,11149668,11216747]],["spots",11216757,11246758],["starts",11246768,11247411],["rooms",11247420,11490984,[11354424,11461623,11490983]],["light",11490993,11490995],["stairs",11491005,11526680],["links",11526689,11535401],["no",11535407,11535409],["demo",11535417,11535660],["meta",11535668,12175649],["sun",12175656,12175673],["buildings",12175686,12186863],["chunks",12186873,12202327]];window.JLMaskSize=[2048,2048]
+window.JLShaders={"cine.frag":"//COMMON\nin vec2 tex;\nuniform sampler2D linearHDR;\nuniform sampler2D geometry;\nuniform mat3 basis;\nuniform vec2 inverse;\nuniform float farfield;\nuniform float samplePhase;\nuniform float weight;\nout vec4 pixel;\nvec3 positionOf(vec2 at,float d){return normalize(basis*vec3(at*2.-1.,1.))*d;}\nvoid main(){\n vec3 a=texture(linearHDR,tex).rgb;\n vec4 g=texture(geometry,tex);\n float d=g.w;\n float h=dot(a,vec3(.22,.7,.08));\n vec3 ao=vec3(1.);\n if(d>0.02 && d<391.&&length(g.xyz)>.46){\n  vec3 n=normalize(g.xyz),p=positionOf(tex,d);\n  float occ=0.,ct=0.;\n  float rnd=hashP(floor(tex/inverse))+samplePhase;\n  vec2 rot=vec2(cos(rnd*2.*PI),sin(rnd*2.*PI));\n  float span=clamp(.315+d*.0158,.315,4.3);\n  float rmax=clamp(span/max(.0001,d*length(basis[1])*2.),2.3*inverse.y,.144);\n  vec3 back=vec3(.0);\n#if LEVEL < 1\n  const int NT=8;\n#elif LEVEL < 2\n  const int NT=11;\n#elif LEVEL < 3\n  const int NT=17;\n#else\n  const int NT=24;\n#endif\n  for(int i=0;i<NT;i++){\n   float r=(float(i)+.617)/float(NT);\n   vec2 v=tex+rot*vec2(inverse.x/inverse.y,1.)*(r*rmax*r+1.13*inverse.y);\n   float z=textureLod(geometry,v,0.).w;\n   vec3 q=positionOf(v,z);\n   vec3 u=q-p;\n   float ulen=max(.001,length(u));\n   float delta=dot(n,u)/ulen;\n   float w=1.-smoothstep(span*.31,span,ulen);\n   float o=clamp(delta-.043-(.0018+.00029*d)/ulen,0.,1.)*w;\n   occ+=o;\n#if LEVEL >= 2\n   vec4 color=textureLod(linearHDR,v,0.);\n   back+=o*min(color.rgb,vec3(2.7));\n#endif\n   ct+=1.;\n   rot=mat2(-.737368878,.675490294,-.675490294,-.737368878)*rot;\n  }\n  float factor=1.-smoothstep(169.,394.,d);\n  ao*=1.-factor*min(.655,3.417*occ/ct);\n  a*=ao;\n  a+=back*factor*min(vec3(.411),vec3(.136)+a*.644)/ct;\n }\n float corner=dot(tex-.5,tex-.5);\n a*=1.-corner*(.184+.27*corner);\n pixel=vec4(min(vec3(16.),max(vec3(0.),a*exposure))*weight,weight);\n}\n\n","common.glsl":"const float PI=3.14159265359;\nuniform vec3 cam;\nuniform float time;\nuniform float dusk;\nuniform vec3 sun;\nuniform sampler2D sky;\nuniform float exposure;\nuniform float weather;\nvec3 enviro(vec3 d,float lod){\n vec2 tc=vec2(atan(d.y,d.x)*.159154943+.7582,asin(clamp(d.z,-.99999,.99999))*.318309886+.5);\n vec3 s=textureLod(sky,tc,lod).rgb;\n vec3 a=s*s;\n a=vec3(.019)+a*vec3(.798,1.098,1.482)*1.306;\n float luma=dot(a,vec3(.26,.66,.08));\n a=mix(a,vec3(luma)*vec3(.986,1.,1.06),smoothstep(.556,.873,luma)*.39);\n a+=vec3(.135,.108,.089)*(1.-smoothstep(.0,.16,abs(d.z)));\n float g=max(0.,dot(sun,d));\n a+=vec3(1.,.946,.838)*(.29*pow(g,9.)+.46*pow(g,44.)+1.42*pow(g,588.)+3.6*smoothstep(.99989,.99998,g));\n vec3 evening=mix(vec3(1.57,.553,.239),vec3(.103,.181,.368),smoothstep(-.04,.276,d.z));\n evening*=vec3(.39,.45,.52)+s*.63;\n evening+=vec3(1.3,.49,.208)*(1.565*pow(g,34.)+2.84*pow(g,512.));\n return mix(a,evening,dusk);\n}\nvec3 viewColor(vec3 rgb){\n vec3 x=max(rgb*exposure,vec3(0.));\n // 中间调线性过渡，高光肩部保留层次\n vec3 a=(x*(1.873*x+.196)+.000615)/(x*(1.768*x+.697)+.256);\n a=pow(clamp(a,0.,1.),vec3(.47));\n float y=dot(a,vec3(.222,.694,.084));\n return clamp(mix(vec3(y),a,1.113),0.,1.);\n}\nfloat hashP(vec2 p){\n vec3 p3=fract(p.xyx*.1031);\n p3+=dot(p3,p3.yzx+33.33);\n return fract((p3.x+p3.y)*p3.z);\n}\n","depth.frag":"in vec2 uv;\nflat in float kind;\nflat in float tx;\nuniform sampler2D leafMap;\nvoid main(){\n if(kind==3.||kind==10.||tx==14.)discard;\n if(kind==6.&&texture(leafMap,uv).a<.5)discard;\n}\n","depth.vert":"layout(location=0) in vec3 inPos;\nlayout(location=1) in uvec4 inN;\nlayout(location=2) in vec2 inUV;\nlayout(location=4) in vec4 inTr;\nlayout(location=5) in vec4 inScale;\nuniform mat4 VP;\nuniform sampler2D lut;\nout vec2 uv;\nflat out float kind;\nflat out float tx;\nvoid main(){\n vec2 r=vec2(cos(inTr.w),sin(inTr.w));\n mat2 T=mat2(r,vec2(-r.y,r.x));\n vec3 p=inPos*inScale.xyz;\n p.xy=T*p.xy;\n p+=inTr.xyz;\n vec4 m=texelFetch(lut,ivec2(int(inN.w),1),0);\n kind=m.a; tx=m.x;\n uv=inUV;\n gl_Position=VP*vec4(p,1.);\n}\n","drops.frag":"in vec2 pos;\nin vec4 art;\nlayout(location=0)out vec4 pixel;\nvoid main(){\n if(art.w<.0){\n  float r=length(pos);\n  pixel=vec4(art.rgb*(.876+.26*pos.y),.993*(1.-smoothstep(.63,1.,r)));\n }else{\n  vec2 p=vec2(abs(pos.x)-.21,pos.y);\n  float w=exp(-dot(pos*pos,vec2(4.6,5.9)));\n  float tap=exp(-dot(p*p,vec2(24.,12.)));\n  pixel=vec4(.026,.039,.054,art.w*(.6*tap+.79*w)*smoothstep(.0,.22,1.-max(abs(pos.x),abs(pos.y))));\n }\n}\n","drops.vert":"layout(location=0)in vec4 item;\nlayout(location=1)in vec4 style;\nuniform mat4 VP;\nuniform vec3 right0;\nuniform vec3 up0;\nout vec2 pos;\nout vec4 art;\nvoid main(){\n vec2 p=vec2(gl_VertexID%2,gl_VertexID/2)*2.-1.;\n vec3 t;\n if(style.w<.0)t=(right0*p.x+up0*p.y)*item.w;\n else{\n  vec2 y=style.xy;\n  t=vec3((y*p.y+vec2(-y.y,y.x)*p.x*style.z)*item.w,.0);\n }\n gl_Position=VP*vec4(t+item.xyz,1.);\n art=style;\n pos=p;\n}\n","finish.frag":"//COMMON\nin vec2 tex;\nuniform sampler2D accum;\nuniform sampler2D geometry;\nuniform sampler2D desktop;\nuniform vec2 inverse;\nuniform float sampleCount;\nuniform float stock;\nuniform float lineframe;\nuniform float opacity;\nuniform float bloom;\nuniform float grain;\nuniform float barrel;\nuniform float edgeMix;\nuniform float white;\nuniform vec3 tint;\nout vec4 pixel;\nfloat luma(vec3 a){return dot(a,vec3(.213,.716,.071));}\nvec3 develop(vec3 rgb){\n // 中性灰点与亮部的软肩。对偏色高光使用同一亮度相关系数。\n vec3 c=max(vec3(0.),rgb*tint);\n float m=luma(c);\n vec3 v=(c*(1.769*c+.213)+.00073)/(c*(1.761*c+.682)+.285);\n float y=(m*(1.769*m+.213)+.00073)/(m*(1.761*m+.682)+.285);\n float sat=mix(1.024,.827,smoothstep(.48,2.46,m));\n v=mix(vec3(y),v,sat);\n v=mix(v,vec3(min(1.,y)),.226*smoothstep(.6,1.,y));\n v=pow(clamp(v,0.,1.),vec3(.469));\n vec3 u=v*(1.041-.049*v);\n u+=vec3(.003,.008,.019)*(1.-y)*(1.-y)+vec3(.009,.001,-.017)*y*(1.-y);\n return clamp(u,0.,1.);\n}\nfloat border(vec2 st,vec4 mid,vec3 al){\n vec4 n=texture(geometry,st);\n float x=abs(n.w-mid.w)/max(.002,mid.w);\n float a=smoothstep(.083,.65,length(n.xyz-mid.xyz));\n float j=length(textureLod(accum,st,0.).rgb-al);\n return max(max(.91*a,smoothstep(.015,.055,x)),.744*smoothstep(.129,.23,j));\n}\nvoid main(){\n vec2 u=tex-.5;\n vec2 uv=u*(1.-barrel*(.74-dot(u,u)))+.5;\n vec3 a=textureLod(accum,uv,0.).rgb;\n vec3 x=textureLod(accum,uv+vec2(inverse.x,0.),0.).rgb;\n vec3 y=textureLod(accum,uv+vec2(0.,inverse.y),0.).rgb;\n vec3 z=textureLod(accum,uv-vec2(inverse.x,0.),0.).rgb;\n vec3 w=textureLod(accum,uv-vec2(0.,inverse.y),0.).rgb;\n vec3 lo=(x+y+z+w)*.25;\n vec3 high=a-lo;\n float diff=length(high);\n float edge=smoothstep(.076,.533,diff);\n float contrast=edgeMix*mix(.158,.064,edge);\n vec3 q=max(vec3(.0),a+contrast*clamp(high,vec3(-.136),vec3(.235)));\n if(sampleCount<1.9)q=mix(q,lo,.308*edge);\n vec3 near=textureLod(accum,uv,1.65).rgb;\n vec3 ave=textureLod(accum,uv,3.43).rgb;\n vec3 far=textureLod(accum,uv,5.07).rgb;\n vec3 wide=textureLod(accum,uv,6.75).rgb;\n vec3 diffusion=near*.22+ave*.38+far*.243+wide*.157;\n vec3 glare=max(diffusion-.644,vec3(.0));\n vec3 hdr=mix(q,diffusion,bloom*.036)+bloom*(glare*.093+wide*.013);\n vec3 rgb=develop(hdr);\n if(lineframe>0.){\n  vec4 mid=texture(geometry,uv);\n  float ed=0.;\n  for(int i=0;i<4;i++){\n   vec2 delta=vec2(float((i&1)*2-1),float((i>>1)*2-1))*vec2(.651,.711)*inverse;\n   ed+=border(uv+delta,mid,a);\n  }\n  float f=clamp(ed*.369,0.,1.);\n  float d=clamp(1.-smoothstep(58.,239.,mid.w),.094,1.);\n  vec3 sheet=vec3(.955,.96,.979);\n  vec3 ink=mix(vec3(.135,.157,.213),vec3(.28,.117,.477),smoothstep(.1,.9,tex.x));\n  float sweep=1.-smoothstep(.0,.133,abs(lineframe-.63*tex.x-.211*(1.-tex.y)-.074));\n  ink=mix(ink,vec3(.419,.293,.86),sweep);\n  float seen=smoothstep(-.144,.017,lineframe-.515*tex.x-.205*(1.-tex.y));\n  sheet-=.051*d*(1.-min(1.,luma(a)));\n  sheet=mix(sheet,ink,f*d);\n  float real=smoothstep(.0,.423,lineframe-.729-.261*tex.x-.19*(1.-tex.y));\n  rgb=mix(mix(vec3(.994),sheet,seen),rgb,real);\n  if(opacity>0.)rgb=mix(rgb,textureLod(desktop,tex,0.).rgb,opacity);\n }\n float s=(hashP(gl_FragCoord.xy+fract(time*vec2(.853,3.711))*8192.)-.5);\n rgb+=grain*s*mix(.61,1.,smoothstep(.09,.34,luma(rgb)));\n pixel=vec4(mix(clamp(rgb,0.,1.),vec3(.018,.023,.033),stock),1.);\n}\n","grade.frag":"// 输出分辨率下的边缘平滑。只在有亮度落差的位置付出斜向采样代价。\n// 保留近处校名、制服字样和黑板线条。接触暗部统计使用同一份不透明深度。\nin vec2 tex;\nuniform sampler2D scene;\nuniform sampler2D depthBuf;\nuniform vec2 invSize;\nuniform vec2 zf;\nuniform float quality;\nout vec4 pixel;\nfloat depth(vec2 p){\n float z=texture(depthBuf,p).r;\n return zf.x/(1.-z*(1.-zf.x/zf.y));\n}\nfloat Y(vec3 a){return dot(a,vec3(.258,.63,.112));}\nvec3 coverage(vec3 a,vec3 l,vec3 r,vec3 b,vec3 t){\n float m=Y(a),L=Y(l),R=Y(r),B=Y(b),T=Y(t);\n float hi=max(m,max(max(L,R),max(B,T)));\n float lo=min(m,min(min(L,R),min(B,T)));\n vec3 avg=.25*(l+r+b+t);\n float range=hi-lo;\n // 色差低的地方适量保留木纹和布纹，不在深浅交界画亮边。\n vec3 fine=clamp((a-avg)*.213,vec3(-.019),vec3(.019));\n if(range<max(.042,hi*.101))return a+fine;\n vec2 gradient=vec2(T-B,L-R);\n float magnitude=max(abs(gradient.x),abs(gradient.y));\n float iso=smoothstep(.19,.59,magnitude/max(.001,range));\n vec2 d=invSize*gradient/max(.037,magnitude);\n vec3 along=(texture(scene,tex+.629*d).rgb+texture(scene,tex-.629*d).rgb)*.5;\n vec3 slow=(texture(scene,tex+1.445*d).rgb+texture(scene,tex-1.445*d).rgb)*.5;\n float k=1.-smoothstep(.08,.48,abs(Y(slow)-m)/max(.02,range));\n vec3 filterC=mix(along,slow,.317*k);\n float edge=smoothstep(.053,.34,range);\n float jag=smoothstep(.088,.419,abs(m-Y(avg))/range);\n float mixW=.284*edge*mix(.54,1.,jag);\n vec3 coarse=mix(a,avg,mixW);\n return mix(coarse,mix(a,filterC,(.451+.369*jag)*edge),iso);\n}\nvoid main(){\n vec3 a=texture(scene,tex).rgb;\n vec2 X=vec2(invSize.x,0.),V=vec2(0.,invSize.y);\n vec3 l=texture(scene,tex-X).rgb,r=texture(scene,tex+X).rgb;\n vec3 b=texture(scene,tex-V).rgb,t=texture(scene,tex+V).rgb;\n vec3 outC=coverage(a,l,r,b,t);\n float z=depth(tex);\n float f=0.;\n if(z<82.&&quality>.55){\n  float rad=clamp((.175/invSize.y)/z,2.33,23.);\n  vec2 sh=vec2(.83,.56);\n  int count=quality>1.5?6:3;\n  for(int i=0;i<6;i++){\n   if(i>=count)break;\n   float stepLen=quality>1.5?.133+.152*float(i):.169+.336*float(i);\n   vec2 delta=sh*stepLen*rad*invSize;\n   float p=depth(tex+delta);\n   float q=depth(tex-delta);\n   float a1=z-min(p,q);\n   float edge=clamp((2.*z-p-q)*.75/max(a1,.0001),0.,1.);\n   float s=max(.004,z*.0016);\n   f+=smoothstep(s*.39,s*2.76,a1)*(1.-smoothstep(s*31.+.049,s*77.+.23,a1))*(.282+.718*edge);\n   sh=mat2(-.7374,.6755,-.6755,-.7374)*sh;\n  }\n  f*=quality>1.5?.042:.071;\n }\n outC*=1.-min(.217,f);\n vec2 tc=tex*(1.-tex.yx);\n float vig=tc.x*tc.y*16.;\n outC*=.939+.061*smoothstep(0.,.96,vig);\n outC=outC*vec3(1.01,1.003,.988)+vec3(.003,.004,.007);\n pixel=vec4(outC,1.);\n}\n","ink.frag":"in vec2 tex;\nuniform sampler2D board;\nuniform float dusk;\nout vec4 pixel;\nvoid main(){\n vec4 a=texture(board,tex);\n if(a.a<.026)discard;\n pixel=vec4(a.rgb*(1.-dusk*.32),a.a*.926);\n}\n","ink.vert":"layout(location=0) in vec3 inPos;\nlayout(location=1) in vec2 inUV;\nuniform mat4 VP;\nout vec2 tex;\nvoid main(){\n tex=inUV;gl_Position=VP*vec4(inPos,1.);\n}\n","mate.frag":"in vec3 rest;\nin vec3 world_normal;\nin vec3 eye_direction;\nin vec4 dye;\nin vec2 coord;\nin float facingCloth;\nuniform float likeness;\nuniform vec2 portrait_info;\nuniform vec4 face;\nuniform float dusk;\nuniform float indoors;\nuniform vec3 bird_color;\nuniform vec3 key_light;\nuniform sampler2D print_map;\nlayout(location=0)out vec4 pixel;\n// 奶蛙的表皮与脸共用材质。基础形取自三视图，闭眼与开口取录屏的前俯、后仰帧。\n// 正面 +X，+Y 是角色的左侧，所有坐标单位都是米。\nfloat f_ink(float d,float aa){\n\treturn 1.-smoothstep(-aa,aa,d);\n}\nvec3 frog_light(vec3 dye,vec3 p,vec3 n,vec3 l,vec3 v,float dusk0,float room,float blocked,float occlusion){\n\tfloat ln=dot(l,n);\n\tfloat vn=clamp(dot(v,n),0.,1.);\n\tfloat sky=clamp(.51+.49*n.z,0.,1.);\n\tfloat diffuse=clamp((ln+.51)/1.51,0.,1.);\n\tfloat warm=clamp(.5+.5*ln,0.,1.);\n\tfloat facing=pow(1.-vn,3.);\n\tfloat soft=pow(max(.0,dot(normalize(v+l),n)),14.);\n\tfloat upward=clamp(.51+.49*reflect(-v,n).z,0.,1.);\n\tfloat shadow=clamp(blocked,.0,1.);\n\t// 罩在漫射层上的微暖反弹。球馆灯与日光的色温、边缘反射各自保留。\n\tvec3 ambient=mix(vec3(.451,.362,.295),vec3(.797,.852,.978),sky);\n\tvec3 key=mix(vec3(1.,.982,.918),vec3(.928,.838,.738),room);\n\tkey*=mix(vec3(1.),vec3(1.075,.629,.356),dusk0);\n\tambient*=mix(vec3(1.),vec3(.623,.633,.681),dusk0);\n\tambient*=1.-.081*room;\n\tvec3 hue=dye;\n\t// 近景用连续方程复原腹斑，消除跨过稀疏三角形的锯齿。\n\tfloat z=(p.z-1.016)/(p.z>1.016?.377:.214);\n\tfloat h=p.y/.402;\n\tfloat body=(1.-smoothstep(.926,1.098,z*z+h*h))*smoothstep(.35,.624,dye.b);\n\tfloat front=smoothstep(.01,.142,p.x)*(1.-smoothstep(.336,.39,abs(p.y)));\n\tvec3 yellow=mix(vec3(.935,.694,.294),vec3(1.,.918,.417),smoothstep(.36,1.816,p.z));\n\tvec3 belly=mix(yellow,vec3(1.,.946,.854),body);\n\tfloat ventral=smoothstep(.58,.763,p.z)*(1.-smoothstep(1.392,1.493,p.z))*front;\n\thue=mix(hue,belly,.769*ventral);\n\tfloat foot=.766+.234*smoothstep(.017,.214,p.z);\n\tfloat ao=foot*(1.-1.038*occlusion);\n\tvec3 light=ambient*(.714+.125*warm)+key*(.62*diffuse)*mix(.453,1.,shadow);\n\tvec3 radiance=hue*hue*light*ao;\n\tradiance+=vec3(.08,.058,.027)*diffuse*diffuse*mix(.264,1.,shadow)*ao;\n\tradiance+=key*soft*(.065+.018*room)*(.32+.68*shadow);\n\tradiance+=vec3(.098,.13,.179)*upward*(.1+.9*facing);\n\tradiance+=vec3(.097,.046,.013)*max(0.,-ln)*(.13+.87*facing);\n\tradiance+=vec3(.05,.025,.001)*(.9-.63*sky)*ao*smoothstep(.38,.693,p.z);\n\t// 高光柔和滚降，同时给眼窝、手指间留明暗。\n\tvec3 x=max(vec3(.0),radiance);\n\treturn clamp(sqrt(x*1.182/(1.+.293*x))*.992,vec3(.003),vec3(1.));\n}\nvec3 frog_color(vec3 base,vec3 bindpos,vec4 mood,float sunset,float room){\n\tfloat h=abs(bindpos.y);\n\tfloat pz=bindpos.z;\n\tfloat px=clamp(max(fwidth(bindpos.y),fwidth(pz))*.571,.00031,.027);\n\tvec3 light=mix(vec3(1.),vec3(.924,.742,.634),sunset)*mix(1.,.937,room);\n\tvec3 c=base;\n\tif(bindpos.x<.016||pz<1.438||pz>1.916)return c;\n\tfloat sleepy=clamp(-mood.w,0.,1.);\n\tfloat blink=smoothstep(.062,.975,mood.y);\n\tfloat laugh=smoothstep(.317,.944,mood.x);\n\t// 眼心距约 83 像素，外缘宽约 32 像素。仅保留眼球表面的弱窗光。\n\tfloat yy=pz-1.8004;\n\tfloat xx=h-.11665+.198*yy;\n\tfloat angle=mix(.011,-.009,sleepy);\n\tfloat arch=angle*(1.-pow(clamp(abs(xx)/.04,0.,1.),2.))-.002;\n\tfloat height=max(.00062,.0517*(1.-blink));\n\tvec2 uv=vec2(xx/.044,(yy-arch*blink)/height);\n\tfloat radius=length(uv);\n\tfloat aa=clamp(px/max(.004,height),.006,1.73);\n\tfloat mask=f_ink(radius-1.,aa)*(1.-smoothstep(.772,.966,blink));\n\tfloat cap=smoothstep(-.923,.886,uv.y-.26*uv.x);\n\tvec3 iris=mix(vec3(.368,.532,.225),vec3(.62,.797,.402),cap);\n\tiris*=.73+.27*f_ink(radius-.921,max(aa,.106));\n\tfloat pupil=length((uv+vec2(.039,.067))*vec2(1.,.973));\n\tiris=mix(iris,vec3(.018,.025,.009),f_ink(pupil-.536,aa));\n\tvec2 gl=vec2(bindpos.y<0.?-uv.x:uv.x,uv.y);\n\tfloat shine=length((gl-vec2(.241,.211))*vec2(.94,1.34));\n\tiris+=vec3(.314,.362,.391)*exp(-shine*shine*118.)*(1.-smoothstep(.078,.356,aa));\n\tiris+=vec3(.086,.102,.139)*exp(-shine*shine*9.)+.051*cap*cap;\n\tfloat ao=1.-smoothstep(.961,1.23+aa,radius);\n\tc*=1.-.166*ao*(1.-blink);\n\tc=mix(c,iris*mix(vec3(1.),light,.72),mask);\n\tfloat line=length(vec2(max(abs(xx)-.037,0.),yy-arch));\n\tfloat eyelid=exp(-line*line/.000468)*smoothstep(.171,.931,blink);\n\tc=mix(c,c*vec3(.916,.81,.69),eyelid);\n\tc=mix(c,vec3(.189,.164,.048)*light,f_ink(line-.0048,px)*smoothstep(.65,.974,blink));\n\t// 原貌嘴线约 3 像素弧高。下巴随表情目标下沉，齿缘贴合嘴角。\n\tfloat w=.082+.036*laugh;\n\tfloat x=h/w;\n\tfloat u=min(x,1.);\n\tfloat q=max(.0,1.-u*u);\n\tfloat lip=1.6968+.0087*u*u+(.001-.009*q)*laugh;\n\tfloat gap=.151*laugh*pow(q,.655);\n\tfloat md=length(vec2(max(h-w,0.),pz-lip+gap*.5))-.5*gap;\n\tfloat width=.0005+.0031*pow(q,.67);\n\tfloat soft=q*(1.-laugh);\n\tfloat shade=(pz-lip-.0005)/.0066;\n\tfloat bright=(pz-lip+.0066)/.0066;\n\tc=mix(c,vec3(1.,.894,.517)*light,.326*exp(-bright*bright)*soft);\n\tc=mix(c,vec3(.51,.254,.041)*light,.36*exp(-shade*shade)*soft);\n\tc*=1.-.234*exp(-md*md/.000148)*laugh;\n\tfloat ink=f_ink(md-width,max(px,.0016));\n\tif(px>.0046&&laugh<.001)ink*=clamp(.0065/px,.22,1.);\n\tfloat depth=clamp((lip-pz)/max(gap,.0001),0.,1.);\n\tvec3 mouth=mix(vec3(.203,.086,.018),mix(vec3(.047,.021,.019),vec3(.157,.067,.062),depth*depth),laugh);\n\tfloat teeth=smoothstep(.371,.872,laugh);\n\tfloat rise=lip-pz;\n\tfloat ftop=gap*.159+.0011*cos(23.*u);\n\tfloat top=f_ink(rise-ftop,px)*smoothstep(.0001,.0041+px,rise)*smoothstep(.0,.049,gap);\n\tfloat low=f_ink(gap-rise-.164*gap,px)*smoothstep(.001,.006+px,gap-rise);\n\tlow*=1.-smoothstep(.645,.833,u);\n\tfloat tongue=smoothstep(.619,.873,depth-.16*u*u)*f_ink(u-.65,max(.091,aa*.4));\n\tmouth=mix(mouth,vec3(.466,.177,.168),tongue*teeth);\n\tmouth=mix(mouth,mix(vec3(.632,.566,.463),vec3(.996,.955,.813),q),teeth*max(top,low*.825));\n\tc=mix(c,mouth*light,ink);\n\treturn c;\n}\n\n// 校友眼球的局部坐标以毫米标定，左右眼上方由眼睑投下一层浅影。\nvec3 eye_studio(vec2 uv,vec3 rest,vec3 n,vec3 v,vec3 l,float eve,float room,float blink){\n vec2 p=uv-vec2(.499,.502);\n float aa=clamp(max(fwidth(uv.x),fwidth(uv.y))*.523,.001,.28);\n float d=length(p);\n float r=clamp(d/.18,.0,1.);\n float a=atan(p.y,p.x+.00001);\n vec3 sclera=vec3(.838,.786,.725);\n float haze=clamp(.663+.306*dot(l,n)+.125*n.z,.29,1.);\n vec3 c=sclera*haze;\n float iris=f_ink(d-.18,aa);\n float filaments=(.067*sin(a*41.+sin(a*11.))+.041*sin(a*71.+r*3.))*(1.-smoothstep(.016,.05,aa));\n vec3 chestnut=mix(vec3(.121,.076,.052),vec3(.334,.197,.112),.6-.38*sin(a)+filaments);\n vec3 center=mix(vec3(.076,.045,.027),chestnut,1.-smoothstep(.746,1.001,r));\n center=mix(center,vec3(.025,.019,.02),f_ink(d-.091,aa));\n c=mix(c,center,iris);\n c*=.726+.274*(1.-smoothstep(-.036,.171,p.y+.21*blink));\n c*=1.-.222*smoothstep(.223,.54,abs(p.x));\n vec2 u=vec2((rest.y<0.?-1.:1.)*p.x,p.y);\n float glint=length((u-vec2(.039,.014))*vec2(.89,1.37));\n float reflection=.934*f_ink(glint-.028,aa)+.218*exp(-glint*glint/.0033);\n reflection*=1.-smoothstep(.047,.099,aa);\n c+=vec3(.874,.954,1.)*(reflection+.058*max(.0,dot(l,n))*(1.-r));\n c=mix(c,c*vec3(.814,.696,.591),eve)*mix(1.,.878,room);\n return c;\n}\n\nfloat jlsq(float v){return v*v;}\nfloat pupil_noise(vec2 p){\n vec3 h=fract(p.xyx*vec3(.1423,.1231,.1307));\n h+=dot(h,h.yzx+21.813);\n return fract((h.x+h.y)*h.z);\n}\n// 服装近景的同一张脸。校友的五官按合成人体绑定空间着色。\nvec3 student_skin(vec3 tint,vec3 p,vec3 n,vec3 v,vec3 l,float night,float room,float shade,float wink,float happy){\n float is_head=smoothstep(1.629,1.72,p.z);\n float mask=smoothstep(.044,.08,p.x)*is_head;\n float scale=max(.00017,fwidth(p.z)*.571);\n float y=abs(p.y),z=p.z;\n vec3 skin=tint;\n float eye_d=y-.033;\n float cheek=exp(-jlsq((z-1.783)/.026)-jlsq((y-.049)/.025));\n float temple=smoothstep(.045,.085,y)*(1.-smoothstep(1.78,1.83,z));\n float reddening=mask*cheek+.584*temple*is_head;\n skin*=mix(vec3(1.),vec3(1.007,.939,.955),reddening);\n float shadow_eye=exp(-eye_d*eye_d/.00048-(z-1.817)*(z-1.817)/.000139)*mask;\n float forehead=smoothstep(1.815,1.873,z-.012*sin(95.*p.y))*(1.-.12*n.z);\n float jaw=1.-smoothstep(1.677,1.712,z);\n float occlusion=1.-.105*shadow_eye-.31*forehead-.231*jaw*smoothstep(1.567,1.67,z);\n float rim=max(.0,dot(n,l));\n float sky=clamp(n.z*.52+.48,0.,1.);\n float diffuse=clamp((dot(n,l)+.378)/1.378,.0,1.);\n vec3 warm=mix(vec3(1.06,.943,.85),vec3(.961,.872,.821),room);\n vec3 side=mix(vec3(.36,.286,.281),vec3(.647,.718,.862),sky);\n side*=mix(vec3(1.),vec3(.45,.497,.647),night);\n warm*=mix(vec3(1.),vec3(1.081,.571,.327),night);\n float gloss=pow(max(.0,dot(normalize(v+l),n)),27.);\n float edge=pow(1.-clamp(dot(v,n),.0,1.),3.7);\n float fleck=pupil_noise(floor(vec2(p.y*2430.+p.x*847.,p.z*2657.)));\n skin*=1.+(fleck-.5)*.051*(1.-smoothstep(.00025,.00116,scale));\n vec3 energy=skin*skin*(.829*side+warm*diffuse*.811*mix(.259,1.,shade))*occlusion;\n energy+=warm*.047*gloss*(.41+.59*shade);\n energy+=vec3(.055,.059,.073)*edge*(.36+.64*sky)+vec3(.162,.02,.01)*max(.0,-dot(l,n))*edge;\n vec3 c=sqrt(max(vec3(.001),energy*1.167/(1.+energy*.364)));\n if(mask>.01){\n  float u=clamp((y-.011)/.049,0.,1.);\n  float raised=sin(.865*3.141593*u);\n  float base=1.824+.0039*raised-.0027*u*u+.0027*happy+.0013*(p.y<.0?u:1.-u);\n  float hairs=sin((y-.41*(z-base)) * 6319.+sin(y*359.))*(1.-smoothstep(.00019,.00061,scale));\n  float width=(.0033+.00069*raised)*(1.-.787*pow(u,2.94))*(1.+.098*hairs);\n  float brow=smoothstep(.009,.016,y)*(1.-smoothstep(.054,.062,y))*f_ink(abs(z-base)-width,.00128+scale);\n  float arch=exp(-.5*jlsq((z-base)/.006))*smoothstep(.007,.016,y)*(1.-smoothstep(.049,.066,y));\n  c*=1.-.136*arch*mask;\n  vec3 ink=vec3(.103,.069,.06)*(.956+.2*hairs+.103*rim);\n  c=mix(c,ink,.87*brow*mask);\n  float d=abs(eye_d)/.016;\n  float h=1.808+.00416*(1.-d*d)+.095*eye_d-.0069*wink;\n  float fold=f_ink(abs(z-h)-.00079,.00051+scale)*(1.-smoothstep(.76,1.139,d));\n  c=mix(c,ink,.542*fold*mask);\n  c*=1.-.13*exp(-jlsq((z-h-.0032)/.00129))*mask*(1.-smoothstep(.74,1.21,d))*(1.-wink);\n }\n return clamp(c,.001,1.);\n}\nvec3 student_hair(vec3 base,vec2 uv,vec3 n,vec3 v,vec3 l,float night,float room,float shade){\n float x=fract(uv.x),y=uv.y,k=floor(uv.x);\n float a=x+.046*sin(3.7*y+.77*k)+.015*cos(y*4.62+1.37*k);\n float f=fwidth(uv.x);\n float ripple=(1.-smoothstep(.042,.218,f))*(.059*sin(42.*a+3.*k)+.104*cos(21.3*a+k));\n ripple+=.139*sin(134.*a+2.91*k)*(1.-smoothstep(.014,.047,f));\n float nL=max(.0,dot(l,n)),t=clamp(.41+.59*n.z,0.,1.);\n float gloss=pow(max(.0,dot(v,reflect(-l,n))),5.);\n float edge=pow(1.-clamp(dot(v,n),0.,1.),3.);\n vec3 c=base*(.571+.361*nL+.393*t)*(1.+ripple);\n c+=vec3(.106,.108,.125)*(.28+.72*shade)*(gloss+.39*t*t)*(.73+.27*sin(12.*a+k));\n c+=vec3(.085,.107,.157)*edge*(.16+.84*t);\n return c*mix(vec3(1.),vec3(.829,.659,.544),night)*mix(1.,.944,room);\n}\n\n// 校服和鸽羽，实时相机和试衣镜共用。输入和返回值采用 sRGB。\nvec3 finish_cloth(vec3 src,vec3 n,vec3 eyevec,vec3 lightdir,vec3 vbind,float tag,vec4 outfit,float day_end,float shelter,vec4 delight,vec3 plumage,vec2 coord01){\n\tvec3 v=normalize(eyevec);\n\tvec3 l=normalize(lightdir);\n\tn=normalize(n);\n\tif(dot(n,v)<-.021&&tag!=8.)n=-n;\n\tfloat facing=max(.0,dot(n,v));\n\tfloat edge=pow(1.-min(1.,facing),3.2);\n\tfloat up=clamp(.5+n.z*.5,0.,1.);\n\tif(tag==1.)return student_skin(src,vbind,n,v,l,day_end,shelter,1.,delight.y,delight.x);\n\tif(tag==4.)return student_hair(src,vec2(coord01.x,1.-coord01.y),n,v,l,day_end,shelter,1.);\n\tif(tag==14.)return eye_studio(vec2(coord01.x,1.-coord01.y),vbind,n,v,l,day_end,shelter,delight.y);\n\tbool bird=tag>=15.;\n\tbool frog=tag==8.;\n\tbool eye=tag==9.||tag==10.||tag==19.;\n\tbool fabric=tag==2.||tag==5.||tag==7.;\n\tbool skin=tag==1.;\n\tvec3 c=src;\n\tif(tag==7.)c=mix(src,outfit.rgb,outfit.a);\n\tif(frog){\n\t\tvec3 surface=frog_light(src,vbind,n,l,v,day_end,shelter,1.,.0);\n\t\treturn frog_color(surface,vbind,delight,day_end,shelter);\n\t}\n\t\n\tif(fabric){\n\t\tfloat px=length(fwidth(vbind));\n\t\tvec2 t=vec2(vbind.y*383.+vbind.x*325.,(vbind.z+.13*vbind.y)*364.);\n\t\tfloat weave=sin(t.x*6.283)*cos(t.y*6.283);\n\t\tc*=1.+weave*.062*(1.-smoothstep(.00051,.0021,px));\n\t}\n\tif(bird){\n\t\tif(tag==16.){\n\t\t\tvec3 pearl=mix(vec3(.594,.346,.647),vec3(.138,.727,.56),smoothstep(.034,.675,facing+.29*n.z-.115*n.x));\n\t\t\tc=mix(c,mix(pearl*.51,pearl,.684),plumage.x*.629);\n\t\t}\n\t\tif(tag==17.)c=mix(c,c*plumage.y,.749);\n\t\tif(tag<18.)c=mix(c,vec3(.985,.943,.873)*(.445+.653*c.r),plumage.z);\n\t}\n\tfloat k=dot(l,n);\n\tfloat wrap=frog?.292:(skin?.154:.119);\n\tfloat diffuse=clamp((k+wrap)/(1.+wrap),.0,1.);\n\tif(frog||bird)diffuse=.44*diffuse+.37*smoothstep(-.126,.15,k)+.19*smoothstep(.39,.924,k);\n\tvec3 ambient=mix(vec3(.307,.266,.266),vec3(.59,.665,.796),up);\n\tvec3 direct=mix(vec3(1.066,.962,.796),vec3(1.27,.686,.346),day_end);\n\tdirect*=mix(1.,.445,shelter);\n\tambient*=mix(vec3(1.),vec3(.53,.586,.736),day_end);\n\tfloat occ=1.;\n\tif(!bird){\n\t\tocc*=.694+.306*smoothstep(.024,.38,vbind.z);\n\t\tif(tag==7.)occ*=1.-.16*smoothstep(1.335,1.496,vbind.z);\n\t\tif(frog)occ*=.79+.21*smoothstep(1.472,1.667,vbind.z);\n\t}\n\tvec3 h=normalize(v+l);\n\tfloat spec=pow(max(.0,dot(n,h)),eye?114.:(fabric?21.:(frog?33.:38.)));\n\tfloat intensity=eye?.32:(frog?.048:(skin?.034:(fabric?.009:.019)));\n\tvec3 rgb=c*c*(ambient+direct*diffuse)*occ;\n\trgb+=direct*intensity*spec;\n\trgb+=edge*(mix(vec3(.152,.181,.237),vec3(.44,.394,.305),up))*(eye?.118:(fabric?.113:.294))*(1.-.46*day_end);\n\tif(eye){\n\t\trgb+=vec3(.066,.102,.113)*smoothstep(.36,.96,reflect(-v,n).z);\n\t}\n\tif(frog||skin)rgb+=vec3(.062,.016,.007)*edge*max(.0,-dot(l,v));\n\tvec3 result=sqrt(max(vec3(.00004),rgb*1.131/(1.+.407*rgb)));\n\t\n\treturn clamp(result,vec3(.0),vec3(1.));\n}\n\nvoid main(){\n float tag=floor(dye.a*255.+.5);\n vec4 patch0=texture(print_map,likeness==2.?vec2(.390625,0.)+coord*.609375:coord);\n if(likeness==1.)patch0.a*=facingCloth;\n vec3 col=finish_cloth(dye.rgb,world_normal,eye_direction,key_light,rest,floor(dye.a*255.+.5),patch0,dusk,indoors,face,bird_color,coord);\n if(likeness>.5&&(tag==1.||tag==14.)&&rest.z>1.661&&rest.x>.016){\n  // 原正面头部取样坐标系，以瞳孔间距及双眼高度对齐。绕到耳后渐隐。\n  // 两套头型的瞳距分别为 65.06 与 61.16 mm，越过面颊后自然过渡。\n  float aperture=portrait_info.x;\n  float sharp=portrait_info.y;\n  vec2 metric=vec2(rest.y*aperture,1.80835-rest.z);\n  // 第二套头型的鼻底和唇缝距眼轴更近，使用分段的纵向收缩，避免叠出第二道嘴。\n  float compactHead=smoothstep(1.01,1.05,aperture);\n  float jaw=smoothstep(.011,.062,metric.y);\n  float yMap=metric.y*(1.+compactHead*(.092+.125*jaw)*smoothstep(-.009,.028,metric.y));\n  vec2 mapUV=vec2(.5,.4)+vec2(metric.x,yMap)/vec2(.17134,.23725);\n  vec4 front=texture(print_map,(vec2(8.)+clamp(mapUV,vec2(.004),vec2(.996))*376.)/1024.);\n  float w=front.a*smoothstep(.026,.071,rest.x)*(1.-smoothstep(.052,.079,abs(rest.y)));\n  vec3 n=normalize(world_normal),v=normalize(eye_direction),l=normalize(key_light);\n  if(dot(n,v)<0.)n=-n;\n  float key=clamp(.27+.73*dot(n,l),0.,1.);\n  vec3 light=vec3(.834,.86,.915)*(.958+.075*n.z)+vec3(.254,.223,.175)*mix(key,.47,indoors);\n  light*=mix(vec3(1.),vec3(.88,.784,.787),dusk);\n  vec3 clean=min(vec3(1.),front.rgb*light);\n  // 保留原有虹膜、眼球高光、唇缝和眨眼。照片细节不足时让三维表面承担更多的光照。\n  vec2 dEye=vec2(abs(metric.x)-.03253,metric.y);\n  float eyeZone=1.-smoothstep(.009,.024,length(dEye*vec2(.705,1.29)));\n  float lid=1.-smoothstep(.12,.83,face.y);\n  float colorMix=mix(.627,.92,sharp);\n  colorMix*=mix(1.,.52+.33*sharp,eyeZone)*(1.-eyeZone*(1.-lid));\n  if(tag==14.)colorMix=lid*mix(.105,.35,sharp);\n  // 照片中的刘海不会在模型的发际线下再出现一层。\n  float edge=smoothstep(1.672,1.713,rest.z)*(1.-smoothstep(.008,.025,-metric.y));\n  float centerBrow=1.-smoothstep(.010,.022,abs(metric.x));\n  edge*=1.-.98*centerBrow*smoothstep(.005,.014,-metric.y);\n  col=mix(col,clean,colorMix*w*edge);\n }\n pixel=vec4(col,1.);\n}\n","mate.vert":"layout(location=0)in vec3 vertex0;\nlayout(location=1)in vec3 normal0;\nlayout(location=2)in vec4 tint;\nlayout(location=3)in vec4 joints;\nlayout(location=4)in vec2 st;\nlayout(location=5)in vec4 delta;\nuniform mat4 VP;\nuniform vec3 cam;\nuniform vec4 bones[78];\nuniform vec4 face;\nuniform vec4 place;\nuniform vec2 angle;\nout vec3 rest;\nout vec3 world_normal;\nout vec3 eye_direction;\nout vec4 dye;\nout vec2 coord;\nuniform float likeness;\nout float facingCloth;\n// 奶蛙的弧形截面目标。权重在短袖、秋装、原貌三套网格间共用。\nvec3 round_face_vec(vec3 p,vec2 lip,float tag,float mouthex,float wink){\n if(abs(tag-8.)>.35)return vec3(0.);\n float a=p.z>1.748?wink:mouthex;\n return vec3(lip.x,.053*p.y*clamp(-lip.x*16.,0.,1.),lip.y)*a;\n}\nvec3 round_target(vec3 pos,vec4 goal,vec3 lip,float breath){\n float t=smoothstep(.652,.866,pos.z)*(1.-smoothstep(1.068,1.48,pos.z))*smoothstep(-.036,.33,pos.x);\n vec3 a=vec3(goal.x+.029*breath*t+lip.z,pos.y*(1.+.041*breath*t)+lip.y,goal.y-lip.x);\n // 下巴回收时，略向左肩偏头。嘴和眼在弯腰的三分之四视角仍然可见。\n float nod=-.529*smoothstep(1.405,1.725,pos.z)*smoothstep(-.243,.064,pos.x);\n vec2 q=a.xz-vec2(.654,1.24);\n a.xz=vec2(.654,1.24)+vec2(q.x*cos(nod)+q.y*sin(nod),q.y*cos(nod)-q.x*sin(nod));\n float turn=.556*smoothstep(1.382,1.777,pos.z)*smoothstep(-.365,-.061,pos.x);\n float c=cos(turn),s=sin(turn);\n float z=a.z-1.244;\n return vec3(a.x,c*a.y-s*z,1.244+s*a.y+c*z);\n}\nvec3 round_normal(vec3 n,float turn,float h){\n float nod=turn-.361*smoothstep(1.405,1.733,h);\n float s=sin(nod),c=cos(nod);\n float z=c*n.z-s*n.x;\n float tilt=.423*smoothstep(1.382,1.777,h);\n return vec3(c*n.x+s*n.z,cos(tilt)*n.y-sin(tilt)*z,sin(tilt)*n.y+cos(tilt)*z);\n}\n\nvoid main(){\n int i=int(joints.x+.1),j=int(joints.y+.1);\n vec4 x=mix(bones[3*i],bones[3*j],joints.z);\n vec4 y=mix(bones[3*i+1],bones[3*j+1],joints.z);\n vec4 z=mix(bones[3*i+2],bones[3*j+2],joints.z);\n float part=floor(tint.a*255.+.5);\n rest=vertex0;\n float mouth=part==8.?smoothstep(.32,.93,face.x):face.x;\n\tvec3 lip=joints.w>=4.?round_face_vec(vertex0,vec2(st.x,1.-st.y),part,mouth,face.y):delta.xyz*(joints.w>1.5?face.y:mouth);\n facingCloth=1.;\n if(likeness==1.&&part==7.){\n  lip=vec3(0.);facingCloth=delta.x;\n }\n vec3 p=vertex0+lip;\n if(part==13.&&face.w<.0){\n  float u=2.*st.x-1.;\n  p+=vec3(.011,.0085*sign(p.y),-.025)*(1.-u*u)*(-face.w);\n }else if(joints.w>1.5&&joints.w<3.5&&face.w<.0)p.x+=.024*face.w;\n if(i<=1){\n  float amt=smoothstep(.66,.978,p.z)*(1.-smoothstep(1.07,1.44,p.z))*smoothstep(.04,.34,p.x);\n  p.xy*=1.+.022*face.z*amt;\n }\n vec4 q=vec4(p,1.);\n vec3 body=vec3(dot(x,q),dot(y,q),dot(z,q));\n vec3 n=vec3(dot(x.xyz,normal0),dot(y.xyz,normal0),dot(z.xyz,normal0));\n if(joints.w>=4.&&face.w>1.){\n  float f=clamp(face.w-1.,0.,1.)*(joints.w-4.);\n  vec4 tar=vec4(round_target(vertex0,vec4(delta.xyz,joints.w),lip,face.z),1.);\n  vec3 bend_n=round_normal(normal0,delta.z,vertex0.z);\n  body=mix(body,vec3(dot(bones[0],tar),dot(bones[1],tar),dot(bones[2],tar)),f);\n  n=mix(n,vec3(dot(bones[0].xyz,bend_n),dot(bones[1].xyz,bend_n),dot(bones[2].xyz,bend_n)),f);\n }\n if((i==10||i==13)&&j==i+1){\n  float shrink=clamp(1.-length(n),0.,.83);\n  body+=n*(part==8.?.061:.047)*shrink/max(.225,1.-shrink);\n }\n mat2 xy=mat2(angle,vec2(-angle.y,angle.x));\n vec3 pt=place.xyz+vec3(xy*body.xy,body.z)*place.w;\n world_normal=vec3(xy*n.xy,n.z);\n eye_direction=cam-pt;\n dye=tint;\n coord=st;\n gl_Position=VP*vec4(pt,1.);\n}\n","ripples.frag":"in float alpha;\nin float pearl;\nuniform float dusk;\nout vec4 color;\nvoid main(){\n color=vec4(mix(vec3(.57,.89,.86),vec3(.98,.99,.967),pearl)*(1.-.35*dusk),alpha);\n}\n","ripples.vert":"layout(location=0) in vec4 splash;\nuniform mat4 VP;\nuniform float swell;\nout float alpha;\nout float pearl;\nvec2 turn(float a){return vec2(cos(a),sin(a));}\nvoid main(){\n int j=gl_VertexID/6,corner=gl_VertexID%6;\n int c=corner==3?0:corner>3?corner-2:corner;\n float rim=(c==2||c==3)?1.:0.;\n float u=(c==1||c==2)?1.:0.;\n float t=splash.z,gain=abs(splash.w);\n vec3 pt=vec3(splash.xy,splash.w<0.?-.307:-.273);\n if(splash.w< -1.99){\n  // 两道碎白浪沿肩后展开。方向取实际速度，u 和 rim 分别为沿程与横向。\n  float side=j<62?-1.:1.;\n  float q=(mod(float(j),62.)+u)/62.;\n  float strength=-splash.w-2.;\n  float pulse=6.283185*(3.*q-swell*1.82)+side*.67;\n  vec2 dir=turn(splash.z);\n  float band=.046+.032*strength;\n  float wing=.303+q*(.52+.288*strength)+.027*cos(pulse*2.)+.016*sin(31.416*q+side*swell);\n  float back=.159-(.92+.98*strength)*q+.033*sin(pulse);\n  pt.xy+=back*dir+side*(wing+rim*band)*vec2(-dir.y,dir.x);\n  pearl=.72+.235*cos(pulse-.13);\n  alpha=(.49+.24*cos(pulse)+.125*sin(79.*q))*(1.-smoothstep(.13,1.,q))*(1.-.76*rim)*strength;\n }else if(j<112){\n  float second=step(56.,float(j));\n  float d=max(0.,t-second*.158);\n  float a=(float(j)+u)*.11219974;\n  float radius=.043+gain*(.95-.9*exp(-2.49*d));\n  radius+=.015*sin(4.*a+gain)+.009*cos(9.*a+t*3.);\n  pt.xy+=turn(a)*(radius+rim*(splash.w<0.?.031+.019*gain:.013+.012*gain)*(1.-t*.69));\n  alpha=mix(.39,.22,second)*smoothstep(0.,.09,d)*(1.-smoothstep(.18,1.,d))*(1.-.77*rim);\n  pearl=(splash.w<0.?.61:.22)+sin(a*5.)*.179;\n  if(splash.w<0.)alpha*=1.57+.38*sin(13.*a+5.*t);\n }else{\n  float k=float(j-112);\n  float rand=fract(k*.7597+.326);\n  float d=max(0.,t-.064*rand)*(1.871+fract(k*.363));\n  float speed=.129+.34*fract(k*.9917+k*.34);\n  vec2 v=turn(k*2.39996);\n  pt.xy+=v*(.049+.138*rand*gain+speed*gain*d)+.015*(u-.5)*vec2(-v.y,v.x);\n  pt.z+=max(0.,d-d*d)*(.66+.93*fract(k*4.142))*gain+rim*.026*(1.-d);\n  alpha=.75*smoothstep(0.,.06,d)*(1.-smoothstep(.5,1.,d));\n  pearl=1.;\n }\n gl_Position=VP*vec4(pt,1.);\n}\n","screen.vert":"out vec2 tex;\nvoid main(){\n tex=vec2((gl_VertexID<<1)&2,gl_VertexID&2);\n gl_Position=vec4(tex*2.-1.,1.,1.);\n}\n","sky.frag":"//COMMON\nin vec2 tex;\nuniform mat3 basis;\nlayout(location=0) out vec4 pixel;\n#ifdef MOVIE\nlayout(location=1) out vec4 gbuf;\n#endif\nvoid main(){\n vec3 dir=normalize(basis*vec3(tex*2.-1.,1.));\n vec3 color=enviro(dir,0.);\n float haze=exp(-max(dir.z,0.)*11.);\n color=mix(color,mix(vec3(.748,.904,1.215),vec3(1.029,.526,.326),dusk),haze*.648);\n#ifdef MOVIE\n pixel=vec4(color,1.);\n gbuf=vec4(0.,0.,0.,1.e4);\n#else\n pixel=vec4(viewColor(color),1.);\n#endif\n}\n","world.frag":"//COMMON\nin vec3 pt;\nin vec3 nor;\nin vec2 uv;\nin vec4 variation;\nflat in vec4 surf;\nflat in vec4 opt;\nflat in vec4 pbr;\nflat in vec4 extra;\nflat in vec4 obj;\nflat in vec2 variationUV;\nuniform highp sampler2DArray tiles;\nuniform sampler2D atlas;\nuniform sampler2D leafMap;\nuniform sampler2D paintMap;\nuniform sampler2D grassMap;\nuniform sampler2D flagMap;\nuniform highp sampler2DShadow shadowTex;\nuniform highp sampler2DShadow zoneTex;\nuniform mat4 shadowVP;\nuniform mat4 zoneVP;\nuniform vec4 shInfo;\nuniform vec4 spot;\nuniform vec4 spotEx;\nuniform float quality;\nuniform vec4 bound;\nuniform float passGlass;\nuniform float focusDist;\nuniform float mirrored;\nuniform mat4 mirrorVP;\nuniform vec4 mirrorPlane;\nuniform sampler2D reflectMap;\nuniform sampler2D bounceMap;\nuniform sampler2D probeLut;\nuniform float probeStep;\nuniform float diningSlot;\nvec4 fieldAt(vec3 pp,int idx,out float ok){\n vec4 a=texelFetch(probeLut,ivec2(0,idx),0);\n vec4 b=texelFetch(probeLut,ivec2(1,idx),0);\n vec2 uv=(pp.xy-a.xy)*a.z;\n vec2 bd=b.zw-uv-1.;\n float edge=min(min(uv.x,uv.y),min(bd.x,bd.y));\n ok=smoothstep(.0,1.88,edge);\n uv=clamp(uv,vec2(.0),b.zw-vec2(1.))+.5+b.xy;\n if(idx==0)return textureLod(bounceMap,uv*probeStep,0.);\n vec4 h=texelFetch(probeLut,ivec2(2,idx),0);\n float z=pp.z-a.w;\n ok*=1.-smoothstep(h.w+.371,h.w+1.833,z);\n vec3 bracket=clamp((vec3(z)-h.xyz)/(h.yzw-h.xyz),0.,1.);\n float height=bracket.x+bracket.y+bracket.z;\n float left=min(2.,floor(height));\n vec2 lo=vec2(mod(left,2.),floor(left*.5));\n vec2 hi=vec2(1.-lo.x,floor((left+1.)*.5));\n vec4 x=textureLod(bounceMap,(uv+lo*b.zw)*probeStep,0.);\n vec4 y=textureLod(bounceMap,(uv+hi*b.zw)*probeStep,0.);\n return mix(x,y,height-left);\n}\nvec3 undoView(vec3 c){\n#ifdef MOVIE\n return c;\n#else\n // 求解曝光映射的正根，得到同单位的线性反照度\n float y=dot(c,vec3(.222,.694,.084));\n vec3 f=pow(max(vec3(.0),mix(vec3(y),c,.89847)),vec3(2.12766));\n vec3 a=vec3(1.873)-1.768*f;\n vec3 b=vec3(.196)-.697*f;\n vec3 k=vec3(.000615)-.256*f;\n return max(vec3(0.),(sqrt(max(vec3(0.),b*b-4.*a*k))-b)/(2.*a*exposure));\n#endif\n}\nvec4 planar(vec3 normal,vec3 N,vec3 world,bool pool){\n vec4 u=mirrorVP*vec4(world,1.);\n vec2 screen=u.xy/max(u.w,.0001)*.5+.5;\n if(pool){\n  screen.y+=.193*N.y+.0021*sin(3.92*world.x-3.*time);\n  screen.x+=.082*N.x;\n }else{\n  vec2 c=vec2(uv.x*3.076,uv.y*2.717);\n  screen+=vec2(sin(c.x+.321*sin(c.y)),sin(c.y+.458*sin(c.x)))*vec2(.0024,.0031);\n }\n float confidence=1.-smoothstep(.426,.5,max(abs(screen.x-.5),abs(screen.y-.5)));\n confidence*=step(.02,u.w)*step(.975,abs(dot(mirrorPlane.xyz,normal)));\n confidence*=1.-smoothstep(pool?.051:.184,pool?.397:1.38,abs(dot(mirrorPlane.xyz,world)-mirrorPlane.w));\n return vec4(undoView(texture(reflectMap,screen).rgb),confidence);\n}\nlayout(location=0) out vec4 pixel;\n#ifdef MOVIE\nlayout(location=1) out vec4 gbuf;\n#endif\nvec3 planeUV(vec3 p,vec3 n){\n vec3 ax=abs(n);\n if(ax.z>max(ax.x,ax.y))return vec3(p.xy,0.);\n return ax.x>ax.y?vec3(p.yz,1.):vec3(p.xz,2.);\n}\nfloat shadowRead(highp sampler2DShadow tex,vec3 p,float radius,float bias){\n vec3 t=p*.5+.5;\n t.z-=bias;\n#ifdef MOVIE\n vec2 ax=vec2(.79,.43)*radius;\n vec2 ay=vec2(-ax.y,ax.x);\n vec2 bx=vec2(.173,-.521)*radius;\n vec2 by=vec2(-bx.y,bx.x);\n return (texture(tex,t+vec3(ax,0.))+texture(tex,t-vec3(ax,0.))+texture(tex,t+vec3(ay,0.))+texture(tex,t-vec3(ay,0.))+texture(tex,t+vec3(bx,0.))+texture(tex,t-vec3(bx,0.))+texture(tex,t+vec3(by,0.))+texture(tex,t-vec3(by,0.)))*.125;\n#else\n if(quality<1.5)return texture(tex,t);\n vec2 ax=vec2(.442,.231)*radius;\n vec2 ay=vec2(-ax.y,ax.x);\n return .25*(texture(tex,t+vec3(ax,0.))+texture(tex,t-vec3(ax,0.))+texture(tex,t+vec3(ay,0.))+texture(tex,t-vec3(ay,0.)));\n#endif\n}\nfloat sd(vec3 P,vec3 N,float nl){\n float mul=sqrt(max(0.,1.-nl*nl));\n vec3 a=(shadowVP*vec4(P+N*(shInfo.z*(.38+.94*mul)),1.)).xyz;\n float edge=max(abs(a.x),abs(a.y));\n float close=1.;\n if(edge<.998&&a.z<1.&&a.z>-.998){\n  close=shadowRead(shadowTex,a,shInfo.x,.000012+.0027*shInfo.z);\n  if(edge<.87)return close;\n }\n vec3 b=(zoneVP*vec4(P+N*shInfo.w*(.34+.82*mul),1.)).xyz;\n float farShadow=1.;\n if(max(max(abs(b.x),abs(b.y)),abs(b.z))<.999)farShadow=shadowRead(zoneTex,b,shInfo.y,.000052+.00034*shInfo.w);\n return mix(close,farShadow,smoothstep(.87,.998,edge));\n}\n// 使用几何导数建立切向基。墙、桌面和树干分别沿投影、模型 UV 和周向纹理取样。\nvec3 grainNormal(vec3 n,vec3 dp,vec3 dq,vec2 dt,vec2 ds,vec2 slope){\n vec3 a=cross(dq,n),b=cross(n,dp);\n vec3 T=a*dt.x+b*ds.x,B=a*dt.y+b*ds.y;\n float q=inversesqrt(max(max(dot(T,T),dot(B,B)),1.e-18));\n return normalize(n+(T*slope.x+B*slope.y)*q);\n}\nfloat seam(vec2 u,float width){\n vec2 d=abs(fract(u+.5)-.5);\n vec2 w=fwidth(u)*.813;\n vec2 n=1.-smoothstep(vec2(width)-w,vec2(width)+w,d);\n return max(n.x,n.y)*clamp(1.-.93*max(w.x,w.y),0.,1.);\n}\n#ifndef MOVIE\nfloat thinBar(float gap,float width,float pixelFoot){\n float a=max(.00001,.58*pixelFoot);\n return clamp((width+a-gap)*.5/a,0.,min(1.,width/a));\n}\nfloat mullions(vec4 par){\n float n=par.x-1.;\n vec2 bw=par.zw;\n vec2 d=fwidth(uv);\n vec2 span=max(vec2(.0001),1.-bw);\n vec2 u=(uv-.5*bw)/span;\n float y=min(uv.y,1.-uv.y);\n float post=abs(fract(u.x*n+.5)-.5)*span.x/n;\n float w=thinBar(post,bw.x*.56,d.x);\n float z=thinBar(y,bw.y,d.y);\n if(par.y<0.){\n  float r=abs(par.y);\n  z=max(z,thinBar(abs(fract(uv.y*r+.5)-.5)/r,bw.y*.5,d.y));\n }else if(par.y>0.)z=max(z,thinBar(abs(uv.y-par.y),bw.y*.56,d.y));\n return w+(1.-w)*z;\n}\n#endif\n#ifndef MOVIE\nuniform sampler2D inkPage;\nuniform float showTally;\nbool displayBoard(vec3 place,vec3 face,out vec4 col){\n if(showTally<.5)return false;\n vec3 p=place-vec3(-312.175,17.625,7.483);\n if(abs(p.x)>4.67||abs(p.z)>2.29||abs(abs(p.y)-27.847)>.049||abs(face.y)<.97)return false;\n vec2 st=vec2(p.x*sign(p.y)/9.316,p.z/4.53)+.5;\n vec3 base=texture(inkPage,st).rgb;\n col=vec4(base*(1.-.094*abs(st.y-.51))+vec3(.017,.028,.036),1.);\n return true;\n}\n#endif\n// 北廊釉砖，按灯盘和靠窗侧的实际平面位置求反射点。粗糙度只保留朦胧亮斑。\n// 与教学楼三条北廊同一坐标；不增渲染通道也不采集学生照片。\nvec3 corridorSheen(vec3 p,vec3 r,float lamps,float day,float gloss){\n vec3 info=p.y<67.?vec3(-47.,75.,42.):p.y<121.?vec3(-70.,46.,94.):vec3(-81.,43.,148.);\n float fromGlass=info.z-p.y;\n if(p.x<info.x||p.x>info.y||fromGlass<.125||fromGlass>3.286||r.z<.061)return vec3(0.);\n float reach=3.038/r.z;\n vec2 hit=p.xy+r.xy*reach;\n float count=floor((info.y-info.x)/3.88+.5);\n float pitch=(info.y-info.x-1.747)/count;\n float u=abs(fract((hit.x-info.x-.747)/pitch)-.5)*pitch;\n float spread=.127+min(1.3,reach*.017);\n float square=max(u,abs(info.z-1.67-hit.y));\n float cone=1.-smoothstep(.205,.291+spread,square);\n cone*=smoothstep(info.x,info.x+.6,hit.x)*(1.-smoothstep(info.y-.6,info.y,hit.x));\n vec3 color=vec3(.138,.138,.146)*cone*lamps*(1.-smoothstep(7.,23.,reach));\n if(r.y>.002){\n  float d=fromGlass/r.y;\n  float z=r.z*d;\n  float edge=clamp(.061+d*.036,.065,.54);\n  float b=smoothstep(.916-edge,.98+edge,z)*(1.-smoothstep(2.626-edge,2.675+edge,z));\n  float rel=p.x+r.x*d-info.x;\n  float width=rel<43.544?5.443:info.z<67.?4.87133:info.z<121.?4.187:4.65046;\n  float t=abs(fract((rel-(rel<43.544?0.:63.544))/width)-.5);\n  float pane=1.-smoothstep(.171,.369,t);\n  float side=smoothstep(-.25,.35,rel)*(1.-smoothstep(info.y-info.x-.36,info.y-info.x+.25,rel));\n  color+=vec3(.153,.169,.192)*b*side*day*mix(.19,1.,pane)*(1.-smoothstep(8.,26.,d));\n }\n return color*gloss;\n}\nvoid main(){\n #ifndef SOLID_PASS\n if(mirrored<-.5 && (dot(pt,mirrorPlane.xyz)-mirrorPlane.w<.02||opt.a==2.||pbr.a==5.))discard;\n #endif\n vec3 ray=cam-pt;\n float dist=max(.00001,length(ray));\n vec3 V=ray/dist;\n vec3 N=normalize(nor);\n if(dot(V,N)<0.) N=-N;\n float nl=clamp(dot(N,sun),0.,1.);\n float nv=max(.003,dot(N,V));\n vec3 ref=reflect(-V,N);\n vec3 base=surf.rgb;\n #ifndef MOVIE\n if(displayBoard(pt,N,pixel))return;\n if(opt.w==11.){\n  float rail=mullions(obj);\n  float fres=pow(max(0.,1.-nv),4.32);\n  float skyH=smoothstep(-.26,.21,ref.z);\n  vec3 env=enviro(ref,1.74)*mix(vec3(.566,.686,.822),vec3(1.),smoothstep(-.29,.38,ref.z));\n  vec3 skyTint=mix(vec3(.433,.547,.539),vec3(.54,.69,.951),skyH);\n  vec3 glass=mix(vec3(.085,.147,.176),base*base,vec3(.42,.363,.351))*(.021+.05*skyH)*(1.-.86*dusk);\n  glass+=env*skyTint*(mix(.012,.039,skyH)+.061*fres);\n  glass+=vec3(.009,.013,.015)*(.775+.65*variationUV.x);\n  vec3 light=mix(vec3(.208,.256,.334),vec3(.092,.098,.151),dusk);\n  float vis=sd(pt,N,nl);\n  light+=mix(vec3(1.681,1.503,1.233),vec3(1.312,.48,.19),dusk)*nl*vis;\n  vec3 frame=variation.rgb*variation.rgb*light;\n  vec3 C=mix(glass,frame,rail);\n  float hazeD=1.-exp(-dist*(.000265+weather*.000788));\n  vec3 hazeG=mix(vec3(.694,.8,.97),vec3(.581,.338,.33),dusk);\n  C=mix(C,hazeG,clamp(hazeD*hazeD*.759+hazeD*.364,0.,.862));\n  pixel=vec4(viewColor(C),1.);return;\n }\n #endif\n float alpha=surf.a;\n float tx=opt.x,sc=opt.y,amount=opt.z,kind=opt.a;\n float rough=pbr.r,metal=pbr.g,emit=pbr.b,effect=pbr.a;\n vec3 macroNormal=N;\n float specularExtra=0.;\n float glazeTile=0.;\n\n float fading=smoothstep(44.,120.,dist);\n bool koi=(kind==1.&&effect==5.);\n bool glaze=kind==1.&&!koi;\n bool water=kind==2.||koi;\n bool leaf=kind==6.||kind==4.;\n #ifndef SOLID_PASS\n if(kind==10.){vec2 a=vec2(uv.x+uv.y,uv.x-uv.y)*9.374;float v=seam(a,.034);if(v<.319||dist>68.)discard;}\n if(kind==3.){\n  vec4 g=texture(atlas,uv);\n  if(g.a<.357)discard;\n  base=g.rgb;\n }else\n #endif\n if(kind==7.&&tx==15.){\n  base=texture(flagMap,uv).rgb;\n }\n #ifndef SOLID_PASS\n else if(kind==6.){\n  vec4 c=(tx==14.)?texture(grassMap,uv):texture(leafMap,uv);\n  if(c.a<.365)discard;\n  base*=c.rgb;\n }\n #endif\n else if(tx>0.&&tx<11.){\n  vec3 proj=planeUV(pt,N);\n  vec2 m=proj.xy;\n  if(tx==7.||tx==9.)m=uv;\n  if(tx==6.)m=uv;\n  // 大片重复的课桌面有不同的裁板位置。书页、标语与板书保持原 UV。\n  vec2 tc=m/sc;\n  if(tx==7.)tc+=variationUV;\n  vec3 tex=texture(tiles,vec3(tc,tx)).rgb;\n  base*=mix(vec3(1.),tex*1.992,amount);\n  if(textureSize(tiles,0).z>=21&&quality>.5&&mirrored>=0.&&dist<42.){\n   vec3 mic=texture(tiles,vec3(tc,tx+10.)).rgb-.501961;\n   float f=(1.-smoothstep(8.,41.,dist))*smoothstep(.02,.39,amount);\n   if(effect==1.)f=.58*(1.-smoothstep(4.,20.,dist));\n   vec2 slope=mic.rg*f*1.415;\n   if(tx==7.)slope*=1.45;\n   N=grainNormal(N,dFdx(pt),dFdy(pt),dFdx(tc),dFdy(tc),slope);\n   nv=max(.003,dot(N,V));\n   ref=reflect(-V,N);\n   rough=clamp(rough+mic.b*1.15*f,.104,.97);\n   nl=clamp(dot(N,sun),0.,1.);\n  }\n  if(tx==7.){\n   float variation0=hashP(floor(variationUV*31.));\n   base*=mix(vec3(.982,.946,.895),vec3(1.008,1.008,1.027),variation0);\n   rough=clamp(rough+.093*(variation0-.45),.174,.92);\n   specularExtra=.034;\n  }\n  if(tx==10.)base*=1.-.159*seam(m/vec2(.624,.343),.013);\n  if(tx==8.)base*=1.-.179*seam(m/vec2(5.441,5.436),.0045);\n  if(tx==3.)base*=mix(.943,1.067,texture(tiles,vec3(m*.0231,tx)).g);\n  if(tx==4.){\n   vec2 meadow=mat2(.845,.535,-.535,.845)*m;\n   float deep=texture(tiles,vec3(meadow*.00325,4.)).g-.5;\n   float edge=texture(tiles,vec3(m*.0107,4.)).g-.5;\n   float damp=clamp(2.21*deep+1.62*edge,-.21,.184);\n   base*=1.+damp*vec3(1.08,.86,.595);\n   base+=vec3(.008,.006,.004)*smoothstep(.04,.14,damp);\n  }\n  if(effect==1.){\n   vec2 ss=m/(proj.z<.51?.797:.462);\n   float line=seam(ss,.0038);\n   vec2 f=floor(ss);\n   base*=1.-.207*line-.026*hashP(f);\n   rough+=.13*line;\n   glazeTile=1.-line*.8;\n   specularExtra=.069*glazeTile;\n  }\n  if(effect==2.)base*=.978+.016*sin(uv.y*180.);\n  if(effect==3.)base*=.944+.09*texture(tiles,vec3(uv*.54,2.)).g;\n }\n if(effect==10.&&abs(N.z)<.25){\n  vec2 v=uv/vec2(3.075,3.);\n  vec2 f=abs(fract(v)-.5);\n  vec2 m=(1.-smoothstep(vec2(.255,.26)-fwidth(v)*.514,vec2(.255,.26)+fwidth(v)*.514,f));\n  float b=m.x*m.y;\n  float band=seam(vec2(v.x/42.+.61,v.y),.025);\n  vec3 win=vec3(.203,.252,.289)*(.488+hashP(floor(v)+floor(pt.xy*.011))*.499);\n  base=mix(base*(.99-.139*band),win,b);\n }\n if(water){\n  vec2 uv0=pt.xy*.061;\n  float s=sin(uv0.x*53.+time*1.5+sin(uv0.y*41.))+sin(uv0.y*92.-time*1.317);\n  vec2 b=texture(tiles,vec3(uv0+time*.0031,3.)).rg;\n  N=normalize(vec3((b-.492)*.283+vec2(.012*s,.021*s),1.));\n  ref=reflect(-V,N);nv=max(.003,dot(N,V));\n }\n if(extra.x==1.&&pt.z>.018&&pt.z<.04){\n  vec2 a=pt.xy;\n  if(a.x>190.)a+=vec2(-530.,15.);\n  vec2 tc=(a+vec2(350.,85.))/vec2(280.,256.);\n  float v=texture(paintMap,tc).r;\n  float cov=smoothstep(.037,.85,v);\n  base=mix(base,vec3(.967,.971,.924),clamp(v*1.08+(cov-v)*.41,0.,1.));\n }\n base*=variation.rgb;\n base=base*base;\n float occ=clamp(variation.a,.197,1.);\n float indoor=clamp(obj.r,0.,1.);\n // 即使是和主体合批的内廊铺面，仍取所在楼层的室内照度，避免背光处泛蓝。\n if(effect==1.&&obj.w>.1)indoor=max(indoor,.847);\n float lamps=clamp(obj.g,0.,1.);\n float diff=sd(pt,macroNormal,clamp(dot(macroNormal,sun),0.,1.));\n float fres=pow(1.-clamp(nv,0.,1.),4.32);\n float against=max(dot(-V,sun),.0);\n float lightH=clamp(.54+.46*N.z,0.,1.);\n vec3 diffuseLight=mix(vec3(.114,.094,.081),vec3(.338,.435,.621),lightH)*(.76+.24*clamp(N.y*.57+N.x*.43+.73,0.,1.));\n vec3 warm=mix(vec3(1.01,.903,.738),vec3(1.423,.468,.154),dusk);\n float outdoorTint=1.-dusk*.78;\n diffuseLight*=mix(vec3(1.),vec3(.361,.444,.713),dusk);\n vec3 sunlight=warm*mix(1.665,.958,dusk)*(1.-weather*.66);\n // 基于窗光、天光、可操作灯具及实际前后墙距离的室内照明\n float roomLamp=lamps;\n if(bound.x<bound.y&&abs(pt.z-spot.z)<1.99){\n  vec2 dp=pt.xy-spot.xy;\n  vec2 local=abs(vec2(dot(spotEx.xy,dp),dot(vec2(-spotEx.y,spotEx.x),dp)));\n  bool belongs=spotEx.z>0.?all(lessThan(local,spotEx.zw)):(pt.x>bound.x&&pt.x<bound.y&&pt.y>bound.z&&pt.y<bound.w);\n  if(belongs){indoor=1.;roomLamp=spot.w;}\n }\n float lowZ=pt.z-obj.z;\n float ao=1.;\n if(indoor>.001){\n  float L=clamp(1.-max(0.,lowZ-2.22)*.345,0.,1.);\n  vec3 ambient=mix(vec3(.136,.115,.101),vec3(.239,.259,.327),lightH)*outdoorTint;\n  vec3 ceilLight=vec3(.261,.262,.247)*(.676+.324*lightH)*roomLamp;\n  diffuseLight=mix(diffuseLight,ambient+ceilLight,indoor);\n  ao=mix(.832,1.,smoothstep(.017,.382,lowZ)+max(0.,N.z)*.85);\n  ao=min(ao,1.);\n }\n // 光照场按楼层寻址。在墙边从实际可见面内侧取值，近物保留几何和贴图的接触遮挡。\n if(probeStep>0.&&indoor>.01&&obj.w>.1&&!water&&!glaze){\n  float valid;\n  vec4 v=fieldAt(pt+N*vec3(.215,.215,.238),int(obj.w+.5),valid);\n  float visibility=.315+.759*v.r;\n  float day=v.g*(.664+.768*v.g);\n  float bounce=v.b*(.438+.606*v.b);\n  vec3 skylight=vec3(.392,.562,.828)*day+vec3(.061,.069,.094);\n  vec3 inter=skylight*outdoorTint*(.831+.169*lightH);\n  inter+=bounce*warm*(1.-weather*.583)*(.844-.458*dusk);\n  inter+=vec3(.479,.469,.438)*(.125+v.a*.887)*roomLamp*(.724+.276*lightH);\n  float f=valid*min(1.,indoor*1.254);\n  diffuseLight=mix(diffuseLight,inter*visibility,f);\n  ao=mix(ao,1.,f*.815);\n }else if(probeStep>0.&&pt.z<2.6&&!water&&!glaze){\n  float valid;\n  vec4 v=fieldAt(pt+N*.167,0,valid);\n  float f=(1.-smoothstep(.071,2.48,pt.z))*valid;\n  diffuseLight*=mix(vec3(1.),(vec3(.246,.236,.278)+v.r*.317+v.g*v.g*vec3(.479,.485,.478)),f);\n  ao*=mix(1.,.754+.246*v.r,f);\n }\n // 薄叶近似透射，背光方向保留一层绿色\n if(leaf){\n  diffuseLight*=1.143;\n  nl=.26+abs(dot(N,sun))*.605;\n  sunlight*=mix(.89,1.39,pow(against,3.));\n  occ*=mix(.806,1.03,clamp((pt.z-.71)*.229,0.,1.));\n }\n float L=max(.0,dot(N,normalize(sun+V)));\n float sh=pow(L,max(4.,2./(rough*rough*rough+.004)-2.));\n float fi=(.039+.69*metal)*(.133+.867*pow(1.-rough,1.2));\n vec3 radiance=base*(diffuseLight+sunlight*nl*diff)*occ*ao;\n // 一楼餐厅的连续侧窗。旧照度场按空厅生成，补回木格两侧窗光与顶灯的漫反射。\n // 用楼层槽索引约束，夜色和关灯仍会压暗本层；不增加反射贴图或渲染通道。\n if(diningSlot>.5&&pt.z>.174&&pt.z<4.019&&!glaze&&\n     (obj.w==diningSlot||(obj.w==diningSlot+1.&&pt.z>3.81&&macroNormal.z<-.76))){\n  vec2 axis=vec2(.874619707,.48480962);\n  vec2 crossAxis=vec2(-axis.y,axis.x);\n  vec2 local=vec2(dot(pt.xy+vec2(72.,81.),axis),dot(pt.xy+vec2(72.,81.),crossAxis));\n  float east=smoothstep(-12.,31.6,local.x);\n  float side=max(0.,dot(axis,N.xy));\n  float daylight=outdoorTint*(1.-.21*weather);\n  float row=(.189+.443*east)*(.562+.482*side+.253*lightH);\n  float spill=roomLamp*.101*(.875+.125*lightH);\n  vec3 fill=vec3(1.03,.949,.837)*daylight*row+vec3(1.,.963,.897)*spill;\n  float insideWeight=max(min(1.,indoor*1.58),max(.32*smoothstep(.05,.46,dot(N.xy,normalize(vec2(-72.,-81.)-pt.xy+vec2(.001)))),step(.82,-macroNormal.z)));\n  radiance+=base*fill*occ*ao*insideWeight;\n  if(macroNormal.z>.94&&abs(pt.z-.18)<.014&&dist<31.){\n   // 复用室内四人桌的行列间距估算软接触阴影，不占纹理内存，过道、楼梯及小店留空。\n   vec4 dx=min(abs(local.x-vec4(-31.507,-26.531,-21.616,-18.854)),abs(local.x-vec4(-9.896,-6.743,.912,3.691)));\n   dx=min(dx,abs(local.x-vec4(11.029,13.802,20.564,23.459)));\n   vec4 dy=min(abs(local.y-vec4(-11.248,-8.194,-3.493,-.47)),abs(local.y-vec4(2.521,8.713,11.776,14.396)));\n   vec2 edge=vec2(min(min(dx.x,dx.y),min(min(dx.z,dx.w),abs(local.x-29.652))),min(min(dy.x,dy.y),min(dy.z,dy.w)));\n   bool under=!(local.x< -15.&&local.y< -6.||local.x< -25.&&local.y>5.||local.x>22.1&&(local.y>5.||local.y< -6.)||local.x>19.&&local.y< -6.);\n   if(under){\n    float bench=1.-smoothstep(.27,1.19,length(edge*vec2(1.03,.96)));\n    float foot=1.-smoothstep(.025,.23,length(edge-vec2(.649,.629)));\n    float seat=1.-smoothstep(.08,.5195,length(edge-vec2(.411,.629)));\n    radiance*=(1.-.48*bench)*(1.-.583*foot)*(1.-.34*seat);\n   }\n  }\n  if(quality>.5&&macroNormal.z>.92&&abs(pt.z-.18)<.055&&dist<17.){\n   vec3 rr=vec3(dot(ref.xy,axis),dot(ref.xy,crossAxis),max(.012,ref.z));\n   vec2 lid=local+rr.xy*(3.15/rr.z);\n   vec2 uvLamp=abs(fract((lid-vec2(1.62,1.326))/vec2(5.213,5.06)+.5)-.5);\n   float lamp=(1.-smoothstep(.004,.102,uvLamp.x))*(1.-smoothstep(.373,.49,uvLamp.y));\n   float t=(33.46-local.x)/max(.055,rr.x);\n   vec2 box=vec2(local.y,.18)+t*rr.yz;\n   float pane=smoothstep(.5,.978,box.y)*(1.-smoothstep(2.66,3.56,box.y))*(1.-smoothstep(19.,24.,abs(box.x)));\n   pane*=.42+.58*smoothstep(.018,.24,abs(fract((box.x+.44)/3.8)-.5));\n   float polish=(.52+.48*fres)*(.43+.57*glazeTile)*occ*(1.-smoothstep(9.,17.,dist));\n   radiance+=polish*(vec3(.296,.324,.373)*pane*daylight+vec3(.146,.135,.127)*lamp*roomLamp);\n  }\n }\n if(quality>.5&&glazeTile>.01&&macroNormal.z>.83&&dist<25.&&abs(lowZ)<.06&&obj.w>.1)\n  radiance+=corridorSheen(pt,ref,roomLamp,outdoorTint,glazeTile*occ)*(.647+.406*fres)*(1.-smoothstep(17.,25.,dist));\n radiance+=sunlight*(sh*(.049+metal*.44)*(1.78-rough))*diff*nl;\n vec3 haze=mix(vec3(.694,.8,.97),vec3(.581,.338,.33),dusk);\n if(kind==3.&&emit>0.)radiance+=base*emit;\n if(kind==5.)radiance=base*(emit*(.018+.982*roomLamp)+.253);\n if(kind==9.)radiance+=base*(.063+2.4*dusk);\n if(glaze||water||kind==8.){\n  vec3 r=enviro(ref,glaze?1.737:2.1);\n  r*=mix(vec3(.566,.686,.822),vec3(1.),smoothstep(-.29,.38,ref.z));\n  if(mirrored>.5&&(water||glaze||kind==8.)){\n   vec4 reflected=planar(water?vec3(0.,0.,1.):N,N,pt,water);\n   r=mix(r,reflected.rgb,reflected.a);\n  }\n  if(effect==9.)r*=.055;\n  float refl=.174+fres*.73;\n  if(glaze){\n   // 背光看向窗外，透光占主要部分。逆向看室内，室内相对曝光降低并反射周边天空\n   float back=smoothstep(.0,.26,dot(nor,V));\n   float outdoorPane=1.-smoothstep(.02,.78,indoor);\n   float mirror=smoothstep(3.1,24.,dist);\n   float exterior=(effect==7.?0.:outdoorPane)*max(mirror*.868,back);\n   float ground=smoothstep(-.26,.21,ref.z);\n   float lineNoise=.958+.042*cos(uv.x*5.+uv.y*.23);\n   float reflectivity=mix(.012,.039,ground)+.061*fres;\n   vec3 envTint=mix(vec3(.433,.547,.539),vec3(.54,.69,.951),ground);\n   vec3 tint=mix(vec3(.085,.147,.176),base,vec3(.42,.363,.351));\n   vec3 outside=tint*(.021+.05*ground)*(1.-.86*dusk)+r*envTint*reflectivity;\n   vec3 through=mix(base*.193,r*.39,.13+fres*.39);\n   radiance=mix(through,outside*lineNoise,exterior);\n   radiance+=sunlight*sh*diff*.262;\n   alpha=mix(clamp(alpha*.601+fres*.286,.043,.54),.339+mirror*.587+.12*alpha+.128*fres,exterior);\n   alpha=clamp(alpha,.038,.958);\n  }else if(water){\n   radiance=mix(base*.47,r,(koi?.241:.24)+.741*fres);\n   if(koi)alpha=clamp(.474+.61*fres,.46,.968);\n   radiance+=sunlight*pow(max(dot(sun,ref),0.),363.)*.94;\n  }else if(effect==11.){\n   float vign=clamp(.931+.058*sin(3.2*uv.x+.1)*cos(2.6*uv.y-.4),.83,1.);\n   vec3 behind=base*mix(.119,.193,smoothstep(.06,.256,ref.z))*(1.-dusk*.72);\n   vec3 film=mix(vec3(.076,.165,.205),vec3(.099,.201,.304),smoothstep(-.07,.25,ref.z));\n   radiance=(behind+r*film*(.733+fres*.565))*.751*vign;\n   radiance+=sunlight*sh*diff*.478;\n  }else radiance=mix(radiance*.46,r*(.251+base*.616),clamp(.362+fres*.43,0.,1.));\n }else if(metal>.22||specularExtra>.01||tx==9.){\n  vec3 env=enviro(ref,rough*5.+1.);\n  radiance+=env*((fi+specularExtra)*mix(.316,1.,fres))*(1.-indoor*.682);\n  if(indoor>.1){\n   float gloss=smoothstep(.02,.61,1.-rough);\n   vec3 H=normalize(vec3(.036,-.276,.92)+V);\n   float lobe=pow(max(.0,dot(N,H)),max(7.,2./max(.001,rough*rough*rough)));\n   radiance+=vec3(.054,.052,.049)*lobe*roomLamp*gloss*indoor;\n  }\n }\n float pathDist=min(1550.,dist)+max(0.,dist-1550.)*.107;\n float f=1.-exp(-pathDist*(.000265+weather*.000788));\n radiance=mix(radiance,haze,clamp(f*f*.759+f*.364,.0,.862));\n#ifdef MOVIE\n pixel=vec4(radiance,alpha);\n gbuf=vec4(N,dist);\n#else\n pixel=vec4(viewColor(radiance),alpha);\n#endif\n}\n","world.vert":"layout(location=0) in vec3 inPos;\nlayout(location=1) in uvec4 inN;\nlayout(location=2) in vec2 inUV;\nlayout(location=3) in vec4 inTint;\nlayout(location=4) in vec4 inTr;\nlayout(location=5) in vec4 inScale;\nlayout(location=6) in vec4 inParams;\nuniform mat4 VP;\nuniform vec3 cam;\nuniform sampler2D lut;\nuniform float time;\nuniform float autumn;\nuniform vec4 netHit;\nout vec3 pt;\nout vec3 nor;\nout vec2 uv;\nout vec4 variation;\nflat out vec4 surf;\nflat out vec4 opt;\nflat out vec4 pbr;\nflat out vec4 extra;\nflat out vec4 obj;\nflat out vec2 variationUV;\nvoid main(){\n vec3 ss=inScale.xyz;\n vec2 r=vec2(cos(inTr.w),sin(inTr.w));\n mat2 T=mat2(r,vec2(-r.y,r.x));\n vec3 p=inPos*ss;\n p.xy=T*p.xy;\n p+=inTr.xyz;\n int slot=int(inN.w);\n vec3 n=vec3(inN.xyz);\n n=(n-256.*step(vec3(128.),n))*.007874016;\n n/=max(abs(ss),vec3(.001));\n n.xy=T*n.xy;\n nor=normalize(n);\n uv=inUV;\n obj=inParams;\n variationUV=fract(inTr.xy*vec2(.83727,.70824)+inTr.z*vec2(.4358,.9262));\n variation=inTint*vec4(inScale.www,1.);\n surf=texelFetch(lut,ivec2(slot,0),0);\n opt=texelFetch(lut,ivec2(slot,1),0);\n pbr=texelFetch(lut,ivec2(slot,2),0);\n extra=texelFetch(lut,ivec2(slot,3),0);\n #ifndef MOVIE\n // 远景窗只有一个共用网格。保留实测开口、颜色、扇数和横档，减轻窄边闪烁。\n if(inParams.x>1.5){\n  surf=texelFetch(lut,ivec2(int(inScale.w)-1,0),0);\n  variation=texelFetch(lut,ivec2(int(inScale.y)-1,0),0);\n  opt.a=11.;extra=vec4(0.);\n  pt=p;gl_Position=VP*vec4(p,1.);return;\n }\n #endif\n // 局部摆动只作用在植物尖端及独立悬挂旗帜\n if(pbr.a==6.){\n  float phase=inScale.x*33.1+inScale.w*17.;\n  float tail=1.-smoothstep(-.285,.058,inPos.x);\n  p.xy+=T*vec2(.009*sin(time*2.3+phase),(.007+.044*tail)*sin(inPos.x*10.+time*7.5+phase));\n }\n if(opt.a==6.){\n  float f=clamp(inPos.z*.15,0.,1.);\n  p.xy+=f*vec2(.046,.029)*sin(time*2.14+p.x*.385+p.y*.217+p.z*1.845);\n }\n if(opt.a==7. && opt.x==15. && (inParams.z>1.5||inPos.z>8.)){\n  p.y+=.104*sin(6.*inUV.x-time*4.)*inUV.x;\n  p.z+=.056*sin(10.11*inUV.x-time*4.)*inUV.x;\n }\n if(netHit.w>0. && p.z<netHit.z-.018&&p.z>netHit.z-.425){\n  vec2 off=p.xy-netHit.xy;\n  if(dot(off,off)<.0605){\n   float t=netHit.w,dep=smoothstep(.0,.411,netHit.z-p.z);\n   float swing=sin(t*18.74)*exp(-5.3*t);\n   float bulge=exp(-136.*(netHit.z-p.z-3.64*t)*(netHit.z-p.z-3.64*t));\n   p.xy+=dep*(off*(bulge*.277+.142*swing)+vec2(-.061,.041)*swing);\n   p.z-=dep*.146*swing;\n  }\n }\n pt=p;\n gl_Position=VP*vec4(p,1.);\n // 高空使用同一枝叶俯投的轮廓，地面视点隐藏顶层切口\n if(opt.a==6.&&opt.x==12.&&inUV.y<.7498&&abs(n.z)>.995){\n  vec3 dc=cam-inTr.xyz;\n  if(abs(dc.z)<.656*length(dc.xy))gl_Position=vec4(0.,0.,2.,1.);\n }\n // 线漆与大面积平面在远景的深度差通常小于 1 个量化步长。\n if(p.z>.02683&&p.z<.0543&&inParams.z==0.){\n  gl_Position.z-=gl_Position.w*(.00000054+clamp((p.z-.027)*52.,0.,1.)*.00000047);\n }\n if(extra.x==2.&&p.z>.0269&&p.z<.0461&&(p.x< -74.&&p.x> -344.&&p.y> -71.&&p.y<111.||p.x>190.&&p.x<285.&&p.y>115.&&p.y<142.)){\n  gl_Position=vec4(0.,0.,2.,1.);\n }\n // 远景贴字独立于背板的深度值，在深度精度变差时仍保留刻度与校名\n if(opt.a==3.){\n  float w=gl_Position.w;\n  gl_Position.z-=min(.000000197*w,.000064);\n }\n}\n","carp.vert":"layout(location=0) in vec3 rest;\nlayout(location=1) in vec3 normal0;\nlayout(location=2) in vec3 part;\nuniform mat4 VP;\nuniform vec4 seat;\nuniform vec4 motion;\nuniform vec3 view0;\nout vec3 vRest;\nout vec3 vPart;\nout vec3 vEye;\nout vec3 vNormal;\nout float depth;\nvoid main(){\n float a=motion.x,t=motion.y,pulse=motion.z,dive=motion.w;\n float w=22.36*t-6.48*rest.x;\n float lean=(.074+.175*pulse)*sin(w-.44)+.045*cos(17.52*t);\n float pull=smoothstep(-.024,.286,-rest.x);\n float swing=(.195+.337*pulse)*sin(w)*pull;\n float flap=part.z==3.?(.44+.17*pulse)*sin(21.*t+part.y*1.34)*part.x:0.;\n float roll=lean+flap*sign(rest.y);\n mat3 tilt=mat3(1,0,0,0,cos(roll),sin(roll),0,-sin(roll),cos(roll));\n mat3 twist=mat3(cos(swing),sin(swing),0,-sin(swing),cos(swing),0,0,0,1);\n mat3 pitch=mat3(cos(dive),0,sin(dive),0,1,0,-sin(dive),0,cos(dive));\n mat3 move=mat3(cos(a),sin(a),0,-sin(a),cos(a),0,0,0,1)*pitch;\n vec3 bend=vec3(-.098,0.,.007);\n vec3 body=move*(twist*(tilt*rest-bend)+bend);\n vec3 pos=seat.xyz+seat.w*body;\n depth=pos.z;\n vRest=rest;\n vPart=part;\n vEye=view0-pos;\n vNormal=move*twist*tilt*normal0;\n gl_Position=VP*vec4(pos,1.);\n}\n","carp.frag":"in vec3 vRest;\nin vec3 vPart;\nin vec3 vEye;\nin vec3 vNormal;\nin float depth;\nuniform float kind;\nuniform vec4 light;\nlayout(location=0)out vec4 pixel;\nfloat oval(vec2 p,vec2 k){\n return 1.-smoothstep(.84,1.,length(p/k));\n}\nvoid main(){\n vec3 eye=normalize(vEye),n=normalize(vNormal);\n if(dot(n,eye)<0.)n=-n;\n float z=vRest.z,x=vRest.x,y=vRest.y,u=vPart.x,v=vPart.y,part=vPart.z;\n vec3 white=vec3(.991,.922,.783),red=vec3(.933,.212,.071),gold=vec3(1.,.611,.142);\n vec3 coat=kind>1.5?white:kind>.5?gold:red;\n vec3 secondary=kind>1.5?red:kind>.5?vec3(1.,.826,.367):white;\n vec3 albedo=coat;\n if(part<.5){\n  float wave=.0033*sin(124.*x+312.*y)+.0019*sin(285.*x-150.*y);\n  vec2 p=vec2(x+wave,y+.006*cos(40.*x));\n  float ink=oval(p-vec2(.070,.003),vec2(.046,.042));\n  ink=max(ink,oval(p-vec2(-.024,-.038),vec2(.043,.025)));\n  ink=max(ink,oval(p-vec2(-.114,.004),vec2(.029,.016)));\n  ink*=smoothstep(-.008,.014,z);\n  albedo=mix(coat,secondary,ink);\n  float ventral=1.-smoothstep(-.05,-.011,z);\n  albedo=mix(albedo,white,ventral*(kind<.5?.49:.34));\n  vec2 tile=vec2(83.*x,v*15.);\n  float band=floor(tile.y);\n  vec2 cell=vec2(fract(tile.x+.5*mod(band,2.)),fract(tile.y)-.5);\n  float arc=cell.x-.11-.92*cell.y*cell.y;\n  float fade=smoothstep(.0025,.012,.012-fwidth(x))*smoothstep(.16,.27,u)*(1.-smoothstep(.8,.9,u));\n  albedo*=1.+fade*(.084*cos(6.283*arc)-.106*exp(-120.*arc*arc));\n  float gills=abs(x-.089+.009*sin(z*82.));\n  albedo*=1.-.23*(1.-smoothstep(.0001,.0035,gills))*smoothstep(.013,.032,abs(y));\n }else if(part<3.5){\n  float comb=part>1.5&&part<2.5?u:v;\n  float end=part>1.5&&part<2.5?v:u;\n  float ribs=.48+.52*sin(79.*comb+3.*end);\n  albedo=mix(coat,white,(.118+.154*ribs+.284*smoothstep(.65,1.,end)));\n  albedo=mix(albedo,red,.174);\n }else if(part<4.5)albedo=vec3(.97,.714,.288);\n else if(part<5.5)albedo=vec3(.046,.042,.056);\n else if(part<6.5)albedo=vec3(1.);\n else albedo=mix(coat,vec3(.77,.233,.116),.61);\n vec3 key=normalize(light.xyz+vec3(.16,.07,.36));\n float lam=max(0.,dot(n,key));\n float wet=pow(max(0.,dot(n,normalize(eye+key))),39.);\n float rim=pow(max(0.,1.-max(0.,dot(eye,n))),3.);\n vec3 color=albedo*(.724+.083*n.z+.263*lam)+vec3(.99,.978,.87)*wet*.224+rim*vec3(.097,.129,.183);\n float water=1.-smoothstep(-.304,-.273,depth);\n color*=mix(vec3(1.),vec3(.89,.954,.927),water);\n color*=mix(vec3(1.),vec3(.674,.533,.526),light.w);\n pixel=vec4(color,1.);\n}\n"};window.JLNativeMaps=null;window.JLPages=[12227777,["version",11,12],["materials",25,35470],["textures",35482,35713],["meshes",35723,509454,[146467,254234,368280,473587,509453]],["nodes",509463,6667020,[597456,686579,778999,867665,956702,1047782,1144748,1242800,1341545,1441262,1542759,1639453,1736289,1834648,1935051,2031621,2132302,2233393,2334915,2437191,2535460,2627276,2720058,2812166,2906005,3000918,3095283,3189421,3277935,3367362,3465707,3561670,3662355,3762066,3863711,3971596,4095528,4219838,4347040,4474321,4599889,4725997,4852444,4978363,5103827,5229640,5355952,5483129,5610124,5735178,5855072,5978740,6101338,6222738,6347105,6471741,6596572,6667019]],["coll",6667028,8551565,[6739536,6814810,6888198,6963905,7036055,7108604,7181090,7254817,7329727,7404463,7480730,7565212,7649123,7734446,7813054,7890543,7968150,8048485,8133575,8220052,8306593,8392090,8478909,8551564]],["decks",8551574,8710415,[8621363,8691926,8710414]],["actions",8710426,11240788,[8815868,8921875,9024732,9129565,9234547,9339989,9446285,9554079,9658664,9763816,9872440,9979090,10085945,10193908,10300710,10401670,10509145,10620335,10731814,10838170,10937556,11052654,11170028,11240787]],["spots",11240797,11270879],["starts",11270889,11271532],["rooms",11271541,11515789,[11380061,11489299,11515788]],["light",11515798,11515800],["stairs",11515810,11551485],["links",11551494,11560206],["no",11560212,11560214],["demo",11560222,11560465],["meta",11560473,12200669],["sun",12200676,12200693],["buildings",12200706,12212220],["chunks",12212230,12227776]];window.JLMaskSize=[2048,2048]
 
 ;
 window.JLExtraRoofs=[
@@ -2729,9 +2834,9 @@ class Walk{
  seat(i){
   if(this.hop)return false
   const a=this.db.actions[i]
-  if(!a||a.type!=='seat')return false
+  if(!a||a.type!=='seat'&&a.type!=='piano')return false
   if(this.pose<0)this.rest={p:this.p.slice(),a:this.a,pitch:this.pitch}
-  this.pose=i;this.p=a.p.slice();this.a=a.a;this.pitch=-.031;this.fly=false
+  this.pose=i;this.p=a.p.slice();this.a=a.a;this.pitch=a.type==='piano'?a.pitch:-.031;this.fly=false
   this.snap=a.eye||1.19;this.bob=0;this.vz=0;this.lastAction=i
   return true
  }
@@ -2748,7 +2853,7 @@ class Walk{
   const a=this.db.actions[i]
   if(!a||a.type==='retired')return false
   this.lastAction=i
-  if(a.type==='seat')return this.pose===i?this.stand():this.seat(i)
+  if(a.type==='seat'||a.type==='piano')return this.pose===i?this.stand():this.seat(i)
   this.set(i,!this.states[i].on,instant);return true
  }
  autodoors(dx,dy,route=null,idx=0,speed=0){
@@ -2827,7 +2932,7 @@ class Walk{
   const list=[],p=eye.p,aa=eye.a,pp=eye.pitch
   let ca=cos(aa),sa=sin(aa),cp=cos(pp),sp=sin(pp)
   for(const i of this.sel.near(...p)){
-   let a=this.db.actions[i],hit=a.p.slice(),s=this.states[i]
+   let a=this.db.actions[i],hit=(a.type==='piano'?a.trigger:a.p).slice(),s=this.states[i]
    if(i===this.pose)continue
    if(a.type==='seat')hit[2]+=.561
    if(a.type==='door'&&s.val>.11){
@@ -2839,7 +2944,7 @@ class Walk{
     hit[0]+=u*c;hit[1]+=u*s
    }
    let x=hit[0]-p[0],y=hit[1]-p[1],z=hit[2]-p[2],d=hypot(x,y,z),flat=hypot(x,y)
-   let range=({door:3.12,light:2.24,seat:3.04,book:1.93,curtain:2.25,chalk:3.24,bell:2.91})[a.type]||2
+   let range=({door:3.12,light:2.24,seat:3.04,piano:2.75,book:1.93,curtain:2.25,chalk:3.24,bell:2.91})[a.type]||2
    if(d>range||abs(z)>2.132)continue
    const facing=(x*ca+y*sa)*cp+sp*z,look=(x*ca+y*sa)/(flat+.00001)
    const error=(1-facing/(d+.00001)),radius=a.type==='seat'?.147:a.type==='door'?.55:.451
@@ -2917,9 +3022,10 @@ const tag=a=>[a.type,a.k,a.f,a.r].join('/')
 function open(db,read){
  const acts=db.actions,legacy='JL-Campus-'+[db.version,acts.length,db.nodes.length].join('.')
  // 藤廊的座位自 19482 插入，西翼侧门仅在最后追加。
- const side=acts.length===19714&&acts.slice(19710).every(a=>a.type==='door')&&acts[19710].r==='KW-1'&&db.meta?.sideExhibit?.version===1
+ const side=acts.length>=19714&&acts.slice(19710,19714).every(a=>a.type==='door')&&acts[19710].r==='KW-1'&&db.meta?.sideExhibit?.version===1
  const next=(acts.length===19710||side)&&acts[19482].type==='seat'&&acts[19482].k==='地'&&db.meta?.lotusWalk
  const oldKeys=[key,legacy]
+ if(side&&acts.length>19714)oldKeys.push('JL-Campus-4.19714.76074')
  if(side)oldKeys.push(stairs)
  if(next)oldKeys.push(before)
  const find=suffix=>{
@@ -2937,6 +3043,7 @@ function open(db,read){
   if(!Number.isInteger(i)||i<0)return -1
   if(!ref){
    if(from===key)return -1
+   if(from==='JL-Campus-4.19714.76074'&&side)return i<19714?i:-1
    if(from===stairs&&side)return i<19710?i:-1
    if(from===before&&next)return i<19654?i+(i>=19482?56:0):-1
    return from===legacy&&i<acts.length?i:-1
@@ -3001,7 +3108,40 @@ if(typeof module!=='undefined')module.exports=scope.JLProgress
  */
 (function(scope){
 'use strict'
+ // 有些 WebKit 转屏时仅更新窗口尺寸，布局视口和媒体查询一直沿用旧方向。
+ // 仅当两者持续相反，且未缩放或编辑文字时，重新提交一次等效的视口宽度。
+ const viewport=window.visualViewport&&document.querySelector('meta[name="viewport"]')
+ if(viewport){
+  let timer=0,attempt='',pending=false
+  const inspect=()=>{
+   if(pending)return
+   const doc=document.documentElement,v=window.visualViewport,w=innerWidth,h=innerHeight
+   if(!w||!h||!v||Math.abs(v.scale-1)>.01||document.activeElement?.matches('input,textarea,select,[contenteditable]'))return
+   // visualViewport 有时已更新，根布局仍停在原方向。软键盘只缩短高度，不调整宽度。
+   if((doc.clientWidth>doc.clientHeight)===(w>h)||Math.abs(w-doc.clientWidth)<24)return
+   if(attempt===w+'x'+h||!viewport.content.includes('width=device-width'))return
+   attempt=w+'x'+h;pending=true
+   const saved=viewport.content,exact=saved.replace('width=device-width','width='+w)
+   viewport.content=exact
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(viewport.content===exact)viewport.content=saved
+    pending=false
+   }))
+  }
+  const queue=()=>{
+   if(pending)return
+   if(attempt!==innerWidth+'x'+innerHeight)attempt=''
+   clearTimeout(timer);timer=setTimeout(inspect,180)
+  }
+  window.addEventListener('resize',queue)
+  window.addEventListener('orientationchange',queue)
+  window.addEventListener('pageshow',queue)
+  window.visualViewport.addEventListener('resize',queue)
+ }
 const skin=document.body
+// 安装版固定横向。物理窗口已经横向时不再旋转，普通网页仍由访客选择。
+const installed=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches||!!window.JLAndroid||!!window.JL1AndroidBack
+
 let manual=false,turn=false,wide=false,listener=()=>{},out=false
 const size=()=>({w:turn?innerHeight:innerWidth,h:turn?innerWidth:innerHeight})
 const point=e=>turn?{x:e.clientY,y:innerWidth-e.clientX}:{x:e.clientX,y:e.clientY}
@@ -3016,7 +3156,7 @@ function layout(){
  clearScroll()
  const native=innerWidth>innerHeight
  if(native)manual=false
- turn=manual&&!native&&!out
+ turn=(installed||manual)&&!native&&!out
  const {w,h}=size()
  wide=w>h
  skin.style.setProperty('--play-w',w+'px')
@@ -3028,14 +3168,14 @@ function layout(){
  skin.classList.toggle('shortTouch',h<=355)
  skin.classList.toggle('smallWide',wide&&w<=754)
  for(const b of document.querySelectorAll('[data-cmd=wide]')){
-  b.hidden=native
+  b.hidden=installed||native
   b.setAttribute('aria-pressed',String(turn))
   b.setAttribute('aria-label',turn?'返回自动方向':'横屏漫游')
   b.querySelector('span').textContent=turn?'转回':'横屏'
  }
 }
 function change(){
- if(innerWidth>innerHeight)return
+ if(installed||innerWidth>innerHeight)return
  manual=!manual
  layout();listener()
 }
@@ -3098,7 +3238,13 @@ document.addEventListener('click',e=>{
  }
  denied=null
 },true)
+function firstFit(){if(installed)layout()}
+if(installed){
+ skin.classList.toggle('withTouch',matchMedia('(pointer:coarse)').matches)
+ firstFit();scope.addEventListener('resize',firstFit)
+}
 function init(onTurn,prefer=false){
+ scope.removeEventListener('resize',firstFit)
  manual=!!prefer
  listener=onTurn;layout()
  let frame=null
@@ -3109,7 +3255,7 @@ function init(onTurn,prefer=false){
  scope.addEventListener('orientationchange',request)
  scope.addEventListener('pageshow',request)
 }
-scope.JLPhone={get turn(){return turn},get wide(){return wide},size,rect,point,layout,init,change,detach}
+scope.JLPhone={installed,get turn(){return turn},get wide(){return wide},size,rect,point,layout,init,change,detach}
 })(globalThis)
 
 ;
@@ -3126,6 +3272,12 @@ const nextFrame=()=>new Promise(r=>requestAnimationFrame(r))
 const time=()=>performance.now()
 function yieldWork(){
  return scope.scheduler?.yield?scope.scheduler.yield():new Promise(ok=>setTimeout(ok,0))
+}
+// iPadOS 的桌面站点模式使用 Mac 的 UA。按设备选择预算，切换触控布局不重置它。
+function iosWeb(db){
+ const n=scope.navigator
+ return !!(db.meta.lightWeb&&n&&(/iP(?:hone|ad|od)/i.test(n.userAgent)||
+  (n.platform==='MacIntel'||/Macintosh/.test(n.userAgent))&&n.maxTouchPoints>1))
 }
 const loadFile=scope.JLHttp.loadFile,decompress=scope.JLHttp.download
 // 每次只把一小段 UTF-8 交给 JSON.parse，地址为打包时验证过的字节区间。
@@ -3503,16 +3655,38 @@ class Engine{
  static async open(canvas,db,walk,q,progress){
   const stage=initial(context(canvas),db)
   try{
-   const visible=new Candidates(db.nodes,true),n=db.nodes.length
+   const visible=new Candidates(db.nodes,true),n=db.nodes.length,compact=iosWeb(db)
+   if(compact)db.basketNodes=[]
    let t=time()
    for(let i=0;i<n;i+=1024){
     const end=min(n,i+1024)
     prepare(db,i,end)
     visible.append(db.dat,i,end)
+    if(compact){
+     // 碰撞、渲染和门均使用已解出的稳定索引。独练只需要篮架原始行。
+     // 每次建索引即归还 1024 行，避免进楼时继续保留完整的第二份节点表。
+     for(let j=i;j<end;j++){
+      const row=db.nodes[j],name=db.meshes[row[0]].name
+      if(name==='场边篮架'||name==='移动篮架')db.basketNodes.push(row)
+      db.nodes[j]=null
+     }
+    }
     if(time()-t>10){
      progress?.(end/n)
      await yieldWork();t=time()
     }
+   }
+   if(compact){
+    // 兼容显式查阅原始场景的工具，按需还原。正常游玩不再读取整表。
+    Object.defineProperty(db,'nodes',{enumerable:true,configurable:true,get(){
+     const rows=this.dat.map(o=>{
+      const a=[o.mid,o.k,o.f,o.mode,o.x,o.y,o.z,o.a,o.sx,o.sy,o.sz,o.r,o.act,o.tint]
+      if(o.side!==undefined)a.push(o.side)
+      return a
+     })
+     Object.defineProperty(this,'nodes',{value:rows,writable:true,enumerable:true,configurable:true})
+     return rows
+    }})
    }
    await stage.ready()
    await yieldWork()
@@ -3530,6 +3704,7 @@ class Engine{
   const dbg=gl.getExtension('WEBGL_debug_renderer_info')
   this.device=dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)
   this.integrated=!db.meta.mobi&&(/Intel|Mesa|SwiftShader|llvmpipe|Software|Mobile|Mali|Adreno|Apple|WebGL/i.test(this.device)||(navigator.deviceMemory||8)<=4)
+  this.iosWeb=iosWeb(db)
   this.spare=false;this.superN=0;this.sampling=0
   this.aniso=gl.getExtension('EXT_texture_filter_anisotropic')
   this.primary=shader(gl,'world.vert','world.frag')
@@ -3539,6 +3714,10 @@ class Engine{
   this.proj=gl.createVertexArray()
   this.inst=gl.createBuffer()
   if(!visible)prepare(db)
+  if(this.iosWeb){
+   this.noSample=true
+   this.shelves=db.dat.filter(o=>o.group==='books')
+  }
   this.visible=visible||new Candidates(db.dat)
   this.lod=!!db.meta.lod
   this.portals=this.lod&&!db.meta.mobi&&!new URLSearchParams(location.search).has('nocut')
@@ -3548,7 +3727,7 @@ class Engine{
    this.wall=shader(gl,'world.vert','world.frag','#define SOLID_PASS 1\n')
    this.solid=[];this.cut=[];this.order=new Float32Array(db.meshes.length)
   }
-  const size=max(2048,db.dat.length)
+  const size=this.iosWeb?8192:max(2048,db.dat.length)
   this.buff=new Float32Array(12*size)
   this.batch=db.meshes.map(()=>({n:0,h:0}))
   const cap=db.nodeGroups.map(x=>x.length)
@@ -3562,13 +3741,17 @@ class Engine{
   this.sortAnchor=new Int32Array(db.meshes.length)
   this.faces=0
   this.makeMats()
-  this.createShadow()
+  try{this.createShadow()}catch(e){
+   if(!this.q||gl.isContextLost())throw e
+   this.quality(0)
+  }
   this.ink=null
  }
  activate(slot,target=0){
   const g=this.gl
   g.activeTexture(g.TEXTURE0+slot)
   if(!this.tex[slot])this.tex[slot]=g.createTexture()
+  if(!this.tex[slot])throw Error('纹理建立失败')
   const t=target||g.TEXTURE_2D
   g.bindTexture(t,this.tex[slot]);return t
  }
@@ -3596,16 +3779,25 @@ class Engine{
   g.texImage2D(p,0,g.RGBA32F,3,table.length/12,0,g.RGBA,g.FLOAT,table)
   g.texParameteri(p,g.TEXTURE_MIN_FILTER,g.NEAREST);g.texParameteri(p,g.TEXTURE_MAG_FILTER,g.NEAREST)
   if(!d||this.packed)return
-  let im=new Uint8Array(await decompress('bake'))
-  if(this.db.meta.lightWeb){
-   const n=d.size*d.size,b=new Uint8Array(4*n)
-   for(let j=0;j<4;j++)for(let k=0,o=j;k<n;k++,o+=4)b[o]=im[n*j+k]
-   im=b
-  }
+  const im=new Uint8Array(await decompress('bake'))
   if(im.length!==d.size*d.size*4)throw Error('光照图与工程不匹配')
   const t=this.activate(14)
   const flip=g.getParameter(g.UNPACK_FLIP_Y_WEBGL);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false)
-  g.texImage2D(t,0,g.RGBA8,d.size,d.size,0,g.RGBA,g.UNSIGNED_BYTE,im)
+  if(this.db.meta.lightWeb){
+   // 四个通道按平面压缩。共享内存设备只拼一条 64 行的上传带，
+   // 2048² 光场不再同时持有两份 16 MiB 的字节数组。
+   const w=d.size,n=w*w,rows=this.iosWeb?min(w,64):w,b=new Uint8Array(rows*w*4)
+   if(rows<w)g.texImage2D(t,0,g.RGBA8,w,w,0,g.RGBA,g.UNSIGNED_BYTE,null)
+   for(let y=0;y<w;y+=rows){
+    const h=min(rows,w-y)
+    for(let j=0;j<4;j++){
+     const start=n*j+y*w,end=start+w*h
+     for(let k=start,o=j;k<end;k++,o+=4)b[o]=im[k]
+    }
+    if(rows<w)g.texSubImage2D(t,0,0,y,w,h,g.RGBA,g.UNSIGNED_BYTE,b)
+    else g.texImage2D(t,0,g.RGBA8,w,w,0,g.RGBA,g.UNSIGNED_BYTE,b)
+   }
+  }else g.texImage2D(t,0,g.RGBA8,d.size,d.size,0,g.RGBA,g.UNSIGNED_BYTE,im)
   g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,flip)
   g.texParameteri(t,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(t,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)
   g.texParameteri(t,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(t,g.TEXTURE_MAG_FILTER,g.LINEAR)
@@ -3686,9 +3878,38 @@ class Engine{
    return false
   }finally{g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false)}
  }
+ // 网页版同组图片共享网络包。按图解码、上传后释放，避免同时解码
+ // 整套墙砖、字图、天空和树冠。材质层序、分辨率和 mip 都保持原值。
+ async iosImages(){
+  const g=this.gl,T=g.TEXTURE_2D_ARRAY
+  const tiles=await loadFile('tiles')
+  g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false)
+  for(let i=0;i<tiles.length;i++){
+   const im=await scope.JLHttp.picture(tiles[i]),dim=im.width
+   this.activate(1,T)
+   if(!i)g.texStorage3D(T,Math.floor(Math.log2(dim))+1,g.RGBA8,dim,dim,tiles.length)
+   g.texSubImage3D(T,0,0,0,i,dim,dim,1,g.RGBA,g.UNSIGNED_BYTE,im)
+   im.removeAttribute('src')
+  }
+  this.filters(T)
+  g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true)
+  for(const [key,slots] of [['graphic',[2,3,6]],['foliage',[4,5]]]){
+   if(key==='foliage'&&!this.db.meta.foliage)continue
+   const urls=await loadFile(key)
+   for(let i=0;i<slots.length;i++){
+    const im=await scope.JLHttp.picture(urls[i]),j=slots[i],t=this.activate(j)
+    g.texImage2D(t,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,im)
+    im.removeAttribute('src')
+    this.filters(t,j===2||j===6)
+    if(j===3)g.texParameteri(t,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)
+    if(j===2||j===4){g.flush();await yieldWork()}
+   }
+  }
+ }
  async images(){
   const g=this.gl
-  if(!this.packed){
+  if(!this.packed&&this.iosWeb&&scope.JLHttp?.picture)await this.iosImages()
+  else if(!this.packed){
   let [tiles,misc,green]=await Promise.all([imgset('tiles'),imgset('graphic'),this.db.meta.foliage?imgset('foliage'):null])
   let T=this.activate(1,g.TEXTURE_2D_ARRAY)
   g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false)
@@ -3738,7 +3959,8 @@ class Engine{
  }
  makeDepth(slot,w,h,cmp){
   let g=this.gl,t=this.activate(slot)
-  g.texImage2D(t,0,g.DEPTH_COMPONENT24,w,h,0,g.DEPTH_COMPONENT,g.UNSIGNED_INT,null)
+  if(this.iosWeb&&cmp)g.texImage2D(t,0,g.DEPTH_COMPONENT16,w,h,0,g.DEPTH_COMPONENT,g.UNSIGNED_SHORT,null)
+  else g.texImage2D(t,0,g.DEPTH_COMPONENT24,w,h,0,g.DEPTH_COMPONENT,g.UNSIGNED_INT,null)
   g.texParameteri(t,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(t,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)
   g.texParameteri(t,g.TEXTURE_MIN_FILTER,cmp?g.LINEAR:g.NEAREST);g.texParameteri(t,g.TEXTURE_MAG_FILTER,cmp?g.LINEAR:g.NEAREST)
   if(cmp){g.texParameteri(t,g.TEXTURE_COMPARE_MODE,g.COMPARE_REF_TO_TEXTURE);g.texParameteri(t,g.TEXTURE_COMPARE_FUNC,g.LEQUAL)}
@@ -3746,68 +3968,92 @@ class Engine{
  }
  createShadow(){
   const g=this.gl
-  this.shadows=[7,8].map((slot,j)=>{
-   const s=this.db.meta.zone==='gym'?4:this.q===0?(j===1?1536:1024):this.q===1?(j===1?2560:1536):(this.integrated?(j===1?3072:2288):(j===1?4096:3072))
-   const fb=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,fb)
-   this.makeDepth(slot,s,s,true)
-   g.drawBuffers([g.NONE]);g.readBuffer(g.NONE)
-   if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw Error('阴影缓冲建立失败')
-   return {fb,s,span:j?902:(this.q>1?58:46),vp:shadowMat([0,0,0],this.sun,j?902:46,j?900:172)}
-  })
+  const sizes=this.iosWeb?[[768,1024],[1024,1280],[1280,1536]]:
+   [[1024,1536],[1536,2560],this.integrated?[2288,3072]:[3072,4096]]
+  this.shadows=[]
+  try{
+   for(let j=0;j<2;j++){
+    const s=this.db.meta.zone==='gym'?4:sizes[this.q][j],fb=g.createFramebuffer()
+    if(!fb)throw Error('阴影缓冲建立失败')
+    this.shadows.push({fb,s,span:j?902:(this.q>1?58:46),vp:shadowMat([0,0,0],this.sun,j?902:46,j?900:172)})
+    g.bindFramebuffer(g.FRAMEBUFFER,fb)
+    this.makeDepth(7+j,s,s,true)
+    g.drawBuffers([g.NONE]);g.readBuffer(g.NONE)
+    if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw Error('阴影缓冲建立失败')
+   }
+  }catch(e){
+   for(const sh of this.shadows)g.deleteFramebuffer(sh.fb)
+   for(const slot of [7,8])if(this.tex[slot]){g.deleteTexture(this.tex[slot]);this.tex[slot]=null}
+   this.shadows=[]
+   throw e
+  }finally{g.bindFramebuffer(g.FRAMEBUFFER,null)}
   this.stale=1;this.nearStale=1
-  g.bindFramebuffer(g.FRAMEBUFFER,null)
  }
  quality(q){
-  if(this.q===q)return
-  let g=this.gl;this.q=q
-  for(let sh of this.shadows)g.deleteFramebuffer(sh.fb)
-  this.createShadow();this.fbW=0;this.reuse=null;this.mirrorCam=null
+  if(this.q===q&&this.shadows.length===2&&this.tex[7]&&this.tex[8])return
+  // 缩档前先释放高档使用的离屏缓冲。失败时不保留已失效的尺寸或纹理，
+  // 即使下一次还是同档也会重新建立两张阴影图。
+  const g=this.gl
+  this.releaseTargets()
+  for(const sh of this.shadows)g.deleteFramebuffer(sh.fb)
+  for(const slot of [7,8])if(this.tex[slot]){g.deleteTexture(this.tex[slot]);this.tex[slot]=null}
+  this.q=q
+  this.createShadow()
+ }
+ releaseTargets(){
+  const g=this.gl
+  for(const fb of [this.frame,this.capture,this.mirrorBuffer])if(fb)g.deleteFramebuffer(fb)
+  if(this.mirrorDepth)g.deleteRenderbuffer(this.mirrorDepth)
+  if(this.hold)g.deleteTexture(this.hold)
+  for(const slot of [9,10,13])if(this.tex[slot]){g.deleteTexture(this.tex[slot]);this.tex[slot]=null}
+  this.frame=this.capture=this.hold=this.mirrorBuffer=this.mirrorDepth=null
+  this.mirrorCam=this.reuse=null
+  this.superN=this.sampling=this.fbW=this.fbH=0
  }
  size(w,h){
-  const g=this.gl
   if(this.fbW===w&&this.fbH===h)return
-  this.fbW=this.canvas.width=w;this.fbH=this.canvas.height=h
-  if(this.frame)g.deleteFramebuffer(this.frame)
-  if(this.capture){g.deleteFramebuffer(this.capture);g.deleteTexture(this.hold);this.capture=this.hold=null}
-  this.mirrorCam=null;this.superN=0;this.reuse=null
-  if(this.q===0){
-   this.frame=null
-   for(let s of [9,10,13])if(this.tex[s]){g.deleteTexture(this.tex[s]);this.tex[s]=null}
-   if(this.mirrorBuffer){g.deleteFramebuffer(this.mirrorBuffer);g.deleteRenderbuffer(this.mirrorDepth);this.mirrorBuffer=this.mirrorDepth=null}
-   g.bindFramebuffer(g.FRAMEBUFFER,null)
-   return
-  }
-  this.frame=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,this.frame)
+  const g=this.gl,c=this.canvas
+  this.releaseTargets()
+  try{
+   // 改一个维度就可能重新分配画布。换方向时先缩边，跳过没有变化的维度。
+   if(h<c.height)c.height=h
+   if(w!==c.width)c.width=w
+   if(h!==c.height)c.height=h
+   if(this.q)this.makeTargets(w,h)
+   this.fbW=w;this.fbH=h
+  }catch(e){
+   this.releaseTargets()
+   throw e
+  }finally{g.bindFramebuffer(g.FRAMEBUFFER,null)}
+ }
+ makeTargets(w,h){
+  const g=this.gl
+  this.frame=g.createFramebuffer()
+  if(!this.frame)throw Error('画面缓冲初始化失败')
+  g.bindFramebuffer(g.FRAMEBUFFER,this.frame)
   let t=this.activate(9);g.texImage2D(t,0,g.RGBA8,w,h,0,g.RGBA,g.UNSIGNED_BYTE,null)
   g.texParameteri(t,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(t,g.TEXTURE_MAG_FILTER,g.LINEAR)
   g.texParameteri(t,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(t,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)
   g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,t,this.tex[9],0)
   this.makeDepth(10,w,h,false)
   if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw Error('画面缓冲初始化失败')
-  if(this.db.meta.mobi){
-   g.bindFramebuffer(g.FRAMEBUFFER,null)
-   return
-  }
-  if(this.mirrorBuffer){
-   g.deleteFramebuffer(this.mirrorBuffer)
-   g.deleteRenderbuffer(this.mirrorDepth)
-  }
-  let f=this.q>1?(this.integrated?.574:.745):this.integrated?.348:.529
+  if(this.db.meta.mobi||this.iosWeb&&this.q<2)return
+  let f=this.iosWeb?.344:this.q>1?(this.integrated?.574:.745):this.integrated?.348:.529
   this.rW=Math.ceil(w*f);this.rH=Math.ceil(h*f)
   this.mirrorBuffer=g.createFramebuffer()
+  if(!this.mirrorBuffer)throw Error('倒影缓冲建立失败')
   g.bindFramebuffer(g.FRAMEBUFFER,this.mirrorBuffer)
   let T=this.activate(13)
   g.texImage2D(T,0,g.RGBA8,this.rW,this.rH,0,g.RGBA,g.UNSIGNED_BYTE,null)
-  g.texParameteri(T,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(T,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)
   g.texParameteri(T,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(T,g.TEXTURE_MAG_FILTER,g.LINEAR)
+  g.texParameteri(T,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(T,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)
   g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,T,this.tex[13],0)
   this.mirrorDepth=g.createRenderbuffer()
+  if(!this.mirrorDepth)throw Error('倒影缓冲建立失败')
   g.bindRenderbuffer(g.RENDERBUFFER,this.mirrorDepth)
   g.renderbufferStorage(g.RENDERBUFFER,g.DEPTH_COMPONENT24,this.rW,this.rH)
   g.framebufferRenderbuffer(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.RENDERBUFFER,this.mirrorDepth)
-  this.mirrorCam=null
   if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw Error('倒影缓冲建立失败')
-  g.bindFramebuffer(g.FRAMEBUFFER,null)
  }
  addGroup(key,buf){
   const g=this.gl,chunk=this.db.chunks[key]
@@ -3885,7 +4131,7 @@ class Engine{
   g.deleteBuffer(r.vbo);g.deleteBuffer(r.ibo)
   this.parts.delete(k);this.vram-=r.size;this.reuse=null
  }
- async load(key,immediate=false){
+ async load(key,immediate=false,tracked=false){
   if(this.parts.has(key))return
   if(!this.db.chunks[key])return
   if(!immediate&&this.pendingRetry?.get(key)>time())return
@@ -3893,18 +4139,30 @@ class Engine{
   const act=async()=>{
    this.inflight++
    try{
-    const data=unfoldMesh(await decompress(key),this.db.chunks[key],this.db.meshes)
+    const raw=await decompress(key)
+    // 快速切楼时先检查当前目的地。旧请求即使晚到，也不再占用解包和显存。
+    if(tracked&&!this.iosPlan.has(key)){this.loads.delete(key);return}
+    const data=unfoldMesh(raw,this.db.chunks[key],this.db.meshes)
     if(immediate)this.addGroup(key,data)
     else this.queue.push({key,data})
+    this.pendingRetry?.delete(key)
+    this.failedLoads?.delete(key)
    }catch(e){
     this.loads.delete(key)
-    if(scope.JLHttp){
-     if(!/_f\d+$/.test(key)&&!(this.atGate&&(key==='books'||key==='furniture')))throw e
+    if(tracked||scope.JLHttp){
+     if(!tracked){
+      if(!/_f\d+$/.test(key)&&!(this.atGate&&(key==='books'||key==='furniture')))throw e
+     }
      if(!this.netWarn||time()-this.netWarn>7800){
       this.netWarn=time()
       scope.dispatchEvent(new CustomEvent('jl-room-missing',{detail:key}))
      }
-     this.pendingRetry??=new Map();this.pendingRetry.set(key,time()+3600)
+     this.pendingRetry??=new Map();this.failedLoads??=new Map()
+     const failures=min(3,this.failedLoads.get(key)??0)
+     this.failedLoads.set(key,failures+1)
+     this.pendingRetry.set(key,time()+[3600,10800,32000,90000][failures])
+     // 即使静止画面已进入省电状态，仍要在到期后按当前位置重算一次分区。
+     scope.dispatchEvent(new CustomEvent('jl-room-deferred',{detail:key}))
     }
     console.warn(e)
    }
@@ -3916,6 +4174,7 @@ class Engine{
  async boot(progress){
   this.loads=new Map()
   const keys=Object.keys(this.db.chunks).filter(k=>!/_f\d+$/.test(k)).filter(k=>!this.atGate||k!=='books'&&k!=='furniture')
+  if(this.iosWeb&&keys.includes('books'))keys.splice(keys.indexOf('books'),1)
   let count=0
   const imgs=(async()=>{
    this.packed=await this.nativeTextures()
@@ -3926,7 +4185,19 @@ class Engine{
    }
   })()
   imgs.catch(()=>{})
-  if(scope.JLHttp){
+  if(this.iosWeb){
+   // 光场、地形、家具等大块错峰；小楼外壳仍可共用两个下载槽。
+   await imgs
+   const queue=keys.slice().sort((a,b)=>this.db.chunks[b].size-this.db.chunks[a].size)
+   for(let i=0;i<queue.length;){
+    const batch=this.db.chunks[queue[i]].size>3*1048576?1:2
+    const next=queue.slice(i,i+batch)
+    await Promise.all(next.map(k=>this.load(k,true)))
+    i+=next.length
+    if(progress)progress(.25+.53*i/keys.length)
+    this.gl.flush();await yieldWork()
+   }
+  }else if(scope.JLHttp){
    // 慢请求只占用一条下载通道。其余通道可以继续取下一栋楼。
    const queue=keys.slice().sort((a,b)=>this.db.chunks[b].size-this.db.chunks[a].size)
    let stopped=false
@@ -3954,8 +4225,65 @@ class Engine{
   if(progress)progress(.89)
   if(!this.quickEntry)await this.around(this.w.camera().p,true)
  }
+ // iOS 的楼层流只有一个解包 / 上传槽，始终按最新位置重新取下一项。
+ // 远处楼板、外墙、窗框和楼顶在常驻外壳中，碰撞和交互清单独立保留。
+ async streamIOS(){
+  while(true){
+   let next
+   for(const key of this.iosPlan){
+    if(this.parts.has(key)||this.pendingRetry?.get(key)>time())continue
+    next=key;break
+   }
+   if(!next)return
+   await this.load(next,true,true)
+   await yieldWork()
+  }
+ }
+ async aroundIOS(p,now,focus){
+  const wanted=new Set(),chunks=this.db.chunks
+  let size=0
+  for(const [,key] of focus){
+   if(!/_f\d+$/.test(key))continue
+   if(wanted.size>=6)break
+   if(size+chunks[key].size>6*1048576)continue
+   size+=chunks[key].size;wanted.add(key)
+  }
+  const plan=new Set(),first=wanted.values().next().value
+  if(first)plan.add(first)
+  // 共享桌椅也包含楼梯构件。按门厅预取，不与 11 MB 的书架同时展开。
+  // 书架模型在距视点 28 米内才会绘制，额外留出步行和转身的预取距离。
+  const gate=this.atGate
+  if(!gate||hypot(p[0]-gate[0],p[1]-gate[1],p[2]-gate[2])>5){
+   if(first&&chunks.furniture)plan.add('furniture')
+   if(chunks.books&&this.shelves.some(o=>distTo(...p,o.b)<39))plan.add('books')
+  }
+  for(const key of wanted)plan.add(key)
+  if(now)for(const key of plan)this.pendingRetry?.delete(key)
+  const t=time()
+  for(const r of this.parts.values()){
+   if(plan.has(r.key)){r.at=t;continue}
+   if(/_f\d+$/.test(r.key)){
+    // 靠近分界线时可保留上一个楼层片刻，但不能挤掉目的地的配额。
+    if(!now&&t-r.at<1600&&wanted.size<6&&size+chunks[r.key].size<=6*1048576){
+     wanted.add(r.key);size+=chunks[r.key].size;continue
+    }
+   }else if(r.key!=='books'||t-r.at<3600||this.shelves.some(o=>distTo(...p,o.b)<57))continue
+   this.release(r);this.loads.delete(r.key)
+  }
+  if(this.parts.has('books')&&this.parts.has('furniture'))this.atGate=null
+  this.iosPlan=plan
+  if(now)this.iosPlacement=true
+  try{
+   // 若切楼与上次流式任务的最后一帧撞在一起，直达仍要等到目标楼层可画。
+   do{
+    this.iosJob??=this.streamIOS().finally(()=>{this.iosJob=null})
+    await this.iosJob
+   }while(now&&plan===this.iosPlan&&[...plan].some(k=>!this.parts.has(k)&&!(this.pendingRetry?.get(k)>time())))
+  }finally{if(now)this.iosPlacement=false}
+ }
  async around(p,now=false){
-  const focus=[]
+  if(!now&&this.iosPlacement)return
+  const focus=[],room=this.iosWeb&&this.w.cameraRoom(p)
   for(let k in this.db.buildings){
    const b=this.db.buildings[k]
    if(!b.box){
@@ -3964,11 +4292,22 @@ class Engine{
     if(k==='L')b.box=[75,144,-7,73]
    }
    const [l,r,d,t]=b.box,dist=hypot(max(l-p[0],p[0]-r,0),max(d-p[1],p[1]-t,0))
-   if(dist>(this.q>1?74:53)||p[2]>b.floors*4.7+41)continue
+   if(dist>(this.iosWeb?26:this.q>1?74:53)||p[2]>b.floors*4.7+41)continue
    for(let f=1;f<=b.floors;f++){
     const key=k+'_f'+f,delta=abs(p[2]-(f-1)*3.96-1.79)
     const size=this.db.chunks[key]?.size
     if(!size)continue
+    if(this.iosWeb){
+     const probes=this.db.meta.probes,slot=probes?.slots[k+'_'+f]
+     const height=slot?probes.rows[slot*3][3]:.18+(f-1)*3.96
+     const dz=abs(p[2]-height-1.61),open=(k==='G'||k==='R')&&dist<7
+     const current=room?.k===k&&room.f===f,adjacent=room?.k===k&&abs(room.f-f)===1
+     if(!current&&!adjacent&&dz>(open?24:dist>9?5.8:7.6))continue
+     // 直接定位传入脚底高度，步行时传入相机高度。优先匹配房间和楼层，
+     // 通高的综合楼、体育馆在中庭保留上下层，重叠的楼栋包围盒不能抢位。
+     const rank=current?-100:adjacent?-80+dz:dist+dz*2.3-(room?.k===k?(open?40:6):0)-(this.parts.has(key)?.7:0)
+     focus.push([rank,key]);continue
+    }
     if(delta>(k==='G'||k==='R'?24:dist>17?16:10.5))continue
     if(this.parts.has(key)){this.parts.get(key).at=time();continue}
     // 退避中的楼层不占用当前帧两次预取名额。主动前往仍可立即重试。
@@ -3984,6 +4323,7 @@ class Engine{
    }
   }
   focus.sort((a,b)=>a[0]-b[0])
+  if(this.iosWeb)return this.aroundIOS(p,now,focus)
   if(now){
    const use=focus.filter(n=>n[0]<52).slice(0,16)
    await Promise.all(use.map(n=>this.load(n[1],true)))
@@ -4001,7 +4341,8 @@ class Engine{
  }
 
  collect(c,shadow=0){
-  const w=this.w,db=this.db,ids=this.all,cnt=this.counters,buf=this.buff,px=c.p[0],py=c.p[1],pz=c.p[2],q=this.q
+  const w=this.w,db=this.db,ids=this.all,cnt=this.counters,px=c.p[0],py=c.p[1],pz=c.p[2],q=this.q
+  let buf=this.buff
   const last=this.reuse
   this.reuse=null
   const main=!db.meta.mobi&&shadow===0&&this.lod
@@ -4078,6 +4419,12 @@ class Engine{
    ids[target][cnt[target]++]=o.id
   }
   if(swimming)this.shoal.collect(this,ids,cnt,now)
+  // iOS 的实例缓冲按实际可见数扩展，俯瞰等大视角也不丢实例。
+  if(this.iosWeb){
+   let need=0
+   for(const n of cnt)need+=n*12
+   if(need>buf.length)buf=this.buff=new Float32Array(max(need,buf.length*2))
+  }
   let pos=0
   const glass=this.gbufs;glass.length=0
   const sort=this.wall&&!shadow
@@ -4167,6 +4514,46 @@ class Engine{
   this.ink={sh,a:new Map()}
   g.useProgram(sh.p);g.uniform1i(sh.u.board,11)
  }
+ // 笔迹由应用保留。渲染器仅缓存附近的黑板，清空或换区时可独立释放显存。
+ trackInk(i,draw){
+  this.releaseInk(i)
+  if(!draw){this.inkSources?.delete(i);return}
+  this.inkSources??=new Map()
+  this.inkSources.set(i,{draw,retry:0})
+ }
+ releaseInk(i){
+  const e=this.ink?.a.get(i)
+  if(!e)return
+  const g=this.gl
+  if(e.v)g.deleteVertexArray(e.v)
+  if(e.b)g.deleteBuffer(e.b)
+  if(e.t)g.deleteTexture(e.t)
+  this.ink.a.delete(i)
+ }
+ updateInk(c){
+  if(!this.inkSources?.size)return
+  const near=[],[x,y,z]=c.p,now=time()
+  for(const [i,source]of this.inkSources){
+   const a=this.db.actions[i],p=a.p,d=hypot(p[0]-x,p[1]-y,p[2]-z)
+   const keep=this.ink?.a.has(i)
+   if(d>(keep?55:53)||source.retry>now)continue
+   // 同一教室优先，其次是同层的近处黑板。给已上传的纹理留出步行缓冲。
+   near.push([i,d+abs(p[2]-z)*2-(keep?1:0)-(this.room?.id===a.r?100:0)])
+  }
+  if(this.iosWeb&&near.length>4){near.sort((a,b)=>a[1]-b[1]);near.length=4}
+  const wanted=new Set(near.map(row=>row[0]))
+  if(this.ink)for(const i of this.ink.a.keys())if(!wanted.has(i))this.releaseInk(i)
+  for(const i of wanted){
+   if(this.ink?.a.has(i))continue
+   const source=this.inkSources.get(i)
+   try{this.setInk(i,source.draw())}
+   catch(e){
+    this.releaseInk(i)
+    source.retry=time()+10000
+    console.warn('暂时无法显示板书',e)
+   }
+  }
+ }
  setInk(i,image){
   if(!this.ink)this.initInk()
   const g=this.gl,a=this.db.actions[i]
@@ -4178,21 +4565,24 @@ class Engine{
     let U=(u-.5)*a.w
     data.push(x+C*U+S*.006,y+S*U-C*.006,z+(v-.5)*a.h,u,v)
    }
-   e={p:a.p,t:g.createTexture(),b:g.createBuffer(),v:g.createVertexArray()}
+   e={p:a.p};this.ink.a.set(i,e)
+   e.t=g.createTexture();e.b=g.createBuffer();e.v=g.createVertexArray()
+   if(!e.t||!e.b||!e.v)throw Error('板书缓冲建立失败')
    g.bindVertexArray(e.v);g.bindBuffer(g.ARRAY_BUFFER,e.b)
    g.bufferData(g.ARRAY_BUFFER,new Float32Array(data),g.STATIC_DRAW)
    g.enableVertexAttribArray(0);g.enableVertexAttribArray(1)
    g.vertexAttribPointer(0,3,g.FLOAT,false,20,0);g.vertexAttribPointer(1,2,g.FLOAT,false,20,12)
    g.bindVertexArray(null)
-   this.ink.a.set(i,e)
   }
   g.activeTexture(g.TEXTURE0+11);g.bindTexture(g.TEXTURE_2D,e.t)
   g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true)
-  g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,image)
-  this.filters(g.TEXTURE_2D,true)
-  g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false)
+  try{
+   g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,image)
+   this.filters(g.TEXTURE_2D,true)
+  }finally{g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false)}
  }
  paintInk(c){
+  this.updateInk(c)
   if(!this.ink?.a.size)return
   const {a,sh}=this.ink,g=this.gl
   g.useProgram(sh.p);g.uniformMatrix4fv(sh.u.VP,false,c.vp);g.uniform1f(sh.u.dusk,this.dusk)
@@ -4210,6 +4600,11 @@ class Engine{
   if(!count||this.q===0||this.db.meta.mobi||this.noSample){this.superN=this.sampling=0;return}
   if(!this.capture){
    this.capture=g.createFramebuffer();this.hold=g.createTexture()
+   if(!this.capture||!this.hold){
+    if(this.capture)g.deleteFramebuffer(this.capture)
+    if(this.hold)g.deleteTexture(this.hold)
+    this.capture=this.hold=null;this.noSample=true;this.sampling=0;return
+   }
    g.activeTexture(g.TEXTURE0+9);g.bindTexture(g.TEXTURE_2D,this.hold)
    g.texStorage2D(g.TEXTURE_2D,1,g.RGBA8,w,h)
    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.NEAREST)
@@ -4274,11 +4669,18 @@ class Engine{
    }
   }
   this.stats.mb=+(this.vram/1048576).toFixed(2)
+  if(this.iosWeb){
+   let bytes=0,n=0
+   for(const r of this.parts.values())if(/_f\d+$/.test(r.key)){bytes+=r.size;n++}
+   this.stats.floorCount=n
+   this.stats.floorMB=+(bytes/1048576).toFixed(2)
+   this.stats.shadowMB=+((s[0].s**2+s[1].s**2)*2/1048576).toFixed(2)
+  }
   this.stats.ready=this.parts.size;this.stats.load=this.queue.length+this.inflight
   return this.stats
  }
  reflect(c,eye){
-  if(!this.q||this.spare||this.integrated&&this.q<2&&!this.sampling&&!this.precise){
+  if(!this.q||!this.mirrorBuffer||this.spare||this.integrated&&this.q<2&&!this.sampling&&!this.precise){
    this.plane=this.mirrorCam=null;return
   }
   const [x,y,z]=c.p
@@ -4347,6 +4749,7 @@ class Engine{
   g.uniform4f(u.shInfo,1/s[0].s,1/s[1].s,s[0].span/s[0].s,s[1].span/s[1].s)
   g.uniform1f(u.quality,this.q)
   g.uniform1f(u.probeStep,this.db.meta.probes?1/this.db.meta.probes.size:0)
+  if(u.diningSlot)g.uniform1f(u.diningSlot,this.db.meta.probes?.slots?.D_1??-1)
   const rr=this.room,L=rr?this.lightOf[rr.id]:undefined
   if(L!==undefined){
    const [x,y,z,ww,hh,direction=0]=rr.rect
@@ -4393,7 +4796,7 @@ class Engine{
  }
 }
 if(typeof module!=='undefined'&&module.exports)module.exports={Cadence,Candidates,prepare,Engine,camera,unfoldMesh}
-scope.JLRender={Cadence,Engine,camera,shader,warm,initial,context,yieldWork,readDB,loadFile,decompress,nextFrame,unit,distTo}
+scope.JLRender={iosWeb,Cadence,Engine,camera,shader,warm,initial,context,yieldWork,readDB,loadFile,decompress,nextFrame,unit,distTo}
 })(globalThis)
 
 ;
@@ -5262,7 +5665,7 @@ class Hub{
  constructor(a){
   this.a=a;this.w=a.w;this.solo=null;a.renderer.court=this
   this.poles=[]
-  for(let row of a.db.nodes){
+  for(let row of a.db.basketNodes||a.db.nodes){
    const name=a.db.meshes[row[0]].name
    if(!['场边篮架','移动篮架'].includes(name))continue
    const [,,,,x,y,z,A]=row,p=[x-1.574*cos(A),y-1.574*sin(A),z]
@@ -5449,7 +5852,7 @@ class Hub{
    await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))
    if(!this.loaded){
     await new Promise((ok,no)=>{
-     const s=document.createElement('script');s.src="addons/practice-243048b5010d.js"
+     const s=document.createElement('script');s.src="addons/practice-97016e1ed473.js"
      s.onload=()=>{s.remove();this.loaded?ok():no(new Error('单人包未就绪'))}
      s.onerror=()=>{s.remove();no(new Error('网络连接出现问题'))}
      document.head.appendChild(s)
@@ -7762,22 +8165,43 @@ function outfitKey(year,id,coat=false,red=false){
  if(year===2025)return (coat&&id<=6?2500:250)+id
  return id
 }
+// 26 级沿用借穿逻辑。21 级女生夏装确认用红色，拼接位置参照男款，色值推定。
+const uses21=year=>year===2021||year===2026
+const extraSummer=(year,f)=>year===2023||year===2024||(uses21(year)&&f)
+function redTrim(variant,card,red){
+ if(variant===7)return !!red
+ return variant===8&&card?.sex==='f'&&(!card.surface||!!card.school)
+}
+function dyeSummer(bin){
+ // 2 号面料也用于裤子和白门襟。只替换领口和两条上臂的蓝布，保留原有明暗。
+ const {data:[,,rgb,joints]}=JLPortrait.fields(bin)
+ for(let k=0;k<rgb.length;k+=4){
+  if(Math.round(rgb[k+3]*255)!==2||rgb[k+2]<=2*rgb[k])continue
+  const bone=Math.round(joints[k])
+  if(bone!==1&&bone!==10&&bone!==13)continue
+  const light=min(1.25,rgb[k+2]*255/98)
+  rgb[k]=.744*light;rgb[k+1]=.132*light;rgb[k+2]=.216*light
+ }
+}
 function wearInfo(year,id,coat=false,red=false){
  if(year===2025&&coat&&[4,6].includes(id))return {
-  source:'25 级研学外套 · 影像参考',action:'穿上回校',toast:(frog(id)?'奶蛙':'校友')+'　·　25 级研学外套'
+  label:'研学外套',source:'25 级研学外套 · 影像参考',action:'穿上回校',toast:(frog(id)?'奶蛙':'校友')+'　·　25 级研学外套'
  }
  if(year===2022&&coat&&[4,6].includes(id))return {
-  source:'22 级研学外套 · 影像参考',action:'穿上回校',toast:(frog(id)?'奶蛙':'校友')+'　·　22 级研学外套'
+  label:'研学外套',source:'22 级研学外套 · 影像参考',action:'穿上回校',toast:(frog(id)?'奶蛙':'校友')+'　·　22 级研学外套'
  }
  const raw=id===5,season=id===4||id===6?'春秋装':'夏装'
  const ref=raw?'':({2021:{春秋装:'K02',夏装:'K03'},2020:{春秋装:'20D',夏装:'20D'},2022:{春秋装:'22E',夏装:'22D'},2023:{春秋装:'23E',夏装:'23E'},2024:{春秋装:'24C',夏装:'24C'},2025:{春秋装:'25C',夏装:'25D'}})[year]?.[season]
  const who=frog(id)?'奶蛙':'校友'
  const grade=String(year).slice(-2)+' 级'
- const label=year===2023&&id>=7?(red?'夏装粉格':'夏装灰格'):year===2024&&id>=7?(red?'夏装红袖':'夏装蓝袖'):season
- const source=raw?'奶蛙原貌':ref&&year!==2021?grade+label+' · 影像参考':ref?grade+' · 校友确认':grade+season+'待核 · 借穿 21 级'
+ let label=raw?'原貌':season
+ if(year===2023&&id>=7)label=red?'夏装粉格':'夏装灰格'
+ if((year===2024||uses21(year))&&id>=7)label=red?'夏装红袖':'夏装蓝袖'
+ let source=raw?'奶蛙原貌':ref&&year!==2021?grade+label+' · 影像参考':ref?grade+' · 校友确认':grade+season+'待核 · 借穿 21 级'
+ if(uses21(year)&&id>=7&&red)source=year===2026?'借穿 21 级 · 红领红袖推定':'女生红色已确认 · 红领红袖推定'
  const action=raw?'回到校园':ref?'穿上回校':'借穿 21 级回校'
  const toast=raw?'奶蛙　·　原貌':who+'　·　'+(ref?grade:grade+'借穿 21 级')+label
- return {source,action,toast}
+ return {label,source,action,toast}
 }
 class Cast{
  constructor(renderer,w,sound,state,ui){
@@ -7788,7 +8212,7 @@ class Cast{
    if(stamp.includes(id))this.id=id
   }catch{}
   this.year=clamp(Number(state.year)||2021,2020,2026)
-  this.red=[2023,2024].includes(this.year)&&this.id>=7&&state.red===true
+  this.red=extraSummer(this.year,frog(this.id))&&this.id>=7&&state.red===true
   this.coat=[2022,2025].includes(this.year)&&state.coat===true&&[4,6].includes(this.id)
   if(scope.JLHttp)try{
    const pick=+localStorage.getItem('JL1-Court-pick')
@@ -7799,8 +8223,9 @@ class Cast{
     localStorage.removeItem('JL1-Court-pick')
    }
   }catch{}
-  this.draftCoat=this.coat;this.draftRed=this.red
   this.card=JLPortrait.style(state.style)
+  if(uses21(this.year))this.red=redTrim(this.id,this.card,this.red)
+  this.draftCoat=this.coat;this.draftRed=this.red
   this.third=!!state.third
   this.face=w.a;this.zoom=Number.isFinite(state.zoom)?clamp(state.zoom,1.48,6.65):3.18;this.arm=this.viewZoom=this.zoom
   this.clock=0;this.pose=new Pose();this.preview=new Pose();this.serial=0
@@ -7843,19 +8268,25 @@ class Cast{
   return [sex,hair,width,surface?key:'base',surface&&school?'u':''].join('-')
  }
  matches(id,yr,coat=this.coat,red=this.red){
-  return this.hero?.id===id&&this.hero?.variant===outfitKey(yr,id,coat,red)&&(this.hero.custom||'')===this.mark(id)
+  const v=outfitKey(yr,id,coat,red)
+  return this.hero?.id===id&&this.hero.variant===v&&(this.hero.custom||'')===this.mark(id)&&
+   this.hero.redTrim===redTrim(v,this.drawer?this.previewCard:this.card,red)
  }
- async model(id,variant,eco,card,valid){
+ async model(id,variant,eco,card,valid,red=false){
   const name=(eco?'easy':'host')+variant
   const [bin,rig,im]=await Promise.all([JLRender.decompress('mate-'+name),this.rig(frog(id)?'frog':'student'),crest(variant)])
   if(!valid()||this.g.isContextLost())return
   this.init()
   const custom=this.mark(id,card),surface=custom&&card.surface
-  const avatar=custom?JLPortrait.reshape(bin.slice(0),card):bin
+  // 解压结果可能由合影和主角共享。只在副本上改色。
+  const tint=redTrim(variant,card,red)
+  const avatar=custom?JLPortrait.reshape(bin.slice(0),card):tint?bin.slice(0):bin
+  if(tint)dyeSummer(avatar)
   const tex=custom?JLPortrait.imprint(card,im):im
   const m=mesh(this.g,avatar,true,id===7||id===8)
   m.imprint=texture(this.g,tex)
   m.id=id;m.name=name;m.variant=variant;m.rig=rig;m.custom=custom
+  m.redTrim=tint
   m.likeness=surface?(card.school?2:1):0
   m.pupilScale=surface&&card.sex==='f'?1.064:1
   m.photoDetail=surface?.detail??.5
@@ -7866,12 +8297,13 @@ class Cast{
   const name=(eco?'easy':'host')+variant
   const card=this.drawer?this.previewCard:this.card
   const custom=this.mark(id,card)
-  const task=name+(custom?'@'+custom:'')
+  const tint=redTrim(variant,card,red)
+  const task=name+(tint?'#red':'')+(custom?'@'+custom:'')
   if(this.task===task)return
   this.task=task
   const serial=++this.serial
-  if(this.hero?.name===name&&this.hero.custom===custom)return
-  this.model(id,variant,eco,card,()=>serial===this.serial).then(m=>{
+  if(this.hero?.name===name&&this.hero.custom===custom&&this.hero.redTrim===tint)return
+  this.model(id,variant,eco,{...card},()=>serial===this.serial,red).then(m=>{
    if(!m)return
    if(serial!==this.serial){dispose(this.g,m);return}
    dispose(this.g,this.hero)
@@ -7888,7 +8320,7 @@ class Cast{
   })
  }
  guest(id,card,yr=2021,coat=false,red=false,valid=()=>true){
-  return this.model(id,outfitKey(yr,id,coat,red),true,card,valid)
+  return this.model(id,outfitKey(yr,id,coat,red),true,card,valid,red)
  }
  forget(m){dispose(this.g,m)}
  newPose(){return new Pose()}
@@ -8191,7 +8623,7 @@ class Cast{
     if(t==='human'){this.trial=this.trial>6?8:6;this.laughter=10}
     if(t==='coat'&&[2022,2025].includes(this.draft)){this.trial=frog(this.trial)?4:6;this.draftCoat=true}
     if(['autumn','summer','raw'].includes(t))this.draftCoat=false
-    if(t==='red'&&[2023,2024].includes(this.draft)){this.trial=frog(this.trial)?7:8;this.draftRed=true;this.draftCoat=false}
+    if(t==='red'&&extraSummer(this.draft,frog(this.trial))){this.trial=frog(this.trial)?7:8;this.draftRed=true;this.draftCoat=false}
     if(['autumn','summer','raw','coat'].includes(t))this.draftRed=false
     if(t==='autumn')this.trial=frog(this.trial)?4:6
     if(t==='summer')this.trial=frog(this.trial)?7:8
@@ -8219,6 +8651,8 @@ class Cast{
  refresh(){
   if(!this.drawer)return
   const v=this.trial,f=frog(v),autumn=v===4||v===6,yr=this.draft
+  const extra=extraSummer(yr,f),girls=uses21(yr)&&!f&&this.previewCard.sex==='f'
+  if(uses21(yr))this.draftRed=redTrim(v,this.previewCard,this.draftRed)
   this.ensure(v,this.r.q===0,yr,this.draftCoat,this.draftRed)
   for(let b of document.querySelectorAll('#wardrobe [data-year],#wardrobe [data-try]')){
    let {year,try:key}=b.dataset
@@ -8230,19 +8664,19 @@ class Cast{
    }
    if(key==='coat'){
     b.hidden=![2022,2025].includes(yr)
-    b.parentNode.classList.toggle('hasCoat',!b.hidden||yr===2023||yr===2024)
+    b.parentNode.classList.toggle('hasCoat',!b.hidden||extra)
     b.parentNode.classList.toggle('blueCoat',yr===2025)
    }
    if(key==='red'){
-    b.hidden=![2023,2024].includes(yr)
+    b.hidden=!extra
     b.childNodes[1].nodeValue=yr===2023?'粉格夏装':'红袖夏装'
-    b.querySelector('small').textContent=yr===2023?'粉格白衫':'红袖格领'
+    b.querySelector('small').textContent=yr===2023?'粉格白衫':uses21(yr)?'红领白衫':'红袖格领'
     b.querySelector('i').style.background=yr===2023?'linear-gradient(90deg,#cc9a92 9%,#fff 10% 90%,#cc9a92 91%)':''
    }
-   const on=key==='red'?this.draftRed:key==='coat'?this.draftCoat:year?Number(year)===yr:key==='frog'?f:key==='human'?!f:key==='summer'?v>6&&!this.draftRed:key==='raw'?v===5:autumn&&!this.draftCoat
+   const on=key==='red'?extra&&this.draftRed:key==='coat'?this.draftCoat:year?Number(year)===yr:key==='frog'?f:key==='human'?!f:key==='summer'?v>6&&(!extra||!this.draftRed):key==='raw'?v===5:autumn&&!this.draftCoat
    b.setAttribute('aria-pressed',String(on))
    if(year){
-    b.title=Number(year)===2023?'春秋装、灰格和粉格夏装，影像参考':Number(year)===2024?'春秋装、蓝袖和红袖夏装，影像参考':[2022,2025].includes(Number(year))?'春秋装、夏装与研学外套，影像参考':wearInfo(Number(year),v).source
+    b.title=Number(year)===2021?'男生夏装白身蓝领蓝袖，女生确认用红色，领口和袖子配色推定':Number(year)===2023?'春秋装、灰格和粉格夏装，影像参考':Number(year)===2024?'春秋装、蓝袖和红袖夏装，影像参考':[2022,2025].includes(Number(year))?'春秋装、夏装与研学外套，影像参考':wearInfo(Number(year),v).source
     b.setAttribute('aria-label',year+' 年入学，'+b.title)
    }
   }
@@ -8251,16 +8685,20 @@ class Cast{
   $('fitNote').textContent=ok?'拖动转身':'正在取校服…'
   $('fitNote').classList.toggle('waiting',!ok)
   $('applySuit').disabled=!ok
-  $('fitLabel').textContent=(f?'奶蛙':'校友')+' · '+(v===5?'原貌':this.draftCoat?'研学外套':autumn?'春秋装':yr===2023?(this.draftRed?'夏装粉格':'夏装灰格'):yr===2024?(this.draftRed?'夏装红袖':'夏装蓝袖'):'夏装')
   const note=wearInfo(yr,v,this.draftCoat,this.draftRed),source=$('fitSource')
+  $('fitLabel').textContent=(f?'奶蛙':'校友')+' · '+note.label
   const mint=yr===2025,code=yr===2020?20:yr===2022?220:yr===2023?23:yr===2024?24:21
   const autumnButton=$('wardrobe').querySelector('[data-try=autumn]')
   autumnButton.querySelector('small').textContent=code===20?'深身灰袖':code===220?'灰蓝罗纹':code===23?'浅蓝深袖':code===24?'浅蓝翻领':mint?'浅绿双条':'灰蓝斜拼'
   autumnButton.querySelector('i').style.background=code===20?'linear-gradient(90deg,#cccdd1 21%,#211f31 22% 78%,#cccdd1 79%)':code===220?'linear-gradient(90deg,#192646 21%,#bec2cc 22% 78%,#192646 79%)':[23,230].includes(code)?'linear-gradient(90deg,#142546 21%,#a8d4ee 22% 78%,#142546 79%)':[24,240].includes(code)?'linear-gradient(180deg,#adcee7 59%,#192b48 60%)':mint?'linear-gradient(155deg,#c3e0d3 50%,#111e42 51%)':''
   const summerButton=$('wardrobe').querySelector('[data-try=summer]')
-  summerButton.childNodes[1].nodeValue=yr===2023?'灰格夏装':yr===2024?'蓝袖夏装':'夏装'
+  summerButton.childNodes[1].nodeValue=girls?'红袖夏装':yr===2023?'灰格夏装':yr===2024||uses21(yr)&&f?'蓝袖夏装':'夏装'
   summerButton.querySelector('small').textContent=code===20?'弧字白衫':code===220?'红蓝肩线':code===23?'灰格白衫':code===24?'蓝袖格领':mint?'浅蓝拼袖':'蓝袖白衫'
   summerButton.querySelector('i').style.background=code===20?'linear-gradient(180deg,#17234a 18%,#fff 19% 87%,#17234a 88%)':code===220?'linear-gradient(90deg,#23549c 6%,#fff 7% 10%,#bc233c 11% 16%,#fff 17% 83%,#bc233c 84% 89%,#fff 90% 93%,#23549c 94%)':code===23?'linear-gradient(90deg,#778295 9%,#fff 10% 90%,#778295 91%)':code===230?'linear-gradient(90deg,#cc9a92 9%,#fff 10% 90%,#cc9a92 91%)':code===24?'linear-gradient(90deg,#4d83c5 20%,#fff 21% 79%,#4d83c5 80%)':code===240?'linear-gradient(90deg,#b22235 20%,#fff 21% 79%,#b22235 80%)':mint?'linear-gradient(90deg,#182642 12%,#fff 13% 23%,#bfd9f2 24% 76%,#fff 77% 87%,#182642 88%)':''
+  if(girls){
+   summerButton.querySelector('small').textContent='红领白衫'
+   summerButton.querySelector('i').style.background='linear-gradient(90deg,#b22235 20%,#fff 21% 79%,#b22235 80%)'
+  }
   if(source.textContent!==note.source)source.textContent=note.source
   const photo=!f&&this.previewCard.surface&&!this.previewCard.school
   if(photo){
@@ -8300,7 +8738,7 @@ class Cast{
   g.bindFramebuffer(g.FRAMEBUFFER,null)
   g.viewport(0,0,w,h);g.depthMask(true)
   g.disable(g.SCISSOR_TEST)
-  g.clearColor(.862,.91,.871,1)
+  g.clearColor(.903,.927,.973,1)
   g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)
   if(!this.ready||!watching)return
   const box=JLPhone.rect($('fitStage')),view=JLPhone.rect(g.canvas)
@@ -9125,6 +9563,230 @@ scope.JLSouvenir=Souvenir
 })(window)
 
 ;
+/* 三楼大厅。用游戏已有的 AudioContext 实时合成琴音，只保留这一次打开页面的按键，不使用麦克风。 */
+;(function(scope){
+'use strict'
+const $=id=>document.getElementById(id),keys='AWSEDFTGYHUJK',names='C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' ')
+const label=n=>names[n%12]+(Math.floor(n/12)-1)
+const initial=()=>JLPhone.size().w<607?13:25
+// 自编的四小节练习。音高相对于中央 C，以八分音符为一拍。
+const melody=[[0,2,4],[2,4,2],[3,7,2],[4,9,3],[6,7,2],[8,4,3],[10,2,2],[12,0,4],[16,5,2],[18,7,2],[20,9,2],[21,12,3],[24,7,2],[26,4,2],[28,0,5]]
+const now=()=>performance.now()
+class Piano{
+ constructor(sound,toggle,leave){
+  this.sound=sound;this.toggle=toggle;this.leave=leave
+  this.root=$('piano');this.board=$('ivories');this.info=$('pianoInfo')
+  this.start=60;this.hand=new Map();this.voices=new Set();this.sustain=false
+  this.tape=[];this.inks=new Map();this.notes=new Map();this.timers=[]
+  this.ctrl=Object.fromEntries([...this.root.querySelectorAll('[data-keytool]')].map(b=>[b.dataset.keytool,b]))
+  for(const [k,b]of Object.entries(this.ctrl))b.addEventListener('click',()=>this.tool(k))
+  const pick=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest('#ivories [data-note]')
+  const gliss=e=>{
+   const id='p'+e.pointerId,n=pick(e),value=n?Number(n.dataset.note):null
+   if(this.hand.get(id)?.n===value)return
+   this.up(id)
+   if(n)this.down(id,value)
+  }
+  this.board.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='mouse'&&e.button!==0)return
+   e.preventDefault()
+   this.board.setPointerCapture(e.pointerId)
+   gliss(e)
+  })
+  this.board.addEventListener('pointermove',e=>{if(this.board.hasPointerCapture(e.pointerId))gliss(e)})
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])this.board.addEventListener(type,e=>this.up('p'+e.pointerId))
+  this.board.addEventListener('click',e=>{
+   const n=e.target.closest('[data-note]')
+   if(e.detail===0&&n){const id=Symbol();this.down(id,+n.dataset.note);setTimeout(()=>this.up(id),270)}
+  })
+  this.board.addEventListener('contextmenu',e=>e.preventDefault())
+  const rest=()=>{if(this.on){this.cancel();this.help()}}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)rest()})
+  for(const k of ['blur','pagehide'])window.addEventListener(k,rest)
+  this.size=new ResizeObserver(()=>{if(this.on&&initial()!==this.count){this.cancel();this.build();this.help()}})
+ }
+ enter(action){
+  this.on=true;this.sustain=false;this.pedal=false;this.size.observe(this.root)
+  $('pianoTitle').textContent=['①','②','③'][Number(action.k[1])-1]+'号楼 · 三楼钢琴'
+  this.build();this.help();$('pianoExit').focus({preventScroll:true})
+ }
+ exit(){
+  this.size.disconnect();this.cancel();this.on=false;this.notes.clear()
+  if(this.bus){const b=this.bus;this.bus=null;setTimeout(()=>b.disconnect(),180)}
+ }
+ build(){
+  const board=this.board
+  this.count=initial();this.inks.clear();board.replaceChildren()
+  const total=this.count===13?8:15
+  board.style.setProperty('--count',total)
+  let j=0
+  for(let i=0;i<this.count;i++){
+   const n=this.start+i,dark=names[n%12].includes('♯')
+   const el=document.createElement('button')
+   el.type='button';el.dataset.note=n;el.className=dark?'ebony':'ivory'
+   el.style.setProperty('--pos',j)
+   el.setAttribute('aria-label',label(n))
+   const txt=document.createElement('span');txt.textContent=label(n)
+   el.append(txt)
+   if(!dark)j++
+   if(i<keys.length){const hot=document.createElement('kbd');hot.textContent=keys[i];el.append(hot)}
+   board.append(el);this.inks.set(n,el)
+  }
+  this.update()
+ }
+ update(){
+  const c=this.ctrl
+  $('pianoRange').textContent=label(this.start)
+  c.lower.disabled=this.start<=36||!!this.playing
+  c.higher.disabled=this.start>=72||!!this.playing
+  c.sound.textContent=this.sound.silent?'开声音':'静音'
+  c.sustain.setAttribute('aria-pressed',!!(this.sustain||this.pedal))
+  c.capture.setAttribute('aria-pressed',!!this.rec)
+  c.capture.lastChild.textContent=this.rec?'停止':'录下'
+  c.listen.disabled=!this.tape.length||!!this.rec
+  for(const k of ['lesson','listen']){
+   c[k].setAttribute('aria-pressed',this.playing===k)
+   c[k].textContent=this.playing===k?'停止':k==='lesson'?'示范':'回放'
+  }
+ }
+ help(){
+  this.update()
+  this.info.textContent=this.sound.silent?'声音已关，点「开声音」继续':!this.sound.ctx?'点琴键开始':this.rec?'正在记录琴键 · 最长 45 秒':this.playing==='lesson'?'三楼午后 · 跟着亮起的键一起弹':this.playing?'正在回放刚才的琴声':this.tape.length?'留在本页的旋律 · '+this.tape.length+' 个音':matchMedia('(pointer:coarse)').matches?'多指按下和弦，滑动连奏':'A 到 K 弹奏 · Shift 升八度 · 空格延音 · Esc 起身'
+ }
+ // 一对轻微失谐的弦，加独立衰减的泛音和极短的琴槌声。只生成按到的键。
+ sample(ctx,n){
+  if(this.notes.has(n))return this.notes.get(n)
+  const rate=24000,f=440*2**((n-69)/12),t=Math.min(5.2,4.8*(260/f)**.26)
+  const b=ctx.createBuffer(1,Math.floor(rate*t),rate),samples=b.getChannelData(0)
+  const partials=[[1,.59,4.8],[1.00145,.30,5.4],[2.001,.32,6.9],[3.004,.137,10.2],[4.009,.063,15.2],[5.018,.055,22],[6.038,.024,28],[7.061,.023,35]]
+  for(const [p,g,decay]of partials){
+   if(f*p>rate*.43)continue
+   const w=f*p*2*Math.PI/rate,k=2*Math.cos(w),s=Math.exp(-decay/samples.length)
+   let x=0,y=-Math.sin(w),amp=g
+   for(let i=0;i<samples.length&&amp>.00016;i++){
+    const z=x*k-y;y=x;x=z;samples[i]+=amp*x;amp*=s
+   }
+  }
+  let seed=37
+  for(let i=0;i<samples.length;i++){
+   if(i<800){seed=seed*16807%2147483647;samples[i]+=(seed/2147483647-.5)*.051*(1-i/800)**3}
+   samples[i]*=.232*Math.min(1,i/83,(samples.length-i)/1800)
+  }
+  if(this.notes.size>29)this.notes.delete(this.notes.keys().next().value)
+  this.notes.set(n,b)
+  return b
+ }
+ strike(n,soft){
+  if(this.sound.silent)return
+  this.sound.start().catch(()=>{})
+  const ctx=this.sound.ctx
+  if(!ctx||!this.sound.g){this.info.textContent='当前设备无法播放钢琴声音';return}
+  if(!this.bus){
+   const b=this.bus=ctx.createDynamicsCompressor()
+   b.threshold.value=-7;b.ratio.value=3;b.attack.value=.003;b.release.value=.18
+   b.connect(this.sound.g)
+  }
+  const src=ctx.createBufferSource(),amp=ctx.createGain()
+  const v={src,amp,n};amp.gain.value=soft?.72:1
+  src.buffer=this.sample(ctx,n)
+  src.connect(amp);amp.connect(this.bus)
+  if(this.voices.size>=16)this.end(this.voices.values().next().value,.02)
+  this.voices.add(v)
+  src.onended=()=>{this.voices.delete(v);src.disconnect();amp.disconnect()}
+  src.start()
+  return v
+ }
+ end(v,t=.068){
+  if(!v||!this.voices.delete(v))return
+  const c=this.sound.ctx.currentTime
+  v.amp.gain.setTargetAtTime(0,c,t)
+  v.src.stop(c+t*6)
+ }
+ down(id,n,auto=false){
+  if(!this.on||this.hand.has(id))return
+  const held={n,auto,voice:this.strike(n,auto)}
+  if(this.rec&&!auto){
+   held.event={n,t:now()-this.rec.start,d:0}
+   this.rec.events.push(held.event)
+  }
+  this.hand.set(id,held)
+  this.inks.get(n)?.classList.add('pressed')
+  if(!this.rec&&!this.playing&&!this.sound.silent)this.info.textContent=[...new Set([...this.hand.values()].map(v=>label(v.n)))].join('  ·  ')
+ }
+ up(id){
+  const h=this.hand.get(id);if(!h)return
+  this.hand.delete(id)
+  if(![...this.hand.values()].some(v=>v.n===h.n))this.inks.get(h.n)?.classList.remove('pressed')
+  if(h.event&&this.rec)h.event.d=Math.max(64,now()-this.rec.start-h.event.t)
+  if(this.sustain||this.pedal){if(h.voice)h.voice.pedalled=true}
+  else this.end(h.voice)
+  if(this.hand.size===0&&!this.playing&&!this.rec)this.help()
+ }
+ lift(){
+  if(!this.pedal&&!this.sustain)for(const v of this.voices)if(v.pedalled)this.end(v)
+  this.update()
+ }
+ cancel(){
+  for(const t of this.timers)clearTimeout(t)
+  this.timers.length=0
+  for(const id of this.hand.keys())this.up(id)
+  for(const v of this.voices)this.end(v,.019)
+  if(this.rec){
+   if(this.rec.events.length){
+    const t0=this.rec.events[0].t
+    this.tape=this.rec.events.map(({n,t,d})=>({n,t:t-t0,d}))
+    this.tapeStart=this.rec.octave
+   }
+   this.rec=null
+  }
+  this.pedal=false;this.playing=''
+  this.help()
+ }
+ tool(k){
+  if(k==='sustain'){this.sustain=!this.sustain;this.lift();return}
+  const stop=(k==='capture'&&this.rec)||k===this.playing
+  this.cancel()
+  if(stop)return
+  if(k==='sound'){this.toggle();this.help();return}
+  if(k==='lower'||k==='higher'){
+   this.start=Math.min(72,Math.max(36,this.start+(k==='higher'?12:-12)))
+   this.build();return
+  }
+  if(k==='capture'){
+   this.rec={events:[],start:now(),octave:this.start}
+   this.timers.push(setTimeout(()=>this.cancel(),45000))
+   this.help();return
+  }
+  if(this.sound.silent){this.help();return}
+  if(k==='listen'&&!this.tape.length)return
+  this.sound.start().catch(()=>{})
+  this.playing=k
+  if(k==='listen'){this.start=this.tapeStart;this.build()}
+  this.help()
+  const score=k==='lesson'?melody.map(([t,n,d])=>({n:this.start+n,t:t*202,d:d*183})):this.tape
+  let last=0
+  for(const {n,t,d}of score){
+   const id=Symbol()
+   this.timers.push(setTimeout(()=>this.down(id,n,true),t),setTimeout(()=>this.up(id),t+d))
+   last=Math.max(last,t+d)
+  }
+  this.timers.push(setTimeout(()=>{this.playing='';this.timers.length=0;this.help()},last+160))
+ }
+ key(e,up=false){
+  if(e.code==='Escape'&&!up){e.preventDefault();this.leave();return}
+  if(e.metaKey||e.altKey||e.ctrlKey)return
+  if(e.code==='Space'){e.preventDefault();this.pedal=!up;this.lift();return}
+  const idx=e.code.startsWith('Key')?keys.indexOf(e.code.slice(3)):-1
+  if(idx<0)return
+  e.preventDefault()
+  if(up)this.up(e.code)
+  else if(!e.repeat)this.down(e.code,this.start+idx+(e.shiftKey?12:0))
+ }
+}
+scope.JLPiano=Piano
+})(globalThis)
+
+;
 /* 本地启动、步行交互、当年上学的路、楼层索引与可保存的粉笔书写。 */
 'use strict'
 ;(async function(){
@@ -9157,13 +9819,36 @@ function hint(t,t0=5500){
  $('hint').hidden=false;$('hint').innerText=t
  clearTimeout(hint.t);hint.t=setTimeout(()=>$('hint').hidden=true,t0)
 }
+const qualityNames=['流畅','均衡','精细']
 function setSize(){
+ return applySize(renderer.q)
+}
+// 用户切档、自动调节和屏幕转向都可能重新申请缓冲。失败时同样回退。
+function applySize(requested){
+ try{
+  renderer.quality(requested);fitView()
+ }catch{
+  if(renderer.gl.isContextLost())return false
+  try{renderer.quality(0);fitView()}catch(e){
+   if(!ready)throw e
+   flags.paused=true;resetThumbs();showFailure('浏览器没有足够的图形资源切换画质。');return false
+  }
+  if(budget.level===1)quality=0
+  qualityUI()
+  if(ready){storeLater();tell('图形资源不足，已切回流畅画质。',3200)}
+ }
+ return true
+}
+function fitView(){
  wake()
  if(folio?.on)folio.fit()
  const rect=JLPhone.rect(view)
  const q=renderer.q
- const target=db.meta.lightWeb&&flags.touch?[907*510,1160*653,1560*877][q]:(renderer.integrated?[1280*720,1440*810,1920*1080]:[1280*720,1600*900,2304*1440])[q]
- let factor=Math.min(q===2?1.8:1.25,Math.sqrt(target/(rect.width*rect.height)),window.devicePixelRatio)*scale
+ // 隐藏触屏操控、连接键盘或从主屏幕横屏启动时，仍沿用 iOS 的画面预算。
+ const target=renderer.iosWeb?[824*464,1024*576,1280*720][q]:
+  db.meta.lightWeb&&flags.touch?[907*510,1160*653,1560*877][q]:(renderer.integrated?[1280*720,1440*810,1920*1080]:[1280*720,1600*900,2304*1440])[q]
+ const ratio=renderer.iosWeb?[1.2,1.48,1.8][q]:q===2?1.8:1.25
+ let factor=Math.min(ratio,Math.sqrt(target/(rect.width*rect.height)),window.devicePixelRatio)*scale
  let w=max(160,2*Math.round(rect.width*factor/2)),h=max(120,2*Math.round(rect.height*factor/2))
  renderer.size(w,h);native.w=w;native.h=h
 }
@@ -9197,7 +9882,8 @@ function remember(){
 }
 function storePos(){
  if(!ready)return
- const value={states:w.toJSON(),quality:budget.level===1&&!budget.defer?renderer.q:quality,dusk:duskGoal,silent:sound.silent,ink:hasInk,actor:cast?.saved()}
+ // 仅保存已确认的选项，内存保护档和换档中的 renderer.q 都不覆盖用户偏好。
+ const value={states:w.toJSON(),quality,dusk:duskGoal,silent:sound.silent,ink:hasInk,actor:cast?.saved()}
  value.walkInput={turn:stride.turn,walk:stride.walk,fly:stride.fly,goal:atlas.mark,eco:flags.eco,pad:flags.pad,touch:flags.touch,coarse:defaultTouch,run:flags.run}
  if(flags.active&&!atCover)value.position=remember()
  else if(cached?.position)value.position=cached.position
@@ -9226,6 +9912,14 @@ function goActive(){
 function close(){
  if(atelier?.visible)atelier.close()
  wake()
+ if(panel==='piano'){
+  keysRoom.exit()
+  const rest=w.rest
+  if(w.stand()){
+   if(rest){w.a=rest.a;w.pitch=rest.pitch}
+   cast?.reset();updateUI();storeLater()
+  }
+ }
  if(panel==='mailDesk')atDesk?.closed()
  if(panel==='writer')saveInk()
  if(panel==='atlas')atlas.release()
@@ -9254,11 +9948,14 @@ async function goto(p,a=PI,pitch=0,fly=false,hist=true,pose=-1,rest=null,retain=
  if(court?.active)court.exit(true)
  if(folio?.on)await folio.camera(false)
  placing=true;resetThumbs()
+ current=[];pickIndex=0
+ $('act').hidden=$('stand').hidden=$('cycle').hidden=true
+ $('cross').classList.remove('active')
  if(hist)rememberOld()
  close();if(!retain)take(false)
  goActive()
  const pos=fly?p.slice():(w.free(p,4.)||w.drop(p))
- if(!pos){tell('附近没有可站立的位置。可以从楼层地图进入。');placing=false;return}
+ if(!pos){tell('附近没有可站立的位置。可以从楼层地图进入。');placing=false;nearby();return}
  try{
   await renderer.around(pos,true)
   w.place(pos,a,pitch,fly,true)
@@ -9270,7 +9967,11 @@ async function goto(p,a=PI,pitch=0,fly=false,hist=true,pose=-1,rest=null,retain=
   }
   cast?.reset();renderer.nearStale=1;pickIndex=0
   updateUI();storeLater()
- }finally{placing=false}
+ }finally{
+  placing=false
+  nearby()
+  if(renderer.iosWeb){prev=0;resetBudgetWindow();wake()}
+ }
 }
 async function locate(o,hist=true){await goto(o.p,o.a,o.pitch||0,!!o.fly,hist,o.pose??-1,o.rest)}
 async function placeIn(o){
@@ -9339,14 +10040,23 @@ function updateUI(){
  $('hud').hidden=flags.hidden||!flags.active
  folio?.sync()
 }
+function qualityUI(){
+ for(const t of $('quality').querySelectorAll('[data-quality]')){
+  const chosen=Number(t.dataset.quality)===quality
+  t.classList.toggle('on',chosen)
+  t.setAttribute('aria-pressed',String(chosen))
+ }
+ const actual=qualityNames[renderer.q]
+ $('qualityStatus').textContent='当前画质 · '+actual+(renderer.q===quality?'':'，恢复后用'+qualityNames[quality])
+ if(flags.perf)describe(0)
+}
 function settings(){
  for(const id of ['walk','fly','turn']){
   $(id+'Gain').value=String(Math.round(100*stride[id]))
   $(id+'Label').textContent=$(id+'Gain').value+'%'
  }
  for(const b of document.querySelectorAll('[data-cadence]'))b.setAttribute('aria-pressed',String((b.dataset.cadence==='save')===flags.eco))
- document.querySelectorAll('[data-quality]').forEach(t=>t.classList.toggle('on',Number(t.dataset.quality)===quality))
- $('qualityRow').querySelector('small').textContent=budget.level>1?'已暂用流畅 · 恢复后用':'显示质量'
+ qualityUI()
  $('evidence').textContent=flags.info?'关闭资料标注':'打开资料标注'
  for(let name of ['dusk','audio']){
   let b=document.querySelector('#more [data-cmd="'+name+'"]')
@@ -9357,9 +10067,29 @@ function settings(){
   b.textContent=$(name).textContent
  }
 }
-const opText={door:['推门','关门'],light:['开灯','关灯'],book:['翻开书','合上书'],curtain:['拉开窗帘','合上窗帘'],chalk:['写黑板','写黑板'],seat:['坐下','坐下'],bell:['上课铃','上课铃']}
+let keysRoom
+async function byPiano(k){
+ if(placing)return
+ const a=db.actions.find(a=>a.type==='piano'&&a.k===k)||db.actions.find(a=>a.type==='piano')
+ if(!a){tell('本次浏览没有载入三楼大厅。');return}
+ const p=a.foot,aim=a.trigger
+ await goto(p,Math.atan2(aim[1]-p[1],aim[0]-p[0]),-.405)
+ nearby()
+ tell('三楼大厅　·　'+(flags.touch?'点「弹钢琴」':'按 E 弹钢琴'),2350)
+}
+function playPiano(i){
+ if(!w.seat(i))return
+ endGlance(true);haltStride()
+ w.eyeZ=w.p[2]+w.snap
+ cast?.reset();sound.play('seat',.74)
+ keysRoom??=new JLPiano(sound,()=>commands.audio(),close)
+ open('piano')
+ keysRoom.enter(db.actions[i])
+ pickIndex=0;storeLater()
+}
+const opText={piano:['弹钢琴','弹钢琴'],door:['推门','关门'],light:['开灯','关灯'],book:['翻开书','合上书'],curtain:['拉开窗帘','合上窗帘'],chalk:['写黑板','写黑板'],seat:['坐下','坐下'],bell:['上课铃','上课铃']}
 function nearby(){
- if(!flags.active||panel||court?.active)return
+ if(placing||!flags.active||panel||court?.active)return
  let list=playing||w.fly||w.hop?[]:w.targets()
  if(!list.length||!current.length||list[0].i!==current[0].i)pickIndex=0
  current=list
@@ -9400,6 +10130,7 @@ function stand(){
  if(w.stand()){sound.play('stand');tell('已起身',1160);storeLater();updateUI()}
 }
 function use(){
+ if(placing||panel)return
  haltStride()
  if(w.hop)return
  if(playing)take()
@@ -9420,6 +10151,7 @@ function use(){
   return
  }
  const {i,a}=item
+ if(a.type==='piano'){playPiano(i);return}
  if(a.type==='chalk'){edit(i);return}
  if(a.type==='seat'){
   if(w.seat(i)){
@@ -9868,7 +10600,13 @@ function reset(){
 // 学生路线按实际速度积分，与键盘移动使用相同的门与楼梯。
 function take(show=true){
  if(!playing)return
- playing=null;$('rail').hidden=true;nearby()
+ // 从暂停或慢帧中接管时，从本帧重新计时，不把上一段等待算成手动步幅。
+ // 保留 Walk 的脚下支撑面和当前视角。重新落地可能在回折楼梯上选到别层。
+ playing=null;anchor=0;prev=0;wake()
+ haltStride();keys.clear();dx=dy=rise=0
+ if(pair)pair.cancel=true
+ $('rail').hidden=true;nearby()
+ if(ready&&!atCover&&!placing)storeLater()
  if(show)tell('现在可以自己走了',1450)
 }
 function walkingTitle(name){
@@ -10146,6 +10884,7 @@ function windowNote(r){
 }
 async function enterRoom(dest,seat=null){
  if(placing)return
+ if(!seat&&/^T[123]-3-05$/.test(dest.id)&&db.actions.some(a=>a.type==='piano'&&a.r===dest.id))return byPiano(dest.k)
  if(seat){
   await goto(seat.p,-Math.PI/2,-.02,false,true,seat.i)
   if(w.pose===seat.i&&w.room()===dest){tell(windowNote(dest),3900);return}
@@ -10278,11 +11017,27 @@ function edit(i){
  open('writer');loadInk(i,JSON.parse(JSON.stringify(hasInk[i]||[])))
  $('typeIn').value='';pens()
 }
+// 复用一张单独的画布，恢复其他房间的板书时不改变当前正在编辑的内容。
+let inkCanvas
+function trackInk(i){
+ const data=hasInk[i]
+ if(!data?.length){renderer.trackInk(i,null);return}
+ renderer.trackInk(i,()=>{
+  const ob=db.actions[i],page=inkCanvas??=document.createElement('canvas')
+  const h=Math.round(1184*ob.h/ob.w)
+  if(page.width!==1184)page.width=1184
+  if(page.height!==h)page.height=h
+  const c=page.getContext('2d')
+  c.clearRect(0,0,page.width,page.height)
+  for(const s of data)line(c,s)
+  return page
+ })
+}
 function saveInk(){
  if(ink<0)return
- hasInk[ink]=strokes
- renderer.setInk(ink,chalk)
- if(strokes.length===0)delete hasInk[ink]
+ if(strokes.length)hasInk[ink]=strokes
+ else delete hasInk[ink]
+ trackInk(ink)
  storeLater();ink=-1;draw=null
 }
 function pens(){
@@ -10481,7 +11236,7 @@ const commands={
  normalView:()=>{stride.turn=stride.fly=stride.walk=1;if(cast){cast.zoom=3.18;wake()}settings();storeLater()},
  diy:()=>{if(panel!=='wardrobe')open('wardrobe');atelier.open()},
  swim:swimHere,fish:()=>poolSide(),ashore:()=>poolSide(true),
- stairs:()=>toStairs(activeK,activeF),
+ stairs:()=>toStairs(activeK,activeF),piano:()=>byPiano(/^T[123]$/.test(activeK)?activeK:w.room()?.k),
  waterfowl:async()=>{if(cast?.water){await locate(window.JLWaterfowl.spawn);tell('沿岸转身，对准鸭子或大鹅'+(flags.touch?'点互动按钮':'按 E'),2700)}},
  lake:()=>visitFlock('lake'),dining:()=>visitFlock('dining'),
  wardrobe:()=>open('wardrobe'),wave:()=>gesture('wave'),laugh:()=>gesture('laugh'),look:()=>gesture('look'),
@@ -10516,7 +11271,7 @@ const commands={
   const request=sound.bell(),id=sound.ringID,ok=await request
   if(id===sound.ringID&&!document.hidden)tell(ok?'上课铃':'点一下屏幕，再试试上课铃',1688)
  },
- metrics:()=>{flags.perf=!flags.perf;updateUI();close()},
+ metrics:()=>{flags.perf=!flags.perf;updateUI();close();if(flags.perf)describe(0)},
  wide:()=>{if(flags.touch){JLPhone.change();wake()}},
  stickMode:()=>chooseInput(false),padMode:()=>chooseInput(true),jump:tryJump,
  touch:()=>{resetThumbs();flags.touch=!flags.touch;if(!flags.touch){flags.run=false;if(JLPhone.turn)JLPhone.change()}updateUI();storePos();close()},
@@ -10565,16 +11320,20 @@ document.addEventListener('click',e=>{
   pace.lock=0;storeLater();wake()
  }
  if(d.quality!==undefined){
-  quality=+d.quality
-  if(budget.level>1){settings();storeLater();return}
-  renderer.quality(quality);scale=1;renderer.spare=false
-  pace.slow=pace.smooth=pace.running=0;pace.lock=0;interval=[];setSize();settings();storeLater()
+  const requested=+d.quality
+  if(budget.level>1){quality=requested;qualityUI();storePos();return}
+  if(requested===renderer.q&&requested===quality&&renderer.fbW&&renderer.shadows.length===2){qualityUI();return}
+  stopQueue();scale=1;renderer.spare=false
+  pace.running=0;pace.lock=0;prev=0;resetBudgetWindow()
+  if(!applySize(requested))return
+  quality=renderer.q;qualityUI();storePos()
  }
 })
 $('veil').addEventListener('click',close)
 function keydown(e){
  if(!ready||budget.level===3)return
  const code=e.code
+ if(panel==='piano'){keysRoom.key(e);return}
  if(atelier?.key(e)||souvenir?.key(e))return
  if(court?.key(e))return
  if(folio?.key(e))return
@@ -10618,7 +11377,7 @@ function keydown(e){
  }
 }
 document.addEventListener('keydown',keydown)
-document.addEventListener('keyup',e=>keys.delete(e.code))
+document.addEventListener('keyup',e=>{keys.delete(e.code);if(panel==='piano')keysRoom.key(e,true)})
 window.addEventListener('blur',()=>{pace.inactive=true;keys.clear();dx=dy=rise=0;storePos()})
 window.addEventListener('focus',focusPage)
 document.addEventListener('visibilitychange',()=>{prev=0;if(document.hidden){sound?.giggle?.stop();sound?.stopBell();keys.clear();dx=dy=rise=0;stopQueue();storePos()}else focusPage()})
@@ -10801,6 +11560,7 @@ function stickReset(){
  for(const id of padPoints.keys())dropCapture(stick,id)
  padPoints.clear();dropCapture(stick,old)
  padVector();stick.firstElementChild.style.transform=''
+ stick.style.bottom=''
  stick.classList.remove('pushed','quick')
 }
 function stickMove(e){
@@ -10828,22 +11588,30 @@ stick.addEventListener('pointerdown',e=>{
  if(!ready||!flags.active||!flags.touch||panel||placing||court?.active||court?.pending||e.button!==0)return
  if(flags.pad?padPoints.size>=2:stickId!==null)return
  if(!capture(stick,e))return
- e.preventDefault();haltStride();take(false);soundOn()
+ e.preventDefault()
+ // 竖屏路线条收起会让摇杆中心下移。按下时保持原位置，最后一根手指松开再归位。
+ if(playing)stick.style.bottom=getComputedStyle(stick).bottom
+ haltStride();take(false);soundOn()
  if(flags.pad)padPoints.set(e.pointerId,[0,0])
  if(stickId===null)stickId=e.pointerId
  if(w.pose>=0)stand()
  stickMove(e)
 })
 stick.addEventListener('pointermove',stickMove)
-for(const name of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(name,e=>{
+// 指针捕获意外中断后，松手事件可能落在画布上。只清理本摇杆登记的指针。
+function releaseStick(e){
  if(!padPoints.has(e.pointerId)&&e.pointerId!==stickId)return
- const keep=name==='pointerup'&&stride.armed
+ const keep=e.type==='pointerup'&&stride.armed
  if(padPoints.delete(e.pointerId)){
-  stickId=padPoints.keys().next().value??null;padVector()
+  stickId=padPoints.keys().next().value??null
+  if(stickId===null)stickReset()
+  else padVector()
  }else if(e.pointerId===stickId)stickReset()
  showStride()
  if(keep)cruise()
-})
+}
+for(const name of ['pointerup','pointercancel'])window.addEventListener(name,releaseStick,true)
+stick.addEventListener('lostpointercapture',releaseStick)
 function resetThumbs(){
  haltStride();endGlance(true);lookMouse=null;pair=null
  const id=jumpLook?.id
@@ -10958,11 +11726,13 @@ function describe(fps){
  const t=renderer.stats
  if(flags.perf)$('perf').innerText=(fps?fps.toFixed(1)+' fps':pace.mode)+'　'+native.w+'×'+native.h+
   '\n'+(t.tri/1e4).toFixed(1)+' 万三角形　'+t.draws+' 批次\n几何 '+t.mb+' MiB　'+t.ready+' 个分区'+
-  '\n'+(t.samples?'静止 '+t.samples+' 次采样':renderer.spare?'减轻反射负担':['流畅','均衡','精细'][renderer.q])+
+  '\n'+qualityNames[renderer.q]+(t.samples?' · 静止 '+t.samples+' 次采样':renderer.spare?' · 减轻反射负担':'')+
   (renderer.packed?' · 压缩贴图':' · 兼容贴图')+(flags.eco?' · 省电':'')
 }
 function nextScene(t){
  if(!ready||document.hidden||pace.lost||court?.pending||budget.level===3)return
+ // iOS 换区会先释放原楼层。在目的地准备好前保留最后一帧，避免用旧机位画空楼。
+ if(placing&&renderer.iosWeb)return
  cadence.sample(t)
  const r=renderer,idleCourt=court?.active&&court?.solo?.guide
  const settled=!placing&&!r.inflight&&!r.queue.length&&!r.nearStale&&!r.stale&&
@@ -11046,7 +11816,7 @@ function render(now,samples=0,ambient=false){
  else if(folio?.on){folio.tick(now,c);c=folio.eye(c)}
  if(shoal)shoal.update(panel?0:diff,flags.active&&!souvenir?.active&&!court?.active&&!folio?.on&&!playing)
  if(souvenir?.capture)souvenir.before()
- if(cast)c=cast.tick(c,panel?0:diff,flags.active&&!court?.active&&!folio?.on)
+ if(cast)c=cast.tick(c,panel?0:diff,flags.active&&!court?.active&&!folio?.on&&panel!=='piano')
  if(shoal?.scoop)shoal.pin()
  if(!court?.active&&cast)sound.giggle.sync(!panel&&flags.active&&!folio?.on&&cast.third&&!w.fly&&cast.act==='laugh'&&cast.matches(cast.id,cast.year)?cast.age:-1)
  if(!panel&&flags.active&&!court?.active&&!souvenir?.active){
@@ -11131,6 +11901,45 @@ function showFailure(text){
  leave.href=inWindow('../index.html');leave.textContent='回到首页'
  box.append(title,p,retry,leave);layer.append(box);document.body.append(layer);retry.focus({preventScroll:true})
 }
+// 分区缺失时只保留一个轻量计时器，不为等待网络持续重画。转身、换楼后不追回旧楼层。
+let floorTimer=0
+// 主屏缓存和本机 WebView 在无外网时也可能正常响应。允许静止时补读一轮，
+// 若仍然离线且失败则停下，恢复联网、重新进入或换位置时再试。
+function retryAllowed(key){
+ return navigator.onLine!==false||(renderer.failedLoads?.get(key)??0)<2
+}
+function planRetry(){
+ clearTimeout(floorTimer)
+ const queue=renderer?.pendingRetry
+ if(!queue?.size||document.hidden||pace.lost||budget.level===3)return
+ let due=Infinity
+ for(const [key,at] of queue)if(retryAllowed(key)&&at<due)due=at
+ if(!Number.isFinite(due))return
+ floorTimer=setTimeout(retryNearby,Math.max(24,due-performance.now()+8))
+}
+async function retryNearby(){
+ const queue=renderer?.pendingRetry
+ if(!queue?.size||document.hidden||pace.lost||budget.level===3)return
+ if(!ready||placing||renderer.iosPlacement){
+  clearTimeout(floorTimer);floorTimer=setTimeout(retryNearby,800);return
+ }
+ const t=performance.now()
+ let pending=false
+ for(const [key,due] of queue)if(due<=t&&retryAllowed(key)){queue.delete(key);pending=true}
+ if(!pending){planRetry();return}
+ wake()
+ try{await renderer.around(w.camera().p)}
+ finally{wake();planRetry()}
+}
+window.addEventListener('jl-room-deferred',planRetry)
+window.addEventListener('online',()=>{
+ const queue=renderer?.pendingRetry
+ if(!queue?.size)return
+ for(const key of queue.keys()){queue.set(key,0);renderer.failedLoads?.delete(key)}
+ planRetry()
+})
+window.addEventListener('pageshow',planRetry)
+document.addEventListener('visibilitychange',planRetry)
 window.addEventListener('jl-room-missing',()=>tell('本层模型尚未到齐，稍后会自动重试',4200))
 view.addEventListener('webglcontextlost',event=>{
  event.preventDefault()
@@ -11180,7 +11989,7 @@ try{
  // 从分享链接进入时，先画东门并直接准备目的地。普通首页保留后排开场镜头。
  const first=args.get('start')||''
  const fromSchool=!args.has('solo')&&(
-  ['go','guide','lake','dining','milk','wardrobe','lotus','trellis','bridge','stairs','flowers','diy','group','fish','swim','waterfowl'].includes(first)
+  ['go','guide','lake','dining','milk','wardrobe','lotus','trellis','bridge','stairs','flowers','diy','group','fish','swim','waterfowl','piano'].includes(first)
   ||(!first&&(args.has('walkto')&&db.meta.nav?.[args.get('walkto')]
    ||args.has('room')&&w.byRoomId?.has(args.get('room'))
    ||args.has('point')&&db.spots[+args.get('point')]
@@ -11197,6 +12006,7 @@ try{
  const home=fromSchool?gateView():coverCam()
  bar(.154,'布置窗帘、课桌和光线')
  renderer=await Engine.open(view,db,w,budget.level===2?0:quality,p=>bar(.154+p*.092,'布置窗帘、课桌和光线'))
+ if(budget.level===1)quality=renderer.q
  let whenResize
  JLPhone.init(()=>{
   resetThumbs();resetBudgetWindow()
@@ -11205,13 +12015,11 @@ try{
   whenResize=setTimeout(setSize,65)
  },flags.touch&&args.get('wide')==='1')
  document.body.classList.toggle('withTouch',flags.touch)
- setSize();renderer.dusk=duskGoal
+ setSize();qualityUI();renderer.dusk=duskGoal
  renderer.quickEntry=!!fromSchool
  if((first==='go'||first==='guide')&&fromSchool)renderer.atGate=home.p.slice()
  await renderer.boot(p=>bar(p,p<.6?'准备校园和校舍':'载入教室与走廊'))
- for(let key in hasInk)if(db.actions[Number(key)]?.type==='chalk'){
-  loadInk(+key,hasInk[key]);renderer.setInk(+key,chalk)
- }
+ for(const key in hasInk)if(db.actions[+key]?.type==='chalk')trackInk(+key)
  bar(.942,'校准窗外视线')
  if(!fromSchool)await renderer.around(home.p,true)
  else if(first==='milk'||first==='wardrobe'||first==='diy')await renderer.load('T1_f3',true)
@@ -11254,6 +12062,7 @@ try{
   else await swimHere()
  }
  else if(args.get('start')==='flowers')await seeFlowers(args.get('building'))
+ else if(args.get('start')==='piano')await byPiano(args.get('building'))
  else if(args.get('start')==='stairs')await toStairs(args.get('building')||'T1',args.get('level')||3)
  else if(['go','seat','guide','map','pin','lake','dining','waterfowl','wardrobe','trips'].includes(args.get('start')))await commands[args.get('start')]()
  else if(args.has('walkto')){

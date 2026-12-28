@@ -1,26 +1,26 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob:"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>回到吉林一中 · 校园漫游</title><meta name="color-scheme" content="light">
-<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="run/interface-74bb725ea8d2.css">
-<link rel="preload" href="assets/manifest-eccbb18a6500.bin" as="fetch" crossorigin="anonymous" fetchpriority="high">
-<link rel="preload" href="assets/land-59e4dece077c.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="run/interface-ddfc6c134339.css">
+<link rel="preload" href="assets/manifest-08a7145e7581.bin" as="fetch" crossorigin="anonymous" fetchpriority="high">
+<link rel="preload" href="assets/land-bcae32acd604.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="preload" href="assets/bake-357f30d7e2b7.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
-<link rel="preload" href="assets/frontA-731d2b4c2ef5.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
+<link rel="preload" href="assets/frontA-25f285159786.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="preload" href="assets/frontB-017628caef51.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="preload" href="assets/cloth-e8b8c464d0ee.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
-<link rel="preload" href="assets/graphic0-4f9cbe5e63b2.webp" as="fetch" crossorigin="anonymous" fetchpriority="low">
+<link rel="preload" href="assets/graphic0-4e46a346b72f.webp" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="preload" href="assets/paint8-f4f82def4992.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <script src="../health.js" defer></script></head>
 <body>
 <noscript>请用支持 JavaScript 和 WebGL 2 的浏览器打开。</noscript><canvas id="view" tabindex="0" aria-label="吉林一中三维校园。按问号查看漫游方法。"></canvas>
 <div id="soloPrep" role="status" aria-live="polite" hidden><span>半场独练</span><b>正在准备球场…</b><i></i></div>
 <div id="cover"><a href="../" class="toHome">↖　首页</a>
- <div class="coverTop"><span class="school">吉林市第一中学</span><span class="rule"></span>松江南路 1 号</div>
+ <div class="coverTop"><span class="school"><svg viewBox="0 0 40 40" aria-hidden="true"><circle r="20" cx="20" cy="20" fill="#21356b"/><path d="M0 20a20 20 0 0 1 40 0" fill="#bf1237"/><path d="M0 22Q0 16 5 16H18L20 9 22 16H35Q40 16 40 22Q40 20 36 20H23L26 27 20 24 14 27 17 20H4Q0 20 0 22" fill="white"/><text x="20" y="33" font-size="6" text-anchor="middle" fill="white" font-family="serif" font-weight="bold">1907</text></svg>吉林市第一中学</span><span class="rule"></span>松江南路 1 号</div>
  <div id="coverMain"><p class="eyebrow" id="edition">校园记忆　/　可步行三维复原</p><h1>回到吉林一中</h1><p class="lead">沿着人梯上楼，穿过弧廊。<br>从教室最后一排，看看那扇窗。</p>
  <section id="loading" role="status" aria-live="polite"><div id="loader"><div></div></div><p id="loadingText">正在展开校园总图</p></section>
  <section id="pick" hidden>
   <div class="pair"><button class="primary" data-cmd="go">从东门出发<span>↗</span></button><button data-cmd="guide">当年上学的路</button></div>
-  <div class="shortcuts"><button data-cmd="seat">坐到最后一排</button><button data-cmd="wardrobe">更衣室</button><button data-cmd="fish">鲤跃广场抓鱼</button><button data-cmd="lake">湖边喂鸽子</button><button data-cmd="map">选楼栋和楼层</button><button data-cmd="trips">散步与收藏</button><button data-cmd="folio">校园取景册</button><button data-cmd="courts">半场独练</button><button data-cmd="resume" id="resume" hidden>回到上次位置</button></div>
+  <div class="shortcuts"><button data-cmd="seat">坐到最后一排</button><button data-cmd="piano">三楼弹琴</button><button data-cmd="wardrobe">更衣室</button><button data-cmd="fish">鲤跃广场抓鱼</button><button data-cmd="lake">湖边喂鸽子</button><button data-cmd="map">选楼栋和楼层</button><button data-cmd="trips">散步与收藏</button><button data-cmd="folio">校园取景册</button><button data-cmd="courts">半场独练</button><button data-cmd="resume" id="resume" hidden>回到上次位置</button></div>
  </section></div>
  <p class="foot" id="coverNote">2023 年夏季为主　·　楼内含推算与示意，漫游时可开启资料标注</p>
 </div>
@@ -111,6 +111,21 @@
 </aside>
 <div id="toast" hidden role="status"></div>
 <div id="veil" hidden></div>
+<section id="piano" aria-labelledby="pianoTitle" role="dialog" aria-modal="true" hidden>
+ <header><span><b id="pianoTitle">大厅钢琴</b><small id="pianoInfo">按键弹奏，或滑动指尖</small></span>
+  <button data-keytool="sound">静音</button><button id="pianoExit" data-cmd="close" aria-label="离开钢琴">起身 <span aria-hidden="true">×</span></button>
+ </header>
+ <div class="pianoBox">
+  <div class="pianoTools">
+   <div class="octaves"><button data-keytool="lower" aria-label="降低一个八度">−</button><output id="pianoRange" aria-label="起始音">C4</output><button data-keytool="higher" aria-label="升高一个八度">＋</button></div>
+   <button data-keytool="sustain" aria-pressed="false">延音</button>
+   <button data-keytool="lesson" aria-pressed="false">示范</button>
+   <button data-keytool="capture" aria-pressed="false" title="记录本页按键，最多 45 秒"><i></i>录下</button>
+   <button data-keytool="listen" aria-pressed="false" disabled>回放</button>
+  </div>
+  <div id="ivories" role="group" aria-label="钢琴键，可多指同时按下"></div>
+ </div>
+</section>
 <aside id="trips" class="panel" hidden>
  <header><div><small>校园漫游　/　按 J 打开</small><h2>散步与收藏</h2></div><button data-cmd="close" aria-label="关闭">×</button></header>
  <section id="journeyList" aria-label="连续步行路线"></section>
@@ -123,7 +138,7 @@
 </aside>
 <aside id="map" class="panel" hidden>
  <header><h2>去哪里</h2><button id="pinOpen" data-cmd="pin"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22C10 19 4 13 4 9a8 8 0 0 1 16 0c0 4-6 10-8 13Z"/><circle cx="12" cy="9" r="2.7"/></svg><span>自由选点</span></button><button data-cmd="close" aria-label="关闭">×</button></header>
- <button class="offerTrips" data-cmd="trips">选择散步路线或收藏位置　↗</button><section class="grid2"><button data-cmd="overview">俯瞰全校</button><button data-cmd="reset">回到东门</button><button data-cmd="seat">教室最后一排</button><button data-cmd="stairs" hidden>教学楼主梯</button><button data-trip="stairs" hidden>从主梯上三楼</button><button data-cmd="guide">当年上学的路</button><button data-cmd="fish">鲤跃广场抓鱼</button><button data-cmd="lake">湖边喂鸽子</button><button data-cmd="dining">食堂外喂鸽子</button></section>
+ <button class="offerTrips" data-cmd="trips">选择散步路线或收藏位置　↗</button><section class="grid2"><button data-cmd="overview">俯瞰全校</button><button data-cmd="reset">回到东门</button><button data-cmd="seat">教室最后一排</button><button data-cmd="piano">三楼大厅钢琴</button><button data-cmd="stairs" hidden>教学楼主梯</button><button data-trip="stairs" hidden>从主梯上三楼</button><button data-cmd="guide">当年上学的路</button><button data-cmd="fish">鲤跃广场抓鱼</button><button data-cmd="lake">湖边喂鸽子</button><button data-cmd="dining">食堂外喂鸽子</button></section>
  <div id="mapWrap"><svg id="plan" viewBox="-380 -322 760 650" aria-label="北向总图 · 点选楼栋"></svg><small>北 ↑　© OpenStreetMap contributors</small></div>
  <div id="outside" aria-label="室外地点"></div>
  <div id="selector"><div id="types"></div><div id="buildings"></div><section id="buildingInfo"></section><div id="floors"></div><div id="spots"></div><div id="rooms"></div></div>
@@ -335,5 +350,5 @@
   </div>
  </div>
 </section>
-<script src="run/play-855a23a1bf6e.js"></script>
+<script src="run/play-b9c4fb1f996b.js"></script>
 </body></html>

@@ -7,9 +7,9 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "landscape",
-  "background_color": "#faf8f1",
-  "theme_color": "#f8f6ee",
-  "description": "从东门走进校园，推开教室的门，或去球场投篮。首次打开和加载校园资源需要联网。",
+  "background_color": "#f8f9fc",
+  "theme_color": "#f8f9fc",
+  "description": "回到吉林一中，走进教室，在窗边坐一会儿。下载离线包后，断网也能逛校园和打球。",
   "icons": [
     {
       "src": "./images/desk-192.png",
