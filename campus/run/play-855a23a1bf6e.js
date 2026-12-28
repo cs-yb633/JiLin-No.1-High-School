@@ -320,7 +320,7 @@ Object.assign(M,{panel,icon,save})
 ;
 window.JLFrames={"gate":"roll/gate-3b85cd9f3228.jpg","badge":"roll/badge-52d019e047c5.jpg","sky":"roll/sky-cb04d76aca13.jpg","arc":"roll/arc-bc6f14f2ef20.jpg","hall":"roll/hall-defb3fea09e4.jpg","desk":"roll/desk-a82af58680be.jpg","note":"roll/note-d36bece36cff.jpg","between":"roll/between-e7fbc0085ae6.jpg","canopy":"roll/canopy-0ee0f0802995.jpg","bridge":"roll/bridge-3587fe1968ee.jpg","physics":"roll/physics-306efb4b62f0.jpg","west":"roll/west-3bdde3b930fe.jpg","shelves":"roll/shelves-71e88b537360.jpg","lunch":"roll/lunch-b0fa911fe3c2.jpg","prints":"roll/prints-58b986e74259.jpg","dome":"roll/dome-bb7c46ef6972.jpg","water":"roll/water-e84afdf86c4d.jpg","red":"roll/red-d58eba662aa8.jpg","shuttle":"roll/shuttle-0a69e6e1de30.jpg","spin":"roll/spin-23df7f824c0b.jpg","hoops":"roll/hoops-9226d91a5672.jpg","field":"roll/field-9452ab19be59.jpg","stage":"roll/stage-c24b0ea92014.jpg","sunset":"roll/sunset-7d933db9cec8.jpg"}
 ;
-window.JLCatalog={"bins":{"manifest":["assets/manifest-eccbb18a6500.bin",12202328,1],"E_shell":["assets/E_shell-a1998370ec2f.bin",677560,1],"E_f1":["assets/E_f1-ee2d9497e4ab.bin",42944,1],"furniture":["assets/furniture-2d483b63a7e6.bin",5874788,1],"G_shell":["assets/G_shell-fbc7b08792bd.bin",4642392,1],"windows":["assets/windows-e6988a4165c8.bin",2134672,1],"land":["assets/land-59e4dece077c.bin",22772568,1],"kit":["assets/kit-018019748efa.bin",6252592,1],"G_f1":["assets/G_f1-a3a157037f68.bin",1081760,1],"books":["assets/books-c4593c4475ae.bin",11409312,1],"G_f2":["assets/G_f2-4ac9a874aad1.bin",1074304,1],"G_f3":["assets/G_f3-7df1b0bbe8bd.bin",1063792,1],"G_f4":["assets/G_f4-0f1212aae71e.bin",1127216,1],"G_f5":["assets/G_f5-d94da9ad8145.bin",816240,1],"L_shell":["assets/L_shell-f39cab66b91c.bin",1810864,1],"L_f1":["assets/L_f1-53c56c35c13f.bin",463728,1],"L_f2":["assets/L_f2-4db6ecc22a98.bin",328744,1],"L_f3":["assets/L_f3-20e39efbc2eb.bin",327064,1],"L_f4":["assets/L_f4-e86d15eb01e8.bin",465320,1],"L_f5":["assets/L_f5-893f3b1e95f1.bin",174792,1],"T1_shell":["assets/T1_shell-cab49695e0f0.bin",2229920,1],"T1_f1":["assets/T1_f1-7a9307dc3347.bin",890624,1],"T1_f2":["assets/T1_f2-5b8898b1ee65.bin",926544,1],"T1_f3":["assets/T1_f3-920d0c08a342.bin",793424,1],"T1_f4":["assets/T1_f4-380306815ec9.bin",798296,1],"T1_f5":["assets/T1_f5-884b81b36806.bin",762792,1],"T2_shell":["assets/T2_shell-1f50ae01b69e.bin",2276432,1],"T2_f1":["assets/T2_f1-b796a186674c.bin",1070960,1],"T2_f2":["assets/T2_f2-ec192e0df828.bin",1337264,1],"T2_f3":["assets/T2_f3-e1c23ffa7599.bin",719712,1],"T2_f4":["assets/T2_f4-ffbd3e810665.bin",1166856,1],"T2_f5":["assets/T2_f5-bbff9bd279c3.bin",672080,1],"T3_shell":["assets/T3_shell-9b3c51dae3f5.bin",2257664,1],"T3_f1":["assets/T3_f1-f07b5c9d95dc.bin",927720,1],"T3_f2":["assets/T3_f2-78a2c4c73690.bin",966496,1],"T3_f3":["assets/T3_f3-ac92bce8235a.bin",843168,1],"T3_f4":["assets/T3_f4-02e2f60a9110.bin",848696,1],"T3_f5":["assets/T3_f5-6b05872696f6.bin",758984,1],"X_shell":["assets/X_shell-482d0a6ea54f.bin",2328376,1],"X_f1":["assets/X_f1-5926b83e2489.bin",783000,1],"X_f2":["assets/X_f2-7a94e5bad0cb.bin",985384,1],"X_f3":["assets/X_f3-180a23e3aa66.bin",805744,1],"X_f4":["assets/X_f4-fd9ca8d6f3a9.bin",857184,1],"D_shell":["assets/D_shell-078dc4766f8b.bin",866360,1],"D_f1":["assets/D_f1-cb7d2d519422.bin",523712,1],"D_f2":["assets/D_f2-a688d83cef8c.bin",492328,1],"D_f3":["assets/D_f3-46dc8b3e0055.bin",463016,1],"N_shell":["assets/N_shell-8c8f39b21583.bin",1749120,1],"N_f1":["assets/N_f1-55dd14aadd89.bin",337280,1],"N_f2":["assets/N_f2-87f2fab56f6d.bin",355752,1],"N_f3":["assets/N_f3-3eaf342ae2c4.bin",369736,1],"N_f4":["assets/N_f4-7810006da1ee.bin",393624,1],"N_f5":["assets/N_f5-67eb3ce8579c.bin",387256,1],"S_shell":["assets/S_shell-b459b9c5529f.bin",1553280,1],"S_f1":["assets/S_f1-1ae388db2ddb.bin",312800,1],"S_f2":["assets/S_f2-f47f7e6160ee.bin",331272,1],"S_f3":["assets/S_f3-58df4b7376dd.bin",345256,1],"S_f4":["assets/S_f4-a30b830c4e28.bin",369144,1],"S_f5":["assets/S_f5-92883ba290c0.bin",362776,1],"A_shell":["assets/A_shell-cd4f8cbaf9a6.bin",954664,1],"A_f1":["assets/A_f1-b8c45faf37f4.bin",247768,1],"A_f2":["assets/A_f2-6683af5ad50a.bin",292968,1],"A_f3":["assets/A_f3-441dd5c7bfe7.bin",376824,1],"A_f4":["assets/A_f4-cff6e30afd1f.bin",270960,1],"C_shell":["assets/C_shell-1097c336e4d9.bin",206344,1],"C_f1":["assets/C_f1-a3bc94e6967b.bin",38048,1],"P_f1":["assets/P_f1-9d3dd74d90a0.bin",42160,1],"P_shell":["assets/P_shell-ad4f3e85f3b7.bin",1535736,1],"P_f2":["assets/P_f2-a25d44b1616e.bin",29552,1],"P_f3":["assets/P_f3-b3cfb54e3bb6.bin",95504,1],"K_shell":["assets/K_shell-3eba4a17abd3.bin",1846032,1],"K_f1":["assets/K_f1-514521189ddb.bin",1449056,1],"K_f2":["assets/K_f2-9c4f82a4e2ce.bin",511648,1],"KW_shell":["assets/KW_shell-0f124bece262.bin",283776,1],"KW_f1":["assets/KW_f1-988a0ec2a57a.bin",1605864,1],"KE_shell":["assets/KE_shell-09f71dcb4b58.bin",219992,1],"KE_f1":["assets/KE_f1-a3dd53538caa.bin",539296,1],"Y_shell":["assets/Y_shell-3402ee99ad56.bin",692544,1],"Y_f1":["assets/Y_f1-6ac1425589a1.bin",412528,1],"Y_f2":["assets/Y_f2-4b57994e8976.bin",159776,1],"H_shell":["assets/H_shell-ecba110da525.bin",1038144,1],"H_f1":["assets/H_f1-756bc1bc134b.bin",187352,1],"H_f2":["assets/H_f2-9d834ae0c00e.bin",15504,1],"F_shell":["assets/F_shell-881650d1ed97.bin",366192,1],"F_f1":["assets/F_f1-13f3e8013810.bin",240080,1],"U_shell":["assets/U_shell-574e2fcb3273.bin",194480,1],"U_f1":["assets/U_f1-12731f10c409.bin",54368,1],"B_f1":["assets/B_f1-57ad784b26e9.bin",475320,1],"B_shell":["assets/B_shell-96b8f7480661.bin",1149792,1],"B_f2":["assets/B_f2-7f79cd38419c.bin",10608,1],"R_shell":["assets/R_shell-9192fb4828af.bin",3927648,1],"R_f2":["assets/R_f2-fcec5e55273c.bin",148056,1],"R_f1":["assets/R_f1-4c6df5a1934e.bin",1304488,1],"R_f5":["assets/R_f5-da2207d3248d.bin",4080,1],"R_f3":["assets/R_f3-2c28b7f9c949.bin",89104,1],"R_f4":["assets/R_f4-c2f9df501680.bin",39440,1],"trees":["assets/trees-f6c12f102355.bin",1446796,1],"distance":["assets/distance-f609a7418c0c.bin",2493980,1],"bake":["assets/bake-357f30d7e2b7.bin",16777216,1],"paint8":["assets/paint8-f4f82def4992.bin",4194304,1],"mate-flight":["assets/mate-flight-a391981426c6.bin",41916,1],"mate-frog":["assets/mate-frog-4968d9cd290f.bin",587352,1],"mate-student":["assets/mate-student-9604cd062639.bin",256972,1],"mate-pigeon":["assets/mate-pigeon-b74269105286.bin",498272,1],"mate-host4":["assets/mate-host4-d0bed139e3b2.bin",2560824,1],"mate-easy4":["assets/mate-easy4-e1dafc47606a.bin",1443064,1],"mate-host5":["assets/mate-host5-d338a0d3b5a3.bin",1828912,1],"mate-easy5":["assets/mate-easy5-d338a0d3b5a3.bin",1828912,1],"mate-host6":["assets/mate-host6-712d1c00cbca.bin",4508104,1],"mate-easy6":["assets/mate-easy6-8b4438763567.bin",2542464,1],"mate-host7":["assets/mate-host7-981d4d181f9e.bin",2707296,1],"mate-easy7":["assets/mate-easy7-4dbd6aa4049d.bin",1532704,1],"mate-host8":["assets/mate-host8-ecf8d4f10f56.bin",4152304,1],"mate-easy8":["assets/mate-easy8-195fdeb4c2a3.bin",2403272,1],"mate-host224":["assets/mate-host224-6d9048969ec8.bin",2709864,1],"mate-easy224":["assets/mate-easy224-7ac777f5108d.bin",1508856,1],"mate-host226":["assets/mate-host226-485b5a47f469.bin",4657144,1],"mate-easy226":["assets/mate-easy226-903005266a7f.bin",2608256,1],"mate-host254":["assets/mate-host254-4f70e959fd83.bin",2560824,1],"mate-easy254":["assets/mate-easy254-bdf84d799994.bin",1443064,1],"mate-host256":["assets/mate-host256-adf9bc5d3671.bin",4508104,1],"mate-easy256":["assets/mate-easy256-7da908e1b889.bin",2542464,1],"mate-host257":["assets/mate-host257-c1031391cc00.bin",2707296,1],"mate-easy257":["assets/mate-easy257-3a90f8be584f.bin",1532704,1],"mate-host258":["assets/mate-host258-a01e33e7360d.bin",4152304,1],"mate-easy258":["assets/mate-easy258-59c36b2e22c3.bin",2403272,1],"mate-host2504":["assets/mate-host2504-88f9137401cb.bin",2709864,1],"mate-easy2504":["assets/mate-easy2504-30eb02705945.bin",1508856,1],"mate-host2506":["assets/mate-host2506-b3cc23144c73.bin",4657144,1],"mate-easy2506":["assets/mate-easy2506-9b91b1a73ca0.bin",2608256,1],"mate-host204":["assets/mate-host204-d0528c36c98b.bin",2560824,1],"mate-easy204":["assets/mate-easy204-fc0f2bbacce8.bin",1443064,1],"mate-host206":["assets/mate-host206-0994d9400feb.bin",4508104,1],"mate-easy206":["assets/mate-easy206-9ae8c57c6553.bin",2542464,1],"mate-host207":["assets/mate-host207-e545af097d0e.bin",2707296,1],"mate-easy207":["assets/mate-easy207-3b717580f3f4.bin",1532704,1],"mate-host208":["assets/mate-host208-86b4c3a88297.bin",4152304,1],"mate-easy208":["assets/mate-easy208-ae8af6c8497c.bin",2403272,1],"mate-host2204":["assets/mate-host2204-e9d173895f95.bin",2560824,1],"mate-easy2204":["assets/mate-easy2204-e36c643c5888.bin",1443064,1],"mate-host2206":["assets/mate-host2206-58aa419d2040.bin",4508104,1],"mate-easy2206":["assets/mate-easy2206-bf2942134cb6.bin",2542464,1],"mate-host2207":["assets/mate-host2207-64b6970a1a62.bin",2707296,1],"mate-easy2207":["assets/mate-easy2207-9f759522e7b2.bin",1532704,1],"mate-host2208":["assets/mate-host2208-7c054de9b1e3.bin",4152304,1],"mate-easy2208":["assets/mate-easy2208-1f281c6c31b5.bin",2403272,1],"mate-host234":["assets/mate-host234-1038de0b2e27.bin",2560824,1],"mate-easy234":["assets/mate-easy234-0498a58ad49e.bin",1443064,1],"mate-host236":["assets/mate-host236-223971b1cda2.bin",4508104,1],"mate-easy236":["assets/mate-easy236-ca8b835acf24.bin",2542464,1],"mate-host237":["assets/mate-host237-e545af097d0e.bin",2707296,1],"mate-easy237":["assets/mate-easy237-3b717580f3f4.bin",1532704,1],"mate-host238":["assets/mate-host238-86b4c3a88297.bin",4152304,1],"mate-easy238":["assets/mate-easy238-ae8af6c8497c.bin",2403272,1],"mate-host2307":["assets/mate-host2307-e545af097d0e.bin",2707296,1],"mate-easy2307":["assets/mate-easy2307-3b717580f3f4.bin",1532704,1],"mate-host2308":["assets/mate-host2308-86b4c3a88297.bin",4152304,1],"mate-easy2308":["assets/mate-easy2308-ae8af6c8497c.bin",2403272,1],"mate-host244":["assets/mate-host244-e015e61fa319.bin",2560824,1],"mate-easy244":["assets/mate-easy244-f3c19e5bad27.bin",1443064,1],"mate-host246":["assets/mate-host246-9a4d1c85b94c.bin",4508104,1],"mate-easy246":["assets/mate-easy246-1c5acd978f55.bin",2542464,1],"mate-host247":["assets/mate-host247-97fc71f5330e.bin",2707296,1],"mate-easy247":["assets/mate-easy247-84c9f97dc0e1.bin",1532704,1],"mate-host248":["assets/mate-host248-b0bc741e90c9.bin",4152304,1],"mate-easy248":["assets/mate-easy248-a10faaf07821.bin",2403272,1],"mate-host2407":["assets/mate-host2407-97fc71f5330e.bin",2707296,1],"mate-easy2407":["assets/mate-easy2407-84c9f97dc0e1.bin",1532704,1],"mate-host2408":["assets/mate-host2408-b0bc741e90c9.bin",4152304,1],"mate-easy2408":["assets/mate-easy2408-a10faaf07821.bin",2403272,1],"audio":["assets/audio-e1fdcd156e66.bin",1206621,0],"mate-calls":["assets/mate-calls-c110c4364752.bin",36612,0]},"images":{"tiles":["assets/tiles0-f39d446943da.webp","assets/tiles1-0a68824cad1b.webp","assets/tiles2-626f4f97352c.webp","assets/tiles3-fee3fc2c91ac.webp","assets/tiles4-0f49244e9408.webp","assets/tiles5-4516bf59996f.webp","assets/tiles6-3e2d0f7477a8.webp","assets/tiles7-af873588dfea.webp","assets/tiles8-24888dad15fd.webp","assets/tiles9-776cb3c60907.webp","assets/tiles10-8cab569e8169.webp"],"graphic":["assets/graphic0-4f9cbe5e63b2.webp","assets/graphic1-986f2bfea743.webp","assets/graphic2-f5b16536b1b9.webp"],"foliage":["assets/foliage0-5bcb77c04965.webp","assets/foliage1-ee9070dabd3e.webp"],"paint":["assets/paint0-5b1de559e8df.png"],"mate-crest4":"assets/mate-crest4-a940c5d20500.png","mate-crest6":"assets/mate-crest6-c3223ce799e0.png","mate-crest7":"assets/mate-crest7-91b0eec4b2ad.png","mate-crest8":"assets/mate-crest8-33592f27f1ba.png","mate-crest224":"assets/mate-crest224-208eb83ae72b.png","mate-crest226":"assets/mate-crest226-2b6c3c8a323e.png","mate-crest254":"assets/mate-crest254-41f87c4b47eb.png","mate-crest256":"assets/mate-crest256-6d3e5e058d3a.png","mate-crest257":"assets/mate-crest257-46f34de5a457.png","mate-crest258":"assets/mate-crest258-041288bd61a1.png","mate-crest2504":"assets/mate-crest2504-67fc50148579.png","mate-crest2506":"assets/mate-crest2506-da47c8896f88.png","mate-crest204":"assets/mate-crest204-dd4b2f871aff.png","mate-crest206":"assets/mate-crest206-61b27309578e.png","mate-crest207":"assets/mate-crest207-568c79499eda.png","mate-crest208":"assets/mate-crest208-923734def2d2.png","mate-crest2204":"assets/mate-crest2204-97dca7ea9c38.png","mate-crest2206":"assets/mate-crest2206-0ebee6fae793.png","mate-crest2207":"assets/mate-crest2207-101a6cec4bda.png","mate-crest2208":"assets/mate-crest2208-848cc98de07e.png","mate-crest234":"assets/mate-crest234-5f1d2ab7402a.png","mate-crest236":"assets/mate-crest236-2fc30f26da61.png","mate-crest237":"assets/mate-crest237-81ee2cb8cc46.png","mate-crest238":"assets/mate-crest238-09bd9a31ba31.png","mate-crest2307":"assets/mate-crest2307-1c3bbc04cebd.png","mate-crest2308":"assets/mate-crest2308-c6b0a39fe3a5.png","mate-crest244":"assets/mate-crest244-c35e73d5ca4a.png","mate-crest246":"assets/mate-crest246-0c45b811b57d.png","mate-crest247":"assets/mate-crest247-9db746e02f88.png","mate-crest248":"assets/mate-crest248-e29f9441b6d6.png","mate-crest2407":"assets/mate-crest2407-4ee4dc91c2a9.png","mate-crest2408":"assets/mate-crest2408-c3de08dbc6a8.png"},"sounds":{"audio":[["yard",0,600547],["room",600547,348569],["sole0",949116,4014],["sole1",953130,4014],["sole2",957144,4014],["sole3",961158,4014],["sole4",965172,4014],["sole5",969186,4014],["sole6",973200,4014],["sole7",977214,4014],["door",981228,8821],["close",990049,7567],["light",997616,4432],["off",1002048,5477],["curtain",1007525,13000],["book",1020525,11119],["page",1031644,11537],["seat",1043181,12582],["stand",1055763,10075],["chalk",1065838,2551],["wipe",1068389,5268],["bell",1073657,75233],["laugh",1148890,57731]],"mate-calls":[["coo",0,19628],["wings",19628,10604],["seeds",30232,6380]]},"groups":{"assets/frontA-731d2b4c2ef5.bin":[978114,[["assets/G_shell-fbc7b08792bd.bin",0,270437],["assets/R_shell-9192fb4828af.bin",270437,152628],["assets/L_shell-f39cab66b91c.bin",423065,111106],["assets/T1_shell-cab49695e0f0.bin",534171,102192],["assets/P_shell-ad4f3e85f3b7.bin",636363,93492],["assets/H_shell-ecba110da525.bin",729855,75436],["assets/E_shell-a1998370ec2f.bin",805291,54081],["assets/A_shell-cd4f8cbaf9a6.bin",859372,50599],["assets/D_shell-078dc4766f8b.bin",909971,36410],["assets/KW_shell-0f124bece262.bin",946381,17554],["assets/KE_shell-09f71dcb4b58.bin",963935,14179]]],"assets/frontB-017628caef51.bin":[812649,[["assets/K_shell-3eba4a17abd3.bin",0,194912],["assets/X_shell-482d0a6ea54f.bin",194912,124696],["assets/T2_shell-1f50ae01b69e.bin",319608,109192],["assets/T3_shell-9b3c51dae3f5.bin",428800,101044],["assets/N_shell-8c8f39b21583.bin",529844,76456],["assets/S_shell-b459b9c5529f.bin",606300,72892],["assets/B_shell-96b8f7480661.bin",679192,50729],["assets/Y_shell-3402ee99ad56.bin",729921,37582],["assets/F_shell-881650d1ed97.bin",767503,18785],["assets/C_shell-1097c336e4d9.bin",786288,15505],["assets/U_shell-574e2fcb3273.bin",801793,10856]]],"assets/cloth-e8b8c464d0ee.bin":[1157990,[["assets/tiles0-f39d446943da.webp",0,526],["assets/tiles1-0a68824cad1b.webp",526,4112],["assets/tiles2-626f4f97352c.webp",4638,78894],["assets/tiles3-fee3fc2c91ac.webp",83532,83254],["assets/tiles4-0f49244e9408.webp",166786,74562],["assets/tiles5-4516bf59996f.webp",241348,23818],["assets/tiles6-3e2d0f7477a8.webp",265166,52020],["assets/tiles7-af873588dfea.webp",317186,63320],["assets/tiles8-24888dad15fd.webp",380506,81756],["assets/tiles9-776cb3c60907.webp",462262,50442],["assets/tiles10-8cab569e8169.webp",512704,10368],["assets/graphic1-986f2bfea743.webp",523072,30930],["assets/graphic2-f5b16536b1b9.webp",554002,5300],["assets/foliage0-5bcb77c04965.webp",559302,527944],["assets/foliage1-ee9070dabd3e.webp",1087246,70744]]]}}
+window.JLCatalog={"bins":{"manifest":["assets/manifest-eccbb18a6500.bin",12202328,1],"E_shell":["assets/E_shell-a1998370ec2f.bin",677560,1],"E_f1":["assets/E_f1-ee2d9497e4ab.bin",42944,1],"furniture":["assets/furniture-2d483b63a7e6.bin",5874788,1],"G_shell":["assets/G_shell-fbc7b08792bd.bin",4642392,1],"windows":["assets/windows-e6988a4165c8.bin",2134672,1],"land":["assets/land-59e4dece077c.bin",22772568,1],"kit":["assets/kit-018019748efa.bin",6252592,1],"G_f1":["assets/G_f1-a3a157037f68.bin",1081760,1],"books":["assets/books-c4593c4475ae.bin",11409312,1],"G_f2":["assets/G_f2-4ac9a874aad1.bin",1074304,1],"G_f3":["assets/G_f3-7df1b0bbe8bd.bin",1063792,1],"G_f4":["assets/G_f4-0f1212aae71e.bin",1127216,1],"G_f5":["assets/G_f5-d94da9ad8145.bin",816240,1],"L_shell":["assets/L_shell-f39cab66b91c.bin",1810864,1],"L_f1":["assets/L_f1-53c56c35c13f.bin",463728,1],"L_f2":["assets/L_f2-4db6ecc22a98.bin",328744,1],"L_f3":["assets/L_f3-20e39efbc2eb.bin",327064,1],"L_f4":["assets/L_f4-e86d15eb01e8.bin",465320,1],"L_f5":["assets/L_f5-893f3b1e95f1.bin",174792,1],"T1_shell":["assets/T1_shell-cab49695e0f0.bin",2229920,1],"T1_f1":["assets/T1_f1-7a9307dc3347.bin",890624,1],"T1_f2":["assets/T1_f2-5b8898b1ee65.bin",926544,1],"T1_f3":["assets/T1_f3-920d0c08a342.bin",793424,1],"T1_f4":["assets/T1_f4-380306815ec9.bin",798296,1],"T1_f5":["assets/T1_f5-884b81b36806.bin",762792,1],"T2_shell":["assets/T2_shell-1f50ae01b69e.bin",2276432,1],"T2_f1":["assets/T2_f1-b796a186674c.bin",1070960,1],"T2_f2":["assets/T2_f2-ec192e0df828.bin",1337264,1],"T2_f3":["assets/T2_f3-e1c23ffa7599.bin",719712,1],"T2_f4":["assets/T2_f4-ffbd3e810665.bin",1166856,1],"T2_f5":["assets/T2_f5-bbff9bd279c3.bin",672080,1],"T3_shell":["assets/T3_shell-9b3c51dae3f5.bin",2257664,1],"T3_f1":["assets/T3_f1-f07b5c9d95dc.bin",927720,1],"T3_f2":["assets/T3_f2-78a2c4c73690.bin",966496,1],"T3_f3":["assets/T3_f3-ac92bce8235a.bin",843168,1],"T3_f4":["assets/T3_f4-02e2f60a9110.bin",848696,1],"T3_f5":["assets/T3_f5-6b05872696f6.bin",758984,1],"X_shell":["assets/X_shell-482d0a6ea54f.bin",2328376,1],"X_f1":["assets/X_f1-5926b83e2489.bin",783000,1],"X_f2":["assets/X_f2-7a94e5bad0cb.bin",985384,1],"X_f3":["assets/X_f3-180a23e3aa66.bin",805744,1],"X_f4":["assets/X_f4-fd9ca8d6f3a9.bin",857184,1],"D_shell":["assets/D_shell-078dc4766f8b.bin",866360,1],"D_f1":["assets/D_f1-cb7d2d519422.bin",523712,1],"D_f2":["assets/D_f2-a688d83cef8c.bin",492328,1],"D_f3":["assets/D_f3-46dc8b3e0055.bin",463016,1],"N_shell":["assets/N_shell-8c8f39b21583.bin",1749120,1],"N_f1":["assets/N_f1-55dd14aadd89.bin",337280,1],"N_f2":["assets/N_f2-87f2fab56f6d.bin",355752,1],"N_f3":["assets/N_f3-3eaf342ae2c4.bin",369736,1],"N_f4":["assets/N_f4-7810006da1ee.bin",393624,1],"N_f5":["assets/N_f5-67eb3ce8579c.bin",387256,1],"S_shell":["assets/S_shell-b459b9c5529f.bin",1553280,1],"S_f1":["assets/S_f1-1ae388db2ddb.bin",312800,1],"S_f2":["assets/S_f2-f47f7e6160ee.bin",331272,1],"S_f3":["assets/S_f3-58df4b7376dd.bin",345256,1],"S_f4":["assets/S_f4-a30b830c4e28.bin",369144,1],"S_f5":["assets/S_f5-92883ba290c0.bin",362776,1],"A_shell":["assets/A_shell-cd4f8cbaf9a6.bin",954664,1],"A_f1":["assets/A_f1-b8c45faf37f4.bin",247768,1],"A_f2":["assets/A_f2-6683af5ad50a.bin",292968,1],"A_f3":["assets/A_f3-441dd5c7bfe7.bin",376824,1],"A_f4":["assets/A_f4-cff6e30afd1f.bin",270960,1],"C_shell":["assets/C_shell-1097c336e4d9.bin",206344,1],"C_f1":["assets/C_f1-a3bc94e6967b.bin",38048,1],"P_f1":["assets/P_f1-9d3dd74d90a0.bin",42160,1],"P_shell":["assets/P_shell-ad4f3e85f3b7.bin",1535736,1],"P_f2":["assets/P_f2-a25d44b1616e.bin",29552,1],"P_f3":["assets/P_f3-b3cfb54e3bb6.bin",95504,1],"K_shell":["assets/K_shell-3eba4a17abd3.bin",1846032,1],"K_f1":["assets/K_f1-514521189ddb.bin",1449056,1],"K_f2":["assets/K_f2-9c4f82a4e2ce.bin",511648,1],"KW_shell":["assets/KW_shell-0f124bece262.bin",283776,1],"KW_f1":["assets/KW_f1-988a0ec2a57a.bin",1605864,1],"KE_shell":["assets/KE_shell-09f71dcb4b58.bin",219992,1],"KE_f1":["assets/KE_f1-a3dd53538caa.bin",539296,1],"Y_shell":["assets/Y_shell-3402ee99ad56.bin",692544,1],"Y_f1":["assets/Y_f1-6ac1425589a1.bin",412528,1],"Y_f2":["assets/Y_f2-4b57994e8976.bin",159776,1],"H_shell":["assets/H_shell-ecba110da525.bin",1038144,1],"H_f1":["assets/H_f1-756bc1bc134b.bin",187352,1],"H_f2":["assets/H_f2-9d834ae0c00e.bin",15504,1],"F_shell":["assets/F_shell-881650d1ed97.bin",366192,1],"F_f1":["assets/F_f1-13f3e8013810.bin",240080,1],"U_shell":["assets/U_shell-574e2fcb3273.bin",194480,1],"U_f1":["assets/U_f1-12731f10c409.bin",54368,1],"B_f1":["assets/B_f1-57ad784b26e9.bin",475320,1],"B_shell":["assets/B_shell-96b8f7480661.bin",1149792,1],"B_f2":["assets/B_f2-7f79cd38419c.bin",10608,1],"R_shell":["assets/R_shell-9192fb4828af.bin",3927648,1],"R_f2":["assets/R_f2-fcec5e55273c.bin",148056,1],"R_f1":["assets/R_f1-4c6df5a1934e.bin",1304488,1],"R_f5":["assets/R_f5-da2207d3248d.bin",4080,1],"R_f3":["assets/R_f3-2c28b7f9c949.bin",89104,1],"R_f4":["assets/R_f4-c2f9df501680.bin",39440,1],"trees":["assets/trees-f6c12f102355.bin",1446796,1],"distance":["assets/distance-f609a7418c0c.bin",2493980,1],"bake":["assets/bake-357f30d7e2b7.bin",16777216,1],"paint8":["assets/paint8-f4f82def4992.bin",4194304,1],"mate-flight":["assets/mate-flight-a391981426c6.bin",41916,1],"mate-frog":["assets/mate-frog-4968d9cd290f.bin",587352,1],"mate-student":["assets/mate-student-9604cd062639.bin",256972,1],"mate-pigeon":["assets/mate-pigeon-b74269105286.bin",498272,1],"mate-host4":["assets/mate-host4-d0bed139e3b2.bin",2560824,1],"mate-easy4":["assets/mate-easy4-e1dafc47606a.bin",1443064,1],"mate-host5":["assets/mate-host5-d338a0d3b5a3.bin",1828912,1],"mate-easy5":["assets/mate-easy5-d338a0d3b5a3.bin",1828912,1],"mate-host6":["assets/mate-host6-712d1c00cbca.bin",4508104,1],"mate-easy6":["assets/mate-easy6-8b4438763567.bin",2542464,1],"mate-host7":["assets/mate-host7-981d4d181f9e.bin",2707296,1],"mate-easy7":["assets/mate-easy7-4dbd6aa4049d.bin",1532704,1],"mate-host8":["assets/mate-host8-ecf8d4f10f56.bin",4152304,1],"mate-easy8":["assets/mate-easy8-195fdeb4c2a3.bin",2403272,1],"mate-host224":["assets/mate-host224-6d9048969ec8.bin",2709864,1],"mate-easy224":["assets/mate-easy224-7ac777f5108d.bin",1508856,1],"mate-host226":["assets/mate-host226-485b5a47f469.bin",4657144,1],"mate-easy226":["assets/mate-easy226-903005266a7f.bin",2608256,1],"mate-host254":["assets/mate-host254-82963dd6626c.bin",2560824,1],"mate-easy254":["assets/mate-easy254-88ce216bed51.bin",1443064,1],"mate-host256":["assets/mate-host256-5aa41152e8f7.bin",4508104,1],"mate-easy256":["assets/mate-easy256-602ebce74371.bin",2542464,1],"mate-host257":["assets/mate-host257-70523c842329.bin",2707296,1],"mate-easy257":["assets/mate-easy257-46ed100fdf84.bin",1532704,1],"mate-host258":["assets/mate-host258-1f47ee3cc62c.bin",4152304,1],"mate-easy258":["assets/mate-easy258-76325648a8a9.bin",2403272,1],"mate-host2504":["assets/mate-host2504-e8f6df30feab.bin",2709864,1],"mate-easy2504":["assets/mate-easy2504-23041bd0f201.bin",1508856,1],"mate-host2506":["assets/mate-host2506-3fa97879da01.bin",4657144,1],"mate-easy2506":["assets/mate-easy2506-2eb6152c3c2b.bin",2608256,1],"mate-host204":["assets/mate-host204-27edeeba4fc9.bin",2560824,1],"mate-easy204":["assets/mate-easy204-d48a3453138f.bin",1443064,1],"mate-host206":["assets/mate-host206-3c58c58874fa.bin",4508104,1],"mate-easy206":["assets/mate-easy206-de47bd3a4ba1.bin",2542464,1],"mate-host207":["assets/mate-host207-4dae48666251.bin",2707296,1],"mate-easy207":["assets/mate-easy207-0c77e88397b7.bin",1532704,1],"mate-host208":["assets/mate-host208-f04d172de168.bin",4152304,1],"mate-easy208":["assets/mate-easy208-341d4e8965ae.bin",2403272,1],"mate-host2204":["assets/mate-host2204-7ea13f265615.bin",2560824,1],"mate-easy2204":["assets/mate-easy2204-ab962faa75ec.bin",1443064,1],"mate-host2206":["assets/mate-host2206-649622493497.bin",4508104,1],"mate-easy2206":["assets/mate-easy2206-2a2afb347bfb.bin",2542464,1],"mate-host2207":["assets/mate-host2207-bdc6df808d5e.bin",2707296,1],"mate-easy2207":["assets/mate-easy2207-0b6dddc266c3.bin",1532704,1],"mate-host2208":["assets/mate-host2208-d40c600c53f1.bin",4152304,1],"mate-easy2208":["assets/mate-easy2208-443ee1b8ca9c.bin",2403272,1],"mate-host234":["assets/mate-host234-0fbb48e0b4e3.bin",2560824,1],"mate-easy234":["assets/mate-easy234-cd07d00a11d7.bin",1443064,1],"mate-host236":["assets/mate-host236-4443b7c59a0a.bin",4508104,1],"mate-easy236":["assets/mate-easy236-e0cc0789eb65.bin",2542464,1],"mate-host237":["assets/mate-host237-4dae48666251.bin",2707296,1],"mate-easy237":["assets/mate-easy237-0c77e88397b7.bin",1532704,1],"mate-host238":["assets/mate-host238-f04d172de168.bin",4152304,1],"mate-easy238":["assets/mate-easy238-341d4e8965ae.bin",2403272,1],"mate-host2307":["assets/mate-host2307-4dae48666251.bin",2707296,1],"mate-easy2307":["assets/mate-easy2307-0c77e88397b7.bin",1532704,1],"mate-host2308":["assets/mate-host2308-f04d172de168.bin",4152304,1],"mate-easy2308":["assets/mate-easy2308-341d4e8965ae.bin",2403272,1],"mate-host244":["assets/mate-host244-bad484f7473a.bin",2560824,1],"mate-easy244":["assets/mate-easy244-676043c9f74e.bin",1443064,1],"mate-host246":["assets/mate-host246-5c802a2e4a00.bin",4508104,1],"mate-easy246":["assets/mate-easy246-005795594e3d.bin",2542464,1],"mate-host247":["assets/mate-host247-54e1e37d475b.bin",2707296,1],"mate-easy247":["assets/mate-easy247-cdea63c99c98.bin",1532704,1],"mate-host248":["assets/mate-host248-de064a43aee7.bin",4152304,1],"mate-easy248":["assets/mate-easy248-7b43f431f6c0.bin",2403272,1],"mate-host2407":["assets/mate-host2407-54e1e37d475b.bin",2707296,1],"mate-easy2407":["assets/mate-easy2407-cdea63c99c98.bin",1532704,1],"mate-host2408":["assets/mate-host2408-de064a43aee7.bin",4152304,1],"mate-easy2408":["assets/mate-easy2408-7b43f431f6c0.bin",2403272,1],"audio":["assets/audio-e1fdcd156e66.bin",1206621,0],"mate-calls":["assets/mate-calls-c110c4364752.bin",36612,0]},"images":{"tiles":["assets/tiles0-f39d446943da.webp","assets/tiles1-0a68824cad1b.webp","assets/tiles2-626f4f97352c.webp","assets/tiles3-fee3fc2c91ac.webp","assets/tiles4-0f49244e9408.webp","assets/tiles5-4516bf59996f.webp","assets/tiles6-3e2d0f7477a8.webp","assets/tiles7-af873588dfea.webp","assets/tiles8-24888dad15fd.webp","assets/tiles9-776cb3c60907.webp","assets/tiles10-8cab569e8169.webp"],"graphic":["assets/graphic0-4f9cbe5e63b2.webp","assets/graphic1-986f2bfea743.webp","assets/graphic2-f5b16536b1b9.webp"],"foliage":["assets/foliage0-5bcb77c04965.webp","assets/foliage1-ee9070dabd3e.webp"],"paint":["assets/paint0-5b1de559e8df.png"],"mate-crest4":"assets/mate-crest4-a940c5d20500.png","mate-crest6":"assets/mate-crest6-c3223ce799e0.png","mate-crest7":"assets/mate-crest7-91b0eec4b2ad.png","mate-crest8":"assets/mate-crest8-33592f27f1ba.png","mate-crest224":"assets/mate-crest224-208eb83ae72b.png","mate-crest226":"assets/mate-crest226-2b6c3c8a323e.png","mate-crest254":"assets/mate-crest254-41f87c4b47eb.png","mate-crest256":"assets/mate-crest256-6d3e5e058d3a.png","mate-crest257":"assets/mate-crest257-46f34de5a457.png","mate-crest258":"assets/mate-crest258-041288bd61a1.png","mate-crest2504":"assets/mate-crest2504-67fc50148579.png","mate-crest2506":"assets/mate-crest2506-da47c8896f88.png","mate-crest204":"assets/mate-crest204-dd4b2f871aff.png","mate-crest206":"assets/mate-crest206-61b27309578e.png","mate-crest207":"assets/mate-crest207-568c79499eda.png","mate-crest208":"assets/mate-crest208-923734def2d2.png","mate-crest2204":"assets/mate-crest2204-97dca7ea9c38.png","mate-crest2206":"assets/mate-crest2206-0ebee6fae793.png","mate-crest2207":"assets/mate-crest2207-101a6cec4bda.png","mate-crest2208":"assets/mate-crest2208-848cc98de07e.png","mate-crest234":"assets/mate-crest234-5f1d2ab7402a.png","mate-crest236":"assets/mate-crest236-2fc30f26da61.png","mate-crest237":"assets/mate-crest237-81ee2cb8cc46.png","mate-crest238":"assets/mate-crest238-09bd9a31ba31.png","mate-crest2307":"assets/mate-crest2307-1c3bbc04cebd.png","mate-crest2308":"assets/mate-crest2308-c6b0a39fe3a5.png","mate-crest244":"assets/mate-crest244-c35e73d5ca4a.png","mate-crest246":"assets/mate-crest246-0c45b811b57d.png","mate-crest247":"assets/mate-crest247-9db746e02f88.png","mate-crest248":"assets/mate-crest248-e29f9441b6d6.png","mate-crest2407":"assets/mate-crest2407-4ee4dc91c2a9.png","mate-crest2408":"assets/mate-crest2408-c3de08dbc6a8.png"},"sounds":{"audio":[["yard",0,600547],["room",600547,348569],["sole0",949116,4014],["sole1",953130,4014],["sole2",957144,4014],["sole3",961158,4014],["sole4",965172,4014],["sole5",969186,4014],["sole6",973200,4014],["sole7",977214,4014],["door",981228,8821],["close",990049,7567],["light",997616,4432],["off",1002048,5477],["curtain",1007525,13000],["book",1020525,11119],["page",1031644,11537],["seat",1043181,12582],["stand",1055763,10075],["chalk",1065838,2551],["wipe",1068389,5268],["bell",1073657,75233],["laugh",1148890,57731]],"mate-calls":[["coo",0,19628],["wings",19628,10604],["seeds",30232,6380]]},"groups":{"assets/frontA-731d2b4c2ef5.bin":[978114,[["assets/G_shell-fbc7b08792bd.bin",0,270437],["assets/R_shell-9192fb4828af.bin",270437,152628],["assets/L_shell-f39cab66b91c.bin",423065,111106],["assets/T1_shell-cab49695e0f0.bin",534171,102192],["assets/P_shell-ad4f3e85f3b7.bin",636363,93492],["assets/H_shell-ecba110da525.bin",729855,75436],["assets/E_shell-a1998370ec2f.bin",805291,54081],["assets/A_shell-cd4f8cbaf9a6.bin",859372,50599],["assets/D_shell-078dc4766f8b.bin",909971,36410],["assets/KW_shell-0f124bece262.bin",946381,17554],["assets/KE_shell-09f71dcb4b58.bin",963935,14179]]],"assets/frontB-017628caef51.bin":[812649,[["assets/K_shell-3eba4a17abd3.bin",0,194912],["assets/X_shell-482d0a6ea54f.bin",194912,124696],["assets/T2_shell-1f50ae01b69e.bin",319608,109192],["assets/T3_shell-9b3c51dae3f5.bin",428800,101044],["assets/N_shell-8c8f39b21583.bin",529844,76456],["assets/S_shell-b459b9c5529f.bin",606300,72892],["assets/B_shell-96b8f7480661.bin",679192,50729],["assets/Y_shell-3402ee99ad56.bin",729921,37582],["assets/F_shell-881650d1ed97.bin",767503,18785],["assets/C_shell-1097c336e4d9.bin",786288,15505],["assets/U_shell-574e2fcb3273.bin",801793,10856]]],"assets/cloth-e8b8c464d0ee.bin":[1157990,[["assets/tiles0-f39d446943da.webp",0,526],["assets/tiles1-0a68824cad1b.webp",526,4112],["assets/tiles2-626f4f97352c.webp",4638,78894],["assets/tiles3-fee3fc2c91ac.webp",83532,83254],["assets/tiles4-0f49244e9408.webp",166786,74562],["assets/tiles5-4516bf59996f.webp",241348,23818],["assets/tiles6-3e2d0f7477a8.webp",265166,52020],["assets/tiles7-af873588dfea.webp",317186,63320],["assets/tiles8-24888dad15fd.webp",380506,81756],["assets/tiles9-776cb3c60907.webp",462262,50442],["assets/tiles10-8cab569e8169.webp",512704,10368],["assets/graphic1-986f2bfea743.webp",523072,30930],["assets/graphic2-f5b16536b1b9.webp",554002,5300],["assets/foliage0-5bcb77c04965.webp",559302,527944],["assets/foliage1-ee9070dabd3e.webp",1087246,70744]]]},"diffs":{"mate-host254":"mate-host4","mate-easy254":"mate-easy4","mate-host256":"mate-host6","mate-easy256":"mate-easy6","mate-host257":"mate-host7","mate-easy257":"mate-easy7","mate-host258":"mate-host8","mate-easy258":"mate-easy8","mate-host2504":"mate-host224","mate-easy2504":"mate-easy224","mate-host2506":"mate-host226","mate-easy2506":"mate-easy226","mate-host204":"mate-host4","mate-easy204":"mate-easy4","mate-host206":"mate-host6","mate-easy206":"mate-easy6","mate-host207":"mate-host7","mate-easy207":"mate-easy7","mate-host208":"mate-host8","mate-easy208":"mate-easy8","mate-host2204":"mate-host4","mate-easy2204":"mate-easy4","mate-host2206":"mate-host6","mate-easy2206":"mate-easy6","mate-host2207":"mate-host7","mate-easy2207":"mate-easy7","mate-host2208":"mate-host8","mate-easy2208":"mate-easy8","mate-host234":"mate-host4","mate-easy234":"mate-easy4","mate-host236":"mate-host6","mate-easy236":"mate-easy6","mate-host237":"mate-host7","mate-easy237":"mate-easy7","mate-host238":"mate-host8","mate-easy238":"mate-easy8","mate-host2307":"mate-host7","mate-easy2307":"mate-easy7","mate-host2308":"mate-host8","mate-easy2308":"mate-easy8","mate-host244":"mate-host4","mate-easy244":"mate-easy4","mate-host246":"mate-host6","mate-easy246":"mate-easy6","mate-host247":"mate-host7","mate-easy247":"mate-easy7","mate-host248":"mate-host8","mate-easy248":"mate-easy8","mate-host2407":"mate-host7","mate-easy2407":"mate-easy7","mate-host2408":"mate-host8","mate-easy2408":"mate-easy8"}}
 ;
 /* GitHub Pages 只读分区。带内容摘要的文件可以跨页面复用浏览器缓存。
    传输仍有进度时不因总时长超限打断，失败只重取当前资源。 */
@@ -358,6 +358,25 @@ function pause(ms,watch=false){
   if(watch)scope.addEventListener('online',done,{once:true})
  })
 }
+// 大网格的清单含准确解压长度。分块写入最终缓冲，不用 Response 在
+// 连续切楼时再拼出一整份楼层、地形或光照。超长、截断、校验失败一律重试。
+async function collectBytes(stream,n){
+ if(!n||n<131072||typeof stream.getReader!=='function')return new Response(stream).arrayBuffer()
+ if(!Number.isSafeInteger(n)||n>67108864)throw Error('资源长度异常')
+ const out=new Uint8Array(n),reader=stream.getReader()
+ let offset=0
+ try{
+  for(;;){
+   const {done,value}=await reader.read()
+   if(done)break
+   if(value.byteLength>n-offset)throw Error('传输超出清单')
+   out.set(value,offset);offset+=value.byteLength
+  }
+  if(offset!==n)throw Error('传输未完成')
+  return out.buffer
+ }catch(e){reader.cancel().catch(()=>{});throw e}
+ finally{reader.releaseLock()}
+}
 async function transfer(url,bytes,expand,image=false,attempts=3){
  try{
   for(let i=0;i<attempts;i++){
@@ -391,7 +410,7 @@ async function transfer(url,bytes,expand,image=false,attempts=3){
      clearTimeout(alarm);alarm=setTimeout(()=>ctrl.abort(),60000)
     }
     if(expand)stream=stream.pipeThrough(new DecompressionStream('deflate'))
-    const data=await new Response(stream).arrayBuffer()
+    const data=await collectBytes(stream,bytes)
     if(!data.byteLength||bytes&&data.byteLength!==bytes)throw Error('传输未完成')
     if(!seen)tick(+res.headers.get('content-length')||data.byteLength)
     if(image)return await imageFromBytes(url,data)
@@ -437,7 +456,7 @@ async function shared(url,bytes,expand,image=false){
   const data=new Uint8Array(source,start,len)
   if(image)return await imageFromBytes(url,data)
   let raw
-  if(expand)raw=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()
+  if(expand)raw=await collectBytes(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate')),bytes)
   else raw=data.slice().buffer
   if(raw.byteLength!==bytes)throw Error('分片长度异常')
   return raw
@@ -450,12 +469,24 @@ async function shared(url,bytes,expand,image=false){
   if((entry.used.size===n||badBundle.has(name))&&groups.get(name)===entry)groups.delete(name)
  }
 }
+// 先等两件资源到齐，再还原变体。换装和同框的人物可能同时引用同一块数据。
+async function variant(key,base){
+ const [url,bytes]=bins[key]
+ const [source,delta]=await Promise.all([download(base),transfer(url,bytes,true)])
+ if(source.byteLength!==bytes||bytes%4||scope.JLCatalog.diffs[base])throw Error('校服数据不完整')
+ const a=new Uint32Array(source),b=new Uint32Array(delta)
+ // 只改这个变体的临时补丁，绝不写共享基准。这里的 delta 不会用于其他变体。
+ for(let i=0;i<b.length;i++)b[i]^=a[i]
+ if(b[0]!==0x31414c4a||16+80*b[1]+4*b[2]!==bytes)throw Error('校服数据异常')
+ return delta
+}
 function download(key){
  const info=bins[key]
  if(!info)return Promise.reject(Error('当前版本缺少分区 '+key))
  if(!inflight.has(key)){
   const [url,n,enc]=info
-  const job=shared(url,n,enc).finally(()=>inflight.delete(key))
+  const base=scope.JLCatalog.diffs?.[key]
+  const job=(base?variant(key,base):shared(url,n,enc)).finally(()=>inflight.delete(key))
   inflight.set(key,job)
  }
  return inflight.get(key)
@@ -2990,6 +3021,9 @@ if(typeof module!=='undefined')module.exports=scope.JLProgress
 (function(scope){
 'use strict'
 const skin=document.body
+// 安装版固定横向。物理窗口已经横向时不再旋转，普通网页仍由访客选择。
+const installed=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches||!!window.JLAndroid
+
 let manual=false,turn=false,wide=false,listener=()=>{},out=false
 const size=()=>({w:turn?innerHeight:innerWidth,h:turn?innerWidth:innerHeight})
 const point=e=>turn?{x:e.clientY,y:innerWidth-e.clientX}:{x:e.clientX,y:e.clientY}
@@ -3004,7 +3038,7 @@ function layout(){
  clearScroll()
  const native=innerWidth>innerHeight
  if(native)manual=false
- turn=manual&&!native&&!out
+ turn=(installed||manual)&&!native&&!out
  const {w,h}=size()
  wide=w>h
  skin.style.setProperty('--play-w',w+'px')
@@ -3016,14 +3050,14 @@ function layout(){
  skin.classList.toggle('shortTouch',h<=355)
  skin.classList.toggle('smallWide',wide&&w<=754)
  for(const b of document.querySelectorAll('[data-cmd=wide]')){
-  b.hidden=native
+  b.hidden=installed||native
   b.setAttribute('aria-pressed',String(turn))
   b.setAttribute('aria-label',turn?'返回自动方向':'横屏漫游')
   b.querySelector('span').textContent=turn?'转回':'横屏'
  }
 }
 function change(){
- if(innerWidth>innerHeight)return
+ if(installed||innerWidth>innerHeight)return
  manual=!manual
  layout();listener()
 }
@@ -3097,7 +3131,7 @@ function init(onTurn,prefer=false){
  scope.addEventListener('orientationchange',request)
  scope.addEventListener('pageshow',request)
 }
-scope.JLPhone={get turn(){return turn},get wide(){return wide},size,rect,point,layout,init,change,detach}
+scope.JLPhone={installed,get turn(){return turn},get wide(){return wide},size,rect,point,layout,init,change,detach}
 })(globalThis)
 
 ;
@@ -3114,6 +3148,12 @@ const nextFrame=()=>new Promise(r=>requestAnimationFrame(r))
 const time=()=>performance.now()
 function yieldWork(){
  return scope.scheduler?.yield?scope.scheduler.yield():new Promise(ok=>setTimeout(ok,0))
+}
+// iPadOS 的桌面站点模式使用 Mac 的 UA。按设备选择预算，切换触控布局不重置它。
+function iosWeb(db){
+ const n=scope.navigator
+ return !!(db.meta.lightWeb&&n&&(/iP(?:hone|ad|od)/i.test(n.userAgent)||
+  (n.platform==='MacIntel'||/Macintosh/.test(n.userAgent))&&n.maxTouchPoints>1))
 }
 const loadFile=scope.JLHttp.loadFile,decompress=scope.JLHttp.download
 // 每次只把一小段 UTF-8 交给 JSON.parse，地址为打包时验证过的字节区间。
@@ -3491,16 +3531,38 @@ class Engine{
  static async open(canvas,db,walk,q,progress){
   const stage=initial(context(canvas),db)
   try{
-   const visible=new Candidates(db.nodes,true),n=db.nodes.length
+   const visible=new Candidates(db.nodes,true),n=db.nodes.length,compact=iosWeb(db)
+   if(compact)db.basketNodes=[]
    let t=time()
    for(let i=0;i<n;i+=1024){
     const end=min(n,i+1024)
     prepare(db,i,end)
     visible.append(db.dat,i,end)
+    if(compact){
+     // 碰撞、渲染和门均使用已解出的稳定索引。独练只需要篮架原始行。
+     // 每次建索引即归还 1024 行，避免进楼时继续保留完整的第二份节点表。
+     for(let j=i;j<end;j++){
+      const row=db.nodes[j],name=db.meshes[row[0]].name
+      if(name==='场边篮架'||name==='移动篮架')db.basketNodes.push(row)
+      db.nodes[j]=null
+     }
+    }
     if(time()-t>10){
      progress?.(end/n)
      await yieldWork();t=time()
     }
+   }
+   if(compact){
+    // 兼容显式查阅原始场景的工具，按需还原。正常游玩不再读取整表。
+    Object.defineProperty(db,'nodes',{enumerable:true,configurable:true,get(){
+     const rows=this.dat.map(o=>{
+      const a=[o.mid,o.k,o.f,o.mode,o.x,o.y,o.z,o.a,o.sx,o.sy,o.sz,o.r,o.act,o.tint]
+      if(o.side!==undefined)a.push(o.side)
+      return a
+     })
+     Object.defineProperty(this,'nodes',{value:rows,writable:true,enumerable:true,configurable:true})
+     return rows
+    }})
    }
    await stage.ready()
    await yieldWork()
@@ -3518,6 +3580,7 @@ class Engine{
   const dbg=gl.getExtension('WEBGL_debug_renderer_info')
   this.device=dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)
   this.integrated=!db.meta.mobi&&(/Intel|Mesa|SwiftShader|llvmpipe|Software|Mobile|Mali|Adreno|Apple|WebGL/i.test(this.device)||(navigator.deviceMemory||8)<=4)
+  this.iosWeb=iosWeb(db)
   this.spare=false;this.superN=0;this.sampling=0
   this.aniso=gl.getExtension('EXT_texture_filter_anisotropic')
   this.primary=shader(gl,'world.vert','world.frag')
@@ -3527,6 +3590,10 @@ class Engine{
   this.proj=gl.createVertexArray()
   this.inst=gl.createBuffer()
   if(!visible)prepare(db)
+  if(this.iosWeb){
+   this.noSample=true
+   this.shelves=db.dat.filter(o=>o.group==='books')
+  }
   this.visible=visible||new Candidates(db.dat)
   this.lod=!!db.meta.lod
   this.portals=this.lod&&!db.meta.mobi&&!new URLSearchParams(location.search).has('nocut')
@@ -3536,7 +3603,7 @@ class Engine{
    this.wall=shader(gl,'world.vert','world.frag','#define SOLID_PASS 1\n')
    this.solid=[];this.cut=[];this.order=new Float32Array(db.meshes.length)
   }
-  const size=max(2048,db.dat.length)
+  const size=this.iosWeb?8192:max(2048,db.dat.length)
   this.buff=new Float32Array(12*size)
   this.batch=db.meshes.map(()=>({n:0,h:0}))
   const cap=db.nodeGroups.map(x=>x.length)
@@ -3584,16 +3651,25 @@ class Engine{
   g.texImage2D(p,0,g.RGBA32F,3,table.length/12,0,g.RGBA,g.FLOAT,table)
   g.texParameteri(p,g.TEXTURE_MIN_FILTER,g.NEAREST);g.texParameteri(p,g.TEXTURE_MAG_FILTER,g.NEAREST)
   if(!d||this.packed)return
-  let im=new Uint8Array(await decompress('bake'))
-  if(this.db.meta.lightWeb){
-   const n=d.size*d.size,b=new Uint8Array(4*n)
-   for(let j=0;j<4;j++)for(let k=0,o=j;k<n;k++,o+=4)b[o]=im[n*j+k]
-   im=b
-  }
+  const im=new Uint8Array(await decompress('bake'))
   if(im.length!==d.size*d.size*4)throw Error('光照图与工程不匹配')
   const t=this.activate(14)
   const flip=g.getParameter(g.UNPACK_FLIP_Y_WEBGL);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false)
-  g.texImage2D(t,0,g.RGBA8,d.size,d.size,0,g.RGBA,g.UNSIGNED_BYTE,im)
+  if(this.db.meta.lightWeb){
+   // 四个通道按平面压缩。共享内存设备只拼一条 64 行的上传带，
+   // 2048² 光场不再同时持有两份 16 MiB 的字节数组。
+   const w=d.size,n=w*w,rows=this.iosWeb?min(w,64):w,b=new Uint8Array(rows*w*4)
+   if(rows<w)g.texImage2D(t,0,g.RGBA8,w,w,0,g.RGBA,g.UNSIGNED_BYTE,null)
+   for(let y=0;y<w;y+=rows){
+    const h=min(rows,w-y)
+    for(let j=0;j<4;j++){
+     const start=n*j+y*w,end=start+w*h
+     for(let k=start,o=j;k<end;k++,o+=4)b[o]=im[k]
+    }
+    if(rows<w)g.texSubImage2D(t,0,0,y,w,h,g.RGBA,g.UNSIGNED_BYTE,b)
+    else g.texImage2D(t,0,g.RGBA8,w,w,0,g.RGBA,g.UNSIGNED_BYTE,b)
+   }
+  }else g.texImage2D(t,0,g.RGBA8,d.size,d.size,0,g.RGBA,g.UNSIGNED_BYTE,im)
   g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,flip)
   g.texParameteri(t,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(t,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)
   g.texParameteri(t,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(t,g.TEXTURE_MAG_FILTER,g.LINEAR)
@@ -3674,9 +3750,38 @@ class Engine{
    return false
   }finally{g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false)}
  }
+ // 网页版同组图片共享网络包。按图解码、上传后释放，避免同时解码
+ // 整套墙砖、字图、天空和树冠。材质层序、分辨率和 mip 都保持原值。
+ async iosImages(){
+  const g=this.gl,T=g.TEXTURE_2D_ARRAY
+  const tiles=await loadFile('tiles')
+  g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false)
+  for(let i=0;i<tiles.length;i++){
+   const im=await scope.JLHttp.picture(tiles[i]),dim=im.width
+   this.activate(1,T)
+   if(!i)g.texStorage3D(T,Math.floor(Math.log2(dim))+1,g.RGBA8,dim,dim,tiles.length)
+   g.texSubImage3D(T,0,0,0,i,dim,dim,1,g.RGBA,g.UNSIGNED_BYTE,im)
+   im.removeAttribute('src')
+  }
+  this.filters(T)
+  g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true)
+  for(const [key,slots] of [['graphic',[2,3,6]],['foliage',[4,5]]]){
+   if(key==='foliage'&&!this.db.meta.foliage)continue
+   const urls=await loadFile(key)
+   for(let i=0;i<slots.length;i++){
+    const im=await scope.JLHttp.picture(urls[i]),j=slots[i],t=this.activate(j)
+    g.texImage2D(t,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,im)
+    im.removeAttribute('src')
+    this.filters(t,j===2||j===6)
+    if(j===3)g.texParameteri(t,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)
+    if(j===2||j===4){g.flush();await yieldWork()}
+   }
+  }
+ }
  async images(){
   const g=this.gl
-  if(!this.packed){
+  if(!this.packed&&this.iosWeb&&scope.JLHttp?.picture)await this.iosImages()
+  else if(!this.packed){
   let [tiles,misc,green]=await Promise.all([imgset('tiles'),imgset('graphic'),this.db.meta.foliage?imgset('foliage'):null])
   let T=this.activate(1,g.TEXTURE_2D_ARRAY)
   g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false)
@@ -3726,7 +3831,8 @@ class Engine{
  }
  makeDepth(slot,w,h,cmp){
   let g=this.gl,t=this.activate(slot)
-  g.texImage2D(t,0,g.DEPTH_COMPONENT24,w,h,0,g.DEPTH_COMPONENT,g.UNSIGNED_INT,null)
+  if(this.iosWeb&&cmp)g.texImage2D(t,0,g.DEPTH_COMPONENT16,w,h,0,g.DEPTH_COMPONENT,g.UNSIGNED_SHORT,null)
+  else g.texImage2D(t,0,g.DEPTH_COMPONENT24,w,h,0,g.DEPTH_COMPONENT,g.UNSIGNED_INT,null)
   g.texParameteri(t,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(t,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)
   g.texParameteri(t,g.TEXTURE_MIN_FILTER,cmp?g.LINEAR:g.NEAREST);g.texParameteri(t,g.TEXTURE_MAG_FILTER,cmp?g.LINEAR:g.NEAREST)
   if(cmp){g.texParameteri(t,g.TEXTURE_COMPARE_MODE,g.COMPARE_REF_TO_TEXTURE);g.texParameteri(t,g.TEXTURE_COMPARE_FUNC,g.LEQUAL)}
@@ -3734,16 +3840,26 @@ class Engine{
  }
  createShadow(){
   const g=this.gl
-  this.shadows=[7,8].map((slot,j)=>{
-   const s=this.db.meta.zone==='gym'?4:this.q===0?(j===1?1536:1024):this.q===1?(j===1?2560:1536):(this.integrated?(j===1?3072:2288):(j===1?4096:3072))
-   const fb=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,fb)
-   this.makeDepth(slot,s,s,true)
-   g.drawBuffers([g.NONE]);g.readBuffer(g.NONE)
-   if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw Error('阴影缓冲建立失败')
-   return {fb,s,span:j?902:(this.q>1?58:46),vp:shadowMat([0,0,0],this.sun,j?902:46,j?900:172)}
-  })
+  const sizes=this.iosWeb?[[768,1024],[1024,1280],[1280,1536]]:
+   [[1024,1536],[1536,2560],this.integrated?[2288,3072]:[3072,4096]]
+  this.shadows=[]
+  try{
+   for(let j=0;j<2;j++){
+    const s=this.db.meta.zone==='gym'?4:sizes[this.q][j],fb=g.createFramebuffer()
+    if(!fb)throw Error('阴影缓冲建立失败')
+    this.shadows.push({fb,s,span:j?902:(this.q>1?58:46),vp:shadowMat([0,0,0],this.sun,j?902:46,j?900:172)})
+    g.bindFramebuffer(g.FRAMEBUFFER,fb)
+    this.makeDepth(7+j,s,s,true)
+    g.drawBuffers([g.NONE]);g.readBuffer(g.NONE)
+    if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw Error('阴影缓冲建立失败')
+   }
+  }catch(e){
+   for(const sh of this.shadows)g.deleteFramebuffer(sh.fb)
+   for(const slot of [7,8])if(this.tex[slot]){g.deleteTexture(this.tex[slot]);this.tex[slot]=null}
+   this.shadows=[]
+   throw e
+  }finally{g.bindFramebuffer(g.FRAMEBUFFER,null)}
   this.stale=1;this.nearStale=1
-  g.bindFramebuffer(g.FRAMEBUFFER,null)
  }
  quality(q){
   if(this.q===q)return
@@ -3772,15 +3888,17 @@ class Engine{
   g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,t,this.tex[9],0)
   this.makeDepth(10,w,h,false)
   if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw Error('画面缓冲初始化失败')
-  if(this.db.meta.mobi){
-   g.bindFramebuffer(g.FRAMEBUFFER,null)
-   return
-  }
   if(this.mirrorBuffer){
    g.deleteFramebuffer(this.mirrorBuffer)
    g.deleteRenderbuffer(this.mirrorDepth)
+   this.mirrorBuffer=this.mirrorDepth=null
   }
-  let f=this.q>1?(this.integrated?.574:.745):this.integrated?.348:.529
+  if(this.db.meta.mobi||this.iosWeb&&this.q<2){
+   if(this.tex[13]){g.deleteTexture(this.tex[13]);this.tex[13]=null}
+   g.bindFramebuffer(g.FRAMEBUFFER,null)
+   return
+  }
+  let f=this.iosWeb?.344:this.q>1?(this.integrated?.574:.745):this.integrated?.348:.529
   this.rW=Math.ceil(w*f);this.rH=Math.ceil(h*f)
   this.mirrorBuffer=g.createFramebuffer()
   g.bindFramebuffer(g.FRAMEBUFFER,this.mirrorBuffer)
@@ -3873,7 +3991,7 @@ class Engine{
   g.deleteBuffer(r.vbo);g.deleteBuffer(r.ibo)
   this.parts.delete(k);this.vram-=r.size;this.reuse=null
  }
- async load(key,immediate=false){
+ async load(key,immediate=false,tracked=false){
   if(this.parts.has(key))return
   if(!this.db.chunks[key])return
   if(!immediate&&this.pendingRetry?.get(key)>time())return
@@ -3881,13 +3999,18 @@ class Engine{
   const act=async()=>{
    this.inflight++
    try{
-    const data=unfoldMesh(await decompress(key),this.db.chunks[key],this.db.meshes)
+    const raw=await decompress(key)
+    // 快速切楼时先检查当前目的地。旧请求即使晚到，也不再占用解包和显存。
+    if(tracked&&!this.iosPlan.has(key)){this.loads.delete(key);return}
+    const data=unfoldMesh(raw,this.db.chunks[key],this.db.meshes)
     if(immediate)this.addGroup(key,data)
     else this.queue.push({key,data})
    }catch(e){
     this.loads.delete(key)
-    if(scope.JLHttp){
-     if(!/_f\d+$/.test(key))throw e
+    if(tracked||scope.JLHttp){
+     if(!tracked){
+      if(!/_f\d+$/.test(key)&&!(this.atGate&&(key==='books'||key==='furniture')))throw e
+     }
      if(!this.netWarn||time()-this.netWarn>7800){
       this.netWarn=time()
       scope.dispatchEvent(new CustomEvent('jl-room-missing',{detail:key}))
@@ -3903,7 +4026,8 @@ class Engine{
  }
  async boot(progress){
   this.loads=new Map()
-  const keys=Object.keys(this.db.chunks).filter(k=>!/_f\d+$/.test(k))
+  const keys=Object.keys(this.db.chunks).filter(k=>!/_f\d+$/.test(k)).filter(k=>!this.atGate||k!=='books'&&k!=='furniture')
+  if(this.iosWeb&&keys.includes('books'))keys.splice(keys.indexOf('books'),1)
   let count=0
   const imgs=(async()=>{
    this.packed=await this.nativeTextures()
@@ -3914,7 +4038,19 @@ class Engine{
    }
   })()
   imgs.catch(()=>{})
-  if(scope.JLHttp){
+  if(this.iosWeb){
+   // 光场、地形、家具等大块错峰；小楼外壳仍可共用两个下载槽。
+   await imgs
+   const queue=keys.slice().sort((a,b)=>this.db.chunks[b].size-this.db.chunks[a].size)
+   for(let i=0;i<queue.length;){
+    const batch=this.db.chunks[queue[i]].size>3*1048576?1:2
+    const next=queue.slice(i,i+batch)
+    await Promise.all(next.map(k=>this.load(k,true)))
+    i+=next.length
+    if(progress)progress(.25+.53*i/keys.length)
+    this.gl.flush();await yieldWork()
+   }
+  }else if(scope.JLHttp){
    // 慢请求只占用一条下载通道。其余通道可以继续取下一栋楼。
    const queue=keys.slice().sort((a,b)=>this.db.chunks[b].size-this.db.chunks[a].size)
    let stopped=false
@@ -3942,8 +4078,65 @@ class Engine{
   if(progress)progress(.89)
   if(!this.quickEntry)await this.around(this.w.camera().p,true)
  }
+ // iOS 的楼层流只有一个解包 / 上传槽，始终按最新位置重新取下一项。
+ // 远处楼板、外墙、窗框和楼顶在常驻外壳中，碰撞和交互清单独立保留。
+ async streamIOS(){
+  while(true){
+   let next
+   for(const key of this.iosPlan){
+    if(this.parts.has(key)||this.pendingRetry?.get(key)>time())continue
+    next=key;break
+   }
+   if(!next)return
+   await this.load(next,true,true)
+   await yieldWork()
+  }
+ }
+ async aroundIOS(p,now,focus){
+  const wanted=new Set(),chunks=this.db.chunks
+  let size=0
+  for(const [,key] of focus){
+   if(!/_f\d+$/.test(key))continue
+   if(wanted.size>=6)break
+   if(size+chunks[key].size>6*1048576)continue
+   size+=chunks[key].size;wanted.add(key)
+  }
+  const plan=new Set(),first=wanted.values().next().value
+  if(first)plan.add(first)
+  // 共享桌椅也包含楼梯构件。按门厅预取，不与 11 MB 的书架同时展开。
+  // 书架模型在距视点 28 米内才会绘制，额外留出步行和转身的预取距离。
+  const gate=this.atGate
+  if(!gate||hypot(p[0]-gate[0],p[1]-gate[1],p[2]-gate[2])>5){
+   if(first&&chunks.furniture)plan.add('furniture')
+   if(chunks.books&&this.shelves.some(o=>distTo(...p,o.b)<39))plan.add('books')
+  }
+  for(const key of wanted)plan.add(key)
+  if(now)for(const key of plan)this.pendingRetry?.delete(key)
+  const t=time()
+  for(const r of this.parts.values()){
+   if(plan.has(r.key)){r.at=t;continue}
+   if(/_f\d+$/.test(r.key)){
+    // 靠近分界线时可保留上一个楼层片刻，但不能挤掉目的地的配额。
+    if(!now&&t-r.at<1600&&wanted.size<6&&size+chunks[r.key].size<=6*1048576){
+     wanted.add(r.key);size+=chunks[r.key].size;continue
+    }
+   }else if(r.key!=='books'||t-r.at<3600||this.shelves.some(o=>distTo(...p,o.b)<57))continue
+   this.release(r);this.loads.delete(r.key)
+  }
+  if(this.parts.has('books')&&this.parts.has('furniture'))this.atGate=null
+  this.iosPlan=plan
+  if(now)this.iosPlacement=true
+  try{
+   // 若切楼与上次流式任务的最后一帧撞在一起，直达仍要等到目标楼层可画。
+   do{
+    this.iosJob??=this.streamIOS().finally(()=>{this.iosJob=null})
+    await this.iosJob
+   }while(now&&plan===this.iosPlan&&[...plan].some(k=>!this.parts.has(k)&&!(this.pendingRetry?.get(k)>time())))
+  }finally{if(now)this.iosPlacement=false}
+ }
  async around(p,now=false){
-  const focus=[]
+  if(!now&&this.iosPlacement)return
+  const focus=[],room=this.iosWeb&&this.w.cameraRoom(p)
   for(let k in this.db.buildings){
    const b=this.db.buildings[k]
    if(!b.box){
@@ -3952,11 +4145,22 @@ class Engine{
     if(k==='L')b.box=[75,144,-7,73]
    }
    const [l,r,d,t]=b.box,dist=hypot(max(l-p[0],p[0]-r,0),max(d-p[1],p[1]-t,0))
-   if(dist>(this.q>1?74:53)||p[2]>b.floors*4.7+41)continue
+   if(dist>(this.iosWeb?26:this.q>1?74:53)||p[2]>b.floors*4.7+41)continue
    for(let f=1;f<=b.floors;f++){
     const key=k+'_f'+f,delta=abs(p[2]-(f-1)*3.96-1.79)
     const size=this.db.chunks[key]?.size
     if(!size)continue
+    if(this.iosWeb){
+     const probes=this.db.meta.probes,slot=probes?.slots[k+'_'+f]
+     const height=slot?probes.rows[slot*3][3]:.18+(f-1)*3.96
+     const dz=abs(p[2]-height-1.61),open=(k==='G'||k==='R')&&dist<7
+     const current=room?.k===k&&room.f===f,adjacent=room?.k===k&&abs(room.f-f)===1
+     if(!current&&!adjacent&&dz>(open?24:dist>9?5.8:7.6))continue
+     // 直接定位传入脚底高度，步行时传入相机高度。优先匹配房间和楼层，
+     // 通高的综合楼、体育馆在中庭保留上下层，重叠的楼栋包围盒不能抢位。
+     const rank=current?-100:adjacent?-80+dz:dist+dz*2.3-(room?.k===k?(open?40:6):0)-(this.parts.has(key)?.7:0)
+     focus.push([rank,key]);continue
+    }
     if(delta>(k==='G'||k==='R'?24:dist>17?16:10.5))continue
     if(this.parts.has(key)){this.parts.get(key).at=time();continue}
     // 退避中的楼层不占用当前帧两次预取名额。主动前往仍可立即重试。
@@ -3964,7 +4168,15 @@ class Engine{
     if(!this.loads.has(key)||now)focus.push([dist+delta*2.3,key])
    }
   }
+  if(this.atGate){
+   const origin=this.atGate
+   if(this.parts.has('books')&&this.parts.has('furniture'))this.atGate=null
+   else if(hypot(p[0]-origin[0],p[1]-origin[1],p[2]-origin[2])>5){
+    for(const key of ['furniture','books'])if(!this.parts.has(key)&&(now||!this.loads.has(key)&&!(this.pendingRetry?.get(key)>time())))focus.push([-1,key])
+   }
+  }
   focus.sort((a,b)=>a[0]-b[0])
+  if(this.iosWeb)return this.aroundIOS(p,now,focus)
   if(now){
    const use=focus.filter(n=>n[0]<52).slice(0,16)
    await Promise.all(use.map(n=>this.load(n[1],true)))
@@ -3982,7 +4194,8 @@ class Engine{
  }
 
  collect(c,shadow=0){
-  const w=this.w,db=this.db,ids=this.all,cnt=this.counters,buf=this.buff,px=c.p[0],py=c.p[1],pz=c.p[2],q=this.q
+  const w=this.w,db=this.db,ids=this.all,cnt=this.counters,px=c.p[0],py=c.p[1],pz=c.p[2],q=this.q
+  let buf=this.buff
   const last=this.reuse
   this.reuse=null
   const main=!db.meta.mobi&&shadow===0&&this.lod
@@ -4059,6 +4272,12 @@ class Engine{
    ids[target][cnt[target]++]=o.id
   }
   if(swimming)this.shoal.collect(this,ids,cnt,now)
+  // iOS 的实例缓冲按实际可见数扩展，俯瞰等大视角也不丢实例。
+  if(this.iosWeb){
+   let need=0
+   for(const n of cnt)need+=n*12
+   if(need>buf.length)buf=this.buff=new Float32Array(max(need,buf.length*2))
+  }
   let pos=0
   const glass=this.gbufs;glass.length=0
   const sort=this.wall&&!shadow
@@ -4255,11 +4474,18 @@ class Engine{
    }
   }
   this.stats.mb=+(this.vram/1048576).toFixed(2)
+  if(this.iosWeb){
+   let bytes=0,n=0
+   for(const r of this.parts.values())if(/_f\d+$/.test(r.key)){bytes+=r.size;n++}
+   this.stats.floorCount=n
+   this.stats.floorMB=+(bytes/1048576).toFixed(2)
+   this.stats.shadowMB=+((s[0].s**2+s[1].s**2)*2/1048576).toFixed(2)
+  }
   this.stats.ready=this.parts.size;this.stats.load=this.queue.length+this.inflight
   return this.stats
  }
  reflect(c,eye){
-  if(!this.q||this.spare||this.integrated&&this.q<2&&!this.sampling&&!this.precise){
+  if(!this.q||!this.mirrorBuffer||this.spare||this.integrated&&this.q<2&&!this.sampling&&!this.precise){
    this.plane=this.mirrorCam=null;return
   }
   const [x,y,z]=c.p
@@ -4374,7 +4600,7 @@ class Engine{
  }
 }
 if(typeof module!=='undefined'&&module.exports)module.exports={Cadence,Candidates,prepare,Engine,camera,unfoldMesh}
-scope.JLRender={Cadence,Engine,camera,shader,warm,initial,context,yieldWork,readDB,loadFile,decompress,nextFrame,unit,distTo}
+scope.JLRender={iosWeb,Cadence,Engine,camera,shader,warm,initial,context,yieldWork,readDB,loadFile,decompress,nextFrame,unit,distTo}
 })(globalThis)
 
 ;
@@ -5243,7 +5469,7 @@ class Hub{
  constructor(a){
   this.a=a;this.w=a.w;this.solo=null;a.renderer.court=this
   this.poles=[]
-  for(let row of a.db.nodes){
+  for(let row of a.db.basketNodes||a.db.nodes){
    const name=a.db.meshes[row[0]].name
    if(!['场边篮架','移动篮架'].includes(name))continue
    const [,,,,x,y,z,A]=row,p=[x-1.574*cos(A),y-1.574*sin(A),z]
@@ -5430,7 +5656,7 @@ class Hub{
    await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))
    if(!this.loaded){
     await new Promise((ok,no)=>{
-     const s=document.createElement('script');s.src="addons/practice-243048b5010d.js"
+     const s=document.createElement('script');s.src="addons/practice-c4ce356c6125.js"
      s.onload=()=>{s.remove();this.loaded?ok():no(new Error('单人包未就绪'))}
      s.onerror=()=>{s.remove();no(new Error('网络连接出现问题'))}
      document.head.appendChild(s)
@@ -5443,7 +5669,7 @@ class Hub{
    return this.active
   }catch(err){
    this.solo?.exit(true)
-   const msg='网络中断，请重试。校园漫游仍可使用。'
+   const msg='篮球暂时打不开，请联网重试或在首页补齐完整包。校园漫游仍可使用。'
    $('loadNotice').textContent=msg
    if(this.a.panel!=='courts')this.a.tell(msg,3116)
    console.warn('半场独练',String(err),err.stack)
@@ -9138,13 +9364,17 @@ function hint(t,t0=5500){
  $('hint').hidden=false;$('hint').innerText=t
  clearTimeout(hint.t);hint.t=setTimeout(()=>$('hint').hidden=true,t0)
 }
+const qualityNames=['流畅','均衡','精细']
 function setSize(){
  wake()
  if(folio?.on)folio.fit()
  const rect=JLPhone.rect(view)
  const q=renderer.q
- const target=db.meta.lightWeb&&flags.touch?[907*510,1160*653,1560*877][q]:(renderer.integrated?[1280*720,1440*810,1920*1080]:[1280*720,1600*900,2304*1440])[q]
- let factor=Math.min(q===2?1.8:1.25,Math.sqrt(target/(rect.width*rect.height)),window.devicePixelRatio)*scale
+ // 隐藏触屏操控、连接键盘或从主屏幕横屏启动时，仍沿用 iOS 的画面预算。
+ const target=renderer.iosWeb?[824*464,1024*576,1280*720][q]:
+  db.meta.lightWeb&&flags.touch?[907*510,1160*653,1560*877][q]:(renderer.integrated?[1280*720,1440*810,1920*1080]:[1280*720,1600*900,2304*1440])[q]
+ const ratio=renderer.iosWeb?[1.2,1.48,1.8][q]:q===2?1.8:1.25
+ let factor=Math.min(ratio,Math.sqrt(target/(rect.width*rect.height)),window.devicePixelRatio)*scale
  let w=max(160,2*Math.round(rect.width*factor/2)),h=max(120,2*Math.round(rect.height*factor/2))
  renderer.size(w,h);native.w=w;native.h=h
 }
@@ -9178,7 +9408,8 @@ function remember(){
 }
 function storePos(){
  if(!ready)return
- const value={states:w.toJSON(),quality:budget.level===1&&!budget.defer?renderer.q:quality,dusk:duskGoal,silent:sound.silent,ink:hasInk,actor:cast?.saved()}
+ // 仅保存已确认的选项，内存保护档和换档中的 renderer.q 都不覆盖用户偏好。
+ const value={states:w.toJSON(),quality,dusk:duskGoal,silent:sound.silent,ink:hasInk,actor:cast?.saved()}
  value.walkInput={turn:stride.turn,walk:stride.walk,fly:stride.fly,goal:atlas.mark,eco:flags.eco,pad:flags.pad,touch:flags.touch,coarse:defaultTouch,run:flags.run}
  if(flags.active&&!atCover)value.position=remember()
  else if(cached?.position)value.position=cached.position
@@ -9251,7 +9482,10 @@ async function goto(p,a=PI,pitch=0,fly=false,hist=true,pose=-1,rest=null,retain=
   }
   cast?.reset();renderer.nearStale=1;pickIndex=0
   updateUI();storeLater()
- }finally{placing=false}
+ }finally{
+  placing=false
+  if(renderer.iosWeb){prev=0;resetBudgetWindow();wake()}
+ }
 }
 async function locate(o,hist=true){await goto(o.p,o.a,o.pitch||0,!!o.fly,hist,o.pose??-1,o.rest)}
 async function placeIn(o){
@@ -9320,14 +9554,23 @@ function updateUI(){
  $('hud').hidden=flags.hidden||!flags.active
  folio?.sync()
 }
+function qualityUI(){
+ for(const t of $('quality').querySelectorAll('[data-quality]')){
+  const chosen=Number(t.dataset.quality)===quality
+  t.classList.toggle('on',chosen)
+  t.setAttribute('aria-pressed',String(chosen))
+ }
+ const actual=qualityNames[renderer.q]
+ $('qualityStatus').textContent='当前画质 · '+actual+(renderer.q===quality?'':'，恢复后用'+qualityNames[quality])
+ if(flags.perf)describe(0)
+}
 function settings(){
  for(const id of ['walk','fly','turn']){
   $(id+'Gain').value=String(Math.round(100*stride[id]))
   $(id+'Label').textContent=$(id+'Gain').value+'%'
  }
  for(const b of document.querySelectorAll('[data-cadence]'))b.setAttribute('aria-pressed',String((b.dataset.cadence==='save')===flags.eco))
- document.querySelectorAll('[data-quality]').forEach(t=>t.classList.toggle('on',Number(t.dataset.quality)===quality))
- $('qualityRow').querySelector('small').textContent=budget.level>1?'已暂用流畅 · 恢复后用':'显示质量'
+ qualityUI()
  $('evidence').textContent=flags.info?'关闭资料标注':'打开资料标注'
  for(let name of ['dusk','audio']){
   let b=document.querySelector('#more [data-cmd="'+name+'"]')
@@ -9849,7 +10092,13 @@ function reset(){
 // 学生路线按实际速度积分，与键盘移动使用相同的门与楼梯。
 function take(show=true){
  if(!playing)return
- playing=null;$('rail').hidden=true;nearby()
+ // 从暂停或慢帧中接管时，从本帧重新计时，不把上一段等待算成手动步幅。
+ // 保留 Walk 的脚下支撑面和当前视角。重新落地可能在回折楼梯上选到别层。
+ playing=null;anchor=0;prev=0;wake()
+ haltStride();keys.clear();dx=dy=rise=0
+ if(pair)pair.cancel=true
+ $('rail').hidden=true;nearby()
+ if(ready&&!atCover&&!placing)storeLater()
  if(show)tell('现在可以自己走了',1450)
 }
 function walkingTitle(name){
@@ -10497,7 +10746,7 @@ const commands={
   const request=sound.bell(),id=sound.ringID,ok=await request
   if(id===sound.ringID&&!document.hidden)tell(ok?'上课铃':'点一下屏幕，再试试上课铃',1688)
  },
- metrics:()=>{flags.perf=!flags.perf;updateUI();close()},
+ metrics:()=>{flags.perf=!flags.perf;updateUI();close();if(flags.perf)describe(0)},
  wide:()=>{if(flags.touch){JLPhone.change();wake()}},
  stickMode:()=>chooseInput(false),padMode:()=>chooseInput(true),jump:tryJump,
  touch:()=>{resetThumbs();flags.touch=!flags.touch;if(!flags.touch){flags.run=false;if(JLPhone.turn)JLPhone.change()}updateUI();storePos();close()},
@@ -10546,10 +10795,22 @@ document.addEventListener('click',e=>{
   pace.lock=0;storeLater();wake()
  }
  if(d.quality!==undefined){
-  quality=+d.quality
-  if(budget.level>1){settings();storeLater();return}
-  renderer.quality(quality);scale=1;renderer.spare=false
-  pace.slow=pace.smooth=pace.running=0;pace.lock=0;interval=[];setSize();settings();storeLater()
+  const requested=+d.quality
+  if(budget.level>1){quality=requested;qualityUI();storePos();return}
+  if(requested===renderer.q&&requested===quality){qualityUI();return}
+  stopQueue();scale=1;renderer.spare=false
+  pace.running=0;pace.lock=0;prev=0;resetBudgetWindow()
+  try{
+   renderer.quality(requested);setSize()
+  }catch{
+   if(renderer.gl.isContextLost())return
+   // 未能申请到高档缓冲时，重建流畅档，避免在残缺的帧缓冲上继续绘制。
+   try{renderer.quality(0);setSize()}catch{
+    flags.paused=true;resetThumbs();showFailure('浏览器没有足够的图形资源切换画质。');return
+   }
+   tell('图形资源不足，已切回流畅画质。',3200)
+  }
+  quality=renderer.q;qualityUI();storePos()
  }
 })
 $('veil').addEventListener('click',close)
@@ -10782,6 +11043,7 @@ function stickReset(){
  for(const id of padPoints.keys())dropCapture(stick,id)
  padPoints.clear();dropCapture(stick,old)
  padVector();stick.firstElementChild.style.transform=''
+ stick.style.bottom=''
  stick.classList.remove('pushed','quick')
 }
 function stickMove(e){
@@ -10809,22 +11071,30 @@ stick.addEventListener('pointerdown',e=>{
  if(!ready||!flags.active||!flags.touch||panel||placing||court?.active||court?.pending||e.button!==0)return
  if(flags.pad?padPoints.size>=2:stickId!==null)return
  if(!capture(stick,e))return
- e.preventDefault();haltStride();take(false);soundOn()
+ e.preventDefault()
+ // 竖屏路线条收起会让摇杆中心下移。按下时保持原位置，最后一根手指松开再归位。
+ if(playing)stick.style.bottom=getComputedStyle(stick).bottom
+ haltStride();take(false);soundOn()
  if(flags.pad)padPoints.set(e.pointerId,[0,0])
  if(stickId===null)stickId=e.pointerId
  if(w.pose>=0)stand()
  stickMove(e)
 })
 stick.addEventListener('pointermove',stickMove)
-for(const name of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(name,e=>{
+// 指针捕获意外中断后，松手事件可能落在画布上。只清理本摇杆登记的指针。
+function releaseStick(e){
  if(!padPoints.has(e.pointerId)&&e.pointerId!==stickId)return
- const keep=name==='pointerup'&&stride.armed
+ const keep=e.type==='pointerup'&&stride.armed
  if(padPoints.delete(e.pointerId)){
-  stickId=padPoints.keys().next().value??null;padVector()
+  stickId=padPoints.keys().next().value??null
+  if(stickId===null)stickReset()
+  else padVector()
  }else if(e.pointerId===stickId)stickReset()
  showStride()
  if(keep)cruise()
-})
+}
+for(const name of ['pointerup','pointercancel'])window.addEventListener(name,releaseStick,true)
+stick.addEventListener('lostpointercapture',releaseStick)
 function resetThumbs(){
  haltStride();endGlance(true);lookMouse=null;pair=null
  const id=jumpLook?.id
@@ -10939,11 +11209,13 @@ function describe(fps){
  const t=renderer.stats
  if(flags.perf)$('perf').innerText=(fps?fps.toFixed(1)+' fps':pace.mode)+'　'+native.w+'×'+native.h+
   '\n'+(t.tri/1e4).toFixed(1)+' 万三角形　'+t.draws+' 批次\n几何 '+t.mb+' MiB　'+t.ready+' 个分区'+
-  '\n'+(t.samples?'静止 '+t.samples+' 次采样':renderer.spare?'减轻反射负担':['流畅','均衡','精细'][renderer.q])+
+  '\n'+qualityNames[renderer.q]+(t.samples?' · 静止 '+t.samples+' 次采样':renderer.spare?' · 减轻反射负担':'')+
   (renderer.packed?' · 压缩贴图':' · 兼容贴图')+(flags.eco?' · 省电':'')
 }
 function nextScene(t){
  if(!ready||document.hidden||pace.lost||court?.pending||budget.level===3)return
+ // iOS 换区会先释放原楼层。在目的地准备好前保留最后一帧，避免用旧机位画空楼。
+ if(placing&&renderer.iosWeb)return
  cadence.sample(t)
  const r=renderer,idleCourt=court?.active&&court?.solo?.guide
  const settled=!placing&&!r.inflight&&!r.queue.length&&!r.nearStale&&!r.stale&&
@@ -11161,7 +11433,7 @@ try{
  // 从分享链接进入时，先画东门并直接准备目的地。普通首页保留后排开场镜头。
  const first=args.get('start')||''
  const fromSchool=!args.has('solo')&&(
-  ['go','guide','lake','dining','milk','wardrobe','lotus','trellis','bridge','stairs','flowers','diy','group','fish','waterfowl'].includes(first)
+  ['go','guide','lake','dining','milk','wardrobe','lotus','trellis','bridge','stairs','flowers','diy','group','fish','swim','waterfowl'].includes(first)
   ||(!first&&(args.has('walkto')&&db.meta.nav?.[args.get('walkto')]
    ||args.has('room')&&w.byRoomId?.has(args.get('room'))
    ||args.has('point')&&db.spots[+args.get('point')]
@@ -11186,8 +11458,9 @@ try{
   whenResize=setTimeout(setSize,65)
  },flags.touch&&args.get('wide')==='1')
  document.body.classList.toggle('withTouch',flags.touch)
- setSize();renderer.dusk=duskGoal
+ setSize();qualityUI();renderer.dusk=duskGoal
  renderer.quickEntry=!!fromSchool
+ if((first==='go'||first==='guide')&&fromSchool)renderer.atGate=home.p.slice()
  await renderer.boot(p=>bar(p,p<.6?'准备校园和校舍':'载入教室与走廊'))
  for(let key in hasInk)if(db.actions[Number(key)]?.type==='chalk'){
   loadInk(+key,hasInk[key]);renderer.setInk(+key,chalk)
