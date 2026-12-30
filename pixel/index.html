@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#394154">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jsFVxvfbTc5FHMztL9+y1y9vrhVzhT44vQm+H52VkXI='; style-src 'unsafe-inline'; connect-src 'self' blob: wss://jl1-songjiang-43.pages.dev/jl42/yard wss://jl1-yard-42.songjiang-yard-5398ba65.workers.dev/jl42/yard; img-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6I8igZSOVQf2y+XWwQaYGUCfe77SHldoys9oXwRx66M='; style-src 'unsafe-inline'; connect-src 'self' blob: wss://jl1-songjiang-43.pages.dev/jl42/yard wss://jl1-yard-42.songjiang-yard-5398ba65.workers.dev/jl42/yard; img-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../mark.svg"><link rel="manifest" href="../manifest.webmanifest">
 <title>回到吉林一中 · 像素小校园</title>
@@ -1593,73 +1593,111 @@ const pause=()=>new Promise(ok=>requestAnimationFrame(ok))
 const kids=pixelKids41()
 kids.draw($('walking').getContext('2d'),18,29,5,-Math.PI/2,0,0,0,Infinity)
 $('retry').onclick=()=>location.reload()
+// 指纹和校验均通过后，按原顺序组合。所有碰撞、楼板、互动和导航保留原坐标。
+function unfoldMap54(db){
+ function rows(cols){
+  const n=cols[0].length,values=new Array(n),width=cols.length
+  for(let i=0;i<n;i++){
+   const row=values[i]=new Array(width)
+   for(let k=0;k<width;k++)row[k]=cols[k][i]
+  }
+  return values
+ }
+ for(const key of ['coll','decks','nodes'])db[key]=rows(db[key])
+ const [ids,tables]=db.actions
+ for(const [,cols,xyz]of tables)for(const axis of xyz)cols[axis]=rows(cols[axis])
+ const next=new Uint32Array(tables.length)
+ db.actions=ids.map(id=>{
+  const [keys,cols]=tables[id],row={},i=next[id]++
+  for(let j=0;j<keys.length;j++)row[keys[j]]=cols[j][i]
+  return row
+ })
+ return db
+}
 async function readCampus(){
  if(!window.DecompressionStream)throw Error('请使用支持解压缩的浏览器')
  const hash='08a7145e7581a8b379e413e4faa2e9cbdd09aca478256e8456e4d996d9157b42'
- let packed
+ const small='dc8e8373178260aa0c47b38f7acab850d18ce6214e4aafdb92c02b241a805e77'
+ let packed,light54=false
+ if(!globalThis.crypto?.subtle)throw Error('当前页面不支持地图校验')
+ async function verify54(data,tag){
+  const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',data))
+  if(Array.from(bytes,v=>v.toString(16).padStart(2,'0')).join('')!==tag)throw Error('地图版本不符')
+ }
  if(packed41){
   const raw=atob(packed41)
   packed41=null
   packed=new Uint8Array(raw.length)
   for(let i=0;i<raw.length;i++)packed[i]=raw.charCodeAt(i)
+  await verify54(packed,hash)
  }
- // 在线只读取当前目录对应的通用场景包。进校后可随时切入单机。
+ // 仅下载原站的公开地图库。全图已成功下载的情况下继续复用同一个文件。
  else{
-  const url=new URL('../campus/assets/manifest-'+hash.slice(0,12)+'.bin',location.href)
-  if(url.origin!==location.origin)throw Error('校园地址不一致')
-  // 弱网下只重取断掉的地图部分。字节数与下方已有的 SHA-256 同时对应同一份公开校园。
-  const n=1837482,buf=new Uint8Array(n)
-  let at=0
-  for(let turn=0;turn<3;turn++){
-   const ctrl=new AbortController()
-   let alarm,reader
-   const arm=()=>{clearTimeout(alarm);alarm=setTimeout(()=>ctrl.abort(),[16800,25100,33200][turn])}
-   try{
-    if(turn)progress('接着读取地图 · '+Math.floor(100*at/n)+'%')
-    arm()
-    const headers=at?{Range:'bytes='+at+'-'}:{}
-    const res=await fetch(url,{credentials:'omit',mode:'same-origin',redirect:'error',cache:turn?'reload':'default',
-     referrerPolicy:'no-referrer',headers,signal:ctrl.signal})
-    if(res.status===200)at=0
-    else if(!at||res.status!==206||res.headers.get('content-range')!=='bytes '+at+'-'+(n-1)+'/'+n){
-     at=0;throw Error('地图响应不完整')
-    }
-    if(!res.body?.getReader){
+  const loaded=new URL(location.href).searchParams.get('map')==='ready'
+  async function load54(light){
+   const name=light?'flat-':'manifest-',tag=light?small:hash,n=light?890224:1837482
+   const url=new URL('../campus/assets/'+name+tag.slice(0,12)+'.bin',location.href)
+   if(url.origin!==location.origin)throw Error('校园地址不一致')
+   const buf=new Uint8Array(n)
+   let at=0
+   for(let turn=0;turn<3;turn++){
+    const ctrl=new AbortController()
+    let alarm,reader,skip=false,clean=true
+    const arm=()=>{clearTimeout(alarm);alarm=setTimeout(()=>ctrl.abort(),[16800,25100,33200][turn])}
+    try{
+     if(turn)progress('接着读取地图 · '+Math.floor(100*at/n)+'%')
      arm()
-     const block=new Uint8Array(await res.arrayBuffer())
-     if(block.length!==n-at){at=0;throw Error('分段长度不符')}
-     buf.set(block,at);at=n
-    }else{
-     reader=res.body.getReader()
-     let show=-1
-     while(true){
-      arm()
-      const part=await reader.read()
-      if(part.done)break
-      if(part.value.byteLength>n-at){at=0;throw Error('地图过长')}
-      buf.set(part.value,at);at+=part.value.byteLength
-      const percent=Math.floor(100*at/n)
-      if(percent!==show){progress('正在展开校园地图 · '+percent+'%');show=percent}
+     const headers=at?{Range:'bytes='+at+'-'}:{}
+     const res=await fetch(url,{credentials:'omit',mode:'same-origin',redirect:'error',cache:turn?'reload':'force-cache',
+      referrerPolicy:'no-referrer',headers,signal:ctrl.signal})
+     const encoding=res.headers.get('content-encoding')
+     clean=!encoding||/^identity$/i.test(encoding)
+     if(res.status===200)at=0
+     else if(!at||!clean||res.status!==206||res.headers.get('content-range')!=='bytes '+at+'-'+(n-1)+'/'+n){
+      skip=res.status===404||res.status===410
+      at=0;throw Error('地图响应不完整')
      }
-    }
-    if(at!==n)throw Error('地图传输中断')
-    packed=buf
-    break
-   }catch(error){
-    ctrl.abort()
-    if(at>=n)at=0
-    if(turn===2||navigator.onLine===false)throw error
-    await new Promise(r=>setTimeout(r,turn?1580:420))
-   }finally{clearTimeout(alarm);reader?.releaseLock()}
+     if(!res.body?.getReader){
+      clearTimeout(alarm);alarm=setTimeout(()=>ctrl.abort(),Math.max(65000,n/12))
+      const block=new Uint8Array(await res.arrayBuffer())
+      if(block.length!==n-at){at=0;throw Error('分段长度不符')}
+      buf.set(block,at);at=n
+     }else{
+      reader=res.body.getReader()
+      let show=-1
+      while(true){
+       arm()
+       const part=await reader.read()
+       if(part.done)break
+       if(part.value.byteLength>n-at){at=0;throw Error('地图过长')}
+       buf.set(part.value,at);at+=part.value.byteLength
+       const percent=Math.floor(100*at/n)
+       if(percent!==show){progress('正在展开校园地图 · '+percent+'%');show=percent}
+      }
+     }
+     if(at!==n)throw Error('地图传输中断')
+     await verify54(buf,tag)
+     return buf
+    }catch(err){
+     ctrl.abort()
+     if(at>=n||!clean)at=0
+     if(turn===2||skip||navigator.onLine===false)throw err
+     await new Promise(r=>setTimeout(r,turn?1580:420))
+    }finally{clearTimeout(alarm);reader?.releaseLock()}
+   }
+  }
+  light54=!loaded
+  try{packed=await load54(light54)}
+  catch(e){
+   progress('正在换用另一份校内地图…')
+   light54=!light54
+   packed=await load54(light54)
   }
  }
- // 校验两种入口使用同一个游戏地图。
- if(!globalThis.crypto?.subtle)throw Error('当前页面不支持地图校验')
- const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',packed))
- if(Array.from(bytes,v=>v.toString(16).padStart(2,'0')).join('')!==hash)throw Error('地图版本不符')
  progress('把教学楼和学子湖放回原位…')
  const result=await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('deflate'))).json()
- if(result.rooms?.length!==724||result.actions?.length!==19718||result.spots?.length!==191)throw Error('校园清单不完整')
+ if(light54)unfoldMap54(result)
+ if(result.coll?.length!==36641||result.decks?.length!==3456||result.rooms?.length!==724||result.actions?.length!==19718||result.spots?.length!==191)throw Error('校园清单不完整')
  return result
 }
 const db=await readCampus()
@@ -7253,6 +7291,7 @@ function changeView41(room,api){
   const params=url.searchParams
   params.set('start','go');params.set('quality','0');params.set('hz','30')
   if(flat)params.set('art','natural')
+  params.set('v','54')
   params.set('online',room.active?'1':'0')
   return url
  }
@@ -7281,7 +7320,7 @@ function changeView41(room,api){
    if(!value||value.length>400)return
    note=JSON.parse(value)
   }catch{return}
-  if(note?.from!==dest||!Number.isInteger(note.t)||Math.abs(Date.now()-note.t)>40000||
+  if(note?.from!==dest||!Number.isInteger(note.t)||Math.abs((performance.timeOrigin||Date.now()-performance.now())-note.t)>40000||
      !Array.isArray(note.p)||note.p.length!==3||!note.p.every(Number.isFinite)||
      Math.abs(note.p[0])>570||Math.abs(note.p[1])>440||note.p[2]<-3||note.p[2]>755||
      !Number.isFinite(note.yaw)||Math.abs(note.yaw)>10000||!Number.isFinite(note.pitch)||
