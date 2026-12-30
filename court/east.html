@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob: wss://0.peerjs.com wss://itty.ws https://jl1-court-pairing.dukurehtosiyuki849.chatgpt.site/v1/pair; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob: 'unsafe-inline'"><meta name="referrer" content="no-referrer"><link rel="icon" href="../mark.svg">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob: wss://jl1-songjiang-43.pages.dev/jl42/yard wss://jl1-yard-42.songjiang-yard-5398ba65.workers.dev/jl42/yard wss://0.peerjs.com wss://itty.ws https://jl1-court-pairing.dukurehtosiyuki849.chatgpt.site/v1/pair; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob: 'unsafe-inline'"><meta name="referrer" content="no-referrer"><link rel="icon" href="../mark.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1,user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -465,14 +465,14 @@ html.jl-candy #artNote41{background:#573b59f2;color:#ffecd9;border-color:#ffb9b7
     <div class="dvWays"><button class="dvPrimary" id="dvCreate"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>开个房间</button><button id="dvJoin"><svg viewBox="0 0 24 24"><path d="M9 4H6q-2 0-2 2v12q0 2 2 2h3M15 4h3q2 0 2 2v12q0 2-2 2h-3M9 12h6m-3-3 3 3-3 3"/></svg>输入房间码</button></div>
     <div class="dvRow"><button id="dvBot">离线陪练</button><div class="dvTabs" aria-label="陪练强度" role="group"><button id="dvLight" aria-pressed="true">热身</button><button id="dvStrong" aria-pressed="false">认真打</button></div></div>
     <div class="dvRow dvFoot"><button id="dvHelp">规则与操作</button><button id="dvWifi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 16a4.5 4.5 0 0 1 6 0"/><circle cx="12" cy="20" r=".9" fill="currentColor"/></svg>同网开房</button><button id="dvLine" aria-pressed="false">线路　自动</button></div>
-    <p class="dvFine" id="dvLineNote">同一 Wi-Fi 或热点可选「同网开房」。开房或加入才联网，服务方与直连球友可能看到 IP。</p>
+    <p class="dvFine" id="dvLineNote">同一 Wi-Fi 或热点可选「同网开房」。开房或加入时联网验证账号，服务方和直连球友可能看到 IP。</p>
    </main>
    <main id="dvLocal" hidden>
     <div class="dvTitle"><h2>同网开房</h2><p>两人连同一个 Wi-Fi 或个人热点。若系统询问，请允许访问本地网络。</p></div>
     <button class="dvLAN" id="dvLan"><span>生成直连码</span><b>8 位码</b></button>
-    <p class="dvFine">联网配对，开球后只走直连。两端请用新版。</p>
+    <p class="dvFine">双方登录后联网配对，开球后对战数据只走直连。</p>
     <section id="dvNative" hidden>
-     <button class="dvLAN" id="dvHere"><span>本机开房</span><b>免外网</b></button>
+     <button class="dvLAN" id="dvHere"><span>本机开房</span><b>同网直连</b></button>
      <p class="dvFine">朋友扫码即玩。临时共享本场网页，通信未加密，只限可信网络。</p>
     </section>
     <p id="dvHotTip" class="dvFine">校园网可能隔离设备。若直连失败，换个人热点，或返回选「自动」开房。</p>
@@ -498,10 +498,11 @@ html.jl-candy #artNote41{background:#573b59f2;color:#ffecd9;border-color:#ffb9b7
     <div class="dvTitle"><h2 id="dvRequest">加入球场</h2><p id="dvVenue">输入对方的 8 位房间码</p></div>
     <input type="text" id="dvInput" aria-label="房间码" maxlength="188" placeholder="房间码" spellcheck="false" autocomplete="off" autocorrect="off" enterkeyhint="go" autocapitalize="characters">
     <button class="dvPrimary dvFull" id="dvAccept">加入房间</button>
-    <p class="dvFine" id="dvConsent">仅加入你认识的人的房间。连接服务和直连对手可能看到 IP。不会传输照片、姓名或声音。</p>
+    <p class="dvFine" id="dvConsent">登录后只加入认识的人的房间。连接服务和直连对手可能看到 IP。不会传输照片、姓名或声音。</p>
    </main>
    <main id="dvOops" hidden>
     <div class="dvTitle"><h2 id="dvOuch">暂时连不上</h2><p id="dvFailure" role="alert"></p></div>
+    <div class="dvWays" id="dvLogin50" hidden><a class="dvAbort" href="../index.html?enter=court#account" rel="noreferrer">回首页登录</a></div>
     <div class="dvWays"><button class="dvPrimary" id="dvReturn">回到约球</button><button id="dvSolo">离线陪练</button></div>
    </main>
    <main id="dvTips" hidden>
@@ -9318,7 +9319,175 @@ s.JLPortable={initialize,clamp}
 })(window)
 
 ;</script>
-<script>/*
+<script>;(()=>{
+'use strict'
+// 匿名账号。设备端仅保存不可导出的签名钥匙。备份文本由用户自己保存，绝不发给服务端。
+function identity50(){
+ const origin='https://cs-yb633.github.io',ok=()=>location.origin===origin&&window===window.top&&isSecureContext&&!!crypto?.subtle
+ const dbName='jl1-credentials-50',store='accounts'
+ const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+ const decode=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
+ const valid=s=>typeof s==='string'&&/^[a-zA-Z0-9_-]{16}$/.test(s)
+ const nonce=s=>typeof s==='string'&&/^[a-zA-Z0-9_-]{32}$/.test(s)
+ const alg={name:'ECDSA',namedCurve:'P-256'}
+ async function local(op,value){
+  if(!ok()||!window.indexedDB)throw Error('local')
+  return new Promise((resolve,reject)=>{
+   let done=false,db,ret
+   function finish(good){
+    clearTimeout(timer);db?.close()
+    if(done)return
+    done=true
+    if(good)resolve(ret)
+    else reject(Error('local'))
+   }
+   const timer=setTimeout(()=>finish(false),4200)
+   const req=indexedDB.open(dbName,1)
+   req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(store))req.result.createObjectStore(store)}
+   req.onblocked=req.onerror=()=>finish(false)
+   req.onsuccess=()=>{
+    db=req.result
+    if(done){db.close();return}
+    try{
+     const tx=db.transaction(store,op==='load'?'readonly':'readwrite')
+     tx.oncomplete=()=>finish(true);tx.onerror=tx.onabort=()=>finish(false)
+     const s=tx.objectStore(store)
+     if(op==='load'){const r=s.get('current');r.onsuccess=()=>{ret=r.result}}
+     else if(op==='remove'){
+      const r=s.get('current')
+      r.onsuccess=()=>{ret=!r.result||r.result.id===value;if(ret)s.delete('current')}
+     }
+     else if(op==='save'){
+      const r=s.get('current')
+      r.onsuccess=()=>{
+       ret=!r.result||r.result.id===value.id
+       if(ret)s.put({id:value.id,key:value.key},'current')
+      }
+     }
+    }catch{finish(false)}
+   }
+  })
+ }
+ async function read(){
+  const a=await local('load')
+  return a&&valid(a.id)&&a.key?.type==='private'&&!a.key.extractable&&a.key.algorithm?.name==='ECDSA'?a:null
+ }
+ async function prove(a,flow,salt){
+  if(!ok()||!nonce(salt)||!a?.key||!['enrol','access','admin','play','replace'].includes(flow))throw Error('invalid')
+  const bytes=new TextEncoder().encode('jl1:50:'+flow+':'+a.id+':'+salt)
+  return b64(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},a.key,bytes))
+ }
+ return {read,prove,nonce}
+}
+// 仅主动约球时才占一个校园席位。没有位置、邀请或同学列表。
+const court50=window.jlCourt50=(()=>{
+ const auth=identity50()
+ const portals=['wss://jl1-songjiang-43.pages.dev/jl42/yard','wss://jl1-yard-42.songjiang-yard-5398ba65.workers.dev/jl42/yard']
+ const state=[0,0,0,0,4,0,4]
+ let active=null,route=0
+ const gate={open,close,onLost:null,reason:''}
+ function release(r,exit){
+  clearInterval(r.pulse);clearTimeout(r.timer)
+  const s=r.ws;r.ws=null
+  if(!s)return
+  s.onopen=s.onclose=s.onerror=s.onmessage=null
+  if(exit&&s.readyState===1)try{s.send('{"op":"exit"}')}catch{}
+  try{s.close()}catch{}
+ }
+ function close(){
+  const r=active
+  active=null
+  if(r){release(r,true);r.done(false)}
+ }
+ function stop(r,reason){
+  if(active!==r)return
+  const notify=r.live?gate.onLost:null
+  gate.reason=reason;close()
+  notify?.()
+ }
+ async function open(){
+  close();gate.reason=''
+  return new Promise(done=>{
+   const r=active={done,tries:0,ticket:'',live:false,take:false,confirmed:false,account:null}
+   auth.read().then(a=>{
+    if(active!==r)return
+    if(!a)return stop(r,'guest')
+    r.account=a;connect(r)
+   }).catch(()=>stop(r,'guest'))
+  })
+ }
+ function connect(r){
+  if(active!==r)return
+  if(navigator.onLine===false)return stop(r,'network')
+  let s,seq=0,ack=0,phase=0
+  const current=()=>active===r&&s===r.ws
+  function lost(){
+   if(!current())return
+   release(r,false)
+   route=1-route
+   if(++r.tries>2)return stop(r,'network')
+   r.timer=setTimeout(()=>connect(r),r.tries===1?190:1300)
+  }
+  try{s=r.ws=new WebSocket(portals[route]);s.binaryType='arraybuffer'}
+  catch{r.ws=s;lost();return}
+  function deadline(ms){clearTimeout(r.timer);r.timer=setTimeout(lost,ms)}
+  function send(m){try{s.send(JSON.stringify(m))}catch{lost()}}
+  deadline(r.tries?12500:6100)
+  s.onclose=s.onerror=lost
+  s.onopen=()=>{if(current()){deadline(13500);send({op:'knock',v:50})}}
+  s.onmessage=async e=>{
+   if(!current())return
+   if(e.data instanceof ArrayBuffer){
+    if(phase!==2||e.data.byteLength!==21||new Uint8Array(e.data)[1]!==1)return stop(r,'network')
+    phase=3;r.live=true;r.tries=0;clearTimeout(r.timer);r.done(true)
+    r.pulse=setInterval(()=>{
+     if(!current())return
+     if(seq!==ack)return lost()
+     deadline(7000);send({op:'step',seq:++seq,state})
+    },6500)
+    return
+   }
+   let m
+   try{m=JSON.parse(e.data)}catch{return lost()}
+   if(m?.error){
+    if(m.error==='expired'&&r.ticket){
+     release(r,false);r.ticket='';connect(r);return
+    }
+    if(m.error==='occupied'&&!r.live&&!r.confirmed){
+     release(r,false);r.confirmed=true
+     if(confirm('账号已在另一处在线。要在这里接管吗？另一台设备会退回单机。')){
+      r.take=true;connect(r);return
+     }
+    }
+    return stop(r,m.error)
+   }
+   if(phase===0&&auth.nonce(m?.challenge)){
+    phase=1
+    const take=r.take
+    try{
+     const proof=await auth.prove(r.account,take?'replace':'play',m.challenge)
+     if(!current())return
+     r.take=false
+     const hello={op:'enter',v:42,state,account:r.account.id,proof,take}
+     if(r.ticket)hello.ticket=r.ticket
+     deadline(13500);send(hello)
+    }catch{if(current())stop(r,'auth')}
+   }else if(phase===1&&m?.v===42&&auth.nonce(m?.ticket)){
+    r.ticket=m.ticket;phase=2
+   }else if(phase===3&&Array.isArray(m)&&m[0]===seq){
+    ack=seq;clearTimeout(r.timer)
+   }else lost()
+  }
+ }
+ if('BroadcastChannel'in window){
+  const bus=new BroadcastChannel('jl1-school-50')
+  bus.onmessage=e=>{if(e.data?.op==='signedout'&&active&&(!active.account||e.data.id===active.account.id))stop(active,'signedout')}
+ }
+ window.addEventListener('pagehide',close)
+ return gate
+})()
+})();
+/*
 qrcode-generator 2.0.4
 Copyright (c) 2009 Kazuhiko Arase
 
@@ -14019,7 +14188,7 @@ class Board{
   press('Copy',()=>this.copy(this.code))
   press('Line',()=>{this.alt=(this.alt+1)%3;mark('Line',this.alt)
    text('Line','线路　'+['自动','中转','备用'][this.alt])
-   text('LineNote',['同一 Wi-Fi 或热点可选「同网开房」。开房或加入才联网，服务方与直连球友可能看到 IP。','直接使用中转，延迟可能更高。无需和球友直连。点开房或加入才联网。','用备用服务配对，优先直连。服务方和直连对手可能看到 IP。点开房或加入才联网。'][this.alt])})
+   text('LineNote',['同一 Wi-Fi 或热点可选「同网开房」。开房或加入时联网验证账号，服务方和直连球友可能看到 IP。','直接使用中转，延迟可能更高。无需和球友直连。点开房或加入才联网。','用备用服务配对，优先直连。服务方和直连对手可能看到 IP。点开房或加入才联网。'][this.alt])})
   for(const id of ['Light','Strong'])press(id,()=>{this.strong=id==='Strong';mark('Light',!this.strong);mark('Strong',this.strong)})
   press('Pause',()=>this.round?.pause(true))
   press('Camera',()=>this.flip())
@@ -14038,6 +14207,7 @@ class Board{
   on('Manual','click',()=>{$('Manual').select()})
   on('Run','contextmenu',e=>e.preventDefault())
   window.addEventListener('pagehide',()=>{if(this.active)this.close()})
+  document.getElementById('view').addEventListener('webglcontextlost',()=>{if(this.seat50)this.close()})
   window.addEventListener('blur',()=>{this.controls.clear();if(this.live&&this.round?.practice)this.round.pause(true)})
   window.addEventListener('resize',()=>{this.controls.clear();this.camera.loc=null})
   window.addEventListener('hashchange',()=>this.fromURL())
@@ -14080,6 +14250,7 @@ class Board{
   if(!this.active)return
   if(D.localGuest&&key==='Choice')key='Guest'
   this.tab=key
+  hide('Login50')
   $('Panel').classList.remove('dvTicket','dvHere')
   for(const name of ['Choice','Wait','Enter','Oops','Tips','Local','Guest'])hide(name,key!==name)
   hide('Run');hide('Break');hide('Panel',false);$('Panel').scrollTop=0
@@ -14096,15 +14267,8 @@ class Board{
  accept(){
   const d=D.parse($('Input').value)
   if(!d){text('Venue','请核对房间码，共 8 位，不含 I、O、0、1。');$('Input').focus();return}
-  if(d.venue!==this.place){
-   const to=new URL(pages[d.venue],location.href)
-   to.search=location.search
-   to.hash=new URLSearchParams({'1v1':d.code}).toString()
-   text('Venue','正在切换到'+names[d.venue]+'…')
-   location.assign(JLArt.carry(to));return
-  }
   $('Input').blur()
-  this.connect(d.code)
+  this.connect(d.code,false,null,d.venue)
  }
  showCode(code){
   this.code=code
@@ -14162,11 +14326,50 @@ class Board{
   text('InviteStatus','朋友在网页或 APK 输入房间码，也可以扫码打开网页版。')
   this.sound.unlock()
  }
- connect(code,lan=false,local=null){
-  if(this.busy||this.live)return
+ release50(){
+  const seat=this.seat50
+  if(!seat)return
+  this.seat50=null
+  const gate=seat.gate
+  try{if(gate.onLost===seat.lost)gate.onLost=null}catch{}
+  try{Promise.resolve(gate.close()).catch(()=>{})}catch{}
+ }
+ accountNotice50(lost){
+  this.teardown();this.panel('Oops')
+  const reason=window.jlCourt50?.reason
+  const hint=({network:'暂时连不上账号服务，请切换网络后重试。',full:'在线人数已满，请稍后再试。',occupied:'这个账号正在另一处使用。',quota:'今天免费联机额度已用完，请明天上午八点后再试。',auth:'请重新登录或注册账号。'})[reason]
+  text('Ouch',lost?'已退出联机':hint?'暂时无法约球':'请先登录')
+  text('Failure',hint||(lost?'账号已在其他设备登录或连接已断开。可以继续离线陪练。':'联机约球需先在首页注册或导入账号'))
+  hide('Login50',false)
+ }
+ async connect(code,lan=false,local=null,venue=this.place){
+  if(!this.active||this.busy||this.live)return
   this.waiting(code||D.localGuest?'加入球场':'约朋友打球')
+  text('WaitText','正在核对登录状态…')
+  const gate=window.jlCourt50
+  if(typeof gate?.open!=='function'||typeof gate.close!=='function')return this.accountNotice50(false)
+  const id=this.generation,seat=this.seat50={gate}
+  const valid=()=>this.active&&this.generation===id&&this.seat50===seat
+  seat.lost=()=>{if(valid())this.accountNotice50(true)}
+  let allowed=false
+  try{
+   gate.onLost=seat.lost
+   allowed=await gate.open()
+  }catch{}
+  // 等待时取消、离校、切换设备或开始另一场之后，旧回复不能启动连接。
+  if(!valid())return
+  if(allowed!==true)return this.accountNotice50(false)
+  if(venue!==this.place){
+   const to=new URL(pages[venue],location.href)
+   to.search=location.search
+   to.hash=new URLSearchParams({'1v1':code}).toString()
+   this.teardown();this.panel('Enter')
+   text('Venue','正在切换到'+names[venue]+'…')
+   location.assign(JLArt.carry(to));return
+  }
   this.began=now()
-  const id=this.generation,valid=()=>this.generation===id&&this.active
+  text('WaitText','正在准备球场…')
+  try{
   const Kind=D.localGuest||(local!=null?D.localHost:D.Link)
   if(!Kind)return this.failure('请在新版安卓包内选择本机开房。')
   this.which=local||0
@@ -14179,7 +14382,8 @@ class Board{
    fail:(m,reason)=>{if(valid())this.failure(m,reason)},
    packet:b=>{if(valid())this.round?.receive(b)}
   })
-  link.start({code,venue:this.place,lan,which:this.which,post:!lan&&this.alt===2,relay:!lan&&this.alt===1}).catch(()=>{if(valid())this.failure('当前连接不可用，请试试其他线路。')})
+  await link.start({code,venue:this.place,lan,which:this.which,post:!lan&&this.alt===2,relay:!lan&&this.alt===1})
+  }catch{if(valid())this.failure('当前连接不可用，请试试其他线路。')}
  }
  practice(){
   if(this.busy||this.live)return
@@ -14225,7 +14429,7 @@ class Board{
   ++this.generation
   clearInterval(this.countdown)
   this.controls.clear(false)
-  this.round?.close();this.link?.dispose()
+  try{this.round?.close();this.link?.dispose()}finally{this.release50()}
   this.round=this.link=null
   if(this.friend){this.friend.dispose();this.friend=null}
   this.a.shotCue.clear()
@@ -14248,7 +14452,7 @@ class Board{
  failure(msg,reason){
   if(!this.active)return
   if(this.live&&this.round?.over){
-   this.round?.close(false)
+   try{this.round?.close(false)}finally{this.release50()}
    this.status()
    text('Reply','朋友已离开，本场结果保留在这里。');hide('Cont')
    return
@@ -14475,7 +14679,7 @@ class Inputs{
   if((e.ctrlKey||e.altKey||e.metaKey)&&(down||(!this.keys.has(k)&&!this.items.has(k))))return
   if(k==='Escape'&&down&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();ui.back();return}
   if(!ui.live){
-   if(['Space','Enter','NumpadEnter'].includes(k)&&!e.target.closest('button,input')){e.stopImmediatePropagation();e.preventDefault()}
+   if(['Space','Enter','NumpadEnter'].includes(k)&&!e.target.closest('button,input,#dvLogin50 a')){e.stopImmediatePropagation();e.preventDefault()}
    return
   }
   if(!this.ok){

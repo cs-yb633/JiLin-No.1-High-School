@@ -279,7 +279,7 @@ async function showState(){
   const saved=await current(),all=(await caches.keys()).filter(ours)
   const intact=saved&&all.includes(saved.name)&&(await (await caches.open(saved.name)).keys()).length===saved.count
   const pixel43=intact&&await caches.match(new URL('pixel/index.html',base).href,{cacheName:saved.name})
-  const oldPack=intact&&(!pixel43||pixel43.headers.get('x-jl-checked')==='d9ee424a8094d5b72e0f92355de7e43f4072aee123b414bfb8266255f3a41a62')
+  const oldPack=intact&&(!pixel43||["88fadfe8828ac48a8620582cbd2a678cb657155a7bfa01217020a4543bd4f0ad","d9ee424a8094d5b72e0f92355de7e43f4072aee123b414bfb8266255f3a41a62"].includes(pixel43.headers.get('x-jl-checked')))
   let chosen='full'
   if(!intact||all.length>1){
    const pending=await caches.match(intent,{cacheName:meta})
@@ -295,7 +295,7 @@ async function showState(){
    panel.open=true
   }
   if(state){
-   if(oldPack&&!courtHint&&!partial)report('旧离线包需要更新联机线路。联网后点「'+(state.kind==='walk'?'检查漫游包更新':'检查并更新')+'」，保存新版。')
+   if(oldPack&&!courtHint&&!partial)report('更新离线包后可以使用注册联机和反馈论坛。联网后点「'+(state.kind==='walk'?'检查漫游包更新':'检查并更新')+'」，保存新版。')
    else report(courtHint&&state.kind==='walk'?'篮球需要网络。联网后可直接玩，也可补齐完整包，离线练球。':partial?'原来的版本仍能玩。继续下载即可完成更新。':'保存于 '+new Date(state.time).toLocaleDateString('zh-CN')+'。更新时只重新下载有变动的资源。')
    intro.textContent=state.kind==='walk'?'断网也能逛校园、换装、合影。篮球和照片自动定位需联网，补齐完整包后也能离线用。':'校园、球场、地图和人物工具都在本机。更新只补有变化的文件。'
   }else{
@@ -1204,3 +1204,743 @@ intake()
  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',sync,{once:true})
  sync()
 })(window)
+
+;(()=>{
+// 匿名账号。设备端仅保存不可导出的签名钥匙。备份文本由用户自己保存，绝不发给服务端。
+function identity50(){
+ const roots=['https://jl1-songjiang-43.pages.dev/jl42/access','https://jl1-yard-42.songjiang-yard-5398ba65.workers.dev/jl42/access']
+ const origin='https://cs-yb633.github.io',ok=()=>location.origin===origin&&window===window.top&&isSecureContext&&!!crypto?.subtle
+ const dbName='jl1-credentials-50',store='accounts'
+ const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+ const decode=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
+ const valid=s=>typeof s==='string'&&/^[a-zA-Z0-9_-]{16}$/.test(s)
+ const nonce=s=>typeof s==='string'&&/^[a-zA-Z0-9_-]{32}$/.test(s)
+ const alg={name:'ECDSA',namedCurve:'P-256'}
+ async function local(op,value){
+  if(!ok()||!window.indexedDB)throw Error('local')
+  return new Promise((resolve,reject)=>{
+   let done=false,db,ret
+   function finish(good){
+    clearTimeout(timer);db?.close()
+    if(done)return
+    done=true
+    if(good)resolve(ret)
+    else reject(Error('local'))
+   }
+   const timer=setTimeout(()=>finish(false),4200)
+   const req=indexedDB.open(dbName,1)
+   req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(store))req.result.createObjectStore(store)}
+   req.onblocked=req.onerror=()=>finish(false)
+   req.onsuccess=()=>{
+    db=req.result
+    if(done){db.close();return}
+    try{
+     const tx=db.transaction(store,op==='load'?'readonly':'readwrite')
+     tx.oncomplete=()=>finish(true);tx.onerror=tx.onabort=()=>finish(false)
+     const s=tx.objectStore(store)
+     if(op==='load'){const r=s.get('current');r.onsuccess=()=>{ret=r.result}}
+     else if(op==='remove'){
+      const r=s.get('current')
+      r.onsuccess=()=>{ret=!r.result||r.result.id===value;if(ret)s.delete('current')}
+     }
+     else if(op==='save'){
+      const r=s.get('current')
+      r.onsuccess=()=>{
+       ret=!r.result||r.result.id===value.id
+       if(ret)s.put({id:value.id,key:value.key},'current')
+      }
+     }
+    }catch{finish(false)}
+   }
+  })
+ }
+ async function read(){
+  const a=await local('load')
+  return a&&valid(a.id)&&a.key?.type==='private'&&!a.key.extractable&&a.key.algorithm?.name==='ECDSA'?a:null
+ }
+ async function save(a){
+  if(!valid(a?.id)||a.key?.extractable!==false)throw Error('local')
+  if(!await local('save',a))throw Error('changed')
+  if((await read())?.id!==a.id)throw Error('local')
+ }
+ async function importCard(raw,owner=false){
+  if(!ok()||typeof raw!=='string'||raw.length>1200)throw Error('card')
+  try{
+   const d=JSON.parse(raw.trim())
+   if(d.type!==(owner?'jl1-admin-50':'jl1-user-50')||!(owner?d.id==='admin':valid(d.id))||
+    typeof d.key!=='string'||!/^[a-zA-Z0-9_-]{100,400}$/.test(d.key))throw Error('card')
+   const key=await crypto.subtle.importKey('pkcs8',decode(d.key),alg,false,['sign'])
+   return {id:d.id,key}
+  }catch{throw Error('card')}
+ }
+ async function create(){
+  if(!ok())throw Error('local')
+  const keys=await crypto.subtle.generateKey(alg,true,['sign','verify'])
+  const bytes=await crypto.subtle.exportKey('raw',keys.publicKey)
+  const id=b64(await crypto.subtle.digest('SHA-256',bytes)).slice(0,16)
+  const backup=JSON.stringify({type:'jl1-user-50',id,key:b64(await crypto.subtle.exportKey('pkcs8',keys.privateKey))})
+  return {...await importCard(backup),backup,pub:'B'+b64(bytes)}
+ }
+ async function prove(a,flow,salt){
+  if(!ok()||!nonce(salt)||!a?.key||!['enrol','access','admin','play','replace'].includes(flow))throw Error('invalid')
+  const bytes=new TextEncoder().encode('jl1:50:'+flow+':'+a.id+':'+salt)
+  return b64(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},a.key,bytes))
+ }
+ let selected=0
+ async function post(data,safe=false){
+  if(!ok()||navigator.onLine===false)return {ok:false,error:'network'}
+  const body=JSON.stringify(data)
+  if(new TextEncoder().encode(body).length>8192)return {ok:false,error:'input'}
+  const start=selected
+  for(let i=0;i<(safe?2:1);i++){
+   const idx=(start+i)%roots.length
+   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),i?18500:13000)
+   try{
+    const res=await fetch(roots[idx],{method:'POST',body,headers:{'Content-Type':'text/plain;charset=UTF-8'},
+     credentials:'omit',mode:'cors',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal})
+    if(!res.ok||!res.headers.get('content-type')?.includes('application/json'))throw Error('network')
+    const d=await res.json()
+    if(typeof d?.ok!=='boolean')throw Error('network')
+    selected=idx;return d
+   }catch{selected=1-idx}
+   finally{clearTimeout(timer)}
+  }
+  return {ok:false,error:'network'}
+ }
+ async function login(a,flow='access'){
+  const {id}=a
+  const r=await post({op:'begin',flow,id},true)
+  if(!r.ok)return r
+  const challenge=r.challenge
+  if(!nonce(challenge))return {ok:false,error:'network'}
+  const sig=await prove(a,flow,challenge)
+  const extra=flow==='enrol'?{agree:1,pub:a.pub}:{}
+  const result=await post({op:'verify',flow,id,challenge,sig,...extra})
+  if(result.ok&&!nonce(result.session))return {ok:false,error:'network'}
+  return result
+ }
+ return {read,save,create,importCard,post,login,prove,nonce,clear:id=>local('remove',id)}
+}
+// 仅接收宿主已鉴权的请求函数。草稿只存于当前面板，关闭后释放。
+function mountForum50(host,request,owner=false){
+ const d=host.ownerDocument
+ const sections={campus:'校园复原',game:'玩法手感',issue:'遇到问题',idea:'意见建议'}
+ const states={pending:'待审核',visible:'已发布',rejected:'未通过',hidden:'已下架'}
+ const labels={approve:'通过',reject:'拒绝',hide:'下架',withdraw:'撤回'}
+ const errors={
+  network:'网络没有响应。若刚提交过，请先刷新核对，避免重复提交。',
+  storage:'反馈暂时无法保存或读取，请稍后重试。',invalid:'内容格式有误，请检查后重试。',
+  forbidden:'没有此操作权限，请检查登录状态。',missing:'这条内容已被处理或不再可见。',
+  privacy:'请移除真实姓名、账号、联系方式、网址或图片，只保留文字说明。',
+  text:'请检查文字长度和特殊字符。正文最多 12 行。',
+  rate:'刚刚发过一条，请稍等几秒再提交。',daily:'今天的投稿次数已用完，请明天再来。',
+  quota:'今天的免费联机预算已用完，仍可在「我的」撤回内容。',expired:'登录状态已变化，请关闭论坛后再打开。',unauthorized:'当前登录已失效，请退出旧账号后重新登录。',
+  pending:'已有 5 条反馈等待审核，请等管理员处理后再提交。',
+  busy:'等待审核的内容较多，请稍后再来。',full:'论坛暂时没有剩余空间，请稍后再来。',
+  threadfull:'这条讨论的回复已满。'
+ }
+ const el=(tag,cls='',text)=>{
+  const e=d.createElement(tag)
+  if(cls)e.className=cls
+  if(text!==undefined)e.textContent=text
+  return e
+ }
+ const btn=(key,text,action,kind='')=>{
+  const a=el('button','f50-btn'+(kind?' f50-'+kind:''),text)
+  a.type='button';a.dataset.f50=key
+  if(action)a.addEventListener('click',()=>{if(!busy&&!dead)action(a)})
+  return a
+ }
+ const count=t=>Array.from(t.trim()).length
+ const root=el('section','forum50'),heading=el('header','f50-heading'),nav=el('nav','f50-tabs')
+ const message=el('p','f50-message'),content=el('div','f50-content')
+ root.setAttribute('aria-label','反馈论坛')
+ nav.setAttribute('aria-label','论坛栏目')
+ message.setAttribute('role','status');message.setAttribute('aria-live','polite')
+ message.tabIndex=-1;message.hidden=true
+ const wordmark=el('div')
+ wordmark.append(el('h2','','反馈论坛'),el('p','',owner?'你通过的文字会向注册同学展示。':'同学匿名交流，文字先由管理员审核。'))
+ // 小楼与白鸽，纯本地像素轮廓。
+ const ns='http://www.w3.org/2000/svg',art=d.createElementNS(ns,'svg')
+ art.setAttribute('viewBox','0 0 38 23');art.setAttribute('shape-rendering','crispEdges');art.setAttribute('aria-hidden','true')
+ for(const [color,path] of [
+  ['#b5d7c8','M2 19h34v2H2zM4 14h5v5H4zm24-3h6v8h-6z'],
+  ['#217260','M1 16h2v-3h4v2h1v5H1zm29-1h2v-4h3v3h2v6h-7zM2 20h34v1H2z'],
+  ['#be525e','M18 1h1v6h-1zm1 0h5v2h-5zM7 10h23v2H7zm6-4h11v4H13z'],
+  ['#ffdea1','M8 12h21v8H8zm6-4h9v12h-9z'],
+  ['#fef9e7','M14 9h9v11h-9zM4 5h3v1h2V5h3v1h-2v1H6V6H4z'],
+  ['#315f58','M10 13h2v2h-2zm0 3h2v2h-2zm15-3h2v2h-2zm0 3h2v2h-2zm-9-6h5v1h-5zm0 3h2v2h-2zm3 0h2v2h-2zm-2 4h3v3h-3z'],
+  ['#fffbec','M27 5h2V4h1v1h2V4h2v1h-1v1h-5V5z']
+ ]){
+  const p=d.createElementNS(ns,'path');p.setAttribute('d',path);p.setAttribute('fill',color);art.append(p)
+ }
+ heading.append(wordmark,art)
+ root.append(heading,nav,message,content);host.replaceChildren(root)
+ let dead=false,busy=false,scope=owner?'pending':'public',thread=0,create=false
+ let cursors=[0],replies=[0],draft={category:'campus',title:'',body:''}
+ const notes=new Map()
+ const notice=(s='',bad=false)=>{
+  if(dead)return
+  message.textContent=s;message.hidden=!s;message.classList.toggle('f50-warning',bad)
+ }
+ const focus=(target=nav)=>{if(!dead)target.scrollIntoView?.({block:'nearest',inline:'nearest'})}
+ function failure(result){return errors[result?.error]||'暂时无法操作，请确认仍已登录后重试。'}
+ async function send(op,data){
+  if(dead||busy)return null
+  busy=true
+  root.setAttribute('aria-busy','true')
+  const inputs=[...root.querySelectorAll('button,input,select,textarea')].filter(e=>!e.disabled)
+  for(const e of inputs)e.disabled=true
+  let result
+  try{result=await request('forum.'+op,data)}
+  catch{result={ok:false,error:'network'}}
+  finally{
+   if(!dead){
+    for(const e of inputs)e.disabled=false
+    root.removeAttribute('aria-busy')
+   }
+   busy=false
+  }
+  if(dead)return null
+  if(result?.error==='expired'||result?.error==='unauthorized'){
+   notes.clear();draft={};nav.replaceChildren();content.replaceChildren()
+   notice('登录已过期，请重新登录后再进入反馈论坛。',true)
+   return null
+  }
+  return result&&typeof result.ok==='boolean'?result:{ok:false,error:'network'}
+ }
+ function switchTo(next){
+  if(scope!==next)cursors=[0]
+  scope=next;thread=0;replies=[0];create=false
+  void load()
+ }
+ function tabs(){
+  nav.replaceChildren()
+  if(thread||create){
+   nav.append(btn('back',scope==='pending'?'返回待审核':scope==='mine'?'返回我的反馈':'返回全部讨论',()=>switchTo(scope),'quiet'))
+   if(thread)nav.append(btn('refresh','刷新',()=>load(),'quiet'))
+   return
+  }
+  for(const key of owner?['pending','public']:['public','mine']){
+   const select=btn(key,{public:'全部讨论',mine:'我的反馈',pending:'待审核'}[key],()=>{cursors=[0];switchTo(key)},'tab')
+   if(scope===key)select.setAttribute('aria-current','page')
+   nav.append(select)
+  }
+  if(!owner)nav.append(btn('new','写反馈',()=>{
+   create=true;tabs();notice();content.replaceChildren(editor());focus()
+   content.querySelector('input[name="title"]').focus({preventScroll:true})
+  },'main'))
+  else nav.append(btn('refresh','刷新',()=>load(),'quiet'))
+ }
+ function date(t){
+  const dt=new Date(t),pad=v=>String(v).padStart(2,'0')
+  const copy=(dt.getFullYear()!==new Date().getFullYear()?dt.getFullYear()+'年':'')+(dt.getMonth()+1)+'月'+dt.getDate()+'日 '+pad(dt.getHours())+':'+pad(dt.getMinutes())
+  const time=el('time','f50-time',copy)
+  time.dateTime=dt.toISOString()
+  return time
+ }
+ function editor(parent=0){
+  const reply=parent!==0
+  const form=el('form','f50-editor')
+  form.dataset.form=reply?'reply':'post'
+  const heading=el('h3','',reply?owner?'以管理员身份回复':'写下回复':'写反馈')
+  const hint=el('p','f50-safe','只写文字。请勿写真实姓名、班级、联系方式、账号或链接。')
+  form.append(heading,hint)
+  let category,title
+  function field(text,name,limit,value,placeholder){
+   const label=el('label','f50-input'),line=el('span','f50-label')
+   const length=el('span','f50-length')
+   const input=el(name==='title'?'input':'textarea')
+   if(name==='body')input.rows=reply?3:5
+   else input.type='text'
+   input.name=name;input.maxLength=limit*2;input.required=true;input.value=value
+   input.autocomplete='off';input.placeholder=placeholder
+   line.append(el('span','',text),length);label.append(line,input);form.append(label)
+   function update(){
+    const n=count(input.value)
+    length.textContent=n+' / '+limit
+    length.classList.toggle('f50-warning',n>limit)
+    input.setCustomValidity(n>limit?'文字超过 '+limit+' 字，请精简。':'')
+    if(reply){
+     if(input.value)notes.set(parent,input.value)
+     else notes.delete(parent)
+    }else draft[name]=input.value
+   }
+   input.addEventListener('input',update);update()
+   return input
+  }
+  if(!reply){
+   const row=el('label','f50-input')
+   category=el('select');category.name='category'
+   for(const [id,text] of Object.entries(sections)){
+    const option=el('option','',text);option.value=id;category.append(option)
+   }
+   category.value=draft.category
+   category.addEventListener('change',()=>{draft.category=category.value})
+   row.append(el('span','f50-label','类别'),category);form.append(row)
+   title=field('标题','title',36,draft.title,'例如，图书馆北面的弧形连廊')
+  }
+  const body=field(reply?'回复内容':'详细描述','body',reply?240:480,reply?notes.get(parent)||'':draft.body,
+   reply?'补充一处细节，或说说你的想法。':'可以写下所在位置、遇到的情况，或希望怎样改。')
+  const tip=el('p','f50-small',owner?'此回复会直接对注册同学公开。':reply?'审核通过后，回复会显示在这里。':'提交后可在「我的反馈」查看审核进度或撤回。')
+  const error=el('p','f50-warning');error.hidden=true;error.setAttribute('role','alert')
+  const submit=btn(reply?'reply':'post',owner?'公开回复':reply?'提交回复':'提交审核',null,'main')
+  submit.type='submit'
+  const actions=el('div','f50-editor-action')
+  actions.append(tip,submit);form.append(error,actions)
+  form.addEventListener('submit',async e=>{
+   e.preventDefault();if(busy||dead)return
+   error.hidden=true
+   const data=reply?{id:parent,body:body.value}:{title:title.value,body:body.value,category:category.value}
+   if(!body.value.trim()||!reply&&!title.value.trim()){
+    error.textContent='请填好内容再提交。';error.hidden=false;return
+   }
+   const result=await send(reply?'reply':'post',data)
+   if(!result)return
+   if(!result.ok){
+    if(reply&&result.error==='missing'){
+     notes.delete(parent);thread=0;replies=[0];await load(errors.missing);return
+    }
+    error.textContent=failure(result);error.hidden=false;focus(error)
+    return
+   }
+   if(reply)notes.delete(parent)
+   else draft={category:'campus',title:'',body:''}
+   create=false
+   if(!owner){scope='mine';thread=0;cursors=[0];replies=[0]}
+   await load(owner?'回复已公开。':'已提交审核。通过后，其他同学才能看到。')
+  })
+  return form
+ }
+ function confirm(action,item,controls,buttons){
+  const verb=labels[action],reply=!!item.parent
+  const noun=reply?'回复':'话题'
+  const prompt=action==='approve'?'确认内容不含隐私，允许所有注册同学看到这条'+noun+'？':
+   action==='reject'?'拒绝后，只有投稿人可在自己的反馈中看到这条'+noun+'。':
+   action==='hide'?(reply?'下架后，这条回复将从讨论中隐藏。':'下架后，话题和所有回复都会从讨论中隐藏。'):
+   reply?'撤回会永久删除这条回复。':'撤回会永久删除话题和全部回复。'
+  const note=el('p','f50-ask',prompt)
+  const no=btn('cancel','取消',()=>{controls.replaceChildren(...buttons);buttons[0]?.focus({preventScroll:true})},'quiet')
+  const yes=btn('confirm','确认'+verb,async()=>{
+   const result=await send(action,{id:item.id})
+   if(!result)return
+   if(!result.ok){
+    if(result.error==='missing'){await load(errors.missing);return}
+    note.textContent=failure(result);note.classList.add('f50-warning');focus(note);return
+   }
+   if(!reply){
+    notes.delete(item.id)
+    if(thread===item.id){thread=0;replies=[0]}
+   }
+   await load('已'+verb+'。')
+  },action==='approve'?'main':'danger')
+  controls.replaceChildren(note,no,yes)
+  no.focus({preventScroll:true});focus(controls)
+ }
+ function card(item,detail=false){
+  const reply=!!item.parent,review=!detail&&scope==='pending',visible=item.status==='visible'
+  const article=el('article','f50-card'+(detail&&reply?' f50-reply':'')+(item.admin?' f50-admin':''))
+  article.dataset.id=String(item.id)
+  const top=el('div','f50-meta')
+  const who=item.admin?'管理员':item.mine?'匿名同学 · 我':'匿名同学'
+  if(!detail||!reply)top.append(el('span','f50-section',sections[item.category]||'反馈'))
+  top.append(el('span','f50-author',who),date(item.time))
+  if(!detail&&scope!=='public'){
+   const state=el('span','f50-state',states[item.status]||'')
+   state.dataset.state=item.status
+   top.append(state)
+  }
+  article.append(top)
+  if(!reply||!detail)article.append(el('h3','f50-title',(reply?'回复 · ':'')+(item.title||'原帖已下架')))
+  article.append(el('p',!detail&&scope==='public'?'f50-body f50-clip':'f50-body',item.body))
+  const controls=el('div','f50-actions'),buttons=[]
+  if(!detail&&(visible||reply&&item.title)){
+   const view=btn('open',reply?'查看原帖':item.replies+' 条回复 · 查看讨论',()=>{
+    thread=item.parent||item.id;replies=[0];void load()
+   },'link')
+   view.setAttribute('aria-label',(reply?'查看原帖':'查看讨论')+'，'+item.title)
+   buttons.push(view)
+  }
+  const add=(key,kind)=>buttons.push(btn(key,labels[key],()=>confirm(key,item,controls,buttons),kind))
+  if(owner){
+   if(review){add('reject','danger');add('approve','main')}
+   else if(visible)add('hide','danger')
+  }else if(item.mine)add('withdraw','danger')
+  if(buttons.length){controls.append(...buttons);article.append(controls)}
+  return article
+ }
+ function pages(next,stack){
+  if(!next&&stack.length===1)return
+  const bar=el('div','f50-pages')
+  const prev=btn('prev','上一页',()=>{stack.pop();void load()},'quiet')
+  const more=btn('next','下一页',()=>{stack.push(next);void load()},'quiet')
+  prev.disabled=stack.length===1;more.disabled=!next
+  bar.append(prev,el('span','','第 '+stack.length+' 页'),more);content.append(bar)
+ }
+ async function load(note=''){
+  if(busy||dead)return
+  tabs();notice(note)
+  const stack=thread?replies:cursors,edge=stack[stack.length-1]
+  content.replaceChildren(el('p','f50-placeholder','正在读取…'))
+  const data=thread?{id:thread}:{scope}
+  if(edge)data[thread?'after':'before']=edge
+  const result=await send(thread?'thread':'list',data)
+  if(!result)return
+  if(!result.ok){
+   if(thread&&result.error==='missing'){
+    notes.delete(thread);thread=0;replies=[0];await load(errors.missing);return
+   }
+   content.replaceChildren(btn('retry','重新读取',()=>load(note),'quiet'))
+   notice((note?note+' ':'')+failure(result),true);focus(message);return
+  }
+  if(!result.items.length&&stack.length>1){stack.splice(1);await load(note);return}
+  content.replaceChildren()
+  if(thread){
+   content.append(card(result.post,true),el('h3','f50-caption','讨论回复 · '+result.post.replies))
+  }else if(!owner){
+   const tools=el('div','f50-tools')
+   tools.append(el('span','',scope==='mine'?'只有你能在这里查看自己的审核进度。':'仅对注册同学展示已通过的文字。'),btn('refresh','刷新',()=>load(),'quiet'))
+   content.append(tools)
+  }else if(scope==='pending'){
+   content.append(el('p','f50-safe','请检查姓名、班级、联系方式等信息。发现隐私请拒绝。回复也需单独审核。'))
+  }
+  if(!result.items.length){
+   const copy=thread?'还没有公开回复。':scope==='mine'?'还没有提交过反馈。':scope==='pending'?'没有待审核的内容。':owner?'暂时没有公开的话题。':'还没有公开的话题。点「写反馈」留下你的第一条建议。'
+   content.append(el('p','f50-placeholder',copy))
+  }
+  for(const item of result.items)content.append(card(item,!!thread))
+  pages(result.next,stack)
+  if(thread)content.append(editor(thread))
+  if(note)focus(message)
+  else if(edge||thread)focus(nav)
+ }
+ void load()
+ return {destroy(){
+  if(dead)return
+  dead=true;notes.clear();draft={};root.replaceChildren();root.remove()
+ }}
+}
+// 账号、反馈和管理页由用户主动打开。首页只读本机，不自动向后台签到。
+;(()=>{
+'use strict'
+const auth=identity50(),doc=document,$=id=>doc.getElementById(id)
+const dialog=$('portal50'),pane=$('pane50'),close=$('portalClose50'),note=$('report50')
+const link={natural:$('original42'),pixel:$('pixel42')}
+const files={natural:'campus/?start=go&art=natural&online=0',pixel:'pixel/?online=0'}
+let state=null,scope=null,timer=0,forum=null,returnTo='',busy=false,backupURL='',generation=0
+let session=null,renewing=null,epoch=0
+let bus=null
+try{if('BroadcastChannel'in window)bus=new BroadcastChannel('jl1-school-50')}catch{}
+if(bus)bus.onmessage=e=>{
+ if(e.data?.op==='signedout'&&e.data.id===state?.id){
+  state=null;update()
+  if(scope!=='admin'){
+   clearSession()
+   if(dialog.open){enterMenu();report('账号已在本机的其他页面退出。')}
+  }
+ }
+ if(e.data?.op==='saved'&&!dialog.open)void current()
+}
+const title={natural:'原画',pixel:'像素',feedback:'反馈论坛',account:'联机账号',admin:'管理后台',court:'在线约球'}
+const errors={
+ changed:'本机的登录状态已经变化，请关闭面板后重试。',
+ local:'当前浏览器无法安全保存账号。请用系统浏览器打开原网址，或选择单机游玩。',
+ invalid:'验证未通过，请重试。',card:'文件格式不匹配，请核对选择的备份。',
+ input:'请检查输入的内容。',network:'网络未接通。可以再试一次，或切换 Wi-Fi 和流量。',
+ unauthorized:'凭据不匹配，或账号已经注销。请核对登录备份。',
+ storage:'暂时无法保存，请稍后重试。',busy:'现在访问的人较多，稍后再试。',expired:'验证已过期，请重新登录。',
+ daily:'今天的免费额度或注册名额已用完，北京时间上午 8 点后再来。'
+}
+function el(tag,cls='',value){
+ const e=doc.createElement(tag);if(cls)e.className=cls
+ if(value!==undefined)e.textContent=value
+ return e
+}
+function btn(id,label,fn,cls=''){
+ const b=el('button','p50-b '+cls,label);b.type='button';b.id=id
+ b.onclick=()=>{if(!busy)fn()}
+ return b
+}
+function row(...children){const e=el('div','p50-row');e.append(...children);return e}
+const p=(s,cls='')=>el('p',cls,s)
+function pass(label,text,hint){
+ const e=el('div','p50-key');e.append(el('small','',label),el('b','',text),el('small','',hint));return e
+}
+function report(value=''){note.hidden=!value;note.textContent=value}
+const soft=o=>errors[o?.error||o?.message]||'操作没有完成，请稍后重试。'
+function reset(){
+ ++generation;forum?.destroy();forum=null;clearTimeout(timer);timer=0
+ if(backupURL){URL.revokeObjectURL(backupURL);backupURL=''}
+ pane.replaceChildren();report()
+}
+function screen(text,wide=false,top='回到吉林一中'){
+ reset();dialog.toggleAttribute('data-wide',wide)
+ $('head50').textContent=text;$('caption50').textContent=top
+ if(!dialog.open)dialog.showModal()
+ const e=el('div','p50-page');pane.append(e);dialog.scrollTop=0
+ return e
+}
+function clearSession(){
+ epoch++
+ const old=session;session=null;renewing=null
+ if(old?.token)void auth.post({op:'end',session:old.token}).catch(()=>{})
+}
+function dismiss(){
+ if(busy)return
+ reset();clearSession()
+ returnTo='';scope=null
+ if(dialog.open)dialog.close()
+ if(/^#(account|feedback|admin)$/.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search)
+}
+close.onclick=dismiss
+dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss()})
+function update(){
+ $('accountOpen50').textContent=state?'账号 '+state.id.slice(0,6):'注册或登录'
+ $('accountHero50').textContent=state?'我的账号':'注册联机'
+}
+async function current(){
+ const before=epoch
+ const local=await auth.read().catch(()=>null)
+ if(before!==epoch)return state
+ if(state&&state.id!==local?.id&&scope==='student')clearSession()
+ state=local;update();return state
+}
+async function task(job,msg='正在验证…'){
+ if(busy)return
+ busy=true;close.disabled=true;dialog.setAttribute('aria-busy','true')
+ const n=generation;report(msg)
+ try{
+  await job()
+  if(n===generation&&note.textContent===msg)report()
+ }catch(e){if(n===generation)report(soft(e))}
+ finally{busy=false;close.disabled=false;dialog.removeAttribute('aria-busy')}
+}
+async function sign(a,flow){
+ const before=epoch
+ const r=await auth.login(a,flow)
+ if(!r.ok)throw Error(r.error)
+ if(before!==epoch||!dialog.open){
+  void auth.post({op:'end',session:r.session}).catch(()=>{})
+  throw Error('changed')
+ }
+ session={id:a.id,token:r.session,end:Date.now()+Math.max(1000,r.ttl-10000),owner:flow==='admin'}
+}
+async function access(op,params={},retry=true){
+ const admin=scope==='admin',who=admin?'admin':state?.id
+ if(!who||admin&&(!session?.owner||session.end<=Date.now()))return {ok:false,error:'expired'}
+ if(!admin){
+  const row=await auth.read().catch(()=>null)
+  if(row?.id!==who||state?.id!==who||scope!=='student'||!dialog.open){
+   if(scope==='student'&&dialog.open){clearSession();state=row;update();account();report(errors.changed)}
+   return {ok:false,error:'expired'}
+  }
+ }
+ if(!admin&&(session?.owner||session?.id!==who||session.end<=Date.now())){
+  try{
+   const previous=state
+   if(!renewing){
+    const signing=sign(previous,'access').finally(()=>{if(renewing===signing)renewing=null})
+    renewing=signing
+   }
+   await renewing
+  }catch(e){return {ok:false,error:e.message||'network'}}
+ }
+ if(!session||session.owner!==admin||session.id!==who||!dialog.open||scope!==(admin?'admin':'student'))return {ok:false,error:'expired'}
+ const result=await auth.post({...params,op,session:session.token},['stats','forum.list','forum.thread'].includes(op))
+ if((result.error==='expired'||result.error==='unauthorized')&&session?.id===who){
+  session=null
+  if(retry&&!admin&&result.error==='expired'&&scope==='student'&&state?.id===who&&dialog.open)return access(op,params,false)
+  if(admin&&scope==='admin'&&dialog.open){manager();report('管理员登录已失效，请重新验证。')}
+ }
+ return result
+}
+function goOffline(){
+ if(files[returnTo])location.assign(files[returnTo])
+ else{dismiss();$('start42').scrollIntoView({block:'center',behavior:'smooth'})}
+}
+function go(){
+ if(link[returnTo])return location.assign(link[returnTo].href)
+ if(returnTo==='court')return location.assign('court/')
+ if(returnTo==='feedback')return discuss(false)
+ account()
+}
+function buttons(e){
+ if(files[returnTo])e.append(btn('guest50','游客单机 · '+title[returnTo],goOffline,'plain'))
+ else if(returnTo!=='admin')e.append(btn('guest50','先单机逛逛',goOffline,'plain'))
+}
+function enterMenu(){
+ const which=title[returnTo]||'校园'
+ const e=screen('注册或登录',false,link[returnTo]?which+'进校':which)
+ const ok=el('input');ok.id='agree50';ok.type='checkbox'
+ const label=el('label','p50-check');label.append(ok,el('span','','我已了解联机和反馈的公开范围，同意创建匿名账号。'))
+ let draft
+ const enrol=btn('enrol50','注册匿名账号',()=>task(async()=>{
+  if(!ok.checked){report('请先确认账号说明。');return}
+  if(await current()){go();return}
+  draft??=await auth.create()
+  await sign(draft,'enrol')
+  let saved=true
+  try{await auth.save(draft);state={id:draft.id,key:draft.key};update();bus?.postMessage({op:'saved'})}
+  catch{saved=false}
+  backup(draft,saved);draft=null
+ },'正在创建匿名账号…'),'green')
+ enrol.disabled=true;ok.onchange=()=>{enrol.disabled=!ok.checked}
+ e.append(pass('同一所学校','原画和像素一起玩','免实名 · 同时只能一台设备在线'),
+  p('注册保存随机账号和验证公钥。登录备份请自己保管。联机时其他同学可见临时编号、形象、游戏位置和动作。游客单机可玩。'),
+  p('反馈和回复会关联你的随机账号，保存文字、时间、审核状态和投稿限额。通过后才对注册用户匿名展示。拒绝或下架后仍会保存，可在「我的」撤回或注销账号。请勿写姓名、班级和联系方式。','p50-sub'),
+  label,enrol,btn('import50','已有账号 · 导入备份',()=>importScreen(false)))
+ buttons(e)
+}
+function backup(a,saved){
+ const e=screen('已注册 · 保存登录备份')
+ const file=el('a','p50-b green','下载登录备份')
+ file.id='save50';file.download='回到吉林一中-登录备份-'+a.id.slice(0,6)+'.txt'
+ backupURL=URL.createObjectURL(new Blob([a.backup+'\n'],{type:'text/plain;charset=utf-8'}));file.href=backupURL
+ const text=el('textarea');text.id='backup50';text.readOnly=true;text.autocomplete='off';text.spellcheck=false;text.hidden=true
+ text.setAttribute('aria-label','私人登录备份')
+ const copy=btn('copy50','复制备份',async()=>{
+  try{await navigator.clipboard.writeText(a.backup);report('已复制，请妥善保存到私人位置。')}
+  catch{text.hidden=false;text.value=a.backup;text.focus();text.select();report('请手动复制选中的文本，并保存在私人位置。')}
+ })
+ e.append(pass('联机账号',a.id,'在校临时编号每次进校可能不同'),
+  p(saved?'本机已登录。换设备或清除浏览器数据后，要靠这份备份登录。':'浏览器未能记住账号。请先保存备份，再用系统浏览器导入。'),
+  p('登录备份只在这里提供一次。拿到它的人可以使用这个账号，请勿截图发群或转交他人。','p50-sub'),row(file,copy),text)
+ const more=btn('continue50',link[returnTo]?'进入'+title[returnTo]+'校园':returnTo==='feedback'?'打开反馈论坛':'查看账号',go)
+ if(saved)e.append(more)
+ else e.append(btn('back50','回到登录页',enterMenu,'plain'))
+}
+function importScreen(owner){
+ const e=screen(owner?'管理后台':'导入登录备份',false,owner?'仅管理员可见':'回到吉林一中')
+ const input=el('input');input.type='file';input.id='credential50';input.accept='.txt,.json,text/plain,application/json'
+ input.setAttribute('aria-label',owner?'管理凭据文件':'登录备份文件')
+ const box=el('textarea');box.id='paste50';box.autocomplete='off';box.spellcheck=false;box.setAttribute('autocorrect','off');box.setAttribute('autocapitalize','off')
+ box.setAttribute('aria-label','粘贴登录备份');box.placeholder='或在这里粘贴整段备份文字'
+ input.onchange=()=>{box.value=''}
+ box.oninput=()=>{if(box.value)input.value=''}
+ const submit=btn('confirmImport50',owner?'验证管理员身份':'登录',()=>task(async()=>{
+  const file=input.files[0]
+  if(file?.size>1200)throw Error('card')
+  const value=file?await file.text():box.value
+  const a=await auth.importCard(value,owner)
+  if(owner){
+   await sign(a,'admin');input.value='';box.value=''
+   await dashboard()
+  }else{
+   await sign(a,'access');await auth.save(a);state=a;update();bus?.postMessage({op:'saved'})
+   input.value='';box.value='';go()
+  }
+ }),'green')
+ e.append(p(owner?'请选择保存在你电脑上的后台管理凭据。浏览器会在本机签名，私钥文件不会上传。关闭面板或到期后需重新验证。':'选择注册时下载的文本文件，或粘贴完整备份。验证后本浏览器会记住账号。'),input)
+ if(!owner)e.append(box)
+ e.append(submit,btn('back50',owner?'返回首页':'返回',owner?dismiss:enterMenu,'plain'))
+}
+function confirmRemoval(full){
+ if(!state)return enterMenu()
+ const target=state.id
+ const e=screen(full?'注销联机账号':'退出本机登录')
+ e.append(pass('请确认账号',target,'保存在设备上的登录备份文件需自行清理。'),p(full?'这会删除联机账号、你发布的反馈与回复，连同你所发主题下的整段讨论，登录备份也会失效。无法恢复。':'退出后本浏览器不会再记住登录。再次登录需要注册时的备份，单机进度和下载的离线包仍然保留。'),
+  row(btn('cancelLeave50','取消',account),
+   btn('confirmLeave50',full?'确认注销并删除':'退出本机',()=>task(async()=>{
+    const now=await auth.read()
+    if(now?.id!==target||state?.id!==target||scope!=='student'){
+     clearSession();await current();account();report(errors.changed);return
+    }
+    if(full){
+     const out=await access('erase',{confirm:target})
+     if(!out.ok)throw Error(out.error)
+    }
+    let removed
+    try{removed=await auth.clear(target)}catch{
+     if(!full)throw Error('local')
+    }
+    clearSession();state=null;update()
+    bus?.postMessage({op:'signedout',id:target})
+    if(!removed){
+     await current();account()
+     report(full?'云端账号已删除。本机登录状态有变化，如还显示原账号，请点「退出本机」。':errors.changed);return
+    }
+    enterMenu();report(full?'账号和反馈已注销。':'已退出本机登录。')
+   },full?'正在注销…':'正在退出…'),'red')))
+}
+function account(){
+ if(!state)return enterMenu()
+ scope='student'
+ const e=screen('我的账号')
+ e.append(pass('匿名联机账号',state.id,'本机已登录 · 每次限一台设备在线'),
+  p('两位同学要各自注册账号。换设备可导入注册时保存的登录备份。临时编号用于找人，纪念卡号另存在本机。'),
+  row(btn('goNatural50','原画进校',()=>location.assign(link.natural.href),'green'),btn('goPixel50','像素进校',()=>location.assign(link.pixel.href),'green')),
+  btn('forumInside50','反馈论坛 · 查看我的提交',()=>discuss(false)),
+  row(btn('logout50','退出本机',()=>confirmRemoval(false),'plain'),btn('erase50','注销账号',()=>confirmRemoval(true),'warn')))
+}
+function expire(){
+ clearTimeout(timer)
+ if(!session?.owner)return
+ timer=setTimeout(()=>{if(scope==='admin'&&dialog.open){manager();report('本次管理会话已到期。')}},Math.max(100,session.end-Date.now()))
+}
+function discuss(owner){
+ const e=screen(owner?'反馈审核':'反馈论坛',true,owner?'管理员':'仅已登录同学可见')
+ const host=el('div');host.id='forum50'
+ e.append(row(btn('return50',owner?'返回后台':'我的账号',owner?dashboard:account),
+  btn('closeForum50',owner?'退出管理':'返回首页',dismiss,'plain')),host)
+ forum=mountForum50(host,access,owner)
+ if(owner)expire()
+}
+function manager(){clearSession();scope='admin';importScreen(true)}
+async function dashboard(){
+ const e=screen('管理后台',true,'仅管理员可见')
+ const id=generation;expire()
+ e.append(row(btn('audit50','审核反馈',()=>discuss(true),'green'),btn('refresh50','刷新统计',dashboard),
+  btn('ownerExit50','退出管理',dismiss,'plain')))
+ const result=await access('stats')
+ if(id!==generation)return
+ if(!result.ok){report(soft(result));return}
+ const s=result.stats
+ const grid=el('div','p50-metrics');grid.id='metrics50'
+ for(const [key,label]of [['online','在校园内'],['connected','在线账号含暂离'],['accounts','已注册账号'],['enters','进校次数'],['resumes','短断恢复'],['switched','换设备接管'],['declines','重复登录拦截'],['denied','未验证入校'],['pending','待审帖子与回复'],['visible','已发布帖子与回复']]){
+  const entry=el('div');entry.dataset.metric=key
+  entry.append(el('small','',label),el('b','',s[key]+(key==='online'?' / '+s.limit:'')))
+  grid.append(entry)
+ }
+ const bar=el('progress','p50-track');bar.setAttribute('aria-label','同校服务用量');bar.max=s.cap;bar.value=s.cost
+ e.append(grid,p('论坛展示和待审共 '+(s.pending+s.visible)+' / 4000 条。审核下架后会腾出名额。','p50-sub'),p('今天的联机预算已用 '+(100*s.cost/s.cap).toFixed(1)+'% · 近处移动间隔约 '+s.tick+' 毫秒'),bar,
+  p('进校、恢复、接管和拦截次数从本次服务实例启动起算。预算是游戏内部估算，每天北京时间 8 点重置。这里不显示登录备份、用户位置或设备地址。','p50-sub'))
+}
+async function show(where){
+ if(busy||!Object.hasOwn(title,where))return
+ clearSession()
+ returnTo=where;scope='student'
+ if(where==='admin'){manager();return}
+ await current()
+ if(state&&where==='account'&&new URLSearchParams(location.search).get('reauth')==='1'){
+  account();report('如旧账号已在别处注销，请先点「退出本机」，再导入其他备份或注册。')
+ }else if(state)go()
+ else enterMenu()
+}
+for(const [mode,a]of Object.entries(link))a.addEventListener('click',ev=>{
+ if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return
+ ev.preventDefault()
+ if(navigator.onLine===false){location.assign(files[mode]);return}
+ void show(mode)
+})
+for(const id of ['accountHero50','accountOpen50'])$(id).onclick=()=>show('account')
+for(const id of ['feedbackHero50','feedbackOpen50'])$(id).onclick=()=>show('feedback')
+$('manage50').onclick=()=>show('admin')
+function route(){
+ const name=location.hash.slice(1)
+ if(!['account','feedback','admin'].includes(name))return current()
+ const next=new URLSearchParams(location.search).get('enter')
+ return show(name==='account'&&['natural','pixel','court'].includes(next)?next:name)
+}
+window.addEventListener('hashchange',route)
+window.addEventListener('pageshow',ev=>{if(ev.persisted)current()})
+window.addEventListener('focus',async()=>{
+ if(busy||scope==='admin'||!dialog.open)return
+ const old=state?.id
+ const row=await auth.read().catch(()=>undefined)
+ if(row===undefined||busy||scope==='admin'||!dialog.open||old===row?.id||state?.id!==old)return
+ clearSession();state=row;update();account();report(errors.changed)
+})
+window.addEventListener('pagehide',()=>{reset();clearSession();if(dialog.open)dialog.close()})
+void route()
+})()
+})();

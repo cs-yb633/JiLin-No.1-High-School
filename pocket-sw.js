@@ -117,9 +117,9 @@ async function rescue(key){
  return state.tail
 }
 
-const oldEntries43={"index.html":"32060435d5d624102fc2f54af4ad39e34cbdfa855617e1f2dee02132beae2678","pixel/index.html":"d9ee424a8094d5b72e0f92355de7e43f4072aee123b414bfb8266255f3a41a62","campus/index.html":"87be09c1ff6614d57232a6bd66ee202e46ac76db23f8b999a2b64e5b66fc98bd"}
+const oldEntries50={"index.html":["1e104586fe839219157e5388323f655ef723f11f36363ebe07bad84ec243029a","32060435d5d624102fc2f54af4ad39e34cbdfa855617e1f2dee02132beae2678"],"pixel/index.html":["88fadfe8828ac48a8620582cbd2a678cb657155a7bfa01217020a4543bd4f0ad","d9ee424a8094d5b72e0f92355de7e43f4072aee123b414bfb8266255f3a41a62"],"campus/index.html":["773138fd988804f4e6cc2bf6b34720781171aa5b4eaeb2728d798cee4952ba50","87be09c1ff6614d57232a6bd66ee202e46ac76db23f8b999a2b64e5b66fc98bd"],"court/index.html":["059a92a331d6499e644fc5acb606f5b26fced53e9bd6b8fa8613eb09cf4e3141"],"court/east.html":["667b738c0e93900325c4c8d535e26dceaf42a1bfdfbb8c871b2ac6b5e861ad8b"],"court/west.html":["4f149c56efdeff1e840a0f2dbcf22355c7717bd9b4efbef07ab36732d51b444d"]}
 async function onlineEntry42(name){
- const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),6000)
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),name.startsWith('court/')?20000:10500)
  try{
   const page=await fetch(new URL(name,base).href,{mode:'same-origin',credentials:'omit',redirect:'error',
    cache:'no-store',referrerPolicy:'no-referrer',signal:ctrl.signal})
@@ -130,6 +130,7 @@ async function onlineEntry42(name){
   if(name==='index.html'&&!text.includes('id="start42"'))return
   if(name==='pixel/index.html'&&!text.includes('data-pixel="'))return
   if(name==='campus/index.html'&&!/src="run\/play-[0-9a-f]{12}\.js"/.test(text))return
+  if(name.startsWith('court/')&&!text.includes('id="dvLogin50"'))return
   const headers=new Headers(page.headers)
   headers.delete('content-encoding')
   headers.delete('content-length')
@@ -155,7 +156,7 @@ self.addEventListener('fetch',e=>{
  const key=new URL(name,base).href
  e.respondWith(fileFromPack(key,req.headers.get('range')).catch(()=>undefined).then(async found=>{
   if(req.mode==='navigate'&&!req.headers.has('range')){
-   if(found&&Object.hasOwn(oldEntries43,name)&&found.headers.get('x-jl-checked')===oldEntries43[name]&&
+   if(found&&Object.hasOwn(oldEntries50,name)&&oldEntries50[name].includes(found.headers.get('x-jl-checked'))&&
       u.searchParams.get('need')!=='pixel'&&self.navigator.onLine!==false){
     return await onlineEntry42(name)||found
    }

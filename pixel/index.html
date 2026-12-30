@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#394154">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t/vI+1LSnYiaYMhUUyOElEIsKQx1qHCCNRduCNspVVk='; style-src 'unsafe-inline'; connect-src 'self' blob: wss://jl1-songjiang-43.pages.dev/jl42/yard wss://jl1-yard-42.songjiang-yard-5398ba65.workers.dev/jl42/yard; img-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OUgh5KQX1T8Z8bAQoRd+6LuAlJ/IL3ws/1jT8MCpis0='; style-src 'unsafe-inline'; connect-src 'self' blob: wss://jl1-songjiang-43.pages.dev/jl42/yard wss://jl1-yard-42.songjiang-yard-5398ba65.workers.dev/jl42/yard; img-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../mark.svg"><link rel="manifest" href="../manifest.webmanifest">
 <title>回到吉林一中 · 像素小校园</title>
@@ -430,9 +430,162 @@ body:has(#facts:not([hidden])) #hud #vOpen41,body:has(#rail:not([hidden])) #hud 
  #tools #vOpen41{padding-inline:7px;gap:4px}
 }
 
+
+/* 互动和名单共用一个选中的同学。邀请条在地图外，触屏不必先展开人数。 */
+#common41[data-album] #funTools50,#funInvite50[hidden],#funInvite50 [hidden]{display:none!important}
+#common41 #funTools50{
+ margin:0 0 var(--c-gap);border-top:1px dashed #d9bf9e;border-bottom:1px dashed #d9bf9e;padding:9px 0 6px
+}
+#common41 .funMoves50{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#common41 .funMoves50 button{
+ display:flex;align-items:center;justify-content:center;gap:7px;
+ padding:6px 3px;min-height:42px;font-size:15px;white-space:nowrap;line-height:1.1
+}
+#common41 .funMoves50 svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#common41 #funLaugh50{background:#ffdf91;color:#723b19}
+#common41 #funFive50{background:#f5d7dd;color:#813452}
+#common41 #funPhoto50{background:#266b60;color:#fffdf0}
+#common41 #funBlock50{background:#eee7dd;color:#644b59;font-size:14px}
+#common41 .funLine50{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+#common41 #funHint50{color:#66515b;overflow-wrap:anywhere}
+#common41 #funMute50{
+ flex:none;display:flex;align-items:center;gap:5px;min-height:34px;background:transparent;
+ color:#745664;box-shadow:none;font-size:12px;padding:5px 4px
+}
+#common41 #funMute50 i{width:26px;height:16px;display:block;border-radius:10px;background:#957f7a;padding:3px}
+#common41 #funMute50 i::after{content:"";display:block;width:10px;height:10px;background:#fff8e7;border-radius:50%}
+#common41 #funMute50[aria-pressed=true]{color:#20574d}
+#common41 #funMute50[aria-pressed=true] i{background:#257566}
+#common41 #funMute50[aria-pressed=true] i::after{margin-left:auto}
+#common41 #funRestore50{margin-top:4px;padding:6px 9px;background:#f7eadd;border-radius:10px}
+#common41 #funMutedList50{display:flex;gap:5px;flex-wrap:wrap;max-height:88px;overflow:auto;overscroll-behavior:contain;padding-top:4px;touch-action:pan-y}
+#common41 #funMutedList50 button{background:#fff9e9;color:#703856;min-height:36px;font-size:13px}
+#funInvite50{
+ position:fixed;z-index:97;left:50%;transform:translateX(-50%);top:calc(var(--head,max(8px,env(safe-area-inset-top))) + 4px);
+ width:min(498px,calc(100% - 2 * max(10px,var(--gR,0px),var(--gL,0px))));
+ max-height:calc(100% - 20px);overflow:auto;pointer-events:auto;touch-action:manipulation;box-sizing:border-box;
+ display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:9px;align-items:center;
+ background:#fff8df;color:#4b354b;border:2px solid #59455a;box-shadow:0 3px #59455a,0 9px 26px #2c203941;
+ padding:11px 12px;border-radius:17px;text-align:left;
+ font:550 14px/1.4 system-ui,"Noto Sans CJK SC",sans-serif
+}
+#funInvite50 .funText50{display:grid;gap:3px;min-width:0}
+#funInvite50 strong{color:#69384c;white-space:normal;font-size:16px;line-height:1.25}
+#funInvite50 #funWhy50{color:#715662;font-size:12px}
+#funInvite50 #funClock50{border-radius:10px;text-align:center;background:#f9e6bf;color:#754625;font:700 13px/1.5 system-ui,sans-serif;min-width:38px;padding:4px 2px;font-variant-numeric:tabular-nums}
+#funInvite50 .funReply50{display:flex;gap:7px;align-items:center;justify-content:flex-end}
+#funInvite50 button{
+ display:block;box-sizing:border-box;cursor:pointer;pointer-events:auto;touch-action:manipulation;
+ appearance:none;background:#eedfd4;color:#69384c;border:0;border-radius:11px;min-height:42px;min-width:64px;
+ padding:7px 10px;font:700 15px/1.15 system-ui,sans-serif;box-shadow:inset 0 -2px #56335326
+}
+#funInvite50 #funYes50{background:#226b5c;color:#fffce9}
+#funInvite50 button:focus-visible{outline:3px solid #227d98;outline-offset:2px}
+#funInvite50 button:active{transform:translateY(1px)}
+@media(max-width:550px),(max-height:460px){
+ #common41 #funTools50{padding:6px 0 3px;margin-bottom:7px}
+ #common41 .funMoves50{gap:5px}
+ #common41 .funMoves50 button,#common41 #funBlock50{min-height:39px;gap:4px;padding:5px 1px;font-size:13px}
+ #common41 .funMoves50 svg{width:16px;height:16px}
+ #common41 .funLine50{margin-top:2px}
+ #funInvite50{gap:7px;padding:8px 9px;border-radius:14px}
+ #funInvite50 strong{font-size:15px}
+}
+@media(max-width:420px){
+ #funInvite50{grid-template-columns:minmax(0,1fr) auto}
+ #funInvite50 .funReply50:not(:has(button:not([hidden]))){display:none}
+ #funInvite50 .funReply50{grid-column:1/-1}
+ #funInvite50 button{flex:1}
+}
+@media(max-width:330px){
+ #common41 .funMoves50 button{font-size:12px}
+ #common41 .funMoves50 svg{width:14px;height:14px}
+}
+/* 无背景遮罩。笑脸与击掌永不接管触控，合影只接管卡片内的触控。 */
+#funCanvas50{
+ position:fixed;inset:0;z-index:90;pointer-events:none;
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;
+ padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+ line-height:1.4;color:#3a3249;font:500 14px/1.4 system-ui,"PingFang SC","Microsoft YaHei",sans-serif
+}
+#funCanvas50:empty,#funCanvas50[hidden],#funCanvas50 [hidden]{display:none!important}
+#funCanvas50,#funCanvas50 *{box-sizing:border-box}
+#funCanvas50>.fcLaugh50,#funCanvas50>.fcFive50{
+ position:absolute;inset:auto;top:max(calc(env(safe-area-inset-top) + 56px),15%);left:50%;transform:translateX(-50%);
+ display:block;width:min(156px,40vw,40vh);height:auto;max-height:none;pointer-events:none;
+ image-rendering:pixelated;filter:drop-shadow(0 2px 1px #25213c50)
+}
+#funCanvas50>.fcFive50{width:min(224px,57vw,58vh)}
+#funCanvas50 .fcPhoto50{
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr);
+ width:min(100%,512px,calc(120vh - 166px));max-height:100%;min-width:0;
+ overflow:auto;overscroll-behavior:contain;pointer-events:auto;isolation:isolate;
+ border:2px solid #48364e;border-radius:18px;
+ margin:0;padding:10px 10px 11px;background:#fff8de;box-shadow:0 4px 0 #44334e,0 12px 40px #1d203565
+}
+#funCanvas50 #funPrint50{margin:0;display:block;min-width:0;width:100%;aspect-ratio:300/244}
+#funCanvas50 #funPrint50 canvas,#funCanvas50 #funPrint50 img{
+ display:block;position:static;inset:auto;width:100%;height:auto;max-width:none;max-height:none;object-fit:contain;
+ pointer-events:auto;touch-action:auto;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default
+}
+#funCanvas50 .fcTools50{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-content:center;gap:9px;margin:3px 4px 0}
+#funCanvas50 .fcTools50 p{grid-column:1/-1;margin:2px 0 0;color:#765b5c;font-size:13px;text-align:center;text-wrap:balance}
+#funCanvas50 #funClose50,#funCanvas50 #funSave50{
+ appearance:none;display:grid;place-items:center;position:static;min-width:0;min-height:44px;height:auto;width:100%;
+ padding:8px 6px;border:2px solid #4a3a4c;box-shadow:0 2px 0 #4a3a4c;border-radius:11px;
+ color:#433348;background:#ffdc8c;text-align:center;text-decoration:none;cursor:pointer;
+ touch-action:manipulation;pointer-events:auto;font:750 15px/1.35 system-ui,"PingFang SC","Microsoft YaHei",sans-serif
+}
+#funCanvas50 #funSave50{color:#fffdf0;background:#22716c}
+#funCanvas50 #funSave50[aria-disabled=true]{opacity:.65;cursor:default;pointer-events:none}
+#funCanvas50 #funClose50:active,#funCanvas50 #funSave50:active{box-shadow:none;transform:translateY(2px)}
+#funCanvas50 #funClose50:focus-visible,#funCanvas50 #funSave50:focus-visible{outline:3px solid #086da2;outline-offset:2px}
+@media (max-height:480px) and (orientation:landscape){
+ #funCanvas50 .fcPhoto50{
+  width:min(100%,640px,calc(120vh + 76px));grid-template-columns:minmax(0,1fr) minmax(102px,24%);
+  align-items:center;padding:6px 9px 6px 6px;gap:5px
+ }
+ #funCanvas50 .fcTools50{grid-template-columns:1fr;margin:0;gap:10px}
+ #funCanvas50 .fcTools50 p{font-size:12px}
+}
+@media (max-height:390px){
+ #funCanvas50>.fcLaugh50,#funCanvas50>.fcFive50{top:max(calc(env(safe-area-inset-top) + 34px),16%)}
+}
+@media (prefers-reduced-motion:reduce){
+ #funCanvas50 *{animation:none!important;transition:none!important}
+ #funCanvas50 #funClose50:active,#funCanvas50 #funSave50:active{transform:none}
+}
+#accountSheet50{position:fixed;inset:0;margin:auto;border:0;background:#fff9e9;color:#254640;padding:0;box-shadow:0 20px 90px #06152665;border-radius:20px;width:min(360px,90vw);max-height:90vh;max-height:92dvh;overflow:auto;font:16px/1.56 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;pointer-events:auto;touch-action:manipulation}
+#accountSheet50::backdrop{background:#0b1f35a8}
+#accountSheet50 .gatePad50{display:grid;gap:12px;padding:18px 20px}
+#accountSheet50 strong{font-size:21px}
+#accountSheet50 p{margin:0;color:#4c5d56;font-size:15px;line-height:1.65}
+#accountSheet50 [hidden]{display:none!important}
+#accountSheet50 :is(a,button){background:#19634e;color:white;border:0;border-radius:13px;cursor:pointer;min-height:45px;display:flex;align-items:center;justify-content:center;font:inherit;text-decoration:none;line-height:1.4;padding:6px 10px;box-sizing:border-box}
+#accountSheet50 #stay50{background:#e3eee3;color:#225348}
 </style>
 </head>
 <body class="jl-candy">
+<dialog id="accountSheet50" aria-label="联机账号">
+ <div class="gatePad50"><strong>联机账号</strong>
+ <p id="accountHint50"></p>
+ <a id="goLogin50" href="../index.html#account">去首页注册或登录</a>
+ <button type="button" id="takeover50" hidden>确认由本机接管</button>
+ <button type="button" id="stay50">继续单机游览</button></div>
+</dialog>
+<div id="funCanvas50"></div>
+<section id="funInvite50" hidden role="dialog" aria-labelledby="funTitle50" aria-describedby="funWhy50">
+ <div class="funText50" aria-live="polite" aria-atomic="true">
+  <strong id="funTitle50"></strong>
+  <span id="funWhy50"></span>
+ </div>
+ <span id="funClock50" aria-hidden="true"></span>
+ <div class="funReply50">
+  <button id="funNo50" type="button" hidden>拒绝</button>
+  <button id="funYes50" type="button" hidden>同意</button>
+  <button id="funCancel50" type="button" hidden>撤回</button>
+ </div>
+</section>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
 <symbol id="pin" viewBox="0 0 20 20"><path d="M10 18C8 16 3 11 3 8a7 7 0 0 1 14 0c0 3-5 8-7 10Z"/><circle cx="10" cy="8" r="2.5"/></symbol>
 <symbol id="map" viewBox="0 0 20 20"><path d="m1.5 4 6-2 5 2 6-2v14l-6 2-5-2-6 2Zm6-2v14m5-12v14"/></symbol>
@@ -563,6 +716,30 @@ body:has(#facts:not([hidden])) #hud #vOpen41,body:has(#rail:not([hidden])) #hud 
   <small id="commonLag41"></small>
   <button type="button" id="commonRetry41" hidden>重新连接</button>
  </div>
+ <div id="funTools50" role="group" aria-label="同学互动">
+  <div class="funMoves50">
+   <button type="button" id="funLaugh50" disabled title="让身边的同学看到你的笑脸">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M6.8 10q1.9-3.6 3.8 0m2.8 0q1.9-3.6 3.8 0M7 13q5 2 10 0c-1 7-9 7-10 0z"/></svg>大笑
+   </button>
+   <button type="button" id="funFive50" disabled title="请选中的同学和你击掌">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 19-1-7q0-2 2-1l1 2V8q1-2 2 0V6q1-2 2 0v2q2-2 2 1v7l-2 4H4zm18 0 1-7q0-2-2-1l-1 2V8q-1-2-2 0V6q-1-2-2 0v2q-2-2-2 1v7l2 4h5zM12 1v2M5 2l1 1m13-1-1 1"/></svg>击掌
+   </button>
+   <button type="button" id="funPhoto50" disabled title="双方同意后生成通用形象合影，不调用相机">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2zM18 9h1"/><circle cx="12" cy="13" r="4.2"/></svg>合影
+   </button>
+   <button type="button" id="funBlock50" disabled title="只在我这边隐藏这位同学，本次离校清除" aria-describedby="funScope50">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-2 22 12Q12 26 2 12zM4 4l16 16"/><circle cx="12" cy="12" r="3"/></svg>屏蔽
+   </button>
+  </div>
+  <div class="funLine50">
+   <small id="funHint50">进校后点同学头像，邀请击掌或合影。</small>
+   <button type="button" id="funMute50" aria-pressed="false" title="不显示互动提醒，自动谢绝邀请"><i aria-hidden="true"></i>免打扰</button>
+  </div>
+  <div id="funRestore50" hidden>
+   <small id="funScope50">屏蔽只在你这边生效，本次离校清除。人数包含已屏蔽的同学。</small>
+   <div id="funMutedList50" role="group" aria-label="解除屏蔽"></div>
+  </div>
+ </div>
  <div id="commonPage41" hidden>
   <strong id="commonDay41">放学路上碰个面</strong>
   <button type="button" id="commonGift41" aria-controls="commonPicture41" aria-expanded="false" hidden>看看我的放学纪念卡</button>
@@ -613,7 +790,7 @@ body:has(#facts:not([hidden])) #hud #vOpen41,body:has(#rail:not([hidden])) #hud 
   </div>
  </div>
  <div class="commonFoot41">
-  <small>进校自动在线。仅同步游戏位置、动作、通用形象和预设问候。换画面入口会在原地重新进校，印章清空。</small>
+  <small>登录后进校自动在线。仅同步游戏位置、动作、通用形象、预设问候和互动选择。合影只用游戏形象。换画面入口会在原地重新进校，印章清空。</small>
   <div class="commonActions41">
    <button type="button" id="commonView41">换视角</button>
    <button type="button" id="commonHome42">回首页</button>
@@ -1430,9 +1607,51 @@ async function readCampus(){
  else{
   const url=new URL('../campus/assets/manifest-'+hash.slice(0,12)+'.bin',location.href)
   if(url.origin!==location.origin)throw Error('校园地址不一致')
-  const res=await fetch(url,{credentials:'omit',redirect:'error',cache:'default',referrerPolicy:'no-referrer'})
-  if(!res.ok)throw Error('地图暂时没有加载好')
-  packed=new Uint8Array(await res.arrayBuffer())
+  // 弱网下只重取断掉的地图部分。字节数与下方已有的 SHA-256 同时对应同一份公开校园。
+  const n=1837482,buf=new Uint8Array(n)
+  let at=0
+  for(let turn=0;turn<3;turn++){
+   const ctrl=new AbortController()
+   let alarm,reader
+   const arm=()=>{clearTimeout(alarm);alarm=setTimeout(()=>ctrl.abort(),[16800,25100,33200][turn])}
+   try{
+    if(turn)progress('接着读取地图 · '+Math.floor(100*at/n)+'%')
+    arm()
+    const headers=at?{Range:'bytes='+at+'-'}:{}
+    const res=await fetch(url,{credentials:'omit',mode:'same-origin',redirect:'error',cache:turn?'reload':'default',
+     referrerPolicy:'no-referrer',headers,signal:ctrl.signal})
+    if(res.status===200)at=0
+    else if(!at||res.status!==206||res.headers.get('content-range')!=='bytes '+at+'-'+(n-1)+'/'+n){
+     at=0;throw Error('地图响应不完整')
+    }
+    if(!res.body?.getReader){
+     arm()
+     const block=new Uint8Array(await res.arrayBuffer())
+     if(block.length!==n-at){at=0;throw Error('分段长度不符')}
+     buf.set(block,at);at=n
+    }else{
+     reader=res.body.getReader()
+     let show=-1
+     while(true){
+      arm()
+      const part=await reader.read()
+      if(part.done)break
+      if(part.value.byteLength>n-at){at=0;throw Error('地图过长')}
+      buf.set(part.value,at);at+=part.value.byteLength
+      const percent=Math.floor(100*at/n)
+      if(percent!==show){progress('正在展开校园地图 · '+percent+'%');show=percent}
+     }
+    }
+    if(at!==n)throw Error('地图传输中断')
+    packed=buf
+    break
+   }catch(error){
+    ctrl.abort()
+    if(at>=n)at=0
+    if(turn===2||navigator.onLine===false)throw error
+    await new Promise(r=>setTimeout(r,turn?1580:420))
+   }finally{clearTimeout(alarm);reader?.releaseLock()}
+  }
  }
  // 校验两种入口使用同一个游戏地图。
  if(!globalThis.crypto?.subtle)throw Error('当前页面不支持地图校验')
@@ -5314,7 +5533,7 @@ function bearing41(room,api){
  function tick(){
   clearTimeout(timer);timer=0
   if(!selected)return
-  const v=room.online&&room.public41&&room.peers.find(same)
+  const v=room.online&&room.public41&&(room.people50??room.peers).find(same)
   if(!v||v.state[4]===4||v.age+performance.now()-v.stamp>=2700||document.hidden){
    const left=!!v
    off()
@@ -5359,7 +5578,7 @@ function onlineMap41(room,api){
  const stopList=[],album=el('Album'),page=el('Page')
  const compass=bearing41(room,api),pointer=el('Point')
  pointer.onclick=()=>{
-  const person=room.peers.find(match)
+  const person=(room.people50??room.peers).find(match)
   if(compass.same(person)){compass.off();notice('已取消方向提示。');paint();return}
   if(person&&fresh(person)&&api.mayRest?.()!==false)compass.on(person)
   else notice('等同学重新出现，再选方向。')
@@ -5411,7 +5630,7 @@ function onlineMap41(room,api){
   text('Day',n===4?'四枚全齐　·　放学一起走':'同校纪念册　'+n+' / 4')
   let company=0
   for(const {b,k,label}of stopList){
-   const peers=room.peers.filter(v=>fresh(v)&&api.stamps.spot(v.state)===k)
+   const peers=(room.people50??room.peers).filter(v=>fresh(v)&&api.stamps.spot(v.state)===k)
    const near=k===here&&peers.some(v=>Math.abs(v.state[2]-w.p[2])<=1.6&&Math.hypot(v.state[0]-w.p[0],v.state[1]-w.p[1])<=7)
    if(near)company++
    b.disabled=!online;b.toggleAttribute('data-here',here===k);b.toggleAttribute('data-signed',!!(k&mask))
@@ -5437,7 +5656,7 @@ function onlineMap41(room,api){
   text('Note',msg||'');el('Note').hidden=!msg;until=msg?now()+3600:0
  }
  function choose(v,focus=false){
-  if(!room.online||!self(v)&&!room.peers.some(p=>p.id===v.id&&p.birth===v.birth))return
+  if(!room.online||!self(v)&&!(room.people50??room.peers).some(p=>p.id===v.id&&p.birth===v.birth))return
   manual=true;chosen=identify(v)
   room.aim41=self(v)?null:{...chosen,until:now()+18000}
   notice('');paint()
@@ -5590,25 +5809,26 @@ function onlineMap41(room,api){
   const present=online&&api.mayRest?.()!==false
   updateAlbum(present)
   const me={id:room.self,birth:-1,state:[w.p[0],w.p[1],w.p[2],w.a,!present?4:w.pose>=0?3:0,0,model]}
-  const group=online?[me,...room.peers.slice().sort((a,b)=>a.id-b.id)]:[]
+  const group=online?[me,...(room.people50??room.peers).slice().sort((a,b)=>a.id-b.id)]:[]
   const ids=new Set(group.map(v=>v.id))
   for(const s of slots.values())if(!ids.has(s.id))remove(s)
   let v=group.find(match)
   if(!v&&chosen&&online){
    expanded42=false
-   manual=true;notice('这位同学已离开，请重新选择。')
+   manual=true;if(!room.fun50?.ignored(chosen))notice('这位同学已离开，请重新选择。')
   }
   if(!v||!manual&&self(v))v=manual?me:group.find(canVisit)||group.find(u=>!self(u))||me
   if(!online){chosen=null;manual=false}
   else chosen=identify(v)
   for(const item of group)slot(item)
   panel.toggleAttribute('data-live',online)
-  text('Count',online?group.length+' 人在线':'未连接')
+  text('Count',online?(room.peers.length+1)+' 人在线':'未连接')
   text('Status',online&&!present?'暂离中 · 结束飞行或返回漫游':online?'我是 '+room.self+' 号　·　点头像选同学':api.status()||'等待连接校园…')
-  text('Lag',online&&Number.isFinite(room.latency)?Math.round(room.latency)+' ms':'')
+  text('Lag',api.line50()+' · '+(online&&Number.isFinite(room.latency)?Math.round(room.latency)+' ms':'50 版'))
   el('Retry').hidden=online
   el('Retry').disabled=!online&&!!api.busy43?.()
 
+  room.fun50?.select(v,present)
   el('Wave').disabled=!present
   el('Meet').disabled=!canVisit(v)
   pointer.disabled=!present||self(v)||!fresh(v)
@@ -5621,7 +5841,7 @@ function onlineMap41(room,api){
   text('Name',online?name(v):'我的形象')
   const word=greeting(v)
   text('Mood',word?' 「'+word+'」':'')
-  text('Place',!online?'尚未加入在线校园。':self(v)?group.length<2?'暂时只有你。请同学进校，保持前台。':'选一位同学，看看在哪儿。':
+  text('Place',!online?'尚未加入在线校园。':self(v)?group.length<2?(room.peers.length?'其他同学已在你这边隐藏。':'暂时只有你。请同学进校，保持前台。'):'选一位同学，看看在哪儿。':
    !fresh(v)?'位置已收起，等同学回来。':api.place(v)+(canVisit(v)?'':' · 等站稳再会合'))
   if(page.hidden)layout(group)
  }
@@ -5655,7 +5875,7 @@ function onlineMap41(room,api){
   el('Words').append(b);messages.push(b)
  })
  el('Meet').onclick=()=>{
-  const v=room.peers.find(match)
+  const v=(room.people50??room.peers).find(match)
   if(v&&canVisit(v)){compass.off();api.meet(v.id,v.birth)}
   else{paint();notice('位置已变化，请稍后再试。')}
  }
@@ -5737,20 +5957,845 @@ function jlWire42(){
 }
 
 // 两个镜头共用一所学校。短时凭据只留在本页，离开时交回。
+// 线上互动只走已加入校园的现有连接。面板的刷新和合影的生命周期相互独立。
+function classNotes50(room,api,view,transport,pose,paint){
+ const el=k=>$('fun'+k+'50')
+ const strip=el('Invite'),hint=el('Hint'),list=el('MutedList'),restore=el('Restore')
+ const laugh=el('Laugh'),five=el('Five'),photo=el('Photo'),block=el('Block'),mute=el('Mute')
+ const outfits=$('commonLooks41').querySelectorAll('button')
+ const yes=el('Yes'),no=el('No'),cancel=el('Cancel')
+ const blocked=new Map(),keys=new Map()
+ let capable=false,armed=false,enabled=false,quiet=false,chosen=null,pending=null,clock,done=0
+ let lastList=null,filtered=[],cards=null,avoidUntil=0,frameOwner=null
+ const same=(p,q)=>!!p&&!!q&&p.id===q.id&&p.birth===q.birth
+ const seat=v=>({id:v.id,birth:v.birth})
+ const target=m=>Number.isSafeInteger(m?.id)&&m.id>0&&m.id<=100&&Number.isSafeInteger(m.birth)&&m.birth>0&&m.birth<=0xffffffff
+ const ignored=p=>!!p&&blocked.get(p.id)===p.birth
+ const silenced=p=>quiet||ignored(p)
+ const printing=()=>!!document.getElementById('funPrint50')
+ const drawing=()=>cards??=classCard50(document.getElementById('funCanvas50'))
+ const now=()=>performance.now()
+ const writable=()=>room.active&&room.public41&&room.online&&!document.hidden
+ const present=()=>writable()&&api.mayRest?.()!==false
+ const text=(node,v)=>{if(node.textContent!==v)node.textContent=v}
+ const tellMe=v=>{
+  if(document.hidden)return
+  if(panel==='common41')view.notice(v)
+  else if(!panel)tell(v,3300)
+ }
+ const consent={five:'击掌',photo:'合影'}
+ const endings={
+  declined:'对方谢绝了邀请。',cancelled:'这份邀请已撤回。',expired:'邀请已过期，可以再发一次。',
+  away:'两人都得站稳。暂离、走动或坐下会结束邀请。',distance:'靠近到同一层的 8 米以内再试。',
+  busy:'有一份邀请正在等回应。',cooldown:'先歇一会儿再试。',old:'对方还没开启互动，更新后就能一起玩。',
+  unavailable:'暂时无法和这位同学互动。'
+ }
+ // 保留 room.peers 作为真实在线名单。画面、交互和地图只看按入校批次过滤的名单。
+ Object.defineProperty(room,'people50',{get(){
+  const source=room.peers
+  if(!blocked.size&&!quiet)return source
+  if(source!==lastList){
+   lastList=source
+   filtered=source.filter(v=>!ignored(v))
+   if(quiet)filtered=filtered.map(v=>{
+    if(!v.mood&&!v.state[5])return v
+    // 静止同学的 stamp 会原地续期。保留实时引用，免打扰只隐藏问候、挥手和笑声。
+    const state=v.state.slice();state[5]=0
+    return {...v,state,mood:null,get stamp(){return v.stamp}}
+   })
+  }
+  return filtered
+ }})
+ const match=v=>v&&room.people50.find(p=>same(p,v))
+ function refilter(){
+  lastList=null;filtered=[]
+  if(ignored(chosen))chosen=null
+  if(ignored(view.compass?.current))view.compass.off()
+  if(ignored(room.aim41))room.aim41=null
+  // 立即释放远端姿势与模型，避免遮挡后留下一帧旧头像、气泡、点击区域或插值轨迹。
+  api.clearModels();room.debugDraw=[];room.drawn=0
+  if(!printing()&&(quiet||ignored(frameOwner)))cards?.clear()
+  updateList();paint(true);wake()
+ }
+ function updateList(){
+  restore.hidden=!blocked.size
+  for(const [id,b]of keys){
+   if(blocked.get(id)!==+b.dataset.birth){b.remove();keys.delete(id)}
+  }
+  for(const [id,birth]of blocked){
+   let b=keys.get(id)
+   if(!b){
+    b=document.createElement('button');b.type='button';b.dataset.unblock=id;b.dataset.birth=birth
+    b.textContent='解除 '+id+' 号'
+    b.onclick=()=>{
+     if(blocked.get(id)===birth&&send('unblock',{id,birth}))tellMe('正在解除屏蔽。')
+    }
+    keys.set(id,b);list.append(b)
+   }
+   b.disabled=!enabled||!room.online
+  }
+ }
+ function select(v,can){
+  const p=v&&v.id!==room.self&&!ignored(v)?v:null
+  chosen=p&&seat(p)
+  const active=enabled&&can&&present(),available=active&&!quiet&&!pending&&!printing()
+  const reason=why(p)
+  for(const b of outfits)b.disabled=!!pending
+  laugh.disabled=!available
+  five.disabled=photo.disabled=!available||!!reason
+  block.disabled=!enabled||!room.online||!p
+  block.title=p?'本次只在你这边隐藏 '+p.id+' 号同学':'请先选一位同学'
+  const suffix=blocked.size?'　已屏蔽 '+blocked.size+' 人':''
+  text(hint,!room.online?'进校后可以和同学互动。':!capable?'当前服务只支持挥手和问候。':!enabled?'正在开启互动…':
+   quiet?'已静音，自动谢绝邀请，隐藏笑声和招呼。':!can?'暂离中。回到地面后继续。':
+   pending?'请在邀请条上回应。':printing()?'先保存或关闭合影。':
+   !p?(room.people50.length?'点同学头像，邀请击掌或合影。':'附近的同学能看到你的笑脸。')+suffix:
+   p.id+' 号同学 · '+(reason||'双方同意后互动。屏蔽只在你这边生效。'))
+ }
+ function why(p){
+  if(!p)return '请点一位同学的头像。'
+  if(pose()?.[6]!==api.model())return '正在同步新形象。'
+  if(p.age+now()-p.stamp>=2700||p.state[4]===4)return '等同学回来。'
+  if(Math.abs(w.p[2]-p.state[2])>1.61||Math.hypot(w.p[0]-p.state[0],w.p[1]-p.state[1])>8.015)return '到同一层 8 米内再邀请。'
+  if(p.state[4]!==0||pose()?.[4]!==0||w.pose>=0||w.hop||w.fly)return '两人站稳后再邀请。'
+  return ''
+ }
+ function inSight(p){
+  if(!p||why(p))return false
+  const eye=v=>[v[0],v[1],v[2]+1.41]
+  return !w.rayclear||!!w.rayclear(eye(w.p),eye(p.state))
+ }
+ function send(act,extra={}){
+  if(!writable()||!capable||(!enabled&&act!=='on'))return false
+  return transport({op:'fun',act,...extra})
+ }
+ function arm(){
+  if(!armed&&capable&&writable())armed=send('on')
+ }
+ function arrive(intro){
+  capable=intro?.fun===1
+  enabled=armed=false;done=0
+  if(!intro?.resumed)blocked.clear()
+  lastList=null;filtered=[];updateList();arm()
+ }
+ function leave(final=false){
+  capable=enabled=armed=false;chosen=null;lastList=null;filtered=[];finish()
+  if(final){
+   blocked.clear();quiet=false;mute.setAttribute('aria-pressed','false')
+   cards?.clear();cards=null;frameOwner=null;avoidUntil=0
+  }
+  updateList()
+ }
+ function sync(){
+  if(!blocked.size)return
+  let changed=false
+  for(const p of room.peers)if(blocked.has(p.id)&&!ignored(p)){
+   blocked.delete(p.id);changed=true
+  }
+  if(changed){lastList=null;filtered=[];updateList()}
+ }
+ function finish(){
+  clearTimeout(clock)
+  if(pending?.token)done=Math.max(done,pending.token)
+  pending=null;strip.hidden=true
+  for(const b of outfits)b.disabled=false
+  yes.hidden=no.hidden=cancel.hidden=true
+  text(el('Title'),'');text(el('Why'),'');text(el('Clock'),'')
+ }
+ function tick(){
+  clearTimeout(clock)
+  const s=pending
+  if(!s)return
+  const remaining=Math.ceil((s.until-now())/1000)
+  if(remaining<=0){
+   if(s.token&&!s.accepted)send(s.incoming?'no':'cancel',{token:s.token})
+   finish();paint(true);tellMe(endings.expired);return
+  }
+  text(el('Clock'),remaining+' 秒')
+  if(s.incoming&&!s.accepted)yes.disabled=!present()||!!why(match(s))
+  clock=setTimeout(tick,Math.min(350,Math.max(50,s.until-now())))
+ }
+ function show(s){
+  pending=s
+  if(document.pointerLockElement)document.exitPointerLock?.()
+  const kind=consent[s.kind]
+  text(el('Title'),s.accepted?'正在确认…':s.incoming?s.id+' 号邀请你'+kind:
+   s.token?'等 '+s.id+' 号回应'+kind+'邀请':'正在邀请 '+s.id+' 号'+kind)
+  text(el('Why'),s.kind==='photo'?'只画游戏形象。双方都能保存合影。':'两人站稳，同意后一起击掌。')
+  yes.hidden=no.hidden=!s.incoming||!!s.accepted
+  cancel.hidden=!!s.incoming
+  strip.hidden=false;tick();paint(true)
+ }
+ function endLocal(note){
+  const s=pending
+  if(s?.token&&!s.accepted)send(s.incoming?'no':'cancel',{token:s.token})
+  finish();paint(true)
+  if(note)tellMe(note)
+ }
+ function offer(kind){
+  const p=match(chosen)
+  if(!present()||!enabled||pending||quiet||printing())return
+  const reason=why(p)
+  if(reason||!inSight(p))return tellMe(reason||'和同学面对面站好，别隔着墙。')
+  if(send(kind,seat(p)))show({...seat(p),kind,token:0,incoming:false,until:now()+9000})
+ }
+ yes.onclick=()=>{
+  const s=pending
+  if(!s?.incoming||s.accepted||!enabled)return
+  if(!present()||ignored(s)||quiet||printing()||!inSight(match(s))||now()>=s.until)
+   return endLocal('邀请已结束。请靠近同学并站稳。')
+  if(send('yes',{token:s.token}))show({...s,accepted:true,until:now()+9000})
+ }
+ no.onclick=()=>{if(pending?.incoming&&!pending.accepted)endLocal('已谢绝邀请。')}
+ cancel.onclick=()=>{if(pending&&!pending.incoming)endLocal('已撤回邀请。')}
+ strip.addEventListener('keydown',e=>{
+  if(e.key==='Tab'||e.key===' '||e.key==='Enter')e.stopPropagation()
+ })
+ for(const k of ['pointerdown','pointerup','click'])strip.addEventListener(k,e=>e.stopPropagation())
+ laugh.onclick=()=>{if(present()&&!pending&&!quiet&&!printing())send('laugh')}
+ five.onclick=()=>offer('five')
+ photo.onclick=()=>offer('photo')
+ block.onclick=()=>{
+  const p=match(chosen)
+  if(p&&send('block',seat(p)))tellMe('正在屏蔽 '+p.id+' 号同学。')
+ }
+ mute.onclick=()=>{
+  quiet=!quiet;mute.setAttribute('aria-pressed',String(quiet))
+  if(quiet&&pending)endLocal()
+  refilter()
+  tellMe(quiet?'已开启免打扰。自动谢绝邀请，隐藏笑声和招呼。':'已恢复互动提醒。')
+ }
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+   if(pending)finish()
+  }else arm()
+ })
+ function received(m){
+  if(!capable||!room.online||!room.active||!m)return
+  if(m.fun==='ready'){
+   if(!armed||enabled)return
+   enabled=true;updateList();paint(true);return
+  }
+  if(!enabled)return
+  if(m.fun==='end'){
+   if(!Number.isSafeInteger(m.token)||m.token<0||!Object.prototype.hasOwnProperty.call(endings,m.why))return
+   if(m.token?pending?.token!==m.token:pending?.token)return
+   finish();paint(true)
+   if(!quiet)tellMe(endings[m.why])
+   return
+  }
+  if(!target(m))return
+  if(m.fun==='laugh'){
+   if(quiet||!present()||printing()||pending||ignored(m)||(m.id!==room.self&&now()<avoidUntil))return
+   const self=m.id===room.self&&m.birth===room.birth
+   const form=self?api.model():match(m)?.state[6]
+   if(![4,5,6].includes(form))return
+   frameOwner=seat(m)
+   drawing().laugh(m.id,form)
+   avoidUntil=now()+(self?400:900)
+   return
+  }
+  if(m.id===room.self)return
+  if(m.fun==='blocked'||m.fun==='unblocked'){
+   const on=m.fun==='blocked'
+   if(on){
+    if(room.peers.some(p=>p.id===m.id&&!same(p,m)))return
+    const duplicate=ignored(m)
+    blocked.set(m.id,m.birth)
+    if(same(pending,m))finish()
+    if(duplicate){updateList();return}
+   }else{
+    if(!ignored(m))return
+    blocked.delete(m.id)
+   }
+   refilter()
+   if(!on&&panel==='common41'&&match(m))view.choose(match(m))
+   tellMe((on?'本次已在你这边隐藏 ':'已解除屏蔽 · ')+m.id+' 号同学。')
+   return
+  }
+  if(!['ask','sent','pair'].includes(m.fun)||!['five','photo'].includes(m.kind)||!Number.isSafeInteger(m.token)||m.token<=done)return
+  const s=pending,kind=m.kind,token=m.token
+  if(m.fun==='pair'){
+   if(!same(s,m)||s.token!==token||s.kind!==kind||s.incoming&&!s.accepted)return
+   const p=match(m)
+   finish();paint(true)
+   if(!p||!present()||quiet||printing())return
+   if(panel==='common41')api.close()
+   if(document.pointerLockElement)document.exitPointerLock?.()
+   frameOwner=seat(m)
+   drawing().pair(kind,{id:room.self,form:api.model()},{id:p.id,form:p.state[6]},'吉林一中 · 夏日校园')
+   return
+  }
+  if(s?.token===token)return
+  const inbound=m.fun==='ask',allowed=present()&&!ignored(m)&&!quiet&&!printing()
+  if(!allowed||s?.token||(!inbound&&(!same(s,m)||s.kind!==kind))){
+   send(inbound?'no':'cancel',{token});return
+  }
+  if(inbound&&match(m)&&!why(match(m))&&!inSight(match(m))){send('no',{token});return}
+  show({...seat(m),token,kind,incoming:inbound,until:now()+15000})
+ }
+ return {select,silenced,ignored,arrive,leave,sync,received}
+}
+
+// 匿名账号。设备端仅保存不可导出的签名钥匙。备份文本由用户自己保存，绝不发给服务端。
+function identity50(){
+ const origin='https://cs-yb633.github.io',ok=()=>location.origin===origin&&window===window.top&&isSecureContext&&!!crypto?.subtle
+ const dbName='jl1-credentials-50',store='accounts'
+ const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+ const decode=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
+ const valid=s=>typeof s==='string'&&/^[a-zA-Z0-9_-]{16}$/.test(s)
+ const nonce=s=>typeof s==='string'&&/^[a-zA-Z0-9_-]{32}$/.test(s)
+ const alg={name:'ECDSA',namedCurve:'P-256'}
+ async function local(op,value){
+  if(!ok()||!window.indexedDB)throw Error('local')
+  return new Promise((resolve,reject)=>{
+   let done=false,db,ret
+   function finish(good){
+    clearTimeout(timer);db?.close()
+    if(done)return
+    done=true
+    if(good)resolve(ret)
+    else reject(Error('local'))
+   }
+   const timer=setTimeout(()=>finish(false),4200)
+   const req=indexedDB.open(dbName,1)
+   req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(store))req.result.createObjectStore(store)}
+   req.onblocked=req.onerror=()=>finish(false)
+   req.onsuccess=()=>{
+    db=req.result
+    if(done){db.close();return}
+    try{
+     const tx=db.transaction(store,op==='load'?'readonly':'readwrite')
+     tx.oncomplete=()=>finish(true);tx.onerror=tx.onabort=()=>finish(false)
+     const s=tx.objectStore(store)
+     if(op==='load'){const r=s.get('current');r.onsuccess=()=>{ret=r.result}}
+     else if(op==='remove'){
+      const r=s.get('current')
+      r.onsuccess=()=>{ret=!r.result||r.result.id===value;if(ret)s.delete('current')}
+     }
+     else if(op==='save'){
+      const r=s.get('current')
+      r.onsuccess=()=>{
+       ret=!r.result||r.result.id===value.id
+       if(ret)s.put({id:value.id,key:value.key},'current')
+      }
+     }
+    }catch{finish(false)}
+   }
+  })
+ }
+ async function read(){
+  const a=await local('load')
+  return a&&valid(a.id)&&a.key?.type==='private'&&!a.key.extractable&&a.key.algorithm?.name==='ECDSA'?a:null
+ }
+ async function prove(a,flow,salt){
+  if(!ok()||!nonce(salt)||!a?.key||!['enrol','access','admin','play','replace'].includes(flow))throw Error('invalid')
+  const bytes=new TextEncoder().encode('jl1:50:'+flow+':'+a.id+':'+salt)
+  return b64(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},a.key,bytes))
+ }
+ return {read,prove,nonce}
+}
+// 同校留影：独立于渲染器。只接收临时编号、三款校内形象与约定地点。
+// 两端使用完全相同的排序和构图。动画只画一个临时小画布，合照只绘制一次。
+function classCard50(root){
+ const ink='#382e4d',milk='#fff8de',peach='#f58679',teal='#245d65',sky='#83c8f0'
+ const font='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif'
+ const round=Math.round,clamp=x=>Math.max(0,Math.min(1,x))
+ const motion=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches
+ const valid=(id,form)=>Number.isInteger(id)&&id>=1&&id<=100&&[4,5,6].includes(form)
+ const short=s=>{
+  const clean=typeof s==='string'?s.trim().replace(/[\x00-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202e\u2060-\u206f]/g,'').replace(/\s+/g,' '):''
+  const letters=Array.from(clean)
+  return letters.length>16?letters.slice(0,15).join('')+'…':clean||'吉林一中'
+ }
+ const tag=(type,text)=>{
+  const el=document.createElement(type)
+  if(text)el.textContent=text
+  return el
+ }
+ function sheet(w,h,scale){
+  const canvas=tag('canvas')
+  canvas.width=w*scale;canvas.height=h*scale
+  const g=canvas.getContext('2d')
+  if(!g)return null
+  g.scale(scale,scale)
+  g.imageSmoothingEnabled=false
+  const b=(x,y,a,d,c)=>{g.fillStyle=c;g.fillRect(x,y,a,d)}
+  function plate(x,y,a,d,c,e=2){
+   b(x+e,y,a-2*e,d,c)
+   b(x,y+e,a,d-2*e,c)
+   if(e>=2)b(x+1,y+1,a-2,d-2,c)
+  }
+  function oval(x,y,rx,ry,c){
+   for(let i=-ry;i<=ry;i++){
+    const half=round(rx*Math.sqrt(1-(i/(ry+.25))**2))
+    b(x-half,y+i,half*2+1,1,c)
+   }
+  }
+  function line(x,y,u,v,c,w=1){
+   const steps=Math.max(Math.abs(u-x),Math.abs(v-y),1),o=Math.floor(w/2)
+   for(let k=0;k<=steps;k++)b(round(x+(u-x)*k/steps)-o,round(y+(v-y)*k/steps)-o,w,w,c)
+  }
+  function print(text,x,y,size,c,width,weight=800){
+   g.save()
+   g.textAlign='center';g.textBaseline='middle';g.font=weight+' '+size+'px '+font
+   g.fillStyle=c;g.fillText(text,x,y,width)
+   g.restore()
+  }
+  function star(x,y,r,c,d=milk){
+   b(x,y-r,1,2*r+1,c);b(x-r,y,2*r+1,1,c)
+   if(r>2){b(x-1,y-1,3,3,c);b(x,y,1,1,d)}
+   if(r>4){b(x-1,y-2,3,5,c);b(x-2,y-1,5,3,c);b(x-1,y-1,3,3,d)}
+  }
+  function heart(x,y,scale=1){
+   const rows=['.dd..dd.','drrddrrd','drwrrrrd','drrrrrrd','.drrrrd.','..drrd..','...dd...']
+   const colors={r:'#f76976',w:'#ffc4ae',d:'#b33e60'}
+   rows.forEach((row,j)=>{
+    for(let i=0;i<row.length;i++)if(colors[row[i]])b(x+(i-4)*scale,y+(j-3)*scale,scale,scale,colors[row[i]])
+   })
+  }
+  // 角色以脚下为原点。正向内侧的手从前臂末端抬起，掌缘在 x=17 相合。
+  function pupil(form,x,y,k,mirror,pose,m=1,shake=0){
+   g.save();g.translate(x,y);g.scale(mirror?-k:k,k)
+   const kid=form===6,bare=form===5,uniform=!bare
+   const base=kid?'#ffd09e':bare?'#ffda71':'#afe48d'
+   const light=kid?'#fff0bf':bare?'#fff3a0':'#dcfaa3',shadow=kid?'#e99574':bare?'#eca151':'#57a780'
+   const blue='#89b5e9',denim='#5272ab',dark='#394d81',white='#fffdf0'
+   const laughing=pose==='laugh',card=pose==='photo',five=pose==='five'
+   const shift=laughing?round(shake):0,rise=five?-round(m):0,hip=rise+round(shift*.42)
+   const shoulder=-13+rise-shift
+   const head=shoulder-1+shift
+   const lift=card?2:five?round(m*2):0
+   // 两脚分开，外侧脚在拍照时轻轻翘起。
+   for(const d of [-1,1]){
+    const boot=d<0?-4:3,end=d<0?-4-lift:3,heel=d<0?-2-lift:-2
+    line(boot,-6+hip,end,heel,ink,5);line(boot,-6+hip,end,heel,bare?base:dark,3)
+    if(uniform)line(boot+1,-6+hip,end+1,heel,blue,1)
+    plate(end-3,heel-1,7,4,ink,1);b(end-2,heel,5,2,uniform?white:base)
+    b(end-2,heel+1,5,1,uniform?blue:shadow);b(end-2,heel,2,1,light)
+   }
+   function hand(d,ax,ay,px,py,high){
+    const ox=d*5,oy=shoulder+1
+    for(const [c,w]of [[ink,5],[uniform?blue:base,3]]){
+     line(ox,oy,ax,ay,c,w);line(ax,ay,px,py,c,w)
+    }
+    line(ox,oy-1,ax,ay-1,uniform?white:light)
+    line(ax,ay-1,px,py-1,uniform?white:light)
+    if(high){
+     // 掌心、三指和拇指。最靠近中线的一列是接触边缘。
+     const left=px-2
+     plate(left,py-3,5,7,ink,1)
+     b(left+1,py-2,3,5,base);b(left+1,py-3,3,1,ink)
+     b(left+2,py-3,1,1,base);b(left+2,py-4,1,1,ink)
+     if(d===1){
+      b(px-3,py-1,2,3,ink);b(px-2,py,1,1,base)
+     }else{
+      b(px+2,py-1,2,3,ink);b(px+2,py,1,1,base)
+     }
+     b(left+1,py-1,1,2,light);b(left+1,py+2,3,1,shadow)
+    }else{
+     plate(px-2,py-2,5,5,ink,1);b(px-1,py-1,3,3,base);b(px-1,py-1,2,1,light);b(px-1,py+1,3,1,shadow)
+    }
+   }
+   if(laughing){
+    for(const d of [-1,1])hand(d,d*8,shoulder+3,d*9,shoulder, false)
+   }else{
+    const half=round(6*m),reach=round(5*m)
+    hand(1,9+round(2*m),shoulder+4-half,9+reach,-7-round(13*m),m>.48)
+    if(card)hand(-1,-10,-10,-13,-15,true)
+    else hand(-1,-9,-8+rise,-10,-6-round(3*m),false)
+   }
+   // 校服外套的肩缝、条纹裤和胸口小徽章。
+   b(-5,shoulder-4,10,5,ink)
+   plate(-7,shoulder-2,14,12+hip-rise+shift,ink,2)
+   plate(-6,shoulder-1,12,10+hip-rise+shift,uniform?blue:base,1)
+   const hem=-6+hip
+   b(-5,hem,10,2,uniform?denim:shadow)
+   if(uniform){
+    b(-1,shoulder,2,hem-shoulder,white)
+    b(-5,shoulder+1,10,2,white);b(-4,shoulder,8,1,denim)
+    b(-6,hem-2,3,2,denim);b(3,hem-2,3,2,denim)
+    b(2,shoulder+3,2,2,'#ec655d');b(3,shoulder+3,1,1,'#ffda90')
+   }else{
+    oval(0,shoulder+4,4,4,milk);b(-2,hem+1,5,1,'#ffefb6')
+   }
+   g.save();g.translate(0,head)
+   const happy=laughing||five&&m>.76||card&&mirror
+   function eye(cx,cy){
+    if(happy){
+     b(cx-1,cy-1,3,1,ink);b(cx-2,cy,1,1,ink);b(cx+2,cy,1,1,ink)
+    }else{
+     plate(cx-1,cy-2,3,5,ink,1);b(cx,cy-1,1,1,white)
+    }
+   }
+   if(!kid){
+    plate(-10,-13,20,13,ink,3)
+    for(const j of [-6,5])plate(j-4,-17,9,9,ink,3)
+    plate(-9,-12,18,11,base,2)
+    for(const j of [-6,5]){
+     plate(j-3,-16,7,9,base,2)
+     b(j-1,-16,3,1,light);plate(j-3,-14,7,6,milk,2)
+     eye(j,-11)
+    }
+    b(-2,-12,4,1,light)
+    b(-8,-3,16,1,shadow);b(-7,-2,14,1,shadow)
+    plate(-6,-5,12,4,milk,1)
+   }else{
+    const hair='#946048',hue='#bb8052',under='#664151'
+    plate(-10,-16,20,15,ink,4);plate(-6,-17,11,4,ink,1)
+    b(-3,-18,5,2,ink);plate(-9,-15,18,12,hair,3);b(-5,-16,9,2,hair);b(-2,-17,3,1,hue)
+    b(-8,-10,17,6,under);b(-4,-14,5,1,hue);b(-6,-13,3,1,'#edb771');b(3,-13,2,1,hue)
+    for(const j of [-10,9]){plate(j-1,-8,4,5,ink,1);b(j,-7,2,3,base);b(j,-6,1,1,shadow)}
+    plate(-8,-10,16,10,ink,3);plate(-7,-10,14,9,base,2)
+    b(-7,-9,14,3,base);b(-5,-2,10,1,shadow)
+    for(const [a,length]of [[-7,3],[-5,1],[-3,2],[-1,0],[1,1],[3,2],[5,3]]){
+     b(a,-11,2,length+1,under);b(a,-12,2,length+1,hair)
+    }
+    eye(-4,-6);eye(3,-6)
+   }
+   const blush=kid?-4:-7
+   for(const j of [kid?-7:-9,kid?5:6]){
+    b(j,blush,kid?2:3,2,peach);b(j,blush,1,1,'#ffd5ae')
+   }
+   const lips=kid?-4:-7
+   if(laughing){
+    const h=kid?3:4
+    plate(-3,lips,6,h,ink,1);b(-2,lips,4,1,ink);b(-1,lips+h-2,2,1,peach)
+    b(-2,lips+1,4,1,'#ac4a60')
+   }else{
+    b(-2,lips,1,1,ink);b(1,lips,1,1,ink);b(-1,lips+1,2,1,ink)
+   }
+   g.restore()
+   if(laughing)for(const d of [-1,1]){
+    const x=d*8,y=shoulder-1
+    plate(x-2,y-2,5,5,ink,1);b(x-1,y-1,3,3,base);b(x-1,y-1,2,1,light)
+   }
+   g.restore()
+ }
+ function scene(left,right,place){
+  // 统一的画幅和种子，彩色像素对齐到同一格。
+  let seed=63821
+  const pick=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)}
+  const step=(y0,y1,colors)=>{
+   for(let j=0;j<colors.length;j++){
+    const y=y0+Math.floor(j*(y1-y0)/colors.length)
+    b(0,y,300,Math.ceil((y1-y0)/colors.length),colors[j])
+   }
+  }
+  b(0,0,300,244,milk)
+  g.save();g.beginPath();g.rect(6,6,288,192);g.clip()
+  step(6,127,['#5cb6e1','#63bde5','#72c3e9','#84cee9','#91d7ee','#a9e3ed','#c1ebe8','#e8f1d6'])
+  oval(247,42,17,17,'#ffeca6');oval(247,42,15,15,'#fff8c3')
+  function cloud(x,y,m){
+   b(x,y,m,3,'#d4f6f4')
+   for(let i=0;i<m;i+=5){
+    const r=pick(6)+3
+    plate(x+i,y-r,8+r,r+3,white,2)
+   }
+   b(x-7,y+2,m+7,2,'#cff1f3');b(x+3,y+5,round(m/3),1,white)
+  }
+  const white='#fffce8'
+  for(const [x,y,m]of [[11,41,41],[49,62,28],[72,58,21],[168,51,19],[223,56,60],[195,68,31]])cloud(x,y,m)
+  // 远山和校园南侧的浅色楼群。
+  for(let x=0;x<300;x+=3){
+   const h=round(17+7*Math.sin(x/17)+3*Math.cos(x/6))
+   b(x,92-h,3,h,'#8cc3c9')
+  }
+  for(let i=0;i<11;i++){
+   const x=7+i*28,h=13+pick(19)
+   b(x,101-h,26,h,'#91b6d0');b(x,101-h,22,h,'#d4e7df');b(x,101-h,26,2,white)
+   for(let y=105-h;y<100;y+=5)for(let j=0;j<4;j++)b(x+2+j*5,y,3,2,'#88aac0')
+  }
+  // 白柱、弧形窗带和银色穹顶。左右翼向远处退半个开间。
+  const slate='#405a78',shade='#8aa8bd',blue='#5185a5'
+  function wing(x,rows){
+   b(x,82,79,66,'#90a5ac');b(x+2,83,74,56,'#f9efdc')
+   b(x,81,78,3,white);b(x+1,84,77,2,shade)
+   for(let j=0;j<rows;j++)for(let i=0;i<7;i++){
+    const u=x+5+10*i,v=89+j*12
+    b(u-1,v+1,8,8,'#e0d9cc');b(u,v,7,7,slate)
+    b(u,v+1,6,5,blue);b(u,v+1,2,4,'#8bc5d3');b(u+3,v,1,7,'#c2dbde')
+   }
+   for(const i of [0,25,55,76]){
+    b(x+i,84,2,54,'#bfd1d4');b(x+i+1,84,1,53,white)
+   }
+   b(x,134,76,3,shade)
+  }
+  wing(26,4);wing(199,4)
+  b(78,82,6,54,'#cf5e57');b(79,82,2,54,'#ff9c74')
+  for(let j=0;j<21;j++){
+   const r=round(21*Math.sqrt(1-((j-20)/20)**2))
+   b(150-r,50+j,2*r+1,1,'#63809f')
+   if(r>2){
+    b(151-r,50+j,2*r-2,1,j<9?'#fffdef':j<16?'#dae5e4':'#95b3ce')
+    b(150+round(r*.42),50+j,round(r*.48),1,j<8?'#ebf6ec':j<14?'#bed2e1':'#82a1c3')
+    b(150-round(r*.61),50+j,round(r*.19),1,white)
+   }
+  }
+  for(const y of [62,67])b(133-(y-62)/5,y,36,1,'#9faebe')
+  b(129,70,43,4,slate)
+  b(95,76,110,50,slate)
+  for(let x=96;x<=204;x+=18){b(x-2,67,4,25,slate);b(x-1,67,2,25,'#ebf5ed')}
+  b(94,65,112,2,shade);b(95,64,110,1,white)
+  for(let x=99;x<202;x++){
+   const t=Math.abs(x-150)/51,d=round(5*(1-t*t))
+   b(x,72+d,1,49,'#f5c66b')
+   for(let j=0;j<2;j++){
+    const y=72+d+j*17
+    b(x,y,1,2,'#fff3b6');b(x,y+8,1,9,slate)
+    if(x%5!==0)b(x,y+9,1,6,x%8<3?'#7eb4cc':'#5189ad')
+    else b(x,y+8,1,9,'#c5e6ed')
+   }
+   b(x,112+d,1,4,'#d7975a');b(x,116+d,1,3,white);b(x,119+d,1,7,'#425977')
+  }
+  b(96,124,110,22,'#3b5b70')
+  b(99,127,102,3,'#8da7b7')
+  for(let x=100;x<=200;x+=20){b(x-3,122,5,24,'#7a97a9');b(x-3,122,3,23,'#fff2cc')}
+  // 阳光草坪、红砖路和地面倒影。
+  step(141,198,['#679766','#9cc659','#b5d563','#c8df72','#b4d564'])
+  for(let y=145;y<200;y++){
+   const r=22+Math.floor((y-145)*1.78)
+   b(146-r,y,2*r+8,1,'#fce3a8')
+   b(150-r,y,2*r,1,'#efbc8a')
+   if((y-145)%8===0)b(150-r,y,2*r,1,'#eca579')
+   for(let j=0;j<3;j++)b(150-r+pick(2*r),y,pick(6)+1,1,j?'#f5c892':'#da9477')
+  }
+  const leaf=(x,y,r,layer)=>{
+   const colors=layer?['#23595a','#337a59','#5ba753','#93c553','#c8df6b']:['#347959','#58a65d','#86bf55','#b2d656','#e0e875']
+   oval(x,y,r,Math.max(1,round(r*.69)),colors[0])
+   for(let k=1;k<4;k++)for(let i=0;i<5;i++){
+    const h=round(r*.35)+pick(Math.max(1,round(r*.29)))
+    oval(x+pick(r+1)-Math.floor(r*.5),y+round(r*.15)-round(k*.22*r)+pick(3),h,Math.max(1,round(h*.71)),colors[k])
+   }
+   for(let i=0;i<r+5;i++)b(x+pick(r*2+1)-r,y+pick(r+3)-round(r*.72),pick(3)+1,1,colors[2+pick(3)])
+  }
+  for(const sign of [-1,1]){
+   for(let i=0;i<6;i++){
+    const x=150+sign*(64+i*14),y=144+pick(6),h=22+i*5
+    b(x-2,y-h,5,h,'#71465a');b(x-1,y-h,2,h,'#ae785c');b(x-2,y-6,4,6,'#f5e7c8')
+    leaf(x,y-h,12+pick(7),i%2);leaf(x+sign*6,y-h-9,11+pick(5),i%2)
+   }
+   const x=150+sign*132
+   b(x-4,61,10,106,'#543d54');b(x-1,76,4,90,'#976155')
+   b(x-4,153,10,15,'#cee3ce');b(x-1,153,4,15,'#fff8d7')
+   line(x,107,x-25*sign,75,'#594456',5)
+   for(const [u,y,r]of [[123,93,16],[106,81,17],[124,69,26],[137,50,22],[146,19,20],[126,38,17],[92,91,12]])leaf(150+sign*u,y,r,1)
+   for(let j=0;j<4;j++)leaf(150+sign*(99+14*j),154+pick(5),12+pick(6),0)
+   for(let i=0;i<7;i++)leaf(150+sign*(86+i*10),202-pick(13),11+pick(7),1)
+   for(let i=0;i<40;i++){
+    const u=150+sign*(80+pick(62)),v=179+pick(21),color=[white,'#ffdb5c','#ff8e78'][i%3]
+    b(u,v,1,5,'#477b4a');b(u-2,v,5,1,color);b(u,v-2,1,5,color);b(u,v,1,1,'#db7a55')
+   }
+  }
+  // 两只鸽子飞过屋顶。
+  for(const [x,y,sd]of [[102,50,1],[119,57,-1]]){
+   g.save();g.translate(x,y);g.scale(sd,1)
+   line(-6,-4,-1,0,'#547698',2);line(1,0,6,-3,'#547698',2)
+   line(-6,-5,-1,-1,white,2);line(1,-1,6,-4,white,2)
+   b(-2,-1,6,3,white);b(2,-3,3,3,white);b(4,-2,1,1,ink);b(5,-1,2,1,'#ee9a45')
+   g.restore()
+  }
+  // 六个字逐笔着色，让不同设备的标题字形相同。
+  const title=[
+   [[1,1,14,1,14,14,1,14,1,1],[5,5,10,5,10,10,5,10,5,5]],
+   [[0,1,9,1],[5,2,1,7,8,6],[7,4,9,7],[5,8,5,13],[1,10,9,10],[0,14,9,13],[11,4,11,11],[14,0,14,14,12,14]],
+   [[1,3,14,3],[8,0,8,7],[3,7,13,7],[3,10,13,10,13,14,3,14,3,10]],
+   [[0,5,6,5],[3,0,3,15],[3,6,0,11],[3,7,6,10],[8,5,15,5],[11,0,11,15],[11,6,6,13],[11,6,15,13]],
+   [[0,8,15,8]],
+   [[2,4,14,4,14,11,2,11,2,4],[8,0,8,15]]
+  ]
+  for(const [dy,w,c]of [[2,6,'#398396'],[0,6,white],[0,2,'#284861']]){
+   title.forEach((paths,i)=>{
+    for(const row of paths)for(let j=2;j<row.length;j+=2){
+     const x=87+i*22,y=19+dy
+     line(x+row[j-2],y+row[j-1],x+row[j],y+row[j+1],c,w)
+    }
+   })
+  }
+  star(73,24,5,'#fff5a2');star(224,31,5,white);star(84,41,2,white);star(213,14,2,'#fff4a8')
+  for(const x of [108,192]){
+   oval(x,188,26,4,'#d48f71');oval(x,187,18,3,'#b17668')
+  }
+  pupil(left.form,107.5,185,2.5,false,'photo')
+  pupil(right.form,192.5,185,2.5,true,'photo')
+  heart(150,102,2);star(149,120,4,'#ffdb65');star(157,119,3,white);star(142,118,2,white)
+  for(const [x,y]of [[60,148],[234,142],[82,101],[218,110]])star(x,y,4,'#ffe568')
+  g.restore()
+  // 小票底栏。无需地点时仍保留校名，不暴露具体坐标和设备信息。
+  for(const [x,n]of [[108,left.id],[192,right.id]]){
+   plate(x-23,194,46,17,'#b57563',3);plate(x-23,193,46,16,teal,3)
+   print(n+' 号',x,201,10.5,milk,37)
+  }
+  heart(150,204)
+  b(17,222,36,1,'#ceaa85');b(247,222,36,1,'#ceaa85')
+  for(const [x,d]of [[21,1],[279,-1]]){
+   b(x+(d===1?0:-12),217,12,2,'#ec8f73');b(x+(d===1?16:-20),217,4,2,'#eac380')
+   star(x+d*35,222,3,'#ec9671')
+  }
+  print('同游留影 · '+place,150,222.5,11.5,teal,175)
+  b(6,237,288,1,'#edcc96')
+ }
+ function laughFrame(person,t){
+  const cycle=Math.sin(t*Math.PI*7.7),kick=Math.max(0,cycle)
+  oval(35,69,20,3,'#281e493d')
+  pupil(person.form,35,67-round(2*kick),2,false,'laugh',1,round(cycle))
+  const y=7-round(3*kick)
+  plate(54,y,51,27,ink,4);plate(56,y+2,47,23,milk,3)
+  for(let j=0;j<5;j++){b(60-j,y+24+j,9-j,1,ink);b(61-j,y+23+j,6-j,1,milk)}
+  print('哈哈！',81,y+13,13,'#a1425d',40)
+  star(11,19,3,'#ffce59');star(61,45-round(2*kick),4,'#ffdf55');star(97,38,2,milk)
+  plate(57,50,43,16,ink,3);print(person.id+' 号',78.5,58,10,milk,35)
+ }
+ function fiveFrame(left,right,t,still){
+  const smooth=x=>{const n=clamp(x);return n*n*(3-2*n)}
+  const up=still?1:smooth((t-.13)/.43)*(1-.93*smooth((t-.94)/.42))
+  const pop=still?.42:clamp((t-.52)/.56)
+  oval(42,74,24,3,'#281e493d');oval(110,74,24,3,'#281e493d')
+  pupil(left.form,42,72,2,false,'five',up)
+  pupil(right.form,110,72,2,true,'five',up)
+  if(pop>0&&pop<1){
+   const n=round(4*Math.sin(Math.PI*pop))
+   for(const [dx,dy]of [[0,-1],[-.6,-.8],[.62,-.72],[-.46,.84],[.46,.84]]){
+    const r=8+16*pop
+    star(76+round(dx*r),32+round(dy*r),Math.max(1,n-1),'#ffdc64')
+   }
+   star(76,29,n+1,'#ffbe46');star(75,8,n,milk)
+  }
+  for(const [x,id]of [[41,left.id],[111,right.id]]){
+   plate(x-17,72,34,14,ink,2)
+   print(id+' 号',x,79,9.5,milk,29)
+  }
+ }
+ return {canvas,g,scene,laughFrame,fiveFrame}
+ }
+ let photo=null,flight=null
+ function stop(){
+  if(!flight)return
+  const {canvas,raf,timer}=flight
+  flight=null
+  cancelAnimationFrame(raf);clearTimeout(timer)
+  canvas.remove();canvas.width=canvas.height=1
+ }
+ function release(){
+  if(!photo)return
+  const p=photo
+  photo=null
+  window.removeEventListener('keydown',p.key,true)
+  p.sheet.remove();p.link.removeAttribute('href')
+  if(p.image){p.image.onload=p.image.onerror=null;p.image.removeAttribute('src')}
+  if(p.url)URL.revokeObjectURL(p.url)
+  p.canvas.width=p.canvas.height=1
+ }
+ function clear(){stop();release()}
+ function gesture(a,b){
+  if(photo||document.hidden||(!b&&flight?.five))return
+  stop()
+  const still=motion(),w=b?152:110,h=b?88:76,art=sheet(w,h,3)
+  if(!art)return
+  const {canvas,g}=art
+  canvas.className=b?'fcFive50':'fcLaugh50'
+  canvas.setAttribute('role','img')
+  canvas.setAttribute('aria-label',b?a.id+' 号和 '+b.id+' 号击掌':a.id+' 号笑了起来')
+  root.append(canvas)
+  const state=flight={canvas,five:!!b,raf:0,timer:0}
+  const duration=b?1620:1460,start=performance.now()
+  let last=-100
+  const draw=now=>{
+   if(flight!==state)return
+   const elapsed=Math.max(0,now-start)
+   if(elapsed>=duration||document.hidden){stop();return}
+   if(elapsed-last>=38){
+    last=elapsed
+    const seconds=still?0:elapsed/1000
+    g.clearRect(0,0,w,h)
+    g.globalAlpha=still?1:Math.min(1,.44+elapsed/130,(duration-elapsed)/200)
+    if(b)art.fiveFrame(a,b,seconds,still)
+    else art.laughFrame(a,seconds)
+   }
+   if(!still)state.raf=requestAnimationFrame(draw)
+  }
+  state.timer=setTimeout(()=>{if(flight===state)stop()},duration+30)
+  draw(start)
+ }
+ function picture(a,b,place){
+  clear()
+  const art=sheet(300,244,4)
+  if(!art)return
+  art.scene(a,b,place)
+  const {canvas}=art
+  const box=tag('section'),frame=tag('div'),tools=tag('div'),note=tag('p','正在冲印…')
+  const link=tag('a','保存图片'),close=tag('button','关闭')
+  box.className='fcPhoto50';box.setAttribute('role','dialog');box.setAttribute('aria-label','双人合影')
+  frame.id='funPrint50';tools.className='fcTools50'
+  const label='吉林一中 · '+a.id+' 号和 '+b.id+' 号合影 · '+place
+  canvas.setAttribute('role','img');canvas.setAttribute('aria-label',label)
+  link.id='funSave50';link.setAttribute('aria-disabled','true')
+  link.download='回到吉林一中-'+a.id+'号与'+b.id+'号.png'
+  close.id='funClose50';close.type='button';close.onclick=release
+  note.setAttribute('role','status')
+  frame.append(canvas);tools.append(link,close,note);box.append(frame,tools)
+  const key=e=>{
+   if(e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return
+   if(e.key==='Escape'){
+    e.stopPropagation();e.preventDefault();release()
+   }else if(e.key==='Tab'||box.contains(e.target)&&[' ','Enter'].includes(e.key)){
+    // 游戏用 Tab、Space 操作。这里把未取消的默认动作留给浏览器。
+    e.stopPropagation()
+   }
+  }
+  const state=photo={key,canvas,sheet:box,link,image:null,url:null}
+  root.append(box);window.addEventListener('keydown',key,true)
+  const error=()=>{if(state===photo){note.textContent='图片未能导出，可以截图保存。';link.hidden=true}}
+  try{
+   canvas.toBlob(blob=>{
+    if(state!==photo)return
+    if(!blob){error();return}
+    try{
+     // 在点击之前生成链接，保存动作仍由用户本人触发。手机还可直接长按图像。
+     const url=state.url=URL.createObjectURL(blob)
+     link.href=url;link.removeAttribute('aria-disabled')
+     note.textContent='图片只保存在本机'
+     const img=state.image=tag('img')
+     img.alt=label
+     img.onload=()=>{
+      if(state!==photo)return
+      frame.replaceChildren(img)
+      canvas.width=canvas.height=1
+      note.textContent='也可以长按图片保存'
+     }
+     img.src=url
+    }catch{error()}
+   },'image/png')
+  }catch{error()}
+ }
+ function laugh(id,form){if(valid(id,form))gesture({id,form})}
+ function pair(kind,me,peer,place){
+  if(!me||!peer||me.id===peer.id||!valid(me.id,me.form)||!valid(peer.id,peer.form))return
+  const copy=v=>({id:v.id,form:v.form})
+  const [a,b]=[copy(me),copy(peer)].sort((x,y)=>x.id-y.id)
+  if(kind==='five')gesture(a,b)
+  else if(kind==='photo')picture(a,b,short(place))
+ }
+ return {laugh,pair,clear}
+}
 function commonGround41(room,api){
  const gates43=['wss://jl1-songjiang-43.pages.dev/jl42/yard','wss://jl1-yard-42.songjiang-yard-5398ba65.workers.dev/jl42/yard'],codec=jlWire42(),tick=()=>performance.now()
  const byId=new Map(),words=['嗨，同学！','一起走吧','等我一下','去湖边吧','去打球吗','好球！','谢谢你','明天见']
  const labels={full:'校园已满 100 人，空出位置后自动再试',busy:'进校的人有点多，稍等片刻',expired:'正在重新进校',rate:'操作太快，稍后重试',bad:'版本不一致，请刷新页面',origin:'请从校园网站进入',quota:'免费联机额度已用完，北京时间早上 8 点恢复'}
  const badge=$('vBadge41'),button=$('vOpen41'),whole=x=>Number.isSafeInteger(x)&&x>0
- let route43=0,other43=false,changing43=false,opened43=0,drops43=0
+ let route43=0,other43=false,changing43=false,opened43=0,drops43=0,slow43=0
  let socket=null,key='',faults=0,sequence=0,revision=0,awaiting=0,intro=null
  let timer,deadline,checkAt=0,sent=0,text='',lastPrint=0,started=false,arrived=false
  let lastState=null,pendingMood=0,inTransit=0,sinceMood=-Infinity,reopen=false
  let hiddenTimer,gap=250,until=0,latest=0,queue=false,falling=false
  const view=onlineMap41(room,{
-  ...api,words,status:()=>text,busy43:()=>!!socket||changing43,message,retry,change,meet:api.meet,
+  ...api,words,status:()=>text,line50:()=>route43?'备用':'主线',busy43:()=>!!socket||changing43,message,retry,change,meet:api.meet,
   solo:()=>{if(!started)return;api.remember?.('solo');stop();tell('已切换到单机。按 9 可重新进校。',2700)}
  })
+ const fun50=room.fun50=classNotes50(room,api,view,payload=>{
+  if(!started||!room.online||document.hidden||socket?.readyState!==1)return false
+  try{socket.send(JSON.stringify(payload));return true}catch{return false}
+ },()=>lastState,paint)
  function paint(force=false){
   if(!started)return
   const label=room.online?(falling?'暂离':'在线 '+(room.peers.length+1)):changing43?'换线路':text===labels.quota?'今日单机':text===labels.full?'已满':text===labels.bad?'需刷新':text===labels.origin?'未连接':faults>3?'单机 · 重试':faults?'重连中':'进校中'
@@ -5817,6 +6862,7 @@ function spaceOut(){
   if(had)wake()
  }
  function drop(leave=false){
+  fun50.leave(leave)
   clearTimeout(timer);clearTimeout(deadline);clearTimeout(hiddenTimer)
   const s=socket
   socket=null;awaiting=0;intro=null;inTransit=pendingMood=0;queue=false;sinceMood=-Infinity;lastState=null
@@ -5836,7 +6882,85 @@ function spaceOut(){
   badge.textContent='单机'
   if(showing)close()
  }
- function start(){
+ const auth50=identity50()
+ let account50=null,take50=false,waiting50=false,asking50=false,open50=0
+ const help50=$('accountSheet50')
+ const tell50=$('accountHint50'),sign50=$('goLogin50'),change50=$('takeover50'),solo50=$('stay50')
+ function hint50(kind){
+  if(document.hidden)return
+  if(panel==='common41')api.close()
+  if(document.pointerLockElement)document.exitPointerLock?.()
+  const texts={
+   guest:'游客可以单机逛校园。和同学一起玩，请先在首页注册或导入登录备份。',
+   occupied:'这个账号已经在线。如果在这里接管，另一台设备会回到单机。两个人同时玩，请分开注册。',
+   taken:'账号已在另一台设备进校。本页已转为单机，仍可继续游览。',
+   signedout:'这个账号已退出登录，当前为单机模式。',
+   auth:'账号已注销，或本机凭据无法验证。请回首页重新登录。'
+  }
+  const occupied=kind==='occupied'
+  tell50.textContent=texts[kind]||texts.guest
+  change50.hidden=!occupied
+  sign50.hidden=occupied
+  sign50.href=kind==='auth'||kind==='signedout'?'../index.html?reauth=1#account':'../index.html?enter='+(document.getElementById('yard')?'pixel':'natural')+'#account'
+  if(!help50.open)help50.showModal()
+  solo50.focus({preventScroll:true})
+ }
+ function close50(){if(help50.open)help50.close()}
+ function offline50(why){
+  open50++;waiting50=asking50=take50=false
+  api.remember?.('solo')
+  stop()
+  if(why!=='occupied')account50=null
+  badge.textContent=why==='auth'||why==='signedout'?'注册联机':'单机'
+  button.title='单机游览 · 点此查看联机账号'
+  hint50(why)
+ }
+ solo50.onclick=close50
+ change50.onclick=()=>{
+  close50()
+  if(started||!account50||document.hidden)return
+  take50=true;api.remember?.('yard');begin50()
+ }
+ help50.addEventListener('keydown',e=>e.stopPropagation())
+ if('BroadcastChannel'in window){
+  const bus50=new BroadcastChannel('jl1-school-50')
+  bus50.onmessage=e=>{if(e.data?.op==='signedout'&&((account50?.id===e.data.id&&(started||account50))||waiting50))offline50('signedout')}
+ }
+ async function start(interactive=false){
+  if(started||room.active||waiting50)return
+  const request=++open50
+  waiting50=true
+  badge.textContent='读账号'
+  const row=await auth50.read().catch(()=>null)
+  if(request!==open50)return
+  waiting50=false
+  if(!row){
+   badge.textContent='注册联机';button.title='游客单机 · 注册或登录'
+   button.setAttribute('aria-label','游客单机，注册或登录后联机')
+   api.remember?.('solo')
+   if(interactive)hint50('guest')
+   return
+  }
+  account50=row;take50=false;begin50()
+  if(interactive&&started)openMap()
+ }
+ async function proof50(challenge){
+  const current=socket,take=take50,who=account50
+  take50=asking50=false
+  if(!current||!who)return
+  try{
+   const proof=await auth50.prove(who,take?'replace':'play',challenge)
+   if(socket!==current||account50!==who||!started)return
+   if(document.hidden){pause();return}
+   const pos=api.state()
+   if(!codec.legal(pos))return lost('bad')
+   const hello={op:'enter',v:42,state:pos,account:who.id,proof,take}
+   if(key)hello.ticket=key
+   lastState=pos;sent=tick();timeout(13500)
+   current.send(JSON.stringify(hello))
+  }catch{if(socket===current){if(current.readyState!==1)lost();else offline50('auth')}}
+ }
+ function begin50(){
   if(started||room.active)return
   started=true;arrived=false;faults=0;drops43=0;other43=changing43=false;text='正在进校…'
   room.public41=room.active=true;room.online=false;room.words=words
@@ -5880,7 +7004,11 @@ function spaceOut(){
  function timeout(ms){
   clearTimeout(deadline)
   const s=socket
-  deadline=setTimeout(()=>{if(s&&socket===s)lost()},ms)
+  deadline=setTimeout(()=>{
+   if(!s||socket!==s)return
+   if(s.readyState===0)slow43|=1<<route43
+   lost()
+  },ms)
  }
  function connect(){
   if(!started||document.hidden||socket)return
@@ -5897,16 +7025,13 @@ function spaceOut(){
   s.onopen=()=>{
    if(socket!==s)return
    if(document.hidden){pause();return}
-   const pos=api.state()
-   if(!codec.legal(pos))return lost('bad')
-   const hello={op:'enter',v:42,state:pos}
-   if(key)hello.ticket=key
-   lastState=pos;sent=tick();timeout(9000)
-   try{s.send(JSON.stringify(hello))}catch{lost()}
+   asking50=true;timeout(13500)
+   try{s.send('{"op":"knock","v":50}')}catch{lost()}
   }
   s.onmessage=e=>{if(socket===s)read(e.data)}
   s.onerror=s.onclose=()=>{if(socket===s)lost()}
-  timeout(other43?8500:4900)
+  // 两条路都试过后，给慢热的线路一次完整的建连机会。始终只保留一个连接。
+  timeout(slow43&(1<<route43)?14000:other43?8500:4900)
  }
  function soon(ms){
   clearTimeout(timer)
@@ -5921,7 +7046,7 @@ function spaceOut(){
  function sample(){
   if(!socket||socket.readyState!==1||!room.online||awaiting)return
   const at=tick(),elapsed=at-sent
-  if(at-latest>6200&&lastState?.[4]!==4)return lost()
+  if(at-latest>9200&&lastState?.[4]!==4)return lost()
   const pos=api.state()
   if(!codec.legal(pos))return lost('bad')
   const away=pos[4]===4,last=lastState
@@ -5941,7 +7066,7 @@ function spaceOut(){
   if(pendingMood&&!away&&at-sinceMood<2300)packet.mood=pendingMood
   else if(pendingMood&&!document.hidden)tell('刚才的招呼没能发出，稍后可以再试。',2100)
   inTransit=packet.mood||0;pendingMood=0;queue=false
-  lastState=pos;sent=at;awaiting=sequence;timeout(6000)
+  lastState=pos;sent=at;awaiting=sequence;timeout(7800)
   if(away&&!falling){falling=true;forget();paint(true)}
   if(!away)falling=false
   try{socket.send(JSON.stringify(packet))}catch{lost()}
@@ -5960,6 +7085,7 @@ function spaceOut(){
     room.online=true;text='已进入在线校园'
     room.self=intro.self;room.birth=intro.birth;key=intro.ticket
    }
+   if(frame.first)fun50.arrive(intro)
    if(!falling)accept(frame,at)
    if(frame.first){
     intro=null
@@ -5971,6 +7097,8 @@ function spaceOut(){
   let data
   if(typeof raw!=='string'||raw.length>512)return lost('bad')
   try{data=JSON.parse(raw)}catch{return lost('bad')}
+  if(!room.online&&asking50&&auth50.nonce(data?.challenge)){proof50(data.challenge);return}
+  if(['occupied','taken','signedout','auth'].includes(data?.error))return offline50(data.error)
   if(data?.error)return lost(Object.hasOwn(labels,data.error)?data.error:'bad')
   if(!room.online){
    if(intro||data?.v!==42||!codec.slot(data.self)||!whole(data.birth)||data.limit!==100||
@@ -5978,6 +7106,7 @@ function spaceOut(){
    // 新凭据自服务端回执起已生效。首个位置包到达前切屏也能续接。
    key=data.ticket;intro=data;return
   }
+  if(typeof data?.fun==='string'){fun50.received(data);return}
   if(codec.whole(data?.award,15)){
    api.stamps.received(data.award,null,false);paint(true);return
   }
@@ -6017,13 +7146,16 @@ function spaceOut(){
    const fresh=next.mood&&(!current||next.mood[1]!==old.mood?.[1])
    const d=Math.hypot(st[0]-w.p[0],st[1]-w.p[1],st[2]-w.p[2])
    if(!current||at-old.stamp+old.age>=2700||fresh||!!next.mood!==!!old.mood||st.some((n,i)=>n!==old.state[i]))changed.push(next)
-   if(current&&d<min&&(fresh||old.state[5]!==st[5])){
+   if(!fun50.silenced(next)&&current&&d<min&&(fresh||old.state[5]!==st[5])){
     min=d;sign=old.state[5]!==st[5]?next:null;hello=next.id+' 号同学'+(fresh?'　·　'+words[next.mood[0]-1]:'挥了挥手')
    }
    next.seq=++revision;next.stamp=at
    byId.set(next.id,next)
   }
-  if(changed.length||first||frame.rows.length)room.peers=Array.from(byId.values())
+  if(changed.length||first||frame.rows.length){
+   room.peers=Array.from(byId.values())
+   fun50.sync()
+  }
   if(frame.rows.length)room.settle41?.()
   const card=api.stamps.received(first?intro.stamps:room.stamps,sign,first)
   if(first){
@@ -6057,7 +7189,7 @@ function spaceOut(){
  window.addEventListener('offline',()=>{if(started)lost('offline')})
  window.addEventListener('pagehide',e=>{if(started){reopen=e.persisted;stop()}})
  window.addEventListener('pageshow',()=>{if(reopen){reopen=false;start()}})
- return {start,stop,kick,paint,openMap,change,locate:p=>{if(room.public41&&room.online&&room.peers.includes(p)){openMap();view.choose(p)}},clear:()=>view.clear(),notice:s=>view.notice(s)}
+ return {start,stop,kick,paint,openMap,change,locate:p=>{if(room.public41&&room.online&&(room.people50??room.peers).includes(p)){openMap();view.choose(p)}},clear:()=>view.clear(),notice:s=>view.notice(s)}
 }
 
 // 两个游戏页面共用同一份地点表。手动切页时暂借本标签页保存一次落点。
@@ -6193,7 +7325,7 @@ const schoolTrip41=(()=>{
  }
  async function meet(id,birth){
   if(!room.active||!room.online||placing||panel!==(room.public41?'common41':tag))return
-  const p=room.peers.find(v=>v.id===id&&v.birth===birth)
+  const p=(room.people50??room.peers).find(v=>v.id===id&&v.birth===birth)
   if(!p||p.state[4]>=4||p.age+now()-p.stamp>=2700)return status('等同学站稳后再试。',true)
   const [x,y,z,yaw]=p.state
   // 由本人点选，校验游戏的站立面与可达高度。任何远端数据都不能直接设置本地相机。
@@ -6233,7 +7365,7 @@ const schoolTrip41=(()=>{
  }
  function show(){
   if(placing||!ready)return
-  if(!room.public41){view.remember('yard');start()}
+  if(!room.public41){view.remember('yard');start(true)}
   if(room.public41)plaza.openMap()
  }
  document.addEventListener('keydown',e=>{
@@ -6250,14 +7382,14 @@ const schoolTrip41=(()=>{
   setModel(+el('Style').value||5)
  }
  const view=changeView41(room,{model:outfit,setModel})
- function start(){
+ function start(interactive=false){
   if(room.active||!ready)return
   plaza??=commonGround41(room,{
    local,meet,place,wave,close,state,stamps,model:()=>model,setModel,
    remember:view.remember,reset:resetPublic,refresh:refreshScene,mayRest:()=>!guarded(),
    clearModels:()=>{fellow.clear()},
   })
-  plaza.start()
+  plaza.start(interactive)
  }
  function launch(){
   if(launched||!ready||!flags.active||placing)return
@@ -6411,7 +7543,7 @@ function pointAtKid(x,y){
  if(!session?.public41||!session.online)return false
  const match=hitList.find(v=>Math.abs(v.x-x)<v.h*.41&&y>=v.y-v.h&&y<v.y+2)
  if(!match)return false
- const row=session.peers.find(p=>p.id===match.id&&p.birth===match.birth)
+ const row=(session.people50??session.peers).find(p=>p.id===match.id&&p.birth===match.birth)
  if(!row)return false
  schoolTrip41.focus(row);return true
 }
@@ -6494,7 +7626,7 @@ function follow41(row,peer,t,latency){
 function classmates(t){
  const room=visitor(),v=viewport,visible=[],seen=new Set()
  if(room){room.debugDraw=[];room.drawn=0}
- if(room?.active&&room.online)for(const peer of room.peers){
+ if(room?.active&&room.online)for(const peer of room.people50??room.peers){
   const state=peer.state,age=t-peer.stamp+peer.age
   if(!state||state[4]===4||age>=2700)continue
   const {id,birth}=peer
