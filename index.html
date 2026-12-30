@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob: 'sha256-haeDNtc6kRyq8oOieu2ARWc2hjW7BGmNiFhM3Cso79c='"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob: 'sha256-ohi1NO7iFkh8lf6nynCodBJakAgid33V78DGpah6+k0='"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="从松江南路走进记忆中的吉林一中。推开教室的门，在最后一排坐一会儿，或去操场打个球。校友制作的交互式三维校园。">
+<meta name="description" content="从松江南路走进记忆中的吉林一中。推开教室的门，在最后一排坐一会儿，或去操场打个球。从像素俯视或 3D 进校，和在线同学打个招呼。">
 <meta name="theme-color" content="#f8f9fc">
 <link rel="icon" href="mark.svg">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -590,6 +590,84 @@ html:not(.jl-installed) .jl-landscape{display:none}
 @media (orientation:landscape) and (min-height:561px){
  .hero .again{min-height:44px;padding-inline:7px;margin-left:-6px}
 }
+
+#single #sArt41{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px;border-block:1px solid #a6c8da35;margin:6px 0 10px;padding:6px 0;color:#e1edff;font:650 14px/1.4 system-ui,sans-serif}
+#sArt41 .jlArt41{border:0;padding:3px;background:#070f1a8a}
+#single #sArt41 button[data-jl-art]{color:#e4f2ff;background:transparent;border:0;box-shadow:none;border-radius:22px;min-width:0;min-height:35px;padding:0 12px;display:inline-flex;gap:6px;align-items:center;font:600 13px/1 system-ui,sans-serif}
+#single #sArt41 button[data-jl-art][aria-pressed=true]{background:#d9edfb;color:#193e5c}
+#single #sArt41 button[data-jl-art="pixel"][aria-pressed=true]{background:#ffe5a4}
+html.jl-pixel #view{image-rendering:crisp-edges;image-rendering:pixelated}
+#artNote41{position:fixed;left:50%;bottom:clamp(96px,24vh,170px);transform:translateX(-50%);background:#12233aea;color:#fff9e6;padding:10px 18px;box-shadow:0 5px 20px #04091520;border:1px solid #fffffe40;border-radius:9px;z-index:1306;font:600 14px/1.4 system-ui,sans-serif;white-space:nowrap;pointer-events:none}
+.jlArt41{width:max-content;max-width:100%;font-family:system-ui,'Noto Sans CJK SC',sans-serif;display:inline-flex;align-items:stretch;gap:2px;border-radius:28px;box-sizing:border-box;padding:4px;color:#f9faff;background:#0c1d36dc;border:1px solid #dae8ff63}
+.jlArt41 button[data-jl-art]{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 13px;margin:0;min-height:35px;cursor:pointer;letter-spacing:.03em;line-height:1;font-family:inherit;font-size:14px;font-weight:600;flex:none;width:auto;color:inherit;background:none;box-shadow:none;white-space:nowrap;border:none;border-radius:30px;touch-action:manipulation}
+.jlArt41 button[data-jl-art][aria-pressed=true]{background:#fffcf3;color:#172f51}
+.jlArt41 button svg.jlHeart{width:15px;height:14px;stroke:none;shape-rendering:crispEdges}
+#single #sArt41 button[data-jl-art=candy][aria-pressed=true],#artRow41 .jlArt41 button[data-jl-art=candy][aria-pressed=true]{background:#ffdfce;color:#4c2a46}
+html.jl-candy #artNote41{background:#573b59f2;color:#ffecd9;border-color:#ffb9b7}
+.jlArt41 button:focus-visible{outline:3px solid #efad45;outline-offset:2px}
+.jlArt41 button svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.75;fill:none;flex:none}
+.jlArt41 button svg.jlGrid{width:15px;height:15px;fill:currentColor;stroke:none;shape-rendering:crispEdges}
+@media (hover:hover){.jlArt41 button[data-jl-art][aria-pressed=false]:hover{background:#dde8ff23}}
+.hero .cover-candy,.hero .cover-pixel{display:none;image-rendering:crisp-edges;image-rendering:pixelated}
+html.jl-pixel:not(.jl-candy) .hero .cover-pixel,html.jl-candy .hero .cover-candy{display:block}
+html.jl-candy .hero .cover-pixel{display:none}
+html.jl-candy .hero>.jlArt41{background:#433754e8;border-color:#ffe4b3}
+html.jl-candy .hero .jlArt41 button[data-jl-art=candy][aria-pressed=true]{color:#4a294b;background:#ffe5d6}
+html.jl-candy #play41{background:#f9e7e5}
+html.jl-candy #play41 a{color:#6f3b57}
+html.jl-candy #play41 h3 a{color:#5c314a}
+html.jl-pixel .hero picture{opacity:0}
+@media(max-width:680px){html:not(.jl-port) .hero :is(.cover-pixel,.cover-candy){height:68vw}
+ html:not(.jl-port) .hero>.jlArt41{max-width:calc(100% - 28px)}
+ html:not(.jl-port) .hero>.jlArt41 button[data-jl-art]{padding:0 clamp(6px,2.4vw,10px);gap:5px}}
+.hero>.jlArt41{position:absolute;top:clamp(15px,2.2vw,33px);right:clamp(15px,2.2vw,33px);z-index:1;box-shadow:0 3px 16px #11264512}
+.hero>.jlArt41 button[data-jl-art]{min-height:36px}
+.hero .jlArt41 button[data-jl-art][aria-pressed=true]{background:#fffdf5;color:#12294c}
+.hero .jlArt41 button[data-jl-art=pixel][aria-pressed=true]{background:#ffe6a4}
+#play41{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 22px;padding:16px clamp(15px,2vw,29px) 18px;background:#e8f0fb;border-radius:15px;margin-top:16px;color:#162f58}
+#play41 h3{margin:0;font:700 20px/1.5 var(--serif);letter-spacing:.05em}
+#play41 p{font-size:13px;color:#506585}
+#play41 a{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#193862;min-height:40px;padding:7px 14px;background:#fff;border:1px solid #b9cde9;border-radius:22px;white-space:nowrap;font-weight:600;font-size:14px}
+#play41 h3 a{font:inherit;border:0;padding:0;background:none;min-height:30px}
+#play41 h3 a svg{width:18px}
+#play41 a:hover{color:#aa2040;border-color:#c43447}
+#play41 .play41links{display:flex;flex-wrap:wrap;gap:8px}
+#play41 a:focus-visible{outline:2px solid #bd2842;outline-offset:3px}
+@media(max-width:680px){
+ html:not(.jl-port) .hero>.jlArt41{left:18px;right:auto;top:16px}
+ html:not(.jl-port) .hero .heroInk{padding-top:78px}
+ .hero>.jlArt41 button[data-jl-art]{padding:0 11px;font-size:13px;min-height:32px}
+ #play41 .play41links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1 1 100%;gap:7px}#play41 .play41links a:last-child{grid-column:1/-1}
+ #play41 .play41links a{flex:1;padding:5px 8px;font-size:13px}
+}
+html.jl-port .hero>.jlArt41{top:10px;right:12px}
+html.jl-port .jlArt41 button[data-jl-art]{min-height:32px}
+
+.hero .primary a{white-space:nowrap}
+.hero .primary #pixel42{background:#fff0c5;color:#42354c;box-shadow:0 4px 20px #17213d29}
+.hero .primary #pixel42:hover{background:#fff8e7;transform:translateY(-2px)}
+.hero .primary #pixel42 svg{width:1.33em;height:1.21em;stroke:none}
+.hero .primary a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.together42{margin-top:14px;display:flex;gap:9px;align-items:center;color:#fff8eb;letter-spacing:.05em;font-size:14px;text-shadow:0 1px 4px #0b173c}
+.together42 i{width:8px;height:8px;border-radius:50%;display:block;background:#91efb7;box-shadow:0 0 0 3px #abffe128;margin-left:4px}
+#start42{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 22px;padding:16px clamp(15px,2vw,29px);background:#e6f1ed;border-radius:15px;margin-top:16px;color:#16483f}
+#start42 h2{font:700 20px/1.5 var(--serif);margin:0 0 3px}
+#start42 p{font-size:14px;line-height:1.65;margin:0}
+#start42 p+p{font-size:13px;color:#3a5b58}
+#start42 .choices42{display:flex;flex:1 1 220px;max-width:280px;gap:9px}
+#start42 .choices42 a{flex:1;display:grid;place-items:center;min-height:44px;border-radius:25px;background:#fcfefc;border:1px solid #a9c4bd;color:#194b44;font-size:14px;font-weight:600}
+#start42 .choices42 a:hover{background:#174e48;color:#fff}
+@media(max-width:785px){#start42 .choices42{max-width:none}}
+@media(max-width:680px) and (orientation:portrait){
+ html:not(.jl-port) .hero .heroInk{padding-top:0}
+ html:not(.jl-port) .hero .primary{gap:7px;font-size:clamp(13px,3.65vw,16px)}
+ html:not(.jl-port) .hero .primary a{padding:6px 3px;gap:5px;min-height:45px;flex:1 0 auto}
+ html:not(.jl-port) .hero .primary #original42 svg{display:none}
+ .together42{margin-top:12px;font-size:clamp(11px,3.2vw,13px);gap:6px;letter-spacing:0}
+}
+@media(max-width:365px) and (orientation:portrait){html:not(.jl-port) .hero .primary a:last-child svg{display:none}}
+@media(orientation:landscape) and (max-height:490px){.together42{font-size:12px;margin-top:10px}.hero .primary a{padding-inline:1em}}
+html.jl-port .together42{font-size:12px;margin-top:9px}
 </style>
 
 </head>
@@ -604,7 +682,7 @@ html:not(.jl-installed) .jl-landscape{display:none}
  <symbol id="again" viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9.3 9.3 0 1 1 2 8m7-12v6l3.5 2.4"/></symbol>
 </svg>
 <header>
- <a href="./" aria-label="校园首页" class="brand"><img alt="" src="images/desk-180.png" width="46" height="46"><div><b>吉林一中</b><small>校友记忆计划</small></div></a>
+ <a href="index.html" aria-label="校园首页" class="brand"><img alt="" src="images/desk-180.png" width="46" height="46"><div><b>吉林一中</b><small>校友记忆计划</small></div></a>
  <nav><a href="map.html"><svg><use href="#lane"/></svg>校园地图</a><a href="campus/?start=wardrobe"><svg><use href="#shirt"/></svg>换校服</a><a href="#people" class="thanksNav">贡献名单</a><a href="#how" class="more">怎么玩</a></nav>
 </header>
 <main>
@@ -615,12 +693,34 @@ html:not(.jl-installed) .jl-landscape{display:none}
    <h1>回到吉林一中</h1>
    <p>推开教室后门，坐到最后一排。<br>窗外还是那片操场吗？</p>
    <div class="primary">
-    <a href="campus/?start=go">走进校园<svg><use href="#arrow"/></svg></a>
+    <a href="campus/?start=go&amp;art=natural&amp;online=1" id="original42" data-art-lock>原画进校<svg><use href="#arrow"/></svg></a>
+    <a href="pixel/" id="pixel42"><svg viewBox="0 0 22 19" shape-rendering="crispEdges" aria-hidden="true"><path fill="#422f48" d="M4 0h5v2h4V0h5v2h2v5h2v7h-2v2h-4v2H6v-2H2v-2H0V7h2V2h2Z"/><path fill="#7bbe78" d="M4 2h5v2h4V2h5v6h2v5h-2v2H4v-2H2V8h2Z"/><path fill="#ffe6af" d="M4 10h14v4h-3v2H7v-2H4Z"/><path fill="#fff" d="M5 2h3v4H5zm9 0h3v4h-3z"/><path fill="#463145" d="M6 4h2v2H6zm8 0h2v2h-2zm-6 7h2v2H8zm4 0h2v2h-2zm-2 2h2v1h-2z"/><path fill="#f67469" d="M4 11h3v2H4zm11 0h3v2h-3z"/></svg>像素进校</a>
     <a href="court/"><svg><use href="#ball"/></svg>去打球</a>
    </div>
+   <div class="together42"><i></i>进校自动在线<span>·</span>原画和像素能互相看见</div>
    <a class="again" href="campus/?recover=1" id="continue" hidden><svg><use href="#again"/></svg>回到上次的位置</a>
   </div>
-  <span class="signature"><i></i>东门 · 游戏画面</span>
+  <span class="signature"><i></i>东门 · 夏日</span>
+ </section>
+ <section id="start42" aria-label="在线和单机">
+  <div><h2>一起回校</h2>
+   <p>点在线人数或按 9 找同学，按 X 挥手。</p>
+   <p>只共享临时编号、游戏位置、动作、形象和固定问候。</p>
+  </div>
+  <div class="choices42">
+   <a href="campus/?start=go&amp;online=0&amp;art=natural" data-art-lock>单机原画</a><a href="pixel/?online=0">单机像素</a>
+  </div>
+ </section>
+ <section id="play41" aria-labelledby="playTitle41">
+  <div><h3 id="playTitle41"><a href="campus/?start=recess">课间活动 <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+  <p>十种玩法，随时能回来。漫游时按 8 打开。</p></div>
+  <div class="play41links">
+   <a href="campus/?start=window">窗边找景</a>
+   <a href="campus/?start=relay">三楼接一段</a>
+   <a href="court/index.html?drill=five">球场的昨天</a>
+   <a href="campus/?start=ping">楼下接球</a>
+   <a href="campus/?start=graduate">毕业照重拍</a>
+  </div>
  </section>
  <section id="mailHome" aria-label="同桌纸条">
   <div class="ml-art" aria-hidden="true">
@@ -679,10 +779,10 @@ html:not(.jl-installed) .jl-landscape{display:none}
      </li>
      <li><b>上拉共享面板，选「添加到主屏幕」</b><span>没找到？滑到列表最底下，点「编辑操作」，再点「添加到主屏幕」旁的 ＋。</span></li>
      <li><b>确认添加</b><span>如果看到「作为网页 App 打开」，保持开启。点右上角「添加」。</span></li>
-     <li><b>从主屏幕回校</b><span>点「吉林一中」校徽，横拿手机，选「走进校园」。离线游玩可先下载漫游包。</span></li>
+     <li><b>从主屏幕回校</b><span>点「吉林一中」校徽，选「原画进校」或「像素进校」。要离线玩，先在首页下载漫游包。</span></li>
     </ol>
    </div>
-   <p id="deskNote">先添加到桌面。再点桌面上的「吉林一中」，展开首页的「离线校园」就能下载。</p>
+   <p id="deskNote">添加到桌面后，从图标打开首页。展开「离线校园」即可下载或更新。</p>
    <button type="button" id="copyInstall" hidden>复制安装链接</button>
    <button type="button" id="deskInstall" aria-describedby="deskNote" hidden>安装到本机</button>
    <p role="status" id="deskResult" hidden></p>
@@ -709,10 +809,10 @@ html:not(.jl-installed) .jl-landscape{display:none}
      <button type="button" class="plain" id="packCancel" hidden>暂停</button>
      <button type="button" class="plain" id="packRemove" hidden>移除离线包</button>
      <button type="button" class="plain" id="packStay" hidden>保留</button>
-     <a href="campus/?start=go" id="packWalk">直接玩 <span aria-hidden="true">↗</span></a>
+     <a href="pixel/" id="packWalk">直接玩 <span aria-hidden="true">↗</span></a>
     </div>
     <p id="packStatus" role="status" aria-live="polite">下载时请保持本页打开。可暂停，已保存的文件会复用。</p>
-    <p class="packFine">照片留在本机。离线包只在当前浏览器或主屏幕 App 内生效，清除网站数据或系统回收空间后需重新下载。</p>
+    <p class="packFine">离线时可单机游玩，和同学碰面需要联网。照片留在本机。离线包只在当前浏览器或主屏幕 App 内生效，清除网站数据或系统回收空间后需重新下载。</p>
    </div>
   </div>
  </details>
@@ -794,7 +894,8 @@ html:not(.jl-installed) .jl-landscape{display:none}
  <details><summary>在手机上逛校园</summary><p>左下摇杆轻推慢走，推满快走。右上角「•••」可换成方向键。右下角显示当前步速，点一下切换。点「跳」起跳，右手拖动画面转头。<span class="jl-browser">浏览器能横竖屏切换，锁定竖屏时可点地名下的「横屏」。</span><span class="jl-landscape">安装后横拿手机游玩。系统锁定竖屏时，画面会自动转为横向。</span>靠近门、座位或鸽群时，点画面下方的动作键。右上角可切换第一人称和第三人称，点左上角的地名可选楼层。</p><p>换上奶蛙，用第三人称点「大笑」听它捧腹。上课铃和声音开关在右上角的「•••」里。也可以直接<a href="campus/?start=milk">试试奶蛙的笑声</a>。</p><p>微信里打不开时，请用系统浏览器打开。首次进校园会加载模型和光照，手机建议先用流畅画质。浏览器需支持 WebGL 2。</p></details>
  <details><summary>怎么和朋友一起飞、一起拍照？</summary><p>点「第三人称」所在的视角键切换视角。飞行时，前后左右控制平移，单独按升、降改变高度。低头看校园也能平飞。靠近屋顶和墙面时，换个方向绕开。</p><p>进<a href="campus/?start=group">合影</a>，点「同行」选本机形象。最多四人同框，大家共用一台设备取景。拖动画面转向，双指捏合调远近。点圆钮拍照，选择保存或长按图片。</p><p><a href="campus/?start=diy">用全身照做人物</a>前请取得本人同意。建议用光线均匀、正面站立、全身完整的单人照。照片在设备上处理。可选择将生成的贴图和造型留在本机，随时在更衣室删除。脸部与衣服尽量跟随照片，侧面和背面由模型补齐。</p></details>
  <details><summary>怎么回自己的教室？</summary><p>打开<a href="floors.html">楼层导览</a>，选一栋楼、点楼层，再点房间。要去普通教室的后排，勾上「坐靠窗后排」就行。可以直接搜索模型编号、地名或“3号楼 2层”。</p><p>在<a href="campus/?start=map">总图</a>里选楼栋和楼层。选「从东门步行」，勾上「普通教室坐靠窗后排」，再选教室。走到后门后会继续走到窗边，坐下后你可以转头看黑板。教室序号只用于在模型里找路。<br><kbd>WASD</kbd> 走路，按住鼠标拖动转头。<kbd>E</kbd> 推门、坐下或起身，<kbd>Tab</kbd> 换交互对象。<kbd>V</kbd> 切换视角，<kbd>U</kbd> 换装，<kbd>G</kbd> 选楼层。用奶蛙时按 <kbd>L</kbd> 捧腹大笑，按 <kbd>B</kbd> 听上课铃。按 <kbd>C</kbd> 拍照，<kbd>T</kbd> 看黄昏，<kbd>F</kbd> 自由飞行。更多操作在右上角。</p></details>
- <details><summary>三楼大厅怎么弹琴？</summary><p>走到钢琴前点「弹钢琴」。手机可以按住几个键一起弹，也可以滑奏。电脑用 A、S、D、F、G、H、J、K 弹白键，W、E、T、Y、U 弹黑键，按住 Shift 升一个八度，空格延音。点「录下」能记住最多 45 秒按键，点「回放」听一遍。刷新或退出网页会清空记录。</p></details>
+ <details><summary>新画风和课间怎么玩？</summary><p>首页、漫游手册或球场选人页都能切换自然、像素与软糖像素。电脑按 <kbd>Shift</kbd> + <kbd>P</kbd> 往返自然和最近选择的像素画风。三种画风共用当前位置和进度。</p><p>在校园按 <kbd>8</kbd> 找窗景、把钢琴递给同桌，或留一张课间路线卡。球场独练按 <kbd>0</kbd> 或点「选点」挑战五个位置，下一轮可以和上次的出手比节奏。记录只在当前浏览器保存。</p></details>
+ <details><summary>三楼大厅怎么弹琴？</summary><p>走到钢琴前点「弹钢琴」。手机可以按住几个键一起弹，也可以滑奏。电脑用 A、S、D、F、G、H、J、K 弹白键，W、E、T、Y、U 弹黑键，按住 Shift 升一个八度，空格延音。点「录下」能记住最多 45 秒按键，点「回放」听一遍。自由录音仅保留在本次打开的页面，双人接力另存于这台设备。</p></details>
  <details><summary>怎么下水游泳、捧鱼？</summary><p>在游戏里，从学子湖浅滩走进水里就会游泳。点「划水」加速，或朝岸边游。想马上回岸边，点「上岸」。靠近石柱之间的链条时，可以点「翻越」。电脑上用空格键翻越和划水。</p><p>到鲤跃广场，点「下水抓鱼」。在池里稍等，鱼靠近时点下方鱼名或按 <kbd>E</kbd>，角色会把鱼轻轻放回水里。点顶部人称按钮，或按 <kbd>V</kbd> 换个角度看。</p></details>
  <details><summary>和朋友打 1 对 1，也能独自练球</summary><p>点「去打球」→「1 对 1」，一人开房，另一人扫码或输入 8 位房间码。先得 7 分获胜。按住贴防，找准时机抢断、盖帽，抢下球后先带到弧线外。</p><p>在一起打球时，两人连同一个 Wi-Fi 或热点，选「同网开房」。异地约球选「开个房间」。暂停时可以看线路和延迟。</p><p>没网也可以选「离线陪练」。联机请只邀请熟人。开房或加入时，连接服务和直连对手可能看到 IP。比赛只需临时配对信息、预设角色编号、游戏操作和场上状态。</p><p>从“去打球”单独打开球场，横过手机更方便。左手摇杆，右手点按或滑动运球，按住投篮到绿区松手。上篮时再点一次投篮换手，第二下把摇杆推向持球侧可同手拉杆。独练里点「动作」切换脚步或看慢放，点「选点」练五点全绿。可选体育馆、东门场和西球场。</p><p>电脑上也能从校园按 <kbd>K</kbd> 进入单人半场，用鼠标左键投篮、右键运球。动作包按需加载。</p></details>
  <details><summary>关于这次复原</summary><p>以 2023 年夏季前后的吉林市第一中学为主，结合不同时期的公开影像和校友回忆。模型包含 22 个分区。三栋教学楼的主梯、窗下的花和湖边木桥参考了同学们提供的照片与视频。走得进去的房间中有些按同校相邻空间推算，位置和编号不能当作真实导览。可以在漫游菜单里打开资料标注。</p><p>校园更衣室中，21 级两季由校友确认。20、22、23、24、25 级两季参考活动影像重绘，23 级短袖有灰格和粉格可选，24 级短袖有蓝袖和红袖可选。22 级和 25 级可另选研学连帽外套。待核款式可借穿 21 级。单人球场也可试穿上述款式。游戏进度、黑板字迹和相册保存在当前浏览器，清理网站数据后会丢失。</p></details>
@@ -1026,6 +1127,12 @@ if(wechat||!window.isSecureContext||!('serviceWorker' in navigator)||!('caches' 
  report(wechat?'请先从右上角菜单用系统浏览器打开。':'当前浏览器暂不支持离线保存。请用新版 Safari 或 Chrome 打开。')
  return
 }
+if(navigator.onLine!==false){
+ const script=new URL('pocket-sw.js',base).href
+ navigator.serviceWorker.getRegistration(base.href).then(reg=>{
+  if(reg?.scope===base.href&&reg.active?.scriptURL===script&&!reg.installing&&!reg.waiting)return reg.update()
+ }).catch(()=>{})
+}
 const start='jl1-pocket-v1-',meta=start+'index',slot=new URL('_pocket_current_',base).href
 const ours=name=>/^jl1-pocket-v1-b[0-9a-f]{20}$/.test(name)
 const stamp=()=>Date.now().toString(36)
@@ -1055,18 +1162,18 @@ function buttons(){
  btn.hidden=busy||confirm
  btn.disabled=busy
  btn.classList.toggle('plain',!complete&&!!lite)
- btn.textContent=partial&&choice==='full'?'继续下载':complete?'检查并更新':mini?'补齐完整包 · 再存约 39 MB':'完整包 · 占用约 72 MB'
+ btn.textContent=partial&&choice==='full'?'继续下载':complete?'检查并更新':mini?'补齐完整包':'下载完整包'
  if(lite){
   lite.hidden=busy||confirm||complete
   lite.disabled=busy
-  lite.textContent=partial&&choice==='walk'?'继续下载漫游包':mini?'检查漫游包更新':'漫游包 · 占用约 33 MB'
+  lite.textContent=partial&&choice==='walk'?'继续下载漫游包':mini?'检查漫游包更新':'下载漫游包'
  }
  cancel.hidden=!busy;drop.hidden=busy||!(partial||state);keep.hidden=!confirm
  drop.textContent=confirm?'确认移除':'移除离线包'
  play.hidden=busy||confirm
- play.firstChild.nodeValue=state?'走进校园 ':'直接玩 '
+ play.firstChild.nodeValue='俯视进校 '
  panel.toggleAttribute('data-saved',!!state)
- $('packBrief').textContent=busy?'保存中':partial?'尚未下完':state?'已保存 · '+mb(state.bytes)+' MB':'漫游包 · 占用约 33 MB'
+ $('packBrief').textContent=busy?'保存中':partial?'尚未下完':state?'已保存 · '+mb(state.bytes)+' MB':'漫游包 · 完整包'
  $('packTitle').textContent=busy?(choice==='walk'?'正在保存漫游包':'正在保存完整包'):partial?'上次还没下完':state?(mini?'漫游包已就绪':'完整包已就绪'):'想没网也能逛校园？'
 }
 const current=async()=>{
@@ -1082,6 +1189,7 @@ async function showState(){
  try{
   const saved=await current(),all=(await caches.keys()).filter(ours)
   const intact=saved&&all.includes(saved.name)&&(await (await caches.open(saved.name)).keys()).length===saved.count
+  const oldPack=intact&&!await caches.match(new URL('pixel/index.html',base).href,{cacheName:saved.name})
   let chosen='full'
   if(!intact||all.length>1){
    const pending=await caches.match(intent,{cacheName:meta})
@@ -1097,7 +1205,8 @@ async function showState(){
    panel.open=true
   }
   if(state){
-   report(courtHint&&state.kind==='walk'?'篮球需要网络。联网后可直接玩，也可补齐完整包，离线练球。':partial?'原来的版本仍能玩。继续下载即可完成更新。':'保存于 '+new Date(state.time).toLocaleDateString('zh-CN')+'。更新时只重新下载有变动的资源。')
+   if(oldPack&&!courtHint&&!partial)report('离线包里还没有俯视版。联网后点「'+(state.kind==='walk'?'检查漫游包更新':'检查并更新')+'」，保存新版。')
+   else report(courtHint&&state.kind==='walk'?'篮球需要网络。联网后可直接玩，也可补齐完整包，离线练球。':partial?'原来的版本仍能玩。继续下载即可完成更新。':'保存于 '+new Date(state.time).toLocaleDateString('zh-CN')+'。更新时只重新下载有变动的资源。')
    intro.textContent=state.kind==='walk'?'断网也能逛校园、换装、合影。篮球和照片自动定位需联网，补齐完整包后也能离线用。':'校园、球场、地图和人物工具都在本机。更新只补有变化的文件。'
   }else{
    intro.textContent='直接玩，无需下载。离线逛校园、换装、合影选漫游包。完整包另含篮球和照片自动定位。'
@@ -1179,7 +1288,7 @@ async function catalog(kind){
     !Number.isSafeInteger(size)||size<1||size>18000000||!/^[a-f0-9]{64}$/.test(hash))throw Error('format')
   total+=size;seen.add(f)
  }
- if(total!==data.bytes||total>240000000||!['index.html','campus/index.html','court/index.html','map.html','floors.html'].every(p=>seen.has(p)))throw Error('format')
+ if(total!==data.bytes||total>240000000||!['index.html','pixel/index.html','campus/index.html','court/index.html','map.html','floors.html'].every(p=>seen.has(p)))throw Error('format')
  const claimed=new Set()
  data.pieces??=[]
  if(!Array.isArray(data.pieces)||data.pieces.length>80)throw Error('format')
@@ -1829,7 +1938,7 @@ const app=location.hostname==='appassets.androidplatform.net'
 const area=document.createElement('dialog')
 area.id='mailDesk';area.setAttribute('aria-labelledby','mlTitle')
 document.body.append(area)
-const url=new URL('./',location.href).href
+const url=M.publicHome
 let origin=null
 const ui=M.panel({root:area,home:true,web:app?M.publicHome:url,enter(o,walk){
  const to=M.route(o,walk)
@@ -1870,4 +1979,139 @@ if(app)window.JL1CloseLetter=dismiss
 intake()
 })(window.JLSeatMail)
 
+
+;// 校园、三个球场与首页共享偏好。仅玩家主动选择时写入，旧存档和画质值各自独立。
+;(function(global){
+ 'use strict'
+ const key='JL1-visual-style',doc=document,root=doc.documentElement
+ const read=(k=key)=>{try{return localStorage.getItem(k)}catch{return null}}
+ const preview=new URLSearchParams(location.search).get('art')
+ const styles=['natural','pixel','candy'],label={natural:'自然',pixel:'像素',candy:'软糖像素'}
+ const valid=k=>styles.includes(k)?k:'natural'
+ let value=valid(styles.includes(preview)?preview:read())
+ let prevPixel=value==='natural'?(read(key+'-pixel')==='candy'||read()==='candy'?'candy':'pixel'):value
+ // file: 的 origin 可能同为 null，链接还须核对协议、主机与本包路径。
+ const appRoot=new URL(/\/(campus|court)\/(?:\w+\.html)?$/.test(location.pathname)?'../':'./',location.href)
+ const local=dest=>dest.protocol===appRoot.protocol&&dest.host===appRoot.host&&dest.origin===appRoot.origin&&!dest.username&&!dest.password
+ function carry(href){
+  const dest=new URL(href,location.href)
+  if(local(dest)&&(styles.includes(preview)||location.protocol==='file:'||valid(read())!==value||dest.searchParams.has('art')))dest.searchParams.set('art',value)
+  return dest.href
+ }
+ function gameLink(e){
+  if(e.defaultPrevented)return
+  const a=e.target.closest?.('a[href]')
+  if(!a||a.hasAttribute('data-art-lock')||typeof a.href!=='string'||a.hasAttribute('download')||a.relList?.contains('external'))return
+  const href=a.getAttribute('href').trim()
+  if(!href||href.startsWith('#')||href.startsWith('?'))return
+  let dest
+  try{dest=new URL(a.href,location.href)}catch{return}
+  if(!local(dest)||!dest.pathname.startsWith(appRoot.pathname))return
+  const path=dest.pathname.slice(appRoot.pathname.length)
+  if(!/^(?:campus\/(?:index\.html)?|court\/(?:(?:index|east|west)\.html)?)$/.test(path))return
+  if(dest.hash&&dest.pathname===location.pathname&&dest.search===location.search)return
+  const next=carry(dest)
+  if(next!==dest.href)a.href=next
+ }
+ let update,toastTimer=0,lastSaved=read()
+ function sync(){
+  root.classList.toggle('jl-pixel',value!=='natural')
+  root.classList.toggle('jl-candy',value==='candy')
+  root.dataset.art=value
+  for(const b of doc.querySelectorAll('[data-jl-art]')){
+   b.setAttribute('aria-pressed',String(b.dataset.jlArt===value))
+  }
+  for(const c of doc.querySelectorAll('[data-artselect]'))c.value=value
+  const element=doc.getElementById('artState')
+  if(element)element.textContent=label[value]
+ }
+ function flash(text){
+  let msg=doc.getElementById('artNote41')
+  if(!msg){msg=doc.createElement('div');msg.id='artNote41';msg.setAttribute('role','status');doc.body.appendChild(msg)}
+  msg.textContent=text;msg.hidden=false;clearTimeout(toastTimer)
+  toastTimer=setTimeout(()=>{msg.hidden=true},1550)
+ }
+ function set(on,write=false,tell=false){
+  const prev=value
+  value=valid(on);sync()
+  if(prev!==value&&update){
+   try{
+    if(update(value)===false)throw Error('本次未能切换画风')
+   }catch(e){
+    console.warn('画风切换',e.message)
+    value=prev;sync()
+    try{update(value)}catch{}
+    flash('图形资源不足，保留原有画风')
+    return false
+   }
+  }
+  if(write){
+   if(styles.includes(preview)){
+    try{history.replaceState(history.state,'',carry(location.href))}catch{}
+   }
+   try{
+    localStorage.setItem(key,value);lastSaved=value
+    if(value!=='natural')localStorage.setItem(key+'-pixel',value)
+   }
+   catch{flash('本次已切换，浏览器没有保存偏好');return true}
+  }
+  if(value!=='natural')prevPixel=value
+  if(tell)flash(value==='candy'?label[value]:label[value]+'画风')
+  return true
+ }
+ global.JLArt={
+  sync,carry,
+  quiet:!!global.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
+  get pixel(){return value!=='natural'},
+  get style(){return value},
+  get candy(){return value==='candy'},
+  choose:style=>set(style,true),
+  bind:fn=>{update=fn;sync()},
+  fallback:()=>{value='natural';sync();flash('图形资源不足，暂用自然画风')},
+  // 以逻辑短边控制像素大小。不受系统缩放和物理转屏影响。
+  fit(w,h,q,scale=1){
+   if(!(w>0&&h>0&&Number.isFinite(w+h)))return [768,432]
+   const short=Math.min(w,h),ratio=Math.max(w,h)/short
+   const wish=[218,240,270][q]||240,normal=Math.max(1,Math.round(short/wish))
+   const fit=short/normal
+   let size=fit>=wish*.91&&fit<=wish*1.11?fit:wish
+   size=Math.max(112,Math.min(short,Math.round(size*Math.max(.75,scale)),Math.round(720/ratio)))
+   return [w,h].map(v=>2*Math.max(1,Math.min(720,Math.round(v*size/short))))
+  },
+  still(source){
+   if(value==='natural')return source
+   const copy=doc.createElement('canvas'),factor=Math.max(1,Math.min(5,Math.floor(1940/Math.max(source.width,source.height))))
+   copy.width=source.width*factor;copy.height=source.height*factor
+   const g=copy.getContext('2d',{alpha:false});g.imageSmoothingEnabled=false
+   g.drawImage(source,0,0,copy.width,copy.height)
+   return copy
+  }
+ }
+ // 画风直达链接不写存档。首页进入游戏、在 file: 页面切换入口时保留预览。
+ doc.addEventListener('click',e=>{
+  gameLink(e)
+  const b=e.target.closest?.('[data-jl-art]')
+  if(!b)return
+  e.stopPropagation();set(b.dataset.jlArt,true)
+ },true)
+ doc.addEventListener('change',e=>{
+  if(e.target.matches('[data-artselect]'))set(e.target.value,true)
+ })
+ global.addEventListener('keydown',e=>{
+  if(e.code!=='KeyP'||!e.shiftKey||e.metaKey||e.ctrlKey||e.altKey||e.isComposing||
+   e.target.closest?.('input:not([type=button]),textarea,[contenteditable="true"]')||doc.querySelector('#piano:not([hidden])'))return
+  e.preventDefault();e.stopImmediatePropagation()
+  if(!e.repeat)set(value==='natural'?prevPixel:'natural',true,true)
+ },true)
+ global.addEventListener('storage',e=>{
+  if(e.key===key){lastSaved=e.newValue;set(lastSaved)}
+ })
+ global.addEventListener('pageshow',()=>{
+  const s=read()
+  if(lastSaved!==s){lastSaved=s;set(s)}
+  sync()
+ })
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',sync,{once:true})
+ sync()
+})(window)
 </script></body></html>

@@ -116,6 +116,27 @@ async function rescue(key){
  }).catch(()=>{})
  return state.tail
 }
+
+async function onlineEntry42(name){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),6000)
+ try{
+  const page=await fetch(new URL(name,base).href,{mode:'same-origin',credentials:'omit',redirect:'error',
+   cache:'no-store',referrerPolicy:'no-referrer',signal:ctrl.signal})
+  if(page.status!==200||!/^text\/html(?:\s*;|$)/i.test(page.headers.get('content-type')||''))return
+  // 读完再交给浏览器，断流、错误页、登录拦截或发布未就绪时仍能回到旧版。
+  const text=await page.text()
+  if(!/<\/html>\s*$/i.test(text))return
+  if(name==='index.html'&&!text.includes('id="start42"'))return
+  if(name==='pixel/index.html'&&!text.includes('data-pixel="'))return
+  if(name==='campus/index.html'&&!/src="run\/play-[0-9a-f]{12}\.js"/.test(text))return
+  const headers=new Headers(page.headers)
+  headers.delete('content-encoding')
+  headers.delete('content-length')
+  headers.set('cache-control','no-store')
+  return new Response(text,{headers})
+ }catch{return}
+ finally{clearTimeout(timer)}
+}
 self.addEventListener('fetch',e=>{
  const req=e.request
  if(req.method!=='GET')return
@@ -132,6 +153,16 @@ self.addEventListener('fetch',e=>{
  if(!/^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(name)||name.includes('..')||['pocket-index.json','pocket-sw.js'].includes(name))return
  const key=new URL(name,base).href
  e.respondWith(fileFromPack(key,req.headers.get('range')).catch(()=>undefined).then(async found=>{
+  if(req.mode==='navigate'&&!req.headers.has('range')){
+   if(name==='pixel/index.html'&&!found){
+    const home=await fileFromPack(new URL('index.html',base).href).catch(()=>undefined)
+    if(home)return await onlineEntry42(name)||Response.redirect(new URL('index.html?need=pixel#pocket',base).href,302)
+   }
+   if(found&&(name==='index.html'||name==='campus/index.html')&&u.searchParams.get('need')!=='pixel'){
+    const pixel=await fileFromPack(new URL('pixel/index.html',base).href).catch(()=>undefined)
+    if(!pixel)return await onlineEntry42(name)||found
+   }
+  }
   if(found)return found
   if(req.mode!=='navigate'||!/^court\/(?:index|east|west)\.html$/.test(name))return fetch(req)
   // Wi-Fi 仍连着但互联网断开时，navigator.onLine 也可能为真。无需先发探测请求。

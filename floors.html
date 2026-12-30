@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-kXTXXwxvKQePHHS/4c4aVv2sfn63qCEiFbpTLm9hQ00='; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-TddAco2f+xlj930EV4iFPts+UxAHXZ+mc5CXNUa6bZs='; img-src data:">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
 <title>楼层导览 · 回到吉林一中</title>
@@ -292,6 +292,8 @@ for(const g of array){
  for(const l of g.floors){
   for(const [i,r] of l.room.entries()){
    const found={g,l,r,i,id:r.id,key:norm([g.title,alt[g.k]||'',g.k==='T1'||g.k==='T2'||g.k==='T3'?'教学楼':'',r.id,r.n,l.f+'层',l.f+'楼',r.chair?'教室靠窗后排座位':'',r.chair?.[0]||''].join(' '))}
+   if(r.id==='R-1-北练')found.key+=' '+norm('排球场侧门 球网后侧门')
+   if(r.id==='D-1-档')found.key+=' '+norm('西餐厅')
    rooms.set(r.id,found)
   }
   for(const v of l.spots)views.set('p'+v[0],{g,l,v,id:'p'+v[0],key:norm([g.title,alt[g.k]||'',l.f+'层',v[1]].join(' '))})
@@ -390,7 +392,13 @@ function detail(){
   text('memo',r.g===2?'影像支持该处部分细节。陈设和尺度仍有推算。':r.g?'参照同校影像推算，实际房号和开间仍待核对。':'按校园同类空间补全，可在游戏中自由走动。')
  }
  if(/^T[123]-3-05$/.test(chosen?.id)&&!point)text('memo','校友记得三楼大厅中间有琴。琴型和朝向按现有空间推算。')
- if(/^D-1-/.test(chosen?.id)&&!point)text('memo','校友照片确认一楼。档口与座椅按画面推算。')
+ if(/^D-1-(餐|档)$/.test(chosen?.id)&&!point)text('memo','校友确认照片摄于一楼。档口和座椅有影像支持，排布和间距为推算。')
+ if(chosen?.id==='D-1-店'&&!point)text('memo','店内陈设参考同校照片。楼层及与餐厅的位置关系待核。')
+ if(chosen?.id==='D-1-档'&&!point)text('memo','校友确认照片摄于一楼，可见“半分拼”和“西餐厅”。档口的排列与朝向为推算。')
+ if((chosen?.id==='K-1'||chosen?.id==='K-2')&&!point)text('memo','现址魁星楼于 2018 年 10 月 20 日竣工，2019 年 9 月 27 日揭牌。室内空间和展陈为示意。')
+ if((chosen?.id==='KE-1'||chosen?.id==='KW-1')&&!point)text('memo','报道提及两个展厅，影像中可见展墙。东翼的校友会馆和西翼的校史展厅为示意，真实厅名与位置待核。')
+ if(chosen?.id==='L-1-东'&&!point)text('memo','图书馆一楼报告厅、长桌、侧窗及顶灯参考 2026 年 2 月的报道。2023 年的布置、朝向和尺度待核。')
+ if(chosen?.id==='R-1-北练'&&!point)text('memo','校友确认体艺中心一层有排球场侧门。具体门位与小球活动厅的用途、陈设均为推算。')
  if(g.k==='F')text('memo','卫生间用途经校友确认。只画建筑轮廓，公共前厅与洗手区为示意。')
 }
 function select(t,up=false,remember=true){

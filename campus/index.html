@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob:"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob: wss://jl1-yard-42.songjiang-yard-5398ba65.workers.dev/jl42/yard; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob:"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>回到吉林一中 · 校园漫游</title><meta name="color-scheme" content="light">
-<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="run/interface-ddfc6c134339.css">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="run/interface-cb737d8e01dd.css">
 <link rel="preload" href="assets/manifest-08a7145e7581.bin" as="fetch" crossorigin="anonymous" fetchpriority="high">
 <link rel="preload" href="assets/land-bcae32acd604.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <link rel="preload" href="assets/bake-357f30d7e2b7.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
@@ -14,7 +14,7 @@
 <body>
 <noscript>请用支持 JavaScript 和 WebGL 2 的浏览器打开。</noscript><canvas id="view" tabindex="0" aria-label="吉林一中三维校园。按问号查看漫游方法。"></canvas>
 <div id="soloPrep" role="status" aria-live="polite" hidden><span>半场独练</span><b>正在准备球场…</b><i></i></div>
-<div id="cover"><a href="../" class="toHome">↖　首页</a>
+<div id="cover"><a href="../index.html" class="toHome">↖　首页</a>
  <div class="coverTop"><span class="school"><svg viewBox="0 0 40 40" aria-hidden="true"><circle r="20" cx="20" cy="20" fill="#21356b"/><path d="M0 20a20 20 0 0 1 40 0" fill="#bf1237"/><path d="M0 22Q0 16 5 16H18L20 9 22 16H35Q40 16 40 22Q40 20 36 20H23L26 27 20 24 14 27 17 20H4Q0 20 0 22" fill="white"/><text x="20" y="33" font-size="6" text-anchor="middle" fill="white" font-family="serif" font-weight="bold">1907</text></svg>吉林市第一中学</span><span class="rule"></span>松江南路 1 号</div>
  <div id="coverMain"><p class="eyebrow" id="edition">校园记忆　/　可步行三维复原</p><h1>回到吉林一中</h1><p class="lead">沿着人梯上楼，穿过弧廊。<br>从教室最后一排，看看那扇窗。</p>
  <section id="loading" role="status" aria-live="polite"><div id="loader"><div></div></div><p id="loadingText">正在展开校园总图</p></section>
@@ -26,6 +26,7 @@
 </div>
 <div id="hud" hidden>
  <div id="loc" class="glass"><button data-cmd="map" id="locButton" title="打开总图和楼层选择"><span id="compass">↑</span><span><span id="where">东门</span><small id="here">松江南路</small></span></button><button data-cmd="back" title="返回上一处 R">↶</button></div>
+<div id="vSpeech41" hidden aria-hidden="true"></div><button type="button" class="glass" data-cmd="tripRoom" id="vOpen41" title="一起回校　9" aria-keyshortcuts="9"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20q0-6 7-6t7 6m-1-16a4 4 0 0 1 0 8m2.3 2q4.7.6 4.7 5.5"/></svg><span id="vBadge41">进校中</span></button>
  <div id="buttons" class="glass">
   <button data-cmd="map">总图</button><button data-cmd="perspective" class="peerbtn" id="switchEye" title="当前第一人称，切换到第三人称　V" aria-label="当前第一人称，切换到第三人称　V">第一人称</button><button data-cmd="wardrobe" id="fitBtn" title="换装　U">换装</button><button data-cmd="fly" id="fly">飞行</button><button data-cmd="dusk" id="dusk">黄昏</button><button data-cmd="audio" id="audio">声音</button><button data-cmd="camera" id="photoToggle" title="相机　C" aria-label="打开相机"><svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M2 7Q2 5 4 5L8 5 10 2H16L18 5H22Q24 5 24 7V17Q24 20 21 20H5Q2 20 2 17Z"/><circle cx="13" cy="12" r="4.6"/><path d="M20 8H22"/></svg></button><button data-cmd="more" title="更多操作与帮助">•••</button>
  </div>
@@ -111,12 +112,97 @@
 </aside>
 <div id="toast" hidden role="status"></div>
 <div id="veil" hidden></div>
-<section id="piano" aria-labelledby="pianoTitle" role="dialog" aria-modal="true" hidden>
+<aside id="jlRecess41" class="panel" role="dialog" aria-labelledby="rHeader" hidden>
+ <header><div><small>吉 林 一 中　 /　8</small><h2 id="rHeader">课间活动</h2></div><button data-cmd="close" aria-label="离开课间活动">×</button></header>
+ <nav id="rMenuJump" aria-label="课间分组"><button aria-pressed="true">全部</button><button>同桌</button><button>散步</button><button>操场</button></nav>
+ <section id="rMore"><h3>换个地方</h3><div>
+ <button id="xlunch"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 11h18q-2 10-9 10T3 11ZM7 8q-2-3 0-5M12 8q-2-3 0-5M17 8q-2-3 0-5"/></svg>半分拼<small>食堂 · 双人</small></button>
+ <button id="xduty"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 4h20v14H2zM5 14h7l-3-4zM5 7h5M14 14h5v4"/></svg>值日生<small>教室 · 整理</small></button>
+ <button id="xsounds"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 6v12M12 2v20M16 7v10M20 10v4"/></svg>声音地图<small>听声找景</small></button>
+ </div></section>
+ <section id="rSports" hidden><h3>操场见</h3><div class="grid2"><button id="rPing"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 18 9 14Q6 10 11 5a6 6 0 1 1 8 8q-4 5-8 3l-4 4zM9 10l6 6M4 3a2 2 0 1 1 0 4 2 2 0 1 1 0-4"/></svg>楼下接球</button><button id="rEcho"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M3 8.6q8 2.5 5.7 12.4m6.2-18q-1.8 9.7 6.4 11.3M5.5 5.4 18.7 19M5 18.8 19.2 5"/></svg>球场的昨天</button><button id="rTrack"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 19 16 3l4 3L7 22zM3 13h2M3 9h5M13 21h7"/></svg>跑道换棒</button></div></section>
+ <section class="rGroup" id="rBlockFind">
+  <h3>窗边找景 <span id="rCount"></span></h3>
+  <p>选个靠窗座位，转头对准画里的景色。找到后，留一张本机明信片。</p>
+  <div id="rWindows"></div>
+  <figure id="rAlbum" hidden><img id="rArt" alt="游戏内窗景"><figcaption><span id="rStamp" tabindex="-1" role="status"></span><button id="rForget">移去这张</button></figcaption></figure>
+ </section>
+ <section class="rGroup" id="rBlockKeys">
+  <h3>三楼接一段</h3>
+  <p>先弹四小节，交给同桌续弹。一个人也能录两遍合奏。</p>
+  <button id="rPlay">坐到三楼钢琴前　↗</button>
+ </section>
+ <section class="rGroup" id="rBlockPhoto">
+  <h3>毕业照重拍</h3>
+  <p>用虚构校友拍下昼暮两景。拖动对照，自己决定是否保存。</p>
+  <button id="rGrad">到湖边拍　↗</button><button id="rHere">就在这里拍</button>
+ </section>
+ <section class="rGroup" id="rBlockRoute">
+  <h3>课间十分钟</h3>
+  <p id="rNote"></p>
+  <div id="rWays"></div>
+  <button id="rTrip">下课了</button><button id="rEnd" hidden>结束</button>
+  <div id="rTicket" hidden><small>上一次课间</small><p id="rLine"></p></div>
+ </section>
+ <small>游戏内的示意景观。明信片与琴谱只存本机浏览器，不录音。</small>
+</aside>
+<section id="rExtra" hidden role="dialog" aria-modal="true" aria-label="课间短游戏" tabindex="-1">
+ <header><span id="xTitle"></span><button id="xExit">退出 ×</button></header>
+ <div id="xBoard" hidden><canvas id="xInk" role="img" width="660" height="270" aria-label="练习板，拖动擦除。键盘使用下方分区擦。"></canvas></div>
+ <section id="xCard">
+  <div id="xLine" role="status"></div><div id="xTools"></div>
+ </section>
+</section>
+<section id="sPlay41" role="dialog" aria-modal="true" aria-labelledby="sName41" hidden tabindex="-1">
+ <nav>
+  <div><span class="sLogo41"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h5l4-8 3 3 3-6 3 11H3Zm7-13h4"/></svg></span><strong id="sName41"></strong><output id="sCount41"></output></div>
+  <button type="button" id="sPause41">暂停</button>
+  <button type="button" id="sExit41" aria-label="退出活动并返回原位">退出 ×</button>
+ </nav>
+ <div id="sFlag41" aria-live="polite" hidden></div>
+ <div id="sTray41" hidden>
+  <div id="sStatus41"><span id="sWho41"></span><span id="sData41"></span></div>
+  <div id="sLine41" aria-hidden="true"><i></i><b></b></div>
+  <div id="sButtons41">
+   <button type="button" id="sLeft41"></button><button type="button" id="sRight41" hidden></button>
+  </div>
+ </div>
+ <div id="sCard41">
+  <div><small id="sPlace41"></small><h3 id="sTitle41"></h3></div>
+  <p id="sStory41"></p><div id="sScore41" hidden></div><p id="sHint41"></p>
+  <div id="sChoice41"></div>
+ </div>
+</section>
+<section id="rFind" hidden role="dialog" aria-label="窗边找景" tabindex="-1">
+ <div id="rClue">
+  <canvas width="168" height="112" id="rSketch" aria-label="窗外景物的轮廓"></canvas>
+  <div><b id="rName"></b><small id="rSpot"></small></div>
+ </div>
+ <button data-cmd="close" id="rQuit">退出 ×</button>
+ <div id="rFrame" aria-hidden="true"></div>
+ <footer>
+  <span id="rStatus" role="status"></span>
+  <div><button id="rShow">提示</button><button id="rCurtain">拉开窗帘</button><button id="rSnap">拍下</button></div>
+ </footer>
+</section>
+ <section id="piano" aria-labelledby="pianoTitle" role="dialog" aria-modal="true" hidden>
  <header><span><b id="pianoTitle">大厅钢琴</b><small id="pianoInfo">按键弹奏，或滑动指尖</small></span>
-  <button data-keytool="sound">静音</button><button id="pianoExit" data-cmd="close" aria-label="离开钢琴">起身 <span aria-hidden="true">×</span></button>
+  <button type="button" id="relayToggle" aria-pressed="false">接一段</button>
+ <button data-keytool="sound">静音</button><button id="pianoExit" data-cmd="close" aria-label="离开钢琴">起身 <span aria-hidden="true">×</span></button>
  </header>
  <div class="pianoBox">
-  <div class="pianoTools">
+  <section id="pRelay" aria-label="三楼接一段" hidden>
+ <div class="rlStatus">
+  <b id="rlStep">接一段</b><span id="rlMeter" aria-hidden="true"></span>
+  <span id="rlHelp" role="status"></span>
+ </div>
+ <div class="rlTools">
+  <button data-rl="0">我先弹</button><button data-rl="1">同桌接</button>
+  <button data-rl="listen">回听</button><button data-rl="slow">慢听</button><button data-rl="duet">合奏</button>
+  <button data-rl="clear">清空</button>
+ </div>
+</section>
+ <div class="pianoTools">
    <div class="octaves"><button data-keytool="lower" aria-label="降低一个八度">−</button><output id="pianoRange" aria-label="起始音">C4</output><button data-keytool="higher" aria-label="升高一个八度">＋</button></div>
    <button data-keytool="sustain" aria-pressed="false">延音</button>
    <button data-keytool="lesson" aria-pressed="false">示范</button>
@@ -128,6 +214,7 @@
 </section>
 <aside id="trips" class="panel" hidden>
  <header><div><small>校园漫游　/　按 J 打开</small><h2>散步与收藏</h2></div><button data-cmd="close" aria-label="关闭">×</button></header>
+ <button data-cmd="recess" id="recessOpen">课间活动　·　找景、弹琴、重拍毕业照　↗</button>
  <section id="journeyList" aria-label="连续步行路线"></section>
  <div class="journeyAside">沿途可以转头看。走动、按 Esc 或点接管，即可自己走。</div>
  <section class="myPlaces">
@@ -138,7 +225,7 @@
 </aside>
 <aside id="map" class="panel" hidden>
  <header><h2>去哪里</h2><button id="pinOpen" data-cmd="pin"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22C10 19 4 13 4 9a8 8 0 0 1 16 0c0 4-6 10-8 13Z"/><circle cx="12" cy="9" r="2.7"/></svg><span>自由选点</span></button><button data-cmd="close" aria-label="关闭">×</button></header>
- <button class="offerTrips" data-cmd="trips">选择散步路线或收藏位置　↗</button><section class="grid2"><button data-cmd="overview">俯瞰全校</button><button data-cmd="reset">回到东门</button><button data-cmd="seat">教室最后一排</button><button data-cmd="piano">三楼大厅钢琴</button><button data-cmd="stairs" hidden>教学楼主梯</button><button data-trip="stairs" hidden>从主梯上三楼</button><button data-cmd="guide">当年上学的路</button><button data-cmd="fish">鲤跃广场抓鱼</button><button data-cmd="lake">湖边喂鸽子</button><button data-cmd="dining">食堂外喂鸽子</button></section>
+ <div id="rMapNav"><button class="offerTrips" data-cmd="trips">散步与收藏　↗</button><button class="offerTrips" data-cmd="recess">课间活动　↗</button></div><section class="grid2"><button data-cmd="overview">俯瞰全校</button><button data-cmd="reset">回到东门</button><button data-cmd="seat">教室最后一排</button><button data-cmd="piano">三楼大厅钢琴</button><button data-cmd="stairs" hidden>教学楼主梯</button><button data-trip="stairs" hidden>从主梯上三楼</button><button data-cmd="guide">当年上学的路</button><button data-cmd="fish">鲤跃广场抓鱼</button><button data-cmd="lake">湖边喂鸽子</button><button data-cmd="dining">食堂外喂鸽子</button></section>
  <div id="mapWrap"><svg id="plan" viewBox="-380 -322 760 650" aria-label="北向总图 · 点选楼栋"></svg><small>北 ↑　© OpenStreetMap contributors</small></div>
  <div id="outside" aria-label="室外地点"></div>
  <div id="selector"><div id="types"></div><div id="buildings"></div><section id="buildingInfo"></section><div id="floors"></div><div id="spots"></div><div id="rooms"></div></div>
@@ -178,8 +265,114 @@
   <button data-cmd="pinClear" id="navClear" hidden>清除路标</button>
  </section>
 </aside>
+<div hidden><input type="hidden" id="vStyle41" value="5"><div id="vSites41">
+  <button type="button" data-site="1" style="--tone:#b84647;--paper:#fce4d9;--lean:-5deg">
+   <svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="31"/><circle cx="34" cy="34" r="27" stroke-dasharray="1 4"/>
+    <path d="M14 48h40M16 43V30h12V17l6-4 6 4v13h11v13m-31 0h5V33h-5zm8-18h12M15 29l13-5m12 0 12 5m-19 14V33h4v10m6 0h8m-5-6v4m-9-22v3m-6-3v3M28 52h12"/>
+   </svg>
+   <span>东门碰面</span><small></small>
+  </button>
+  <button type="button" data-site="2" style="--tone:#107974;--paper:#dff3ec;--lean:4deg">
+   <svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="31"/><circle cx="34" cy="34" r="27" stroke-dasharray="1 4"/>
+    <path d="M16 33c9 1 14-1 18-10q2-4 7-4t6 5l6 3-6 3q0 10-6 12m-20-1q-3-3-5-8m7 0q8-2 11 1-4 6-11 2m19-12h.5M14 43q4 3 10 0t10 0 10 0 10 0m-33 6q4 3 8 0t9 0 8 0M22 19v8m-4-4h8"/>
+   </svg>
+   <span>学子湖岸</span><small></small>
+  </button>
+  <button type="button" data-site="4" style="--tone:#856026;--paper:#fff1c4;--lean:3deg">
+   <svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="31"/><circle cx="34" cy="34" r="27" stroke-dasharray="1 4"/>
+    <path d="M13 43h5v-6h5v-6h22v6h5v6h5M24 36h20m-23 6h26m-24 6h22M26 31V20h16v11m-12 0v-7h8v7M17 23q17-12 34 0M16 26h6v5m24 0v-5h6m-23 27h10"/>
+   </svg>
+   <span>综合楼东阶</span><small></small>
+  </button>
+  <button type="button" data-site="8" style="--tone:#6356a1;--paper:#ece7f9;--lean:-4deg">
+   <svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="31"/><circle cx="34" cy="34" r="27" stroke-dasharray="1 4"/>
+    <path d="M20 29V17h23v13M27 17v11m9-11v11M20 23h23M16 33q9-3 18 2 9-5 18-2v13q-10-2-18 2-8-4-18-2zm18 2v13m-13-9q4-1 8 1m10 0q4-2 8-1M22 51l12 2 12-2M49 22l2 5m-4-1 5-2"/>
+   </svg>
+   <span>最后一排</span><small></small>
+  </button>
+ </div></div>
+<section class="panel" id="common41" hidden role="dialog" aria-modal="true" aria-labelledby="commonTitle41">
+ <header>
+  <svg viewBox="0 0 38 29" width="38" height="29" aria-hidden="true" shape-rendering="crispEdges">
+   <path fill="#f9c766" d="M26 1h8v2h2v2h2v8h-2v2h-2v2h-8v-2h-2v-2h-2V5h2V3h2z"/>
+   <path fill="#633f51" d="M16 1h2v6h5v2h2v4h10v14H1V13h10V9h2V7h3z"/>
+   <path fill="#dc654d" d="M18 1h7v3h-7zM3 15h30v3H3zM13 11h2V9h6v2h2v2H13z"/>
+   <path fill="#fff7d3" d="M3 18h30v7H3zM13 13h10v8H13z"/>
+   <path fill="#47697b" d="M5 20h2v3H5zm4 0h2v3H9zm16 0h2v3h-2zm4 0h2v3h-2zm-13 0h4v5h-4zm1-6h2v3h-2z"/>
+   <path fill="#4b9171" d="M0 26h12v2H0zm24 0h13v2H24z"/>
+  </svg>
+  <h2 id="commonTitle41">在线校园</h2>
+  <span id="commonCount41">连接中</span>
+  <button type="button" id="commonAlbum41" aria-controls="commonPage41" aria-expanded="false">集章 0/4</button>
+  <button type="button" id="commonClose41" aria-label="收起在线校园">×</button>
+ </header>
+ <div class="commonLink41">
+  <span id="commonStatus41" role="status"></span>
+  <small id="commonLag41"></small>
+  <button type="button" id="commonRetry41" hidden>重新连接</button>
+ </div>
+ <div id="commonPage41" hidden>
+  <strong id="commonDay41">放学路上碰个面</strong>
+  <button type="button" id="commonGift41" aria-controls="commonPicture41" aria-expanded="false" hidden>看看我的放学纪念卡</button>
+  <div id="commonPicture41" hidden>
+   <canvas id="commonCard41" width="600" height="380" aria-label="放学一起走 · 两位同学在湖畔的像素插画，收集了四枚印章"></canvas>
+   <div><button type="button" id="commonBack41">返回纪念册</button><button type="button" id="commonSave41">保存图片</button></div>
+   <small id="commonCardNote41" role="status">只在这台设备上生成，图片里没有编号和姓名。</small>
+  </div>
+  <p>点图案到达。和同一站的同学靠近到 7 米以内，8 秒内各挥一次手，就能一起盖章。</p>
+  <div id="commonStops41" role="group" aria-label="同校纪念章"></div>
+  <button type="button" id="commonSign41">向同学挥手　X</button>
+  <p id="commonTip41"></p>
+  <small>只记在你和回应你的同学这次进校的纪念册里。离校或切换视角就会清空。</small>
+ </div>
+ <div class="commonGrid41">
+  <div id="commonPaper41">
+   <canvas width="848" height="684" id="commonTown41" aria-hidden="true"></canvas>
+   <canvas width="848" height="684" id="commonTrail41" aria-hidden="true"></canvas>
+   <div id="commonPins41" role="group" aria-label="校园里的同学"></div>
+  </div>
+  <div class="commonFind41">
+   <div class="commonRow41">
+    <strong>在校同学</strong>
+    <small id="commonHint41">点头像，找同学</small>
+   </div>
+   <div id="commonRoster41" role="group" aria-label="按编号选同学，可用方向键切换"></div>
+   <div id="commonSelection41">
+    <canvas id="commonFace41" width="17" height="15" aria-hidden="true"></canvas>
+    <div><strong id="commonName41"></strong><span id="commonMood41"></span></div>
+    <span id="commonPlace41"></span>
+   </div>
+   <div class="commonActions41">
+    <button type="button" id="commonMeet41" disabled>去附近</button>
+    <button type="button" id="commonPoint41" disabled title="指向这位同学，显示直线距离">指方向</button>
+    <button type="button" id="commonWave41">挥手</button>
+   </div>
+
+  </div>
+ </div>
+ <div id="commonNote41" role="status" hidden></div>
+ <div class="commonRow41 commonHello41"><strong>打个招呼</strong><small>点一句，发给在线同学</small></div>
+ <div id="commonWords41" role="group" aria-label="给在线同学发预设问候"></div>
+ <div class="commonRow41 commonStyle41"><strong>我的形象</strong>
+  <div id="commonLooks41" role="group" aria-label="切换通用形象">
+   <button type="button" data-model="5"><canvas aria-hidden="true"></canvas>奶黄小蛙</button>
+   <button type="button" data-model="4"><canvas aria-hidden="true"></canvas>校服小蛙</button>
+   <button type="button" data-model="6"><canvas aria-hidden="true"></canvas>灰蓝校服</button>
+  </div>
+ </div>
+ <div class="commonFoot41">
+  <small>进校自动在线。仅同步游戏位置、动作、通用形象和预设问候。换画面入口会在原地重新进校，印章清空。</small>
+  <div class="commonActions41">
+   <button type="button" id="commonView41">换视角</button>
+   <button type="button" id="commonHome42">回首页</button>
+   <button type="button" id="commonSolo41">切到单机</button>
+  </div>
+ </div>
+</section>
+
 <aside id="more" class="panel" hidden>
  <header><h2>漫游手册</h2><button data-cmd="close" aria-label="关闭">×</button></header>
+ <div id="artRow41"><strong>画风 <kbd>Shift + P</kbd></strong><div class="jlArt41" role="group" aria-label="切换画风"><button type="button" data-jl-art="natural" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-linecap="round"><circle cx="12" cy="12" r="4.7"/><path d="M12 1v3m0 16v3M4.2 4.2l2 2m11.6 11.6 2 2M1 12h3m16 0h3M4.2 19.8l2-2M17.8 6.2l2-2"/></svg>自然</button><button type="button" data-jl-art="pixel" aria-pressed="false"><svg class="jlGrid" aria-hidden="true" viewBox="0 0 15 15"><path d="M0 0h6v6H0zm9 0h3v3H9zm3 3h3v3h-3zM0 9h6v6H0zm9-3h3v3H9zm-3 3h3v3H6zm6 0h3v6H9v-3h3z"/></svg>像素</button><button type="button" data-jl-art="candy" aria-pressed="false"><svg class="jlHeart" aria-hidden="true" viewBox="0 0 15 14"><path fill="#fa7588" d="M2 1h4v2h3V1h4v2h2v5h-2v2h-2v2H9v2H6v-2H4v-2H2V8H0V3h2Z"/><path fill="#fff6dd" d="M2 3h3v2H4v1H2Z"/></svg>软糖像素</button></div></div>
  <div id="qualityRow"><small id="qualityStatus" role="status" aria-live="polite">当前画质</small><div id="quality" class="lineBtns" role="group" aria-label="选择显示画质"><button data-quality="0">流畅</button><button data-quality="1">均衡</button><button data-quality="2">精细</button></div></div>
  <div id="frameChoice" role="group" aria-label="运动帧率"><strong>运动帧率</strong><button type="button" data-cadence="auto" aria-pressed="true">自动</button><button type="button" data-cadence="save" aria-pressed="false">省电</button></div>
  <section id="walkChoice" aria-label="触屏移动方式">
@@ -196,6 +389,8 @@
  </section>
  <section class="grid2">
  <button data-cmd="wardrobe">更衣室　U</button><button data-cmd="diy">照片形象</button><button data-cmd="group">一起合影　I</button><button data-cmd="perspective" id="moreEye">第一人称　V</button><button data-cmd="fish">鲤跃广场抓鱼</button><button data-cmd="lake">湖边喂鸽子</button><button data-cmd="dining">食堂外喂鸽子</button>
+ <button type="button" id="walkBack41" data-cmd="back">↶ 返回上一处　R</button>
+ <button data-cmd="tripRoom">一起回校　9</button><button data-cmd="recess">课间活动　8</button>
  <button data-cmd="seatPost" id="postMenu">给同桌留座</button><button data-cmd="guide">当年上学的路</button><button data-cmd="trips">散步与收藏　J</button><button data-cmd="folio">校园取景册　N</button><button data-cmd="camera">拍照　C</button><button data-cmd="courts">半场独练　K</button><button data-cmd="bell">听上课铃</button><button data-cmd="evidence" id="evidence">打开资料标注</button><button data-cmd="hide">隐藏界面　H</button>
  <button data-cmd="reset">迷路复位</button><button data-cmd="overview">全校俯瞰</button><button data-cmd="touch" id="touchOption">显示触屏操控</button><button data-cmd="metrics">帧率显示　P</button><button data-cmd="landing">离开漫游 · 返回首页</button>
  </section>
@@ -267,6 +462,20 @@
   <button id="takeJpg" title="拍照　空格" aria-label="拍照" disabled><span></span></button>
   <button data-show="lens" aria-controls="lensTray">取景</button>
  </footer>
+ <p id="gradIntro" hidden>毕业照重拍　·　一次拍下白天和黄昏</p>
+<div id="gradWait" hidden role="status">请站好，正在拍第二张…</div>
+<div id="gradProof" hidden>
+ <div id="gradView">
+  <canvas id="gradAM" width="1" height="1" aria-label="白天"></canvas>
+  <canvas id="gradPM" width="1" height="1" aria-label="黄昏"></canvas>
+  <span id="gradLine"></span><span id="gradLeft">白天</span><span id="gradRight">黄昏</span>
+  <div id="gradSlide" role="slider" aria-label="拖动分隔线，调整白天画面所占比例" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"></div>
+ </div>
+ <div id="gradFoot">
+  <span id="gradInfo" role="status"></span>
+  <div><button id="gradAgain">再拍</button><button id="gradSave">存入取景册</button><button id="gradExit">返回漫游</button></div>
+ </div>
+</div>
  <div id="pictureResult" hidden>
   <img id="pictureJpg" alt="刚刚在吉林一中拍下的合影">
   <div>
@@ -350,5 +559,5 @@
   </div>
  </div>
 </section>
-<script src="run/play-b9c4fb1f996b.js"></script>
+<script src="run/play-3a38c4a32e34.js"></script>
 </body></html>

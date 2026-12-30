@@ -6,6 +6,18 @@
 
 [共同作者与致谢](https://cs-yb633.github.io/JiLin-No.1-High-School/#people)
 
+## 一起回校
+
+[原画进校](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=go&art=natural&online=1)　·　[像素进校](https://cs-yb633.github.io/JiLin-No.1-High-School/pixel/)　·　[单机原画](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=go&art=natural&online=0)　·　[单机像素](https://cs-yb633.github.io/JiLin-No.1-High-School/pixel/?online=0)
+
+从首页选原画或像素，进校后自动加入同一所校园。不同网络和不同画面里的同学都能碰面。无需注册或房号。点在线人数或按 **9**，选同学的临时编号，点「去附近」或「指方向」。在东门、学子湖岸、综合楼东阶和最后一排，相距 7 米以内，8 秒内各按一次 **X** 挥手。集齐四枚章，可以保存放学纪念卡。换视角会带上落点和通用装扮，印章和编号会重置。
+
+在线校园最多容纳 100 人。免费服务有每日限额，忙时会降低同步频率。满员、网络不可达或用量达到上限时，仍能独自游览。飞行或切到后台时会暂时隐身。在线面板选「切到单机」会断开连接，也能从首页直接选单机。
+
+校园同步通过 Cloudflare Workers 传输，服务提供方可以看到连接地址。同学之间仅共享临时编号、游戏位置和朝向、动作、通用形象及预设问候。重连信息和印章短暂保留在内存中，校园服务仅存储当日合计用量。个人照片、自制形象、姓名、真实位置、语音和个人存档都不参与同步。篮球比赛仍需主动开房或加入。
+
+三维校园和球场可按 **Shift + P** 切换画风。俯视图与三维共用楼层和地点，像素画面为游戏示意。
+
 ## 教学楼下的花
 
 [1 号楼](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=flowers&building=T1)　·　[2 号楼](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=flowers&building=T2)　·　[3 号楼](https://cs-yb633.github.io/JiLin-No.1-High-School/campus/?start=flowers&building=T3)

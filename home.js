@@ -216,6 +216,12 @@ if(wechat||!window.isSecureContext||!('serviceWorker' in navigator)||!('caches' 
  report(wechat?'请先从右上角菜单用系统浏览器打开。':'当前浏览器暂不支持离线保存。请用新版 Safari 或 Chrome 打开。')
  return
 }
+if(navigator.onLine!==false){
+ const script=new URL('pocket-sw.js',base).href
+ navigator.serviceWorker.getRegistration(base.href).then(reg=>{
+  if(reg?.scope===base.href&&reg.active?.scriptURL===script&&!reg.installing&&!reg.waiting)return reg.update()
+ }).catch(()=>{})
+}
 const start='jl1-pocket-v1-',meta=start+'index',slot=new URL('_pocket_current_',base).href
 const ours=name=>/^jl1-pocket-v1-b[0-9a-f]{20}$/.test(name)
 const stamp=()=>Date.now().toString(36)
@@ -245,18 +251,18 @@ function buttons(){
  btn.hidden=busy||confirm
  btn.disabled=busy
  btn.classList.toggle('plain',!complete&&!!lite)
- btn.textContent=partial&&choice==='full'?'继续下载':complete?'检查并更新':mini?'补齐完整包 · 再存约 39 MB':'完整包 · 占用约 72 MB'
+ btn.textContent=partial&&choice==='full'?'继续下载':complete?'检查并更新':mini?'补齐完整包':'下载完整包'
  if(lite){
   lite.hidden=busy||confirm||complete
   lite.disabled=busy
-  lite.textContent=partial&&choice==='walk'?'继续下载漫游包':mini?'检查漫游包更新':'漫游包 · 占用约 33 MB'
+  lite.textContent=partial&&choice==='walk'?'继续下载漫游包':mini?'检查漫游包更新':'下载漫游包'
  }
  cancel.hidden=!busy;drop.hidden=busy||!(partial||state);keep.hidden=!confirm
  drop.textContent=confirm?'确认移除':'移除离线包'
  play.hidden=busy||confirm
- play.firstChild.nodeValue=state?'走进校园 ':'直接玩 '
+ play.firstChild.nodeValue='俯视进校 '
  panel.toggleAttribute('data-saved',!!state)
- $('packBrief').textContent=busy?'保存中':partial?'尚未下完':state?'已保存 · '+mb(state.bytes)+' MB':'漫游包 · 占用约 33 MB'
+ $('packBrief').textContent=busy?'保存中':partial?'尚未下完':state?'已保存 · '+mb(state.bytes)+' MB':'漫游包 · 完整包'
  $('packTitle').textContent=busy?(choice==='walk'?'正在保存漫游包':'正在保存完整包'):partial?'上次还没下完':state?(mini?'漫游包已就绪':'完整包已就绪'):'想没网也能逛校园？'
 }
 const current=async()=>{
@@ -272,6 +278,7 @@ async function showState(){
  try{
   const saved=await current(),all=(await caches.keys()).filter(ours)
   const intact=saved&&all.includes(saved.name)&&(await (await caches.open(saved.name)).keys()).length===saved.count
+  const oldPack=intact&&!await caches.match(new URL('pixel/index.html',base).href,{cacheName:saved.name})
   let chosen='full'
   if(!intact||all.length>1){
    const pending=await caches.match(intent,{cacheName:meta})
@@ -287,7 +294,8 @@ async function showState(){
    panel.open=true
   }
   if(state){
-   report(courtHint&&state.kind==='walk'?'篮球需要网络。联网后可直接玩，也可补齐完整包，离线练球。':partial?'原来的版本仍能玩。继续下载即可完成更新。':'保存于 '+new Date(state.time).toLocaleDateString('zh-CN')+'。更新时只重新下载有变动的资源。')
+   if(oldPack&&!courtHint&&!partial)report('离线包里还没有俯视版。联网后点「'+(state.kind==='walk'?'检查漫游包更新':'检查并更新')+'」，保存新版。')
+   else report(courtHint&&state.kind==='walk'?'篮球需要网络。联网后可直接玩，也可补齐完整包，离线练球。':partial?'原来的版本仍能玩。继续下载即可完成更新。':'保存于 '+new Date(state.time).toLocaleDateString('zh-CN')+'。更新时只重新下载有变动的资源。')
    intro.textContent=state.kind==='walk'?'断网也能逛校园、换装、合影。篮球和照片自动定位需联网，补齐完整包后也能离线用。':'校园、球场、地图和人物工具都在本机。更新只补有变化的文件。'
   }else{
    intro.textContent='直接玩，无需下载。离线逛校园、换装、合影选漫游包。完整包另含篮球和照片自动定位。'
@@ -369,7 +377,7 @@ async function catalog(kind){
     !Number.isSafeInteger(size)||size<1||size>18000000||!/^[a-f0-9]{64}$/.test(hash))throw Error('format')
   total+=size;seen.add(f)
  }
- if(total!==data.bytes||total>240000000||!['index.html','campus/index.html','court/index.html','map.html','floors.html'].every(p=>seen.has(p)))throw Error('format')
+ if(total!==data.bytes||total>240000000||!['index.html','pixel/index.html','campus/index.html','court/index.html','map.html','floors.html'].every(p=>seen.has(p)))throw Error('format')
  const claimed=new Set()
  data.pieces??=[]
  if(!Array.isArray(data.pieces)||data.pieces.length>80)throw Error('format')
@@ -1019,7 +1027,7 @@ const app=location.hostname==='appassets.androidplatform.net'
 const area=document.createElement('dialog')
 area.id='mailDesk';area.setAttribute('aria-labelledby','mlTitle')
 document.body.append(area)
-const url=new URL('./',location.href).href
+const url=M.publicHome
 let origin=null
 const ui=M.panel({root:area,home:true,web:app?M.publicHome:url,enter(o,walk){
  const to=M.route(o,walk)
@@ -1060,3 +1068,138 @@ if(app)window.JL1CloseLetter=dismiss
 intake()
 })(window.JLSeatMail)
 
+
+;// 校园、三个球场与首页共享偏好。仅玩家主动选择时写入，旧存档和画质值各自独立。
+;(function(global){
+ 'use strict'
+ const key='JL1-visual-style',doc=document,root=doc.documentElement
+ const read=(k=key)=>{try{return localStorage.getItem(k)}catch{return null}}
+ const preview=new URLSearchParams(location.search).get('art')
+ const styles=['natural','pixel','candy'],label={natural:'自然',pixel:'像素',candy:'软糖像素'}
+ const valid=k=>styles.includes(k)?k:'natural'
+ let value=valid(styles.includes(preview)?preview:read())
+ let prevPixel=value==='natural'?(read(key+'-pixel')==='candy'||read()==='candy'?'candy':'pixel'):value
+ // file: 的 origin 可能同为 null，链接还须核对协议、主机与本包路径。
+ const appRoot=new URL(/\/(campus|court)\/(?:\w+\.html)?$/.test(location.pathname)?'../':'./',location.href)
+ const local=dest=>dest.protocol===appRoot.protocol&&dest.host===appRoot.host&&dest.origin===appRoot.origin&&!dest.username&&!dest.password
+ function carry(href){
+  const dest=new URL(href,location.href)
+  if(local(dest)&&(styles.includes(preview)||location.protocol==='file:'||valid(read())!==value||dest.searchParams.has('art')))dest.searchParams.set('art',value)
+  return dest.href
+ }
+ function gameLink(e){
+  if(e.defaultPrevented)return
+  const a=e.target.closest?.('a[href]')
+  if(!a||a.hasAttribute('data-art-lock')||typeof a.href!=='string'||a.hasAttribute('download')||a.relList?.contains('external'))return
+  const href=a.getAttribute('href').trim()
+  if(!href||href.startsWith('#')||href.startsWith('?'))return
+  let dest
+  try{dest=new URL(a.href,location.href)}catch{return}
+  if(!local(dest)||!dest.pathname.startsWith(appRoot.pathname))return
+  const path=dest.pathname.slice(appRoot.pathname.length)
+  if(!/^(?:campus\/(?:index\.html)?|court\/(?:(?:index|east|west)\.html)?)$/.test(path))return
+  if(dest.hash&&dest.pathname===location.pathname&&dest.search===location.search)return
+  const next=carry(dest)
+  if(next!==dest.href)a.href=next
+ }
+ let update,toastTimer=0,lastSaved=read()
+ function sync(){
+  root.classList.toggle('jl-pixel',value!=='natural')
+  root.classList.toggle('jl-candy',value==='candy')
+  root.dataset.art=value
+  for(const b of doc.querySelectorAll('[data-jl-art]')){
+   b.setAttribute('aria-pressed',String(b.dataset.jlArt===value))
+  }
+  for(const c of doc.querySelectorAll('[data-artselect]'))c.value=value
+  const element=doc.getElementById('artState')
+  if(element)element.textContent=label[value]
+ }
+ function flash(text){
+  let msg=doc.getElementById('artNote41')
+  if(!msg){msg=doc.createElement('div');msg.id='artNote41';msg.setAttribute('role','status');doc.body.appendChild(msg)}
+  msg.textContent=text;msg.hidden=false;clearTimeout(toastTimer)
+  toastTimer=setTimeout(()=>{msg.hidden=true},1550)
+ }
+ function set(on,write=false,tell=false){
+  const prev=value
+  value=valid(on);sync()
+  if(prev!==value&&update){
+   try{
+    if(update(value)===false)throw Error('本次未能切换画风')
+   }catch(e){
+    console.warn('画风切换',e.message)
+    value=prev;sync()
+    try{update(value)}catch{}
+    flash('图形资源不足，保留原有画风')
+    return false
+   }
+  }
+  if(write){
+   if(styles.includes(preview)){
+    try{history.replaceState(history.state,'',carry(location.href))}catch{}
+   }
+   try{
+    localStorage.setItem(key,value);lastSaved=value
+    if(value!=='natural')localStorage.setItem(key+'-pixel',value)
+   }
+   catch{flash('本次已切换，浏览器没有保存偏好');return true}
+  }
+  if(value!=='natural')prevPixel=value
+  if(tell)flash(value==='candy'?label[value]:label[value]+'画风')
+  return true
+ }
+ global.JLArt={
+  sync,carry,
+  quiet:!!global.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
+  get pixel(){return value!=='natural'},
+  get style(){return value},
+  get candy(){return value==='candy'},
+  choose:style=>set(style,true),
+  bind:fn=>{update=fn;sync()},
+  fallback:()=>{value='natural';sync();flash('图形资源不足，暂用自然画风')},
+  // 以逻辑短边控制像素大小。不受系统缩放和物理转屏影响。
+  fit(w,h,q,scale=1){
+   if(!(w>0&&h>0&&Number.isFinite(w+h)))return [768,432]
+   const short=Math.min(w,h),ratio=Math.max(w,h)/short
+   const wish=[218,240,270][q]||240,normal=Math.max(1,Math.round(short/wish))
+   const fit=short/normal
+   let size=fit>=wish*.91&&fit<=wish*1.11?fit:wish
+   size=Math.max(112,Math.min(short,Math.round(size*Math.max(.75,scale)),Math.round(720/ratio)))
+   return [w,h].map(v=>2*Math.max(1,Math.min(720,Math.round(v*size/short))))
+  },
+  still(source){
+   if(value==='natural')return source
+   const copy=doc.createElement('canvas'),factor=Math.max(1,Math.min(5,Math.floor(1940/Math.max(source.width,source.height))))
+   copy.width=source.width*factor;copy.height=source.height*factor
+   const g=copy.getContext('2d',{alpha:false});g.imageSmoothingEnabled=false
+   g.drawImage(source,0,0,copy.width,copy.height)
+   return copy
+  }
+ }
+ // 画风直达链接不写存档。首页进入游戏、在 file: 页面切换入口时保留预览。
+ doc.addEventListener('click',e=>{
+  gameLink(e)
+  const b=e.target.closest?.('[data-jl-art]')
+  if(!b)return
+  e.stopPropagation();set(b.dataset.jlArt,true)
+ },true)
+ doc.addEventListener('change',e=>{
+  if(e.target.matches('[data-artselect]'))set(e.target.value,true)
+ })
+ global.addEventListener('keydown',e=>{
+  if(e.code!=='KeyP'||!e.shiftKey||e.metaKey||e.ctrlKey||e.altKey||e.isComposing||
+   e.target.closest?.('input:not([type=button]),textarea,[contenteditable="true"]')||doc.querySelector('#piano:not([hidden])'))return
+  e.preventDefault();e.stopImmediatePropagation()
+  if(!e.repeat)set(value==='natural'?prevPixel:'natural',true,true)
+ },true)
+ global.addEventListener('storage',e=>{
+  if(e.key===key){lastSaved=e.newValue;set(lastSaved)}
+ })
+ global.addEventListener('pageshow',()=>{
+  const s=read()
+  if(lastSaved!==s){lastSaved=s;set(s)}
+  sync()
+ })
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',sync,{once:true})
+ sync()
+})(window)
