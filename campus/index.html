@@ -2,14 +2,8 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob: wss://jl1-songjiang-43.pages.dev/jl42/yard wss://jl1-yard-42.songjiang-yard-5398ba65.workers.dev/jl42/yard; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob:"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>回到吉林一中 · 校园漫游</title><meta name="color-scheme" content="light">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="run/interface-cb737d8e01dd.css">
+<link rel="preload" as="script" href="run/play-1927cc225a43.js" fetchpriority="high">
 <link rel="preload" href="assets/manifest-08a7145e7581.bin" as="fetch" crossorigin="anonymous" fetchpriority="high">
-<link rel="preload" href="assets/land-bcae32acd604.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
-<link rel="preload" href="assets/bake-357f30d7e2b7.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
-<link rel="preload" href="assets/frontA-25f285159786.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
-<link rel="preload" href="assets/frontB-017628caef51.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
-<link rel="preload" href="assets/cloth-e8b8c464d0ee.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
-<link rel="preload" href="assets/graphic0-4e46a346b72f.webp" as="fetch" crossorigin="anonymous" fetchpriority="low">
-<link rel="preload" href="assets/paint8-f4f82def4992.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
 <script src="../health.js" defer></script><style>
 /* 互动和名单共用一个选中的同学。邀请条在地图外，触屏不必先展开人数。 */
 #common41[data-album] #funTools50,#funInvite50[hidden],#funInvite50 [hidden]{display:none!important}
@@ -144,6 +138,13 @@
 #accountSheet50 :is(a,button){background:#19634e;color:white;border:0;border-radius:13px;cursor:pointer;min-height:45px;display:flex;align-items:center;justify-content:center;font:inherit;text-decoration:none;line-height:1.4;padding:6px 10px;box-sizing:border-box}
 #accountSheet50 #stay50{background:#e3eee3;color:#225348}
 </style>
+<style>#loading [hidden]{display:none!important}
+#loading #guide51{display:flex;align-items:baseline;flex-wrap:wrap;gap:9px 14px}
+#loading #gateInfo51{display:block;font-size:12px;line-height:1.35;margin:6px 0 2px;color:#385768}
+#loading #resumeData51,#loading #quickPixel51{font:inherit;font-size:14px;letter-spacing:.025em;line-height:1.25;padding:9px 12px;border-radius:10px;margin:6px 0 0;border:1px solid #33596c80;background:#fcfaf3eb;color:#163f58;cursor:pointer}
+#loading #resumeData51{background:#204d60;color:white;border-color:#204d60}
+#loading #resumeData51:focus-visible,#loading #quickPixel51:focus-visible{outline:3px solid #ab5732;outline-offset:2px}
+@media(max-height:490px){#loading #gateInfo51{font-size:11px;margin:2px 0}#loading #resumeData51,#loading #quickPixel51{margin-top:3px;font-size:12px;padding:6px 10px}#loading #guide51{gap:3px 7px}#cover:has(#quickPixel51:not([hidden])) #coverMain .lead{display:none}}</style>
 </head>
 <body>
 <dialog id="accountSheet50" aria-label="联机账号">
@@ -171,7 +172,7 @@
 <div id="cover"><a href="../index.html" class="toHome">↖　首页</a>
  <div class="coverTop"><span class="school"><svg viewBox="0 0 40 40" aria-hidden="true"><circle r="20" cx="20" cy="20" fill="#21356b"/><path d="M0 20a20 20 0 0 1 40 0" fill="#bf1237"/><path d="M0 22Q0 16 5 16H18L20 9 22 16H35Q40 16 40 22Q40 20 36 20H23L26 27 20 24 14 27 17 20H4Q0 20 0 22" fill="white"/><text x="20" y="33" font-size="6" text-anchor="middle" fill="white" font-family="serif" font-weight="bold">1907</text></svg>吉林市第一中学</span><span class="rule"></span>松江南路 1 号</div>
  <div id="coverMain"><p class="eyebrow" id="edition">校园记忆　/　可步行三维复原</p><h1>回到吉林一中</h1><p class="lead">沿着人梯上楼，穿过弧廊。<br>从教室最后一排，看看那扇窗。</p>
- <section id="loading" role="status" aria-live="polite"><div id="loader"><div></div></div><p id="loadingText">正在展开校园总图</p></section>
+ <section id="loading" role="status" aria-live="polite"><div id="loader"><div></div></div><p id="loadingText">正在展开校园总图</p><span id="gateInfo51" hidden></span><div id="guide51"><button type="button" id="resumeData51" hidden>继续下载</button><a hidden id="quickPixel51" data-art-lock href="../pixel/?online=0&amp;v=51">先用像素进校</a></div></section>
  <section id="pick" hidden>
   <div class="pair"><button class="primary" data-cmd="go">从东门出发<span>↗</span></button><button data-cmd="guide">当年上学的路</button></div>
   <div class="shortcuts"><button data-cmd="seat">坐到最后一排</button><button data-cmd="piano">三楼弹琴</button><button data-cmd="wardrobe">更衣室</button><button data-cmd="fish">鲤跃广场抓鱼</button><button data-cmd="lake">湖边喂鸽子</button><button data-cmd="map">选楼栋和楼层</button><button data-cmd="trips">散步与收藏</button><button data-cmd="folio">校园取景册</button><button data-cmd="courts">半场独练</button><button data-cmd="resume" id="resume" hidden>回到上次位置</button></div>
@@ -737,5 +738,5 @@
   </div>
  </div>
 </section>
-<script src="run/play-b78c75cb5dfc.js"></script>
+<script src="run/play-1927cc225a43.js"></script>
 </body></html>

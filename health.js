@@ -9,7 +9,7 @@
   retry.href=route.href
  }catch(e){retry.href='./?quality=0&recover=1'}
  retry.textContent='用流畅画质重试'
- function stop(){clearTimeout(timer);if(obs)obs.disconnect()}
+ function stop(){window.removeEventListener('jl-progress-51',reset);clearTimeout(timer);if(obs)obs.disconnect()}
  function fail(text){
   if(box.hidden||document.getElementById('restHelp'))return stop()
   if(text){stop();note.textContent=text}
@@ -26,6 +26,7 @@
   fail('请在新版 Safari、Chrome 或 Edge 中打开，并启用硬件加速。')
   return
  }
+ window.addEventListener('jl-progress-51',reset)
  if(window.MutationObserver){
   obs=new MutationObserver(reset)
   obs.observe(note,{childList:true,subtree:true,characterData:true})
