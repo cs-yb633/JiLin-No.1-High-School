@@ -9322,7 +9322,14 @@ function identity50(){
   const bytes=new TextEncoder().encode('jl1:50:'+flow+':'+a.id+':'+salt)
   return b64(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},a.key,bytes))
  }
- return {read,prove,nonce}
+ // 本页只复核自己的设备存档。通信时不传设备信息，不把另一个账号换进已经打开的游戏。
+ async function current53(expected){
+  let fresh
+  try{fresh=await read()}catch{throw Error('local53')}
+  if(!expected||!fresh||fresh.id!==expected.id)throw Error('signedout')
+  return fresh
+ }
+ return {read,prove,nonce,current53}
 }
 // 仅主动约球时才占一个校园席位。没有位置、邀请或同学列表。
 const court50=window.jlCourt50=(()=>{
@@ -9410,13 +9417,15 @@ const court50=window.jlCourt50=(()=>{
     phase=1
     const take=r.take
     try{
-     const proof=await auth.prove(r.account,take?'replace':'play',m.challenge)
+     const fresh=await auth.current53(r.account)
+     if(!current())return
+     const proof=await auth.prove(fresh,take?'replace':'play',m.challenge)
      if(!current())return
      r.take=false
      const hello={op:'enter',v:42,state,account:r.account.id,proof,take}
      if(r.ticket)hello.ticket=r.ticket
      deadline(13500);send(hello)
-    }catch{if(current())stop(r,'auth')}
+    }catch(e){if(current())stop(r,e.message==='signedout'||e.message==='local53'?e.message:'auth')}
    }else if(phase===1&&m?.v===42&&auth.nonce(m?.ticket)){
     r.ticket=m.ticket;phase=2
    }else if(phase===3&&Array.isArray(m)&&m[0]===seq){
@@ -9424,10 +9433,21 @@ const court50=window.jlCourt50=(()=>{
    }else lost()
   }
  }
+ try{
  if('BroadcastChannel'in window){
   const bus=new BroadcastChannel('jl1-school-50')
   bus.onmessage=e=>{if(e.data?.op==='signedout'&&active&&(!active.account||e.data.id===active.account.id))stop(active,'signedout')}
  }
+ }catch{}
+ async function check53(){
+  const r=active
+  if(!r?.account||document.hidden)return
+  try{await auth.current53(r.account)}catch(e){
+   if(active===r)stop(r,e.message==='signedout'?'signedout':'local53')
+  }
+ }
+ window.addEventListener('focus',check53)
+ document.addEventListener('visibilitychange',check53)
  window.addEventListener('pagehide',close)
  return gate
 })()
@@ -14282,9 +14302,14 @@ class Board{
  accountNotice50(lost){
   this.teardown();this.panel('Oops')
   const reason=window.jlCourt50?.reason
-  const hint=({network:'暂时连不上账号服务，请切换网络后重试。',full:'在线人数已满，请稍后再试。',occupied:'这个账号正在另一处使用。',quota:'今天免费联机额度已用完，请明天上午八点后再试。',auth:'请重新登录或注册账号。'})[reason]
+  const hint=({network:'暂时连不上账号服务，请切换网络后重试。',full:'在线人数已满，请稍后再试。',occupied:'这个账号正在另一处使用。',quota:'今天免费联机额度已用完，请明天上午八点后再试。',auth:'账号已注销或凭据失效，请回首页退出旧登录。',signedout:'登录已退出或切换，当前约球已结束。',taken:'账号已在另一台设备上线，当前约球已结束。',local53:'暂时读不到本机账号，请返回首页再试。'})[reason]
   text('Ouch',lost?'已退出联机':hint?'暂时无法约球':'请先登录')
   text('Failure',hint||(lost?'账号已在其他设备登录或连接已断开。可以继续离线陪练。':'联机约球需先在首页注册或导入账号'))
+  const login53=document.querySelector('#dvLogin50 a')
+  const reauth53=['auth','signedout','taken','local53'].includes(reason)
+  const venue53=location.pathname.endsWith('/east.html')?'east':location.pathname.endsWith('/west.html')?'west':'index'
+  login53.href=reauth53?'../index.html?reauth=1#account':'../index.html?enter=court&venue='+venue53+'#account'
+  login53.textContent=reauth53?'回首页管理账号':'回首页登录'
   hide('Login50',false)
  }
  async connect(code,lan=false,local=null,venue=this.place){

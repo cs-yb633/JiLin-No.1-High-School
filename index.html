@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob: https://jl1-songjiang-43.pages.dev/jl42/access https://jl1-yard-42.songjiang-yard-5398ba65.workers.dev/jl42/access; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob: 'sha256-96c+wti0YMBopiZdcKEPWFQf1ckoJk3c9vsDWmeRSxU='"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob: https://jl1-songjiang-43.pages.dev/jl42/access https://jl1-yard-42.songjiang-yard-5398ba65.workers.dev/jl42/access; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob: 'sha256-UvTIdElDo0HmqJqyWP9k2PGqzrLdJevI8YdFOWyW3iY='"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="从松江南路走进记忆中的吉林一中。推开教室的门，在最后一排坐一会儿，或去操场打个球。从像素俯视或 3D 进校，和在线同学打个招呼。">
 <meta name="theme-color" content="#f8f9fc">
@@ -881,8 +881,8 @@ html.jl-port .together42{font-size:12px;margin-top:9px}
    <h1>回到吉林一中</h1>
    <p>推开教室后门，坐到最后一排。<br>窗外还是那片操场吗？</p>
    <div class="primary">
-    <a href="campus/?start=go&amp;art=natural&amp;online=1&amp;v=52" id="original42" data-art-lock>原画进校<svg><use href="#arrow"/></svg></a>
-    <a href="pixel/?v=50" id="pixel42"><svg viewBox="0 0 22 19" shape-rendering="crispEdges" aria-hidden="true"><path fill="#422f48" d="M4 0h5v2h4V0h5v2h2v5h2v7h-2v2h-4v2H6v-2H2v-2H0V7h2V2h2Z"/><path fill="#7bbe78" d="M4 2h5v2h4V2h5v6h2v5h-2v2H4v-2H2V8h2Z"/><path fill="#ffe6af" d="M4 10h14v4h-3v2H7v-2H4Z"/><path fill="#fff" d="M5 2h3v4H5zm9 0h3v4h-3z"/><path fill="#463145" d="M6 4h2v2H6zm8 0h2v2h-2zm-6 7h2v2H8zm4 0h2v2h-2zm-2 2h2v1h-2z"/><path fill="#f67469" d="M4 11h3v2H4zm11 0h3v2h-3z"/></svg>像素进校</a>
+    <a href="campus/?start=go&amp;art=natural&amp;online=1&amp;v=53" id="original42" data-art-lock>原画进校<svg><use href="#arrow"/></svg></a>
+    <a href="pixel/?v=53" id="pixel42"><svg viewBox="0 0 22 19" shape-rendering="crispEdges" aria-hidden="true"><path fill="#422f48" d="M4 0h5v2h4V0h5v2h2v5h2v7h-2v2h-4v2H6v-2H2v-2H0V7h2V2h2Z"/><path fill="#7bbe78" d="M4 2h5v2h4V2h5v6h2v5h-2v2H4v-2H2V8h2Z"/><path fill="#ffe6af" d="M4 10h14v4h-3v2H7v-2H4Z"/><path fill="#fff" d="M5 2h3v4H5zm9 0h3v4h-3z"/><path fill="#463145" d="M6 4h2v2H6zm8 0h2v2h-2zm-6 7h2v2H8zm4 0h2v2h-2zm-2 2h2v1h-2z"/><path fill="#f67469" d="M4 11h3v2H4zm11 0h3v2h-3z"/></svg>像素进校</a>
     <a href="court/"><svg><use href="#ball"/></svg>去打球</a>
    </div>
    <div class="together42"><i></i><button id="accountHero50" type="button">注册联机</button><span>·</span><button id="feedbackHero50" type="button">反馈论坛</button><span>·</span>游客单机</div>
@@ -2870,7 +2870,10 @@ function goOffline(){
 }
 function go(){
  if(link[returnTo])return location.assign(link[returnTo].href)
- if(returnTo==='court')return location.assign('court/')
+ if(returnTo==='court'){
+  const venue=new URLSearchParams(location.search).get('venue')
+  return location.assign(venue==='east'?'court/east.html':venue==='west'?'court/west.html':'court/')
+ }
  if(returnTo==='feedback')return discuss(false)
  account()
 }
@@ -2897,7 +2900,7 @@ function enterMenu(){
  enrol.disabled=true;ok.onchange=()=>{enrol.disabled=!ok.checked}
  e.append(pass('同一所学校','原画和像素一起玩','免实名 · 同时只能一台设备在线'),
   p('注册保存随机账号和验证公钥。登录备份请自己保管。联机时其他同学可见临时编号、形象、游戏位置和动作。游客单机可玩。'),
-  p('反馈和回复会关联你的随机账号，保存文字、时间、审核状态和投稿限额。通过后才对注册用户匿名展示。拒绝或下架后仍会保存，可在「我的」撤回或注销账号。请勿写姓名、班级和联系方式。','p50-sub'),
+  p('反馈和回复会关联你的随机账号，保存文字、时间、审核状态和投稿限额。通过后才对注册用户匿名展示。拒绝或下架后仍会保存，可在「我的反馈」撤回或注销账号。请勿写姓名、班级和联系方式。','p50-sub'),
   label,enrol,btn('import50','已有账号 · 导入备份',()=>importScreen(false)))
  buttons(e)
 }
@@ -2915,7 +2918,7 @@ function backup(a,saved){
  e.append(pass('联机账号',a.id,'在校临时编号每次进校可能不同'),
   p(saved?'本机已登录。换设备或清除浏览器数据后，要靠这份备份登录。':'浏览器未能记住账号。请先保存备份，再用系统浏览器导入。'),
   p('登录备份只在这里提供一次。拿到它的人可以使用这个账号，请勿截图发群或转交他人。','p50-sub'),row(file,copy),text)
- const more=btn('continue50',link[returnTo]?'进入'+title[returnTo]+'校园':returnTo==='feedback'?'打开反馈论坛':'查看账号',go)
+ const more=btn('continue50',link[returnTo]?'进入'+title[returnTo]+'校园':returnTo==='feedback'?'打开反馈论坛':returnTo==='court'?'返回球场':'查看账号',go)
  if(saved)e.append(more)
  else e.append(btn('back50','回到登录页',enterMenu,'plain'))
 }
@@ -3012,7 +3015,7 @@ async function dashboard(){
   grid.append(entry)
  }
  const bar=el('progress','p50-track');bar.setAttribute('aria-label','同校服务用量');bar.max=s.cap;bar.value=s.cost
- e.append(grid,p('论坛展示和待审共 '+(s.pending+s.visible)+' / 4000 条。审核下架后会腾出名额。','p50-sub'),p('今天的联机预算已用 '+(100*s.cost/s.cap).toFixed(1)+'% · 近处移动间隔约 '+s.tick+' 毫秒'),bar,
+ e.append(grid,p('展示和待审共 '+(s.pending+s.visible)+' 条。达到 4000 条时暂停接收普通投稿，另留 96 条管理员回复空间。拒绝和下架会腾出名额。','p50-sub'),p('今天的联机预算已用 '+(100*s.cost/s.cap).toFixed(1)+'% · 近处移动间隔约 '+s.tick+' 毫秒'),bar,
   p('进校、恢复、接管和拦截次数从本次服务实例启动起算。预算是游戏内部估算，每天北京时间 8 点重置。这里不显示登录备份、用户位置或设备地址。','p50-sub'))
 }
 async function show(where){

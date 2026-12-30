@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#394154">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OUgh5KQX1T8Z8bAQoRd+6LuAlJ/IL3ws/1jT8MCpis0='; style-src 'unsafe-inline'; connect-src 'self' blob: wss://jl1-songjiang-43.pages.dev/jl42/yard wss://jl1-yard-42.songjiang-yard-5398ba65.workers.dev/jl42/yard; img-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jsFVxvfbTc5FHMztL9+y1y9vrhVzhT44vQm+H52VkXI='; style-src 'unsafe-inline'; connect-src 'self' blob: wss://jl1-songjiang-43.pages.dev/jl42/yard wss://jl1-yard-42.songjiang-yard-5398ba65.workers.dev/jl42/yard; img-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../mark.svg"><link rel="manifest" href="../manifest.webmanifest">
 <title>回到吉林一中 · 像素小校园</title>
@@ -6293,7 +6293,14 @@ function identity50(){
   const bytes=new TextEncoder().encode('jl1:50:'+flow+':'+a.id+':'+salt)
   return b64(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},a.key,bytes))
  }
- return {read,prove,nonce}
+ // 本页只复核自己的设备存档。通信时不传设备信息，不把另一个账号换进已经打开的游戏。
+ async function current53(expected){
+  let fresh
+  try{fresh=await read()}catch{throw Error('local53')}
+  if(!expected||!fresh||fresh.id!==expected.id)throw Error('signedout')
+  return fresh
+ }
+ return {read,prove,nonce,current53}
 }
 // 同校留影：独立于渲染器。只接收临时编号、三款校内形象与约定地点。
 // 两端使用完全相同的排序和构图。动画只画一个临时小画布，合照只绘制一次。
@@ -6874,7 +6881,7 @@ function spaceOut(){
  function stop(){
   if(!started)return
   const showing=panel==='common41'
-  started=arrived=false;drop(true);key=''
+  checking53=0;started=arrived=false;drop(true);key=''
   room.public41=room.active=room.online=false;room.self=room.birth=room.stamps=0
   forget();room.mapNotice41=null;api.reset();view.clear()
   button.title='进入在线校园　9';button.removeAttribute('aria-label')
@@ -6894,14 +6901,15 @@ function spaceOut(){
    guest:'游客可以单机逛校园。和同学一起玩，请先在首页注册或导入登录备份。',
    occupied:'这个账号已经在线。如果在这里接管，另一台设备会回到单机。两个人同时玩，请分开注册。',
    taken:'账号已在另一台设备进校。本页已转为单机，仍可继续游览。',
-   signedout:'这个账号已退出登录，当前为单机模式。',
+   signedout:'本机登录已退出或切换，这一页已转为单机。',
+   local53:'暂时读不到本机账号，已转为单机。请回到前台再试。',
    auth:'账号已注销，或本机凭据无法验证。请回首页重新登录。'
   }
   const occupied=kind==='occupied'
   tell50.textContent=texts[kind]||texts.guest
   change50.hidden=!occupied
   sign50.hidden=occupied
-  sign50.href=kind==='auth'||kind==='signedout'?'../index.html?reauth=1#account':'../index.html?enter='+(document.getElementById('yard')?'pixel':'natural')+'#account'
+  sign50.href=kind==='auth'||kind==='signedout'||kind==='local53'?'../index.html?reauth=1#account':'../index.html?enter='+(document.getElementById('yard')?'pixel':'natural')+'#account'
   if(!help50.open)help50.showModal()
   solo50.focus({preventScroll:true})
  }
@@ -6922,10 +6930,13 @@ function spaceOut(){
   take50=true;api.remember?.('yard');begin50()
  }
  help50.addEventListener('keydown',e=>e.stopPropagation())
+ try{
  if('BroadcastChannel'in window){
   const bus50=new BroadcastChannel('jl1-school-50')
   bus50.onmessage=e=>{if(e.data?.op==='signedout'&&((account50?.id===e.data.id&&(started||account50))||waiting50))offline50('signedout')}
  }
+ }catch{}
+
  async function start(interactive=false){
   if(started||room.active||waiting50)return
   const request=++open50
@@ -6949,7 +6960,9 @@ function spaceOut(){
   take50=asking50=false
   if(!current||!who)return
   try{
-   const proof=await auth50.prove(who,take?'replace':'play',challenge)
+   const fresh=await auth50.current53(who)
+   if(socket!==current||account50!==who||!started)return
+   const proof=await auth50.prove(fresh,take?'replace':'play',challenge)
    if(socket!==current||account50!==who||!started)return
    if(document.hidden){pause();return}
    const pos=api.state()
@@ -6958,7 +6971,12 @@ function spaceOut(){
    if(key)hello.ticket=key
    lastState=pos;sent=tick();timeout(13500)
    current.send(JSON.stringify(hello))
-  }catch{if(socket===current){if(current.readyState!==1)lost();else offline50('auth')}}
+  }catch(e){
+   if(socket!==current||account50!==who||!started)return
+   if(e.message==='signedout'||e.message==='local53')offline50(e.message)
+   else if(current.readyState!==1)lost()
+   else offline50('auth')
+  }
  }
  function begin50(){
   if(started||room.active)return
@@ -7044,6 +7062,7 @@ function spaceOut(){
  }
  // 不变时只发低频保活。按服务端建议的间隔采样移动，换装、挥手和暂停可以插队。
  function sample(){
+  if(checking53&&!document.hidden)return
   if(!socket||socket.readyState!==1||!room.online||awaiting)return
   const at=tick(),elapsed=at-sent
   if(at-latest>9200&&lastState?.[4]!==4)return lost()
@@ -7176,15 +7195,34 @@ function spaceOut(){
    drop();room.online=false;forget();text='暂时离开';paint(true)
   },4400)
  }
+ // 休眠标签可能漏收退出通知。恢复前台后等本机核对结束，再发送移动。
+ let checkSeq53=0,checking53=0
+ async function resume53(restore=false){
+  const who=account50,request=open50
+  if(document.hidden||!started||!who)return
+  const seq=++checkSeq53
+  checking53=seq
+  const current=()=>seq===checking53&&request===open50&&started&&who===account50
+  try{
+   await auth50.current53(who)
+   if(!current())return
+   checking53=0
+   if(document.hidden)return
+   clearTimeout(hiddenTimer)
+   if(restore&&!socket)connect()
+   else if(room.online)kick()
+  }catch(e){
+   if(!current())return
+   checking53=0
+   offline50(e.message==='signedout'?'signedout':'local53')
+  }
+ }
  document.addEventListener('visibilitychange',()=>{
   if(!started)return
-  if(document.hidden)pause()
-  else{
-   clearTimeout(hiddenTimer)
-   if(!socket)connect()
-   else if(room.online)kick()
-  }
+  if(document.hidden){checking53=0;pause()}
+  else void resume53(true)
  })
+ window.addEventListener('focus',()=>{if(started&&!document.hidden&&!checking53&&socket)void resume53()})
  window.addEventListener('online',retry)
  window.addEventListener('offline',()=>{if(started)lost('offline')})
  window.addEventListener('pagehide',e=>{if(started){reopen=e.persisted;stop()}})
