@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#394154">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yZijhcNAEjhuQkeZ2RBAn0iGaif8AWM7lc93HvE5C5s='; style-src 'unsafe-inline'; connect-src 'self' blob: wss://jl1-yard-42.songjiang-yard-5398ba65.workers.dev/jl42/yard; img-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t/vI+1LSnYiaYMhUUyOElEIsKQx1qHCCNRduCNspVVk='; style-src 'unsafe-inline'; connect-src 'self' blob: wss://jl1-songjiang-43.pages.dev/jl42/yard wss://jl1-yard-42.songjiang-yard-5398ba65.workers.dev/jl42/yard; img-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../mark.svg"><link rel="manifest" href="../manifest.webmanifest">
 <title>回到吉林一中 · 像素小校园</title>
@@ -5604,9 +5604,10 @@ function onlineMap41(room,api){
   for(const item of group)slot(item)
   panel.toggleAttribute('data-live',online)
   text('Count',online?group.length+' 人在线':'未连接')
-  text('Status',online&&!present?'暂离中 · 回到地面后可见':online?'我是 '+room.self+' 号　·　点头像选同学':api.status()||'等待连接校园…')
+  text('Status',online&&!present?'暂离中 · 结束飞行或返回漫游':online?'我是 '+room.self+' 号　·　点头像选同学':api.status()||'等待连接校园…')
   text('Lag',online&&Number.isFinite(room.latency)?Math.round(room.latency)+' ms':'')
   el('Retry').hidden=online
+  el('Retry').disabled=!online&&!!api.busy43?.()
 
   el('Wave').disabled=!present
   el('Meet').disabled=!canVisit(v)
@@ -5620,7 +5621,7 @@ function onlineMap41(room,api){
   text('Name',online?name(v):'我的形象')
   const word=greeting(v)
   text('Mood',word?' 「'+word+'」':'')
-  text('Place',!online?'尚未加入在线校园。':self(v)?group.length<2?'校园里暂时只有你。':'选一位同学，看看在哪儿。':
+  text('Place',!online?'尚未加入在线校园。':self(v)?group.length<2?'暂时只有你。请同学进校，保持前台。':'选一位同学，看看在哪儿。':
    !fresh(v)?'位置已收起，等同学回来。':api.place(v)+(canVisit(v)?'':' · 等站稳再会合'))
   if(page.hidden)layout(group)
  }
@@ -5737,21 +5738,22 @@ function jlWire42(){
 
 // 两个镜头共用一所学校。短时凭据只留在本页，离开时交回。
 function commonGround41(room,api){
- const target='wss://jl1-yard-42.songjiang-yard-5398ba65.workers.dev/jl42/yard',codec=jlWire42(),tick=()=>performance.now()
+ const gates43=['wss://jl1-songjiang-43.pages.dev/jl42/yard','wss://jl1-yard-42.songjiang-yard-5398ba65.workers.dev/jl42/yard'],codec=jlWire42(),tick=()=>performance.now()
  const byId=new Map(),words=['嗨，同学！','一起走吧','等我一下','去湖边吧','去打球吗','好球！','谢谢你','明天见']
  const labels={full:'校园已满 100 人，空出位置后自动再试',busy:'进校的人有点多，稍等片刻',expired:'正在重新进校',rate:'操作太快，稍后重试',bad:'版本不一致，请刷新页面',origin:'请从校园网站进入',quota:'免费联机额度已用完，北京时间早上 8 点恢复'}
  const badge=$('vBadge41'),button=$('vOpen41'),whole=x=>Number.isSafeInteger(x)&&x>0
+ let route43=0,other43=false,changing43=false,opened43=0,drops43=0
  let socket=null,key='',faults=0,sequence=0,revision=0,awaiting=0,intro=null
  let timer,deadline,checkAt=0,sent=0,text='',lastPrint=0,started=false,arrived=false
  let lastState=null,pendingMood=0,inTransit=0,sinceMood=-Infinity,reopen=false
  let hiddenTimer,gap=250,until=0,latest=0,queue=false,falling=false
  const view=onlineMap41(room,{
-  ...api,words,status:()=>text,message,retry,change,meet:api.meet,
+  ...api,words,status:()=>text,busy43:()=>!!socket||changing43,message,retry,change,meet:api.meet,
   solo:()=>{if(!started)return;api.remember?.('solo');stop();tell('已切换到单机。按 9 可重新进校。',2700)}
  })
  function paint(force=false){
   if(!started)return
-  const label=room.online?'在线 '+(room.peers.length+1):text===labels.quota?'今日单机':text===labels.full?'已满':text===labels.bad?'需刷新':text===labels.origin?'未连接':faults>3?'单机 · 重试':faults?'重连中':'进校中'
+  const label=room.online?(falling?'暂离':'在线 '+(room.peers.length+1)):changing43?'换线路':text===labels.quota?'今日单机':text===labels.full?'已满':text===labels.bad?'需刷新':text===labels.origin?'未连接':faults>3?'单机 · 重试':faults?'重连中':'进校中'
   if(badge.textContent!==label){
    badge.textContent=label
    button.title='在线校园　9　'+label
@@ -5836,7 +5838,7 @@ function spaceOut(){
  }
  function start(){
   if(started||room.active)return
-  started=true;arrived=false;faults=0;text='正在进校…'
+  started=true;arrived=false;faults=0;drops43=0;other43=changing43=false;text='正在进校…'
   room.public41=room.active=true;room.online=false;room.words=words
   room.peers=[];room.self=room.birth=room.stamps=0;room.reserved=0
   api.reset();room.mapNotice41=view.notice;paint(true);connect()
@@ -5846,8 +5848,23 @@ function spaceOut(){
   const was=room.online
   drop();room.online=false;forget()
   if(reason==='expired'||reason==='full')key=''
+  const offline=navigator.onLine===false||reason==='offline'
+  // 连接尚未成功或刚连上就连续掉线时换路。切后台、主动断网和服务器明示的错误不换路。
+  const broken=!reason&&!offline&&!document.hidden
+  if(!broken)drops43=0
+  else if(was)drops43=tick()-opened43<18000?Math.min(8,drops43+1):0
+  const hop=broken&&(!was||drops43>=2)
+  changing43=hop&&!other43
+  if(hop)route43=1-route43
+  other43=changing43
+  if(changing43){
+   text='正在换一条线路进校…';paint(true)
+   const wait=was?Math.min(20000,460*2**(drops43-2)):80
+   timer=setTimeout(connect,wait+Math.random()*140)
+   return
+  }
   faults=Math.min(faults+1,12)
-  text=labels[reason]||'连接中断，正在自动重连'
+  text=labels[reason]||(offline?'网络已断开，联网后自动进校':was?'连接中断，正在自动重连':'两条线路都未接通，试试切换 Wi-Fi 或流量')
   if(reason==='quota')until=Date.now()+86400000-Date.now()%86400000+3000
   if(!document.hidden&&!panel&&(was||faults===1))tell(text+'　·　可继续单人游览',3000)
   paint(true)
@@ -5858,7 +5875,7 @@ function spaceOut(){
  function retry(){
   if(!started||room.online||document.hidden||socket)return
   if(until>Date.now()){view.notice(labels.quota);return}
-  clearTimeout(timer);faults=0;text='正在进校…';paint(true);connect()
+  clearTimeout(timer);faults=0;drops43=0;other43=changing43=false;text='正在进校…';paint(true);connect()
  }
  function timeout(ms){
   clearTimeout(deadline)
@@ -5870,9 +5887,12 @@ function spaceOut(){
   if(until>Date.now()){timer=setTimeout(connect,until-Date.now()+100);return}
   until=0
   if(location.origin!=='https://cs-yb633.github.io'||window.top!==window)return lost('origin')
-  if(navigator.onLine===false)return lost()
+  if(navigator.onLine===false)return lost('offline')
   let s
-  try{s=socket=new WebSocket(target);s.binaryType='arraybuffer'}catch{return lost()}
+  changing43=other43
+  text=changing43?'正在换一条线路进校…':arrived?'正在重新进校…':'正在进校…'
+  try{s=socket=new WebSocket(gates43[route43]);s.binaryType='arraybuffer'}catch{return lost()}
+  paint(true)
   sequence=0;gap=250;sent=latest=0;falling=false
   s.onopen=()=>{
    if(socket!==s)return
@@ -5886,7 +5906,7 @@ function spaceOut(){
   }
   s.onmessage=e=>{if(socket===s)read(e.data)}
   s.onerror=s.onclose=()=>{if(socket===s)lost()}
-  timeout(11000)
+  timeout(other43?8500:4900)
  }
  function soon(ms){
   clearTimeout(timer)
@@ -5936,7 +5956,7 @@ function spaceOut(){
    if(!frame||frame.first!==!room.online||frame.first&&!intro)return lost('bad')
    latest=at;gap=frame.gap;room.gap42=gap
    if(frame.first){
-    clearTimeout(deadline);latency(at-sent);faults=0
+    clearTimeout(deadline);latency(at-sent);faults=0;other43=changing43=false;opened43=at
     room.online=true;text='已进入在线校园'
     room.self=intro.self;room.birth=intro.birth;key=intro.ticket
    }
@@ -6034,7 +6054,7 @@ function spaceOut(){
   }
  })
  window.addEventListener('online',retry)
- window.addEventListener('offline',()=>{if(started&&socket)lost()})
+ window.addEventListener('offline',()=>{if(started)lost('offline')})
  window.addEventListener('pagehide',e=>{if(started){reopen=e.persisted;stop()}})
  window.addEventListener('pageshow',()=>{if(reopen){reopen=false;start()}})
  return {start,stop,kick,paint,openMap,change,locate:p=>{if(room.public41&&room.online&&room.peers.includes(p)){openMap();view.choose(p)}},clear:()=>view.clear(),notice:s=>view.notice(s)}

@@ -117,6 +117,7 @@ async function rescue(key){
  return state.tail
 }
 
+const oldEntries43={"index.html":"32060435d5d624102fc2f54af4ad39e34cbdfa855617e1f2dee02132beae2678","pixel/index.html":"d9ee424a8094d5b72e0f92355de7e43f4072aee123b414bfb8266255f3a41a62","campus/index.html":"87be09c1ff6614d57232a6bd66ee202e46ac76db23f8b999a2b64e5b66fc98bd"}
 async function onlineEntry42(name){
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),6000)
  try{
@@ -154,6 +155,10 @@ self.addEventListener('fetch',e=>{
  const key=new URL(name,base).href
  e.respondWith(fileFromPack(key,req.headers.get('range')).catch(()=>undefined).then(async found=>{
   if(req.mode==='navigate'&&!req.headers.has('range')){
+   if(found&&Object.hasOwn(oldEntries43,name)&&found.headers.get('x-jl-checked')===oldEntries43[name]&&
+      u.searchParams.get('need')!=='pixel'&&self.navigator.onLine!==false){
+    return await onlineEntry42(name)||found
+   }
    if(name==='pixel/index.html'&&!found){
     const home=await fileFromPack(new URL('index.html',base).href).catch(()=>undefined)
     if(home)return await onlineEntry42(name)||Response.redirect(new URL('index.html?need=pixel#pocket',base).href,302)

@@ -278,7 +278,8 @@ async function showState(){
  try{
   const saved=await current(),all=(await caches.keys()).filter(ours)
   const intact=saved&&all.includes(saved.name)&&(await (await caches.open(saved.name)).keys()).length===saved.count
-  const oldPack=intact&&!await caches.match(new URL('pixel/index.html',base).href,{cacheName:saved.name})
+  const pixel43=intact&&await caches.match(new URL('pixel/index.html',base).href,{cacheName:saved.name})
+  const oldPack=intact&&(!pixel43||pixel43.headers.get('x-jl-checked')==='d9ee424a8094d5b72e0f92355de7e43f4072aee123b414bfb8266255f3a41a62')
   let chosen='full'
   if(!intact||all.length>1){
    const pending=await caches.match(intent,{cacheName:meta})
@@ -294,7 +295,7 @@ async function showState(){
    panel.open=true
   }
   if(state){
-   if(oldPack&&!courtHint&&!partial)report('离线包里还没有俯视版。联网后点「'+(state.kind==='walk'?'检查漫游包更新':'检查并更新')+'」，保存新版。')
+   if(oldPack&&!courtHint&&!partial)report('旧离线包需要更新联机线路。联网后点「'+(state.kind==='walk'?'检查漫游包更新':'检查并更新')+'」，保存新版。')
    else report(courtHint&&state.kind==='walk'?'篮球需要网络。联网后可直接玩，也可补齐完整包，离线练球。':partial?'原来的版本仍能玩。继续下载即可完成更新。':'保存于 '+new Date(state.time).toLocaleDateString('zh-CN')+'。更新时只重新下载有变动的资源。')
    intro.textContent=state.kind==='walk'?'断网也能逛校园、换装、合影。篮球和照片自动定位需联网，补齐完整包后也能离线用。':'校园、球场、地图和人物工具都在本机。更新只补有变化的文件。'
   }else{

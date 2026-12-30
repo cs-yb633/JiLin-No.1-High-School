@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob: 'sha256-ohi1NO7iFkh8lf6nynCodBJakAgid33V78DGpah6+k0='"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; script-src 'self' blob: 'sha256-xIU9NLUJQTxysz/VnzorKqn9O5LZ5eQydQ0nY1CRNJM='"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="从松江南路走进记忆中的吉林一中。推开教室的门，在最后一排坐一会儿，或去操场打个球。从像素俯视或 3D 进校，和在线同学打个招呼。">
 <meta name="theme-color" content="#f8f9fc">
@@ -704,7 +704,7 @@ html.jl-port .together42{font-size:12px;margin-top:9px}
  </section>
  <section id="start42" aria-label="在线和单机">
   <div><h2>一起回校</h2>
-   <p>点在线人数或按 9 找同学，按 X 挥手。</p>
+   <p>原画看左上角，像素看右上角。点在线人数找同学。</p>
    <p>只共享临时编号、游戏位置、动作、形象和固定问候。</p>
   </div>
   <div class="choices42">
@@ -892,6 +892,7 @@ html.jl-port .together42{font-size:12px;margin-top:9px}
  </section>
  <section class="qa" id="how"><h2>怎么玩</h2>
  <details><summary>在手机上逛校园</summary><p>左下摇杆轻推慢走，推满快走。右上角「•••」可换成方向键。右下角显示当前步速，点一下切换。点「跳」起跳，右手拖动画面转头。<span class="jl-browser">浏览器能横竖屏切换，锁定竖屏时可点地名下的「横屏」。</span><span class="jl-landscape">安装后横拿手机游玩。系统锁定竖屏时，画面会自动转为横向。</span>靠近门、座位或鸽群时，点画面下方的动作键。右上角可切换第一人称和第三人称，点左上角的地名可选楼层。</p><p>换上奶蛙，用第三人称点「大笑」听它捧腹。上课铃和声音开关在右上角的「•••」里。也可以直接<a href="campus/?start=milk">试试奶蛙的笑声</a>。</p><p>微信里打不开时，请用系统浏览器打开。首次进校园会加载模型和光照，手机建议先用流畅画质。浏览器需支持 WebGL 2。</p></details>
+ <details><summary>手机和电脑怎么碰面？</summary><p>两边都从首页点「原画进校」或「像素进校」。原画左上、像素右上显示人数，包含你自己。按 <kbd>9</kbd> 或点人数，选同学后点「去附近」。按 <kbd>X</kbd> 或点挥手按钮打招呼。</p><p>如果一直显示「在线 1」，请双方保持在游戏前台，结束飞行并返回漫游。出现「重连中」或「单机 · 重试」时，点一下查看连接情况，可以在 Wi-Fi 和手机流量之间切换后重连。单机模式和篮球页不加入校园。</p></details>
  <details><summary>怎么和朋友一起飞、一起拍照？</summary><p>点「第三人称」所在的视角键切换视角。飞行时，前后左右控制平移，单独按升、降改变高度。低头看校园也能平飞。靠近屋顶和墙面时，换个方向绕开。</p><p>进<a href="campus/?start=group">合影</a>，点「同行」选本机形象。最多四人同框，大家共用一台设备取景。拖动画面转向，双指捏合调远近。点圆钮拍照，选择保存或长按图片。</p><p><a href="campus/?start=diy">用全身照做人物</a>前请取得本人同意。建议用光线均匀、正面站立、全身完整的单人照。照片在设备上处理。可选择将生成的贴图和造型留在本机，随时在更衣室删除。脸部与衣服尽量跟随照片，侧面和背面由模型补齐。</p></details>
  <details><summary>怎么回自己的教室？</summary><p>打开<a href="floors.html">楼层导览</a>，选一栋楼、点楼层，再点房间。要去普通教室的后排，勾上「坐靠窗后排」就行。可以直接搜索模型编号、地名或“3号楼 2层”。</p><p>在<a href="campus/?start=map">总图</a>里选楼栋和楼层。选「从东门步行」，勾上「普通教室坐靠窗后排」，再选教室。走到后门后会继续走到窗边，坐下后你可以转头看黑板。教室序号只用于在模型里找路。<br><kbd>WASD</kbd> 走路，按住鼠标拖动转头。<kbd>E</kbd> 推门、坐下或起身，<kbd>Tab</kbd> 换交互对象。<kbd>V</kbd> 切换视角，<kbd>U</kbd> 换装，<kbd>G</kbd> 选楼层。用奶蛙时按 <kbd>L</kbd> 捧腹大笑，按 <kbd>B</kbd> 听上课铃。按 <kbd>C</kbd> 拍照，<kbd>T</kbd> 看黄昏，<kbd>F</kbd> 自由飞行。更多操作在右上角。</p></details>
  <details><summary>新画风和课间怎么玩？</summary><p>首页、漫游手册或球场选人页都能切换自然、像素与软糖像素。电脑按 <kbd>Shift</kbd> + <kbd>P</kbd> 往返自然和最近选择的像素画风。三种画风共用当前位置和进度。</p><p>在校园按 <kbd>8</kbd> 找窗景、把钢琴递给同桌，或留一张课间路线卡。球场独练按 <kbd>0</kbd> 或点「选点」挑战五个位置，下一轮可以和上次的出手比节奏。记录只在当前浏览器保存。</p></details>
@@ -1189,7 +1190,8 @@ async function showState(){
  try{
   const saved=await current(),all=(await caches.keys()).filter(ours)
   const intact=saved&&all.includes(saved.name)&&(await (await caches.open(saved.name)).keys()).length===saved.count
-  const oldPack=intact&&!await caches.match(new URL('pixel/index.html',base).href,{cacheName:saved.name})
+  const pixel43=intact&&await caches.match(new URL('pixel/index.html',base).href,{cacheName:saved.name})
+  const oldPack=intact&&(!pixel43||pixel43.headers.get('x-jl-checked')==='d9ee424a8094d5b72e0f92355de7e43f4072aee123b414bfb8266255f3a41a62')
   let chosen='full'
   if(!intact||all.length>1){
    const pending=await caches.match(intent,{cacheName:meta})
@@ -1205,7 +1207,7 @@ async function showState(){
    panel.open=true
   }
   if(state){
-   if(oldPack&&!courtHint&&!partial)report('离线包里还没有俯视版。联网后点「'+(state.kind==='walk'?'检查漫游包更新':'检查并更新')+'」，保存新版。')
+   if(oldPack&&!courtHint&&!partial)report('旧离线包需要更新联机线路。联网后点「'+(state.kind==='walk'?'检查漫游包更新':'检查并更新')+'」，保存新版。')
    else report(courtHint&&state.kind==='walk'?'篮球需要网络。联网后可直接玩，也可补齐完整包，离线练球。':partial?'原来的版本仍能玩。继续下载即可完成更新。':'保存于 '+new Date(state.time).toLocaleDateString('zh-CN')+'。更新时只重新下载有变动的资源。')
    intro.textContent=state.kind==='walk'?'断网也能逛校园、换装、合影。篮球和照片自动定位需联网，补齐完整包后也能离线用。':'校园、球场、地图和人物工具都在本机。更新只补有变化的文件。'
   }else{
